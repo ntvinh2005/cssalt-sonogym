@@ -1,5 +1,16 @@
 # Setup status
 
+## 2026-12-01 UTC. Direct anatomical target learning
+
+Two sealed CT annotations agree on an external bony region at the cranial
+right L5 TP root and lateral SAP neck. The provisional shared core is
+38.78 mm². The archived pilot has five echo-supported images out of 160
+distinct images, against 15 required. Four positive images revisit nearly
+the same longitudinal pose. The pilot stops before dataset expansion,
+model training, test evaluation, or fresh acquisition.
+
+[Protocol, anatomical agreement, pilot and reproduction](docs/research/sonogym_mbb_direct_target_learning.md)
+
 ## 2026-11-26 UTC. Adaptive cortical tracking
 
 The zero-gap dynamic-programming tracker joins two unique images per
