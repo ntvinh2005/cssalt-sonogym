@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=sg_direct_target_robot
+#SBATCH --account=anest-dept
+#SBATCH --qos=anest-dept
+#SBATCH --partition=hpg-turin
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:l4:1
+#SBATCH --mem=12G
+#SBATCH --time=00:18:00
+
+set -euo pipefail
+checkout="$PWD"
+project_cpus=$(squeue -A anest-dept --states=RUNNING,COMPLETING,CONFIGURING -h -o '%u|%j|%C' |
+    awk -F'|' -v owner="$USER" '$1 == owner || $2 ~ /^(sg_|sonogym)/ {cores += $3} END {print cores+0}')
+[[ "$project_cpus" -le 4 ]]
+source "$checkout/hpg/jobs/common.sh"
+SONOGYM_PROJECT_DIR="$checkout"
+export SONOGYM_GUIDANCE_CONFIG="$checkout/config/guidance_baseline.yaml"
+export PYTHONPATH="$checkout/source/spinal_surgery:$SONOGYM_RUNTIME_DIR/envs/stage1-python:$checkout/source/spinal_surgery/spinal_surgery/evaluation:$checkout:$checkout/workflows/two_stage_navigation:$checkout/workflows/reconstruction_s0010:$checkout/workflows/perception_s0010"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/sonogym-direct-target-robot-$SLURM_JOB_ID"
+study="${1:?Study path}"
+original="${2:?Unmodified historical scan context}"
+stage1="${3:?Stage 1 actor result}"
+checkpoint="${4:?Frozen M1 only}"
+t4="${5:?Frozen L5 segmentation model}"
+gate="${6:?Sealed decision JSON}"
+mode="${7:?shadow or autonomous}"
+cutoff="${8:?Absolute stop epoch}"
+[[ "$(git rev-parse HEAD)" == "${MBB_VERIFY_COMMIT:?Expected robot implementation revision}" ]]
+[[ "$(sha256sum "$gate" | cut -d' ' -f1)" == "${MBB_GATE_SHA:?Expected examination receipt SHA}" ]]
+(( $(date +%s) + 120 < cutoff ))
+out="$study/robot-$SLURM_JOB_ID"
+capture_run_context "$out"
+trap 'capture_run_end "$out"' EXIT
+context="$out/context"
+cp "$gate" "$context/readiness.json"
+"$PYTHON" - "$original" "$context" "$mode" <<'PY'
+from pathlib import Path
+import sys
+
+import yaml
+
+from workflows.mbb_target_verification.live import authorize
+from workflows.mbb_direct_sonographic.prepare import digest, read_json, verify
+
+origin, out = map(Path, sys.argv[1:3])
+authorize(sys.argv[3], out / "readiness.json")
+study = read_json(Path("experiments/unity_two_stage_transfer/mbb_direct_target_verification_v1.json"))
+seed = study["robot_seed"]
+if seed in {*study["reserved_seeds"], *study["acquisition_seeds"]}:
+    raise ValueError("robot seed is not separate from prospective or reserved sessions")
+for name in ("protocol", "profile", "revision"):
+    source = origin / f"{name}.yaml"
+    if name != "profile":
+        verify(source, source.with_suffix(".sha256").read_text().split()[0])
+    config = yaml.safe_load(source.read_text())
+    output = out / source.name
+    if name == "protocol":
+        output.write_bytes(source.read_bytes())
+    elif name == "profile":
+        config["capture_seeds"] = [seed]
+        output.write_text(yaml.safe_dump(config))
+    else:
+        config.update(seeds=[seed], demo_seed=seed)
+        output.write_text(yaml.safe_dump(config))
+    output.with_suffix(".sha256").write_text(f"{digest(output)}  {output.name}\n")
+(out / "seed.txt").write_text(f"{seed}\n")
+PY
+seed=$(cat "$context/seed.txt")
+sha256sum "$stage1" "$checkpoint" "$t4" "$context/protocol.yaml" "$context/profile.yaml" \
+    "$context/revision.yaml" "$context/readiness.json" > "$context/inputs.sha256"
+timeout --kill-after=8 "$((cutoff - $(date +%s) - 8))" "$PYTHON" \
+    workflows/two_stage_navigation/capture_simple_landmark_sweep.py \
+    --protocol "$context/protocol.yaml" --revision "$context/revision.yaml" \
+    --stage1-actor "$stage1" --stage1-session cf7_00 --seed "$seed" \
+    --robustness-arm E1-M --robustness-profile "$context/profile.yaml" \
+    --direct-target-mode "$mode" --direct-target-checkpoint "$checkpoint" --direct-target-t4 "$t4" \
+    --direct-target-readiness "$context/readiness.json" --record-direct-target-evaluator-pose \
+    --direct-target-stop-epoch "$((cutoff - 40))" --headless --device cuda:0 --enable_cameras --record-robot \
+    --output "$out/session"
+(cd "$out/session" && sha256sum -c direct_target_actor.sha256)
+

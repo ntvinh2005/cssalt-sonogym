@@ -38,8 +38,21 @@ def main():
     parser.add_argument("--record-robot", action="store_true")
     parser.add_argument("--local-verification", type=Path)
     parser.add_argument("--verification-inputs", type=Path)
+    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous"))
+    parser.add_argument("--direct-target-checkpoint", type=Path)
+    parser.add_argument("--direct-target-t4", type=Path)
+    parser.add_argument("--direct-target-readiness", type=Path)
+    parser.add_argument("--record-direct-target-evaluator-pose", action="store_true")
+    parser.add_argument("--direct-target-stop-epoch", type=int)
     AppLauncher.add_app_launcher_args(parser)
     args = parser.parse_args()
+    direct_inputs = (args.direct_target_checkpoint, args.direct_target_t4, args.direct_target_readiness)
+    if args.direct_target_mode:
+        if not all(direct_inputs) or any((args.additional_sweep, args.local_verification,
+                                          args.verification_inputs, args.evaluator_segmentation)):
+            parser.error("direct target mode requires frozen M1 inputs and a nonprivileged sweep")
+    elif any(direct_inputs) or args.record_direct_target_evaluator_pose or args.direct_target_stop_epoch:
+        parser.error("direct target arguments require a mode")
     os.environ.setdefault("WANDB_MODE", "disabled")
     launcher = AppLauncher(args)
     app = launcher.app
@@ -142,6 +155,11 @@ def main():
 
         active = LiveVerification(args.local_verification, args.verification_inputs,
                                   asdict(region), args.seed, args.stage1_session)
+    direct = None
+    if args.direct_target_mode:
+        from workflows.mbb_target_verification.live import ACTOR_FIELDS, LiveTarget, observed_tp_context
+
+        direct = LiveTarget(args.direct_target_mode, *direct_inputs, stage1_hash, args.stage1_session)
     volume = None if args.evaluator_segmentation is None or active else np.asarray(
         nib.load(args.evaluator_segmentation).dataobj, dtype=np.uint8,
     )
@@ -172,6 +190,7 @@ def main():
     validate_episode_horizon(motion["maximum_total_action_steps"], motion["episode_length_s"])
     env = None
     completed = False
+    direct_local, direct_accepted, initial_waypoint_count = False, False, 0
     try:
         cfg = parse_env_cfg(protocol["scope"]["task"], device=args.device or "cuda:0", num_envs=1)
         cfg.seed, cfg.episode_length_s = args.seed, motion["episode_length_s"]
@@ -232,12 +251,25 @@ def main():
         initial_waypoint_count = len(waypoints)
 
         def trajectory():
-            yield from waypoints
+            nonlocal direct_local
+            for waypoint in waypoints:
+                yield waypoint
+                if direct is not None and direct.source is not None and any(
+                    r["longitudinal_context"] for r in direct.results
+                ):
+                    break
             if active is not None:
                 yield from active.start_local(frames, images, active_probabilities, limits,
                                               initial_waypoint_count)
+            if direct is not None:
+                direct_local = True
+                yield from direct.local_waypoints(limits)
 
         for waypoint_index, (plane, pose) in enumerate(trajectory()):
+            if direct is not None and args.direct_target_stop_epoch and time.time() >= args.direct_target_stop_epoch:
+                failed_moves.append({"waypoint_index": waypoint_index, "requested": list(pose), "phase": plane,
+                                     "reason": "campaign_capture_cutoff"})
+                break
             target = np.asarray(pose)
             waypoint_started = time.monotonic()
             probes_samples = []
@@ -321,7 +353,7 @@ def main():
                 "contact_ok": contact_ok, "producer_advanced": producer_advanced,
                 "transition_valid": transition_valid, "image_valid": image_valid,
             }
-            if robustness:
+            if robustness and direct is None:
                 nominal_position, nominal_quaternion = nominal_probe_transform(sensor, pose)
                 pos_error, rot_error = transform_error(
                     tensor_row(nominal_position), tensor_row(nominal_quaternion),
@@ -340,7 +372,7 @@ def main():
                     waypoint_elapsed_seconds=time.monotonic() - waypoint_started,
                     action_steps_at_capture=len(actions),
                 )
-            if volume is not None or (active and args.evaluator_segmentation):
+            if volume is not None or (active and args.evaluator_segmentation) or args.record_direct_target_evaluator_pose:
                 private_coordinates = np.asarray(
                     snapshot["human_img_coords"][0].detach().cpu(), dtype=np.float32,
                 ).copy()
@@ -368,6 +400,7 @@ def main():
             if image_valid:
                 validate_actor_6dof_record(frame)
                 coordinates = project_image(frame, image.shape, protocol["geometry"]["ultrasound_pixel_resolution_mm"])
+            context_supported = False
             for level in LEVELS:
                 mask = np.full(image.shape, 255, dtype=np.uint8)
                 probability = None
@@ -383,12 +416,20 @@ def main():
                         elif level in levels and (row.semantic_class != "TP" or tp_eligible):
                             destination[f"RIGHT_{level}_{row.semantic_class}"].append(row)
                 masks[level].append(mask)
+                if (direct is not None and probability is not None and level == "L5"
+                        and levels == ("L5",) and plane == "longitudinal"):
+                    context_supported = observed_tp_context(image, mask, probability, direct.rules)
                 if active is not None:
                     active_probabilities[level].append(probability if probability is not None
                                                        else np.zeros((4, *image.shape), dtype=np.float32))
             if active is not None and waypoint_index >= initial_waypoint_count:
                 current = {level: active_probabilities[level][-1:] for level in LEVELS}
                 if active.add_view(frame, image, current):
+                    break
+            if direct is not None:
+                actor_frame = {key: frame[key] for key in ACTOR_FIELDS}
+                if direct.observe(actor_frame, image, context_supported, direct_local):
+                    direct_accepted = True
                     break
         if args.revision:
             calibration = transverse_cranial_coordinate(
@@ -418,6 +459,8 @@ def main():
         np.savez_compressed(public / "unet_masks.npz", **{level: np.asarray(masks[level]) for level in LEVELS})
         if active is not None:
             active.seal(out, failed_moves)
+        if direct is not None:
+            direct.seal(out, failed_moves, initial_waypoint_count, direct_accepted)
         if evaluator_poses:
             private = out / "privileged"
             private.mkdir()
