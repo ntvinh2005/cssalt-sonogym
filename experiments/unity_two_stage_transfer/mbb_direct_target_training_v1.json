@@ -1,0 +1,26 @@
+{
+  "base_commit": "07d50c19310903f27a90dfea9aff87a0349a6cdf",
+  "reference_sha256": "79044102231592d14a14263dd37774e55faf17d988eb1903750c4c976441d14e",
+  "t4_sha256": "1efc323e9c379bcf657eb59fb793cfa30b98e618033a3abc1966a4f3cc69bf47",
+  "validation_sweeps": ["2026121702", "2026121900"],
+  "retrospective_sweep": "s0010-reproduction-2026122312-capture-53620897",
+  "minimum_pose_mm": 2.0,
+  "minimum_pose_deg": 1.0,
+  "broader_pose_mm": 5.0,
+  "broader_pose_deg": 10.0,
+  "plane_neighborhood_deg": 15.0,
+  "evaluation_seed": 2026122401,
+  "reserved_seeds": [2026121800, 2026121801, 2026121802, 2026121803],
+  "training": {
+    "seed": 395201, "epochs": 26, "min_epochs": 10, "patience": 7, "batch_size": 12,
+    "trunk_lr": 0.0001, "head_lr": 0.0003, "weight_decay": 0.0001,
+    "seg_weight": 0.2, "visibility_weight": 0.12, "hard_background_pixels_per_image": 24
+  },
+  "threshold_selection": {"max_fpr": 0.10, "correct_localization_mm": 5.0},
+  "engineering_bands_mm": [2, 5],
+  "readiness": {
+    "min_prospective_positives": 12, "min_prospective_negatives": 12, "precision": 0.65,
+    "recall": 0.50, "fpr": 0.10, "median_core_mm": 5.0, "min_recall_within_5mm": 0.40,
+    "min_ap_gain_over_both_baselines": 0.05, "min_ap_drop_for_blank_and_shuffle": 0.10
+  }
+}
