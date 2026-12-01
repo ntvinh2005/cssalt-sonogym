@@ -1,5 +1,18 @@
 # Setup status
 
+## 2026-12-01 UTC. Independent local confirmation
+
+A4 uses the discovery image to guide acquisition and requires at least two
+independent local confirming images. Replay preserves A0–A3 parity and
+produces one independently supported release with zero unsupported releases.
+Fresh Stage 2 jobs 53685468 and 53685469 reuse historical Stage 1 context.
+One abstains after two local attempts. The other confirms a region using
+three local views with qualifying target echo evidence. Its median point
+and median region-to-core distances are 0.191 mm and 0.423 mm. Original
+readiness remains NOT_READY, and clinical target validation is unestablished.
+
+[Protocol, replay, and both fresh executions](docs/research/sonogym_mbb_m1_independent_local_confirmation.md)
+
 ## 2026-12-01 UTC. M1 proposals and image-only confirmation
 
 A3 separates discovery proposals from confirming observations and preserves

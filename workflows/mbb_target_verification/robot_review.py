@@ -93,9 +93,9 @@ def verify_online_parity(images, scored, online_heat, checkpoint, t4):
     }
 
 
-def evaluate(opts):
+def evaluate(opts, *, actor_verifier=verify_actor):
     session = opts.robot
-    actor, result = verify_actor(session)
+    actor, result = actor_verifier(session)
     frames = read_ledger(session / "public/frames.jsonl")
     with np.load(session / "public/ultrasound.npz", allow_pickle=False) as archive:
         images = archive["ultrasound"]
