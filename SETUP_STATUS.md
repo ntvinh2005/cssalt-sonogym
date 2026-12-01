@@ -1,5 +1,16 @@
 # Setup status
 
+## 2026-12-01 UTC. Direct ultrasound target training
+
+The four arms completed on the frozen s0010 split. On 39 new
+geometry-guided test images, M1 reached 0.946 PR-AUC compared with
+0.560 for the learned pose baseline and 0.960 for the constant
+anatomical prior. Blank and orientation-matched shuffled inputs
+reduced M1 PR-AUC to 0.421 and 0.594. The frozen autonomous gate
+failed on false positives and gain over the strongest baseline.
+
+[Protocol, checkpoints, and results](docs/research/sonogym_mbb_direct_target_training.md)
+
 ## 2026-12-01 UTC. Target-guided ultrasound acquisition
 
 The s0010 offline pilot met both frozen gates. It produced 92 supported
