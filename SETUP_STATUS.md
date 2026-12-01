@@ -1,5 +1,18 @@
 # Setup status
 
+## 2026-12-01 UTC. Active ultrasound target-localization feasibility
+
+Both frozen-M1 Stage 2 sessions completed 102 scan images and 24 active
+local acquisitions after reusing the actor-visible Stage 1 context.
+M1 detected 14 and 18 candidates. The frozen offline labeler classed
+nine and eleven as target-supported. One distinct source/local pair
+had target echo support in both images and 1.634 mm region disagreement.
+The online verifier abstained in both sessions. No longitudinal TP context
+passed, and contradictory candidate associations remained. The original
+readiness status stays NOT_READY.
+
+[Protocol, both sessions and independent evaluation](docs/research/sonogym_mbb_autonomous_localization_feasibility.md)
+
 ## 2026-12-01 UTC. Matched-pose ultrasound and Stage 2 shadow verification
 
 The frozen M1 detects 49/51 supported positives on 96 fresh geometry-guided
