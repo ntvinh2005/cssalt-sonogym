@@ -1,0 +1,19 @@
+{
+  "reference_commit": "870114053917e06d92274d54c9369db9a14a6237",
+  "acquisition_seeds": [2026122501, 2026122502, 2026122503, 2026122504],
+  "robot_seed": 2026122505,
+  "reserved_seeds": [2026121800, 2026121801, 2026121802, 2026121803, 2026122401],
+  "max_acquisitions": 96,
+  "min_primary_neighborhoods": 10,
+  "matching": {
+    "translation_mm": 2.0, "rotation_deg": 1.0,
+    "strict_translation_mm": 1.0, "strict_rotation_deg": 0.5,
+    "identical_translation_mm": 0.1, "identical_rotation_deg": 0.1,
+    "near_equal_b0": 0.05, "score_tie": 0.00000001
+  },
+  "offline_motion": {"coarse_position_tolerance_mm": 0.55, "coarse_orientation_tolerance_deg": 0.65},
+  "local_budget": 16,
+  "direct_rules_sha256": "e5a004be64ab2bf4fe1b0a905c0eda48fa2c0ac7e4f6a9fdad4d6f69e5cecf8d",
+  "threshold_primary": 0.6232048869132996,
+  "working_reference": "cf7_00"
+}
