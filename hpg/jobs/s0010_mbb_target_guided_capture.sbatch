@@ -12,7 +12,10 @@
 
 set -euo pipefail
 checkout="$PWD"
-[[ "$(squeue -A anest-dept --states=RUNNING,COMPLETING,CONFIGURING -h -o '%C' | awk '{s+=$1} END {print s+0}')" -le 4 ]]
+# Limit SonoGym and the submitting user's other work on the shared account.
+project_cpus=$(squeue -A anest-dept --states=RUNNING,COMPLETING,CONFIGURING -h -o '%u|%j|%C' |
+    awk -F'|' -v owner="$USER" '$1 == owner || $2 ~ /^(sg_|sonogym)/ {cores += $3} END {print cores+0}')
+[[ "$project_cpus" -le 4 ]]
 source "$checkout/hpg/jobs/common.sh"
 SONOGYM_PROJECT_DIR="$checkout"
 export SONOGYM_GUIDANCE_CONFIG="$checkout/config/guidance_baseline.yaml"
