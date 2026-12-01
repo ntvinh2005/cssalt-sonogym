@@ -49,7 +49,8 @@ def assign_groups(rows, ids, echo, orientation_threshold):
 def capture_records(capture, schedule, schedule_sha):
     summary = read_json(capture / "capture_summary.json")
     if (summary["schedule_sha256"] != schedule_sha or summary["seed"] != schedule["seed"]
-            or summary["anatomy"] != schedule["anatomy"]):
+            or summary["anatomy"] != schedule["anatomy"] or summary["cohort"] != schedule["cohort"]
+            or summary["protocol_sha256"] != schedule["configuration_sha256"]):
         raise ValueError("capture does not correspond to the sealed schedule")
     waypoints = schedule["waypoints"]
     events = ledger(capture / "attempts.jsonl")
@@ -192,6 +193,7 @@ def run(opts):
         core, uncertainty = (data[k] for k in ("annotation_core", "annotation_uncertainty_region"))
     context = core, uncertainty, cKDTree(core), bone, masks, echo, historical["pilot"]
     rows, assets, seen = [], [], set()
+    dataset_session = f"{config['anatomy']}-{schedule['cohort']}-{schedule['seed']}-{opts.capture.parent.name}"
     for frame, pose in zip(frames, poses):
         i = frame["frame_sequence"]
         image = np.load(opts.capture / f"public/bmode_{i:03d}.npy", allow_pickle=False)
@@ -215,7 +217,9 @@ def run(opts):
         measured_angle = np.arctan2(image_width_axis[2], image_width_axis[0]) % np.pi
         measured_angle = np.pi - measured_angle if measured_angle < np.deg2rad(20) else measured_angle
         row.update({
-            "anatomy": config["anatomy"], "executed_plane_family": family(measured_angle), "speckle_seed": None,
+            "anatomy": config["anatomy"], "dataset_session_id": dataset_session,
+            "dataset_acquisition_id": f"{dataset_session}:{frame['acquisition_id']}",
+            "executed_plane_family": family(measured_angle), "speckle_seed": None,
             "speckle_provenance": "native conv renderer with simulator session seed; separate seed not captured",
             "predicted_in_plane": candidate["core_samples_in_plane"] > 0,
             "predicted_in_fov": candidate["core_columns"] > 0,
@@ -269,6 +273,10 @@ def run(opts):
         "frames": rows, "labels_sha256": arrays_sha, "schedule_sha256": schedule_sha, "survey_sha256": survey_sha,
         "reference_sha256": config["reference_sha256"], "capture_summary_sha256": digest(opts.capture / "capture_summary.json"),
         "capture_path": str(opts.capture), "cohort": schedule["cohort"], "pixel_spacing_mm": echo["pixel_mm"],
+        "dataset_session_id": dataset_session,
+        "captured_pixel_order": "depth row, lateral column in B-mode",
+        "target_coordinates": "target_projection_robot_base_mm; patient-specific evaluator data",
+        "npz_array_names": sorted(assets[0]) if assets else [],
         "semantics_sha256": digest(opts.semantics), "conversion_sha256": digest(CONVERSION),
         "reserved_seeds": config["reserved_seeds"],
         "partition_guidance": "Keep every near-duplicate pose group and acquisition sweep intact. s0010 is within-subject only.",

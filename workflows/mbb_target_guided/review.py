@@ -1,6 +1,7 @@
 """Draw survey geometry and actual B-mode with separate evidence overlays."""
 
 import argparse
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -11,7 +12,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
 from scipy.spatial import cKDTree
 
-from workflows.mbb_direct_sonographic.prepare import read_json, verify
+from workflows.mbb_direct_sonographic.prepare import read_json, verify, write_json
 from workflows.mbb_direct_target_learning.label_pilot import POSITIVE
 from workflows.mbb_direct_target_learning.review_pilot import draw_bmode, make_page, points
 
@@ -118,6 +119,71 @@ def contact_sheet(rows, arrays, ids, out):
     plt.close(fig)
 
 
+def plot_geometry_echo(rows, candidates, out):
+    fig, panels = plt.subplots(1, 2, figsize=(12, 5.3), layout="constrained")
+    success = np.array([r["visibility"] in POSITIVE for r in rows])
+    scores = np.array([[r["predicted_first_hit_columns"], r["first_visible_core_candidate_columns"],
+                        r["image_supported_core_columns"]] for r in rows])
+    for pos, ax in enumerate(panels, 1):
+        x, y = scores[:, 0], scores[:, pos]
+        for values, mask, color in (("Qualifying B-mode", success, "#007d83"),
+                                    ("Below echo criterion", ~success, "#af5f28")):
+            xy, counts = np.unique(np.c_[x[mask], y[mask]], axis=0, return_counts=True)
+            ax.scatter(*xy.T, s=11 + counts * 8, c=color, label=values, alpha=.72)
+        upper = max(x.max(), y.max()) + 1
+        ax.plot([0, upper], [0, upper], c="#555555", alpha=.40, linestyle=":")
+        ax.axvline(2.5, c="#555555", alpha=.40, linestyle="--")
+        ax.axhline(2.5, c="#555555", alpha=.40, linestyle="--")
+        ax.set(xlim=(-.5, upper), ylim=(-.5, upper), xlabel="Nominal geometry first-hit columns",
+               ylabel=("Executed-pose first-hit columns" if pos == 1 else "B-mode supported columns"))
+    panels[1].legend(loc="lower right", fontsize=8)
+    fig.suptitle("Nominal first-hit geometry, executed projection and actual echoes")
+    fig.savefig(out / "geometry_to_echo.png", dpi=215)
+    plt.close(fig)
+
+    # Use paired corners to describe the nominal/actual displacement of each recorded plane.
+    by_id = {p["candidate_id"]: p for p in candidates}
+    residuals = []
+    for i, row in enumerate(rows):
+        nominal = np.array(by_id[row["candidate_id"]]["plane_corners_ras_mm"])
+        measured = np.array(row["executed_plane_corners_ras_mm"])
+        nd = np.cross(nominal[1] - nominal[0], nominal[3] - nominal[0])
+        ed = np.cross(measured[1] - measured[0], measured[3] - measured[0])
+        denominator = np.linalg.norm(nd) * np.linalg.norm(ed)
+        if not denominator:
+            continue
+        normal_angle = np.rad2deg(np.arccos(np.clip(abs(nd @ ed / denominator), 0, 1)))
+        residuals.append({"frame_sequence": row["frame_sequence"], "candidate_id": row["candidate_id"],
+                          "nominal_executed_corners_rms_mm": float(np.sqrt(np.mean(np.sum((nominal - measured)**2, axis=1)))),
+                          "plane_normal_angle_deg": float(normal_angle),
+                          "predicted_first_hit_columns": int(scores[i, 0]),
+                          "executed_first_hit_columns": int(scores[i, 1]),
+                          "qualifying_echo_columns": int(scores[i, 2]), "disposition": row["geometry_echo_disposition"]})
+    write_json(out / "geometry_to_echo.json", residuals)
+
+
+def summarize_control_anatomy(rows, arrays, out):
+    """Describe competitors around the actual negative and inconclusive captures."""
+    from scipy.ndimage import maximum_filter1d
+
+    report = {}
+    for name, chosen in (("all_nonpositive", [i for i, r in enumerate(rows) if r["visibility"] not in POSITIVE]),
+                         ("control_nonpositive", [i for i, r in enumerate(rows)
+                                                  if r["purpose"] != "geometry_target" and
+                                                  r["visibility"] not in POSITIVE])):
+        identities, l4 = Counter(), 0
+        for i in chosen:
+            labels = arrays["anatomical_labels"][i]
+            tp, sap = (bool((labels == label).any()) for label in (1, 2))
+            identities["both_TP_and_SAP" if tp and sap else "TP_only" if tp else "SAP_only" if sap else "neither"] += 1
+            first_l4 = arrays["first_bone_mask"][i] & (arrays["raw_simulator_labels"][i] == 28)
+            close_echo = maximum_filter1d(arrays["qualifying_echo_mask"][i], 5, axis=0)
+            l4 += int((first_l4 & close_echo).any(axis=0).sum() >= 3)
+        report[name] = {"images": len(chosen), "right_L5_interface_classes": dict(identities),
+                        "images_with_first_L4_and_nearby_echo_in_at_least_three_columns": l4}
+    write_json(out / "control_anatomy.json", report)
+
+
 def movie(capture, out, rows, arrays):
     import cv2
 
@@ -188,7 +254,10 @@ def run(opts):
     verify(label_path, meta["labels_sha256"])
     with np.load(label_path, allow_pickle=False) as data:
         arrays = {k: data[k] for k in ("ultrasound", "anatomical_labels", "target_geometry_mask", "target_visibility_mask",
-                                     "target_uncertainty_mask", "proximal_occluder_mask")}
+                                     "target_uncertainty_mask", "proximal_occluder_mask", "first_bone_mask",
+                                     "raw_simulator_labels", "qualifying_echo_mask")}
+    summarize_control_anatomy(frames, arrays, opts.output)
+    plot_geometry_echo(frames, rows, opts.output)
     positives = [i for i, f in enumerate(frames) if f["visibility"] in POSITIVE]
     positives.sort(key=lambda i: (frames[i].get("positive_orientation_neighborhood", 999),
                                   frames[i].get("positive_pose_group", 999), i))

@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-01 UTC. Target-guided ultrasound acquisition
+
+The s0010 offline pilot met both frozen gates. It produced 92 supported
+images across 92 achieved pose groups and seven plane neighborhoods
+from 146 valid captures. A 25-pose, new-seed reproduction produced
+17 positives across four plane neighborhoods. Its three direct
+positives fell below the five-direct-image gate. The full development
+inventory has 603 unique images and 533 with target-loss supervision,
+including 139 supported positives. No model was fitted.
+
+[Protocol, data audit, results, and reproduction](docs/research/sonogym_mbb_target_guided_acquisition.md)
+
 ## 2026-12-01 UTC. Direct anatomical target learning
 
 Two sealed CT annotations agree on an external bony region at the cranial
