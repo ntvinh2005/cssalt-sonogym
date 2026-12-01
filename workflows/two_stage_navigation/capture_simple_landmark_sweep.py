@@ -453,6 +453,13 @@ def main():
                         "candidate_levels": candidates, "status": status, **asdict(row),
                     })
         completed = True
+    except Exception:
+        if direct is not None:
+            import traceback
+
+            (out / "direct_target_error.txt").write_text(traceback.format_exc())
+            traceback.print_exc()
+        raise
     finally:
         (public / "frames.jsonl").write_text("".join(json.dumps(row) + "\n" for row in frames))
         np.savez_compressed(public / "ultrasound.npz", ultrasound=np.asarray(images, dtype=np.float32))

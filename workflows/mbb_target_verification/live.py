@@ -28,6 +28,7 @@ ACTOR_FIELDS = (
     "acquisition_id", "frame_sha256", "frame_sequence", "phase", "waypoint_index", "image_valid",
     "contact_ok", "producer_advanced", "transition_valid", "producer_sequence", "stage1_session_id",
     "actor_base_to_ee_position_m", "actor_base_to_ee_quaternion_wxyz", "actor_base_to_ee_rotation_columns",
+    "actor_joint_position_rad", "simulation_step", "simulation_time_s",
     "requested_relative_pose_index", "executed_relative_pose_index", "level_hypotheses",
 )
 

@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 import torch
 
+from two_stage_navigation.contracts import ultrasound_sha256
 from workflows.mbb_direct_sonographic.localize import distinct_poses, region_distance
 from workflows.mbb_target_training.models import normalize, regions
 from workflows.mbb_target_verification.live import (
@@ -78,12 +79,34 @@ class TargetVerificationTest(unittest.TestCase):
                                     "selected_image_model": "M1"}))
         assert authorize("autonomous", path)
         actor = LiveTarget.__new__(LiveTarget)
-        with unittest.TestCase().assertRaisesRegex(ValueError, "public acquisition"):
+        with self.assertRaisesRegex(ValueError, "public acquisition"):
             actor.observe({"patient_relative_transform": np.eye(4)}, np.zeros((200, 150)), False, False)
         actor.mode = "shadow"
         actor.source = 0
         assert actor.local_waypoints(np.zeros((2, 3))) == []
         directory.cleanup()
+
+    def test_shadow_consumes_the_frozen_public_acquisition_contract(self):
+        class ConfidentImage(torch.nn.Module):
+            def forward(self, image):
+                logits = torch.full((1, 200, 150), -8.)
+                logits[:, 98, 68] = 5.
+                return logits, None, None
+
+        actor = LiveTarget.__new__(LiveTarget)
+        actor.mode, actor.model, actor.rules = "shadow", ConfidentImage(), RULES
+        actor.frames, actor.results, actor.heatmaps = [], [], []
+        actor.source, actor.verifier = None, None
+        image = np.ones((200, 150), dtype=np.float32)
+        public = dict(frame(hash_value=ultrasound_sha256(image)), acquisition_id="mock:1", phase="longitudinal",
+                      waypoint_index=0, image_valid=True, contact_ok=True, producer_advanced=True, transition_valid=True,
+                      producer_sequence=1, stage1_session_id="cf7_00", actor_base_to_ee_quaternion_wxyz=[1, 0, 0, 0],
+                      actor_joint_position_rad=[0] * 7, simulation_step=1, simulation_time_s=.01,
+                      requested_relative_pose_index=[0, 0, 0], executed_relative_pose_index=[0, 0, 0],
+                      level_hypotheses=["L5"])
+        self.assertFalse(actor.observe(public, image, True, False))
+        self.assertTrue(actor.results[0]["model_detected"])
+        self.assertIsNone(actor.source)
 
 
     def test_matching_disjoint_groups_and_full_rigid_rotation(self):

@@ -82,4 +82,20 @@ timeout --kill-after=8 "$((cutoff - $(date +%s) - 8))" "$PYTHON" \
     --direct-target-stop-epoch "$((cutoff - 40))" --headless --device cuda:0 --enable_cameras --record-robot \
     --output "$out/session"
 (cd "$out/session" && sha256sum -c direct_target_actor.sha256)
+"$PYTHON" - "$out/session" "$mode" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+folder = Path(sys.argv[1])
+failure = folder / "direct_target_error.txt"
+if failure.exists():
+    raise SystemExit(failure.read_text())
+run = json.loads((folder / "actor_result.json").read_text())
+actor = json.loads((folder / "direct_target_actor.json").read_text())
+if (not run["completed_trajectory"] or run["frame_count"] != len(actor["frames"])
+        or (sys.argv[2] == "shadow"
+            and run["frame_count"] + len(run["failed_moves"]) != actor["planned_initial"])):
+    raise SystemExit("robot capture did not finish its frozen sequence or image ledger")
+PY
 
