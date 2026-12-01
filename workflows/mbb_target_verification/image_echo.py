@@ -5,6 +5,11 @@ import numpy as np
 from workflows.mbb_adaptive_cortical.tracker import echo_fields
 
 
+def echo_for(image, prediction, rules, config):
+    return qualify_echo(image, prediction.get("candidate_pixels", []), prediction.get("row_col", []),
+                        rules, config["echo"])
+
+
 def qualify_echo(image, pixels, center_rc, rules, config):
     result = {"passes": False, "matched_columns": 0, "center_to_echo_mm": None,
               "matched_peaks_rc": [], "nearby_qualified_peaks_rc": []}

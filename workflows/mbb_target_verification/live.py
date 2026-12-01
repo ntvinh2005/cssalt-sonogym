@@ -34,6 +34,11 @@ ACTOR_FIELDS = (
 
 
 def authorize(mode, readiness_path):
+    if mode == "m1-evidence":
+        from .evidence_live import protocol
+
+        protocol(readiness_path)
+        return digest(readiness_path)
     if mode == "m1-native":
         from .native_live import protocol
 
@@ -180,7 +185,8 @@ class LiveTarget:
             "threshold": THRESHOLD, "m1_sha256": self.model_sha, "readiness_sha256": self.gate_sha,
             "actor_fields": list(self.actor_fields), "images_evaluated": len(self.frames),
             "planned_initial": initial_count, "source_frame": initial, "source_for_local": self.source,
-            "accepted": bool(final_accepted and self.mode in {"autonomous", "feasibility", "m1-native"}), "planned_local": self.planned,
+            "accepted": bool(final_accepted and self.mode in {"autonomous", "feasibility", "m1-native", "m1-evidence"}),
+            "planned_local": self.planned,
             "failed_moves": failed, "verifier": self.verifier,
             "status": ("SHADOW_NO_TARGET_RELEASED" if self.mode == "shadow" else
                        "MULTI_VIEW_VERIFIED" if final_accepted else "ABSTAINED"),

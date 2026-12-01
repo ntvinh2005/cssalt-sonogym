@@ -27,7 +27,7 @@ stage1="${3:?Stage 1 actor result}"
 checkpoint="${4:?Frozen M1 only}"
 t4="${5:?Frozen L5 segmentation model}"
 gate="${6:?Sealed decision JSON}"
-mode="${7:?shadow, autonomous, feasibility or m1-native}"
+mode="${7:?shadow, autonomous, feasibility, m1-native or m1-evidence}"
 cutoff="${8:?Absolute stop epoch}"
 requested_seed="${9:-}"
 [[ "$(git rev-parse HEAD)" == "${MBB_VERIFY_COMMIT:?Expected robot implementation revision}" ]]
@@ -38,6 +38,24 @@ capture_run_context "$out"
 trap 'capture_run_end "$out"' EXIT
 context="$out/context"
 cp "$gate" "$context/readiness.json"
+if [[ "$mode" == "m1-evidence" ]]; then
+    replay="$study/replay"
+    [[ "$(sha256sum "$replay/A3_EVALUATION.json" | cut -d' ' -f1)" == "${MBB_REPLAY_GATE_SHA:?Expected replay receipt SHA}" ]]
+    "$PYTHON" - "$replay" "$context/readiness.json" "$study/tests-final.log" <<'PY'
+from pathlib import Path
+import sys
+from workflows.mbb_direct_sonographic.prepare import digest, read_json, verify
+
+root, config, tests = map(Path, sys.argv[1:])
+gate = read_json(root / "A3_EVALUATION.json")
+verify(root / "A3_DECISIONS.json", gate["sealed_decisions_sha256"])
+verify(tests, gate["regression_sha256"])
+if (gate["protocol_sha256"] != digest(config) or not gate["fresh_execution_authorized_by_replay"]
+        or not gate["historical_parity"] or not gate["all_regression_tests_pass"]
+        or gate["incorrect_a3_replay_acceptances"] or gate["correct_a3_replay_acceptances"] < 1):
+    raise SystemExit("A3 did not clear the frozen independent replay gate")
+PY
+fi
 if [[ "$mode" == "m1-native" ]]; then
     replay="$study/replay"
     [[ "$(sha256sum "$replay/REPLAY_EVALUATION.json" | cut -d' ' -f1)" == "${MBB_REPLAY_GATE_SHA:?Expected replay receipt SHA}" ]]
@@ -67,8 +85,10 @@ mode = sys.argv[3]
 authorize(mode, out / "readiness.json")
 study = read_json(Path("experiments/unity_two_stage_transfer/mbb_direct_target_verification_v1.json"))
 seed = study["robot_seed"]
-if mode in {"feasibility", "m1-native"}:
-    if mode == "m1-native":
+if mode in {"feasibility", "m1-native", "m1-evidence"}:
+    if mode == "m1-evidence":
+        from workflows.mbb_target_verification.evidence_live import protocol
+    elif mode == "m1-native":
         from workflows.mbb_target_verification.native_live import protocol
     else:
         from workflows.mbb_target_verification.feasibility import protocol
@@ -129,7 +149,7 @@ if (not run["completed_trajectory"] or run["frame_count"] != len(actor["frames"]
         or (sys.argv[2] == "shadow"
             and run["frame_count"] + len(run["failed_moves"]) != actor["planned_initial"])):
     raise SystemExit("robot capture did not finish its frozen sequence or image ledger")
-if sys.argv[2] in {"feasibility", "m1-native"}:
+if sys.argv[2] in {"feasibility", "m1-native", "m1-evidence"}:
     commands = actor["local_commands_dispatched"]
     if len(commands) > 24 or run["action_steps"] > 16500:
         raise SystemExit("frozen feasibility motion or capture budget exceeded")
@@ -139,5 +159,10 @@ if sys.argv[2] in {"feasibility", "m1-native"}:
         for i in actor["verifier"]["support_frames"]
     ):
         raise SystemExit("accepted region lacks fresh distinct local support")
+    if sys.argv[2] == "m1-evidence" and actor["accepted"] and any(
+        actor["frames"][i]["evidence_role"] != "CONFIRMATION_ELIGIBLE"
+        for i in actor["verifier"]["support_frames"]
+    ):
+        raise SystemExit("a proposal contributed to the accepted A3 region")
 PY
 

@@ -1,5 +1,18 @@
 # Setup status
 
+## 2026-12-01 UTC. M1 proposals and image-only confirmation
+
+A3 separates discovery proposals from confirming observations and preserves
+source-aware complete-link geometry. Replay recovered both A2 releases,
+including the unsupported one. Its discovery image matched five generic
+echo columns, with zero pixel overlap with the two qualified target echoes.
+The image-only rule retained all 60 detected positives and all three
+supervised false detections across the two diagnostic cohorts.
+The frozen replay gate blocked fresh execution. Original readiness stays
+NOT_READY.
+
+[Protocol, replay, diagnostic cohorts, and visual evidence](docs/research/sonogym_mbb_m1_evidence_confirmation.md)
+
 ## 2026-12-01 UTC. Source-aware M1 native verification
 
 The frozen M1 replay reproduces all 48 legacy TP-context rejections.
