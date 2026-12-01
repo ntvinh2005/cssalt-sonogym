@@ -32,6 +32,7 @@ from workflows.mbb_target_training.prospective import patient_to_base
 
 from .live import ACTOR_FIELDS, BASE, M1_SHA, RULES_SHA, STAGE1_SHA, THRESHOLD
 from .feasibility import EXPERIMENT, FEASIBILITY_FIELDS, protocol
+from .native_live import MODE as NATIVE_MODE, EXPERIMENT as NATIVE_EXPERIMENT, protocol as native_protocol
 from .review import LABELS, bmode, overlays, scale
 
 
@@ -41,10 +42,11 @@ def verify_actor(session):
         sha, name = line.split()
         verify(session / name, sha)
     actor = read_json(session / "direct_target_actor.json")
-    fields = FEASIBILITY_FIELDS if actor["mode"] == "feasibility" else ACTOR_FIELDS
+    active = actor["mode"] in {"feasibility", NATIVE_MODE}
+    fields = FEASIBILITY_FIELDS if active else ACTOR_FIELDS
     if (actor["threshold"] != THRESHOLD or actor["m1_sha256"] != M1_SHA
             or actor["actor_fields"] != list(fields)
-            or actor["mode"] not in {"shadow", "autonomous", "feasibility"}):
+            or actor["mode"] not in {"shadow", "autonomous", "feasibility", NATIVE_MODE}):
         raise ValueError("live output differs from frozen actor contract")
     if actor["mode"] == "shadow" and (actor["accepted"] or actor["planned_local"] or actor["source_for_local"] is not None
                                       or actor["verifier"] is not None or any(x["local"] for x in actor["frames"])):
@@ -54,12 +56,14 @@ def verify_actor(session):
     result = read_json(session / "actor_result.json")
     if result["stage1_sha256"] != STAGE1_SHA or result["frame_count"] != len(actor["frames"]):
         raise ValueError("acquisition and actor provenance differ")
-    if actor["mode"] == "feasibility":
+    if active:
         context = session.parent / "context"
-        settings = protocol(context / "readiness.json")
+        load_protocol = native_protocol if actor["mode"] == NATIVE_MODE else protocol
+        settings = load_protocol(context / "readiness.json")
         verify(context / "readiness.json", actor["readiness_sha256"])
         verify(context / "historical_readiness.json", settings["readiness_sha256"])
-        if (actor["experiment"] != EXPERIMENT or actor["original_readiness_status"] != "NOT_READY"
+        expected = NATIVE_EXPERIMENT if actor["mode"] == NATIVE_MODE else EXPERIMENT
+        if (actor["experiment"] != expected or actor["original_readiness_status"] != "NOT_READY"
                 or result["seed"] not in settings["session_seeds"] or result["protocol_sha256"] != settings["scan_sha256"]
                 or len(actor["local_commands_dispatched"]) > settings["local_attempt_budget"]
                 or result["action_steps"] > settings["action_steps"]):
@@ -127,7 +131,7 @@ def evaluate(opts):
     if historical_robot:
         archived.extend(read_ledger(historical_robot / "public/frames.jsonl"))
         identical_initial_scan = (read_json(session / "waypoints.json") == read_json(historical_robot / "waypoints.json"))
-        if actor["mode"] == "feasibility" and not identical_initial_scan:
+        if actor["mode"] in {"feasibility", NATIVE_MODE} and not identical_initial_scan:
             raise ValueError("initial trajectory differs from the actor-visible shadow scan")
     hashes = {item["frame_sha256"] for item in archived}
     dist, angle = pose_distances(pose_arrays(frames), pose_arrays(archived))
@@ -229,13 +233,14 @@ def evaluate(opts):
             "initial_scan_matches_nonprivileged_shadow": identical_initial_scan,
         },
     }
-    if actor["mode"] == "feasibility":
+    active = actor["mode"] in {"feasibility", NATIVE_MODE}
+    if active:
         info.update(feasibility_evidence(actor, result, rows, final, distinct, selected))
     opts.output.mkdir(parents=True)
     write_json(opts.output / "session_results.json", info)
     write_json(opts.output / "frame_results.json", rows)
     csv_table(opts.output / "frames.csv", [{k: v for k, v in row.items() if k != "candidate_xyz_mm"} for row in rows])
-    if actor["mode"] == "feasibility":
+    if active:
         csv_table(opts.output / "local_view_comparisons.csv", info["local_view_comparisons"])
         csv_table(opts.output / "local_dispatch_ledger.csv", info["local_dispatch_ledger"])
     np.savez_compressed(opts.output / "evaluator_only_overlays.npz",
@@ -319,7 +324,7 @@ def selected_views(rows):
 
 def examples(rows, images, heatmaps, assets, status, output):
     picks = selected_views(rows)
-    active = status["mode"] == "feasibility"
+    active = status["mode"] in {"feasibility", NATIVE_MODE}
     if active:
         first = status["first_detection"]
         local = [r["frame_sequence"] for r in rows if r["local"]]
@@ -371,7 +376,7 @@ def acquisition_sheet(rows, images, heatmaps, output):
 
 
 def spatial_review(rows, references, output, status=None):
-    active = status and status["mode"] == "feasibility"
+    active = status and status["mode"] in {"feasibility", NATIVE_MODE}
     coords = 1000 * np.asarray([r["actor_base_to_ee_position_m"] for r in rows])
     directions = np.asarray([r["actor_base_to_ee_rotation_columns"] for r in rows])[:, :, 2]
     fig = plt.figure(figsize=(12.6, 5), layout="constrained")
@@ -412,7 +417,7 @@ def put(canvas, text, x, y, size=.58, color=(230, 237, 246)):
 
 def shadow_video(session, rows, images, heatmaps, assets, references, status, output):
     width, height, fps = 1280, 720, 5.
-    active_mode = status["mode"] == "feasibility"
+    active_mode = status["mode"] in {"feasibility", NATIVE_MODE}
     video = output / ("s0010-m1-active-executed-acquisition.mp4" if active_mode
                       else "s0010-m1-shadow-executed-acquisition.mp4")
     writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), fps, (width, height))
@@ -511,7 +516,7 @@ def shadow_video(session, rows, images, heatmaps, assets, references, status, ou
 def run(opts):
     rows, images, heatmaps, labels, references, status = evaluate(opts)
     examples(rows, images, heatmaps, labels, status, opts.output)
-    if status["mode"] == "feasibility":
+    if status["mode"] in {"feasibility", NATIVE_MODE}:
         acquisition_sheet(rows, images, heatmaps, opts.output)
     spatial_review(rows, references, opts.output, status)
     shadow_video(opts.robot, rows, images, heatmaps, labels, references, status, opts.output)

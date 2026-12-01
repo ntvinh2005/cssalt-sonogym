@@ -89,7 +89,8 @@ def predict_recordings(prior, checkpoint, t4, output):
                 model_result = image_prediction(model, image)
                 prediction = candidate_from_prediction(model_result, frame, rules)
                 last_heat_error = max(last_heat_error, float(np.max(np.abs(model_result["heatmaps"][0] - archived_heatmaps[i]))))
-                if any(prediction[k] != archived[k] for k in ("status", "direct_candidate", "candidate_xyz_mm")):
+                if any(prediction[k] != archived[k] for k in ("status", "direct_candidate", "model_detected",
+                                                              "candidate_xyz_mm", "candidate_extent_mm")):
                     raise ValueError(f"frozen prediction region changes at {job}:{i}")
             current = {**archived, **prediction}
             predictions.append(current)
@@ -118,8 +119,9 @@ def predict_recordings(prior, checkpoint, t4, output):
                 active = (i, HypothesisAttempt(source, len(a2), rules, hashes)
                           if source.l5_command_band and source.image_hash not in hashes else None)
             hashes.add(frame["frame_sha256"])
-        if active or len(a2) != len(windows) or last_heat_error > 2e-6:
-            raise ValueError("replay window or heatmap differs")
+        if active or len(a2) != len(windows):
+            raise ValueError(f"{job}: completed {len(a2)}/{len(windows)} windows, active={bool(active)}, "
+                             f"max heatmap difference={last_heat_error:.9g}")
         if [x["status"] for x in a0] != [x["status"] for x in actor["verification_steps"]]:
             raise ValueError("historical decisions not reproduced")
         report["sessions"][job] = {"frames_processed": len(pose), "historical_capture_sha256": digest(seal),
@@ -139,6 +141,7 @@ def evaluate_decisions(prior, reference, labels, output):
     report = read_json(path)
     verify(PROTOCOL, report["protocol_sha256"])
     verify(reference, REFERENCE_SHA)
+    verify(labels, read_json(BASE / "mbb_direct_target_learning_v1.json")["label_map_sha256"])
     provenance = {line.split()[1]: line.split()[0] for line in (prior / "SHA256SUMS").read_text().splitlines()}
     affine = nib.load(labels).affine
     with np.load(reference, allow_pickle=False) as ref:

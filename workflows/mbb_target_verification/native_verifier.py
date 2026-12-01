@@ -133,9 +133,9 @@ class HypothesisAttempt:
         accepted = status == "M1_SOURCE_VERIFIED"
         return {"attempt": self.index, "source_frame": self.source.frame, "source_acquisition": self.source.acquisition,
                 "latest_observed_frame": self.latest, "status": status, "accepted": accepted,
-                "hypotheses": groups, "associations": self.events, "ambiguous_frames": self.ambiguous,
+                "hypotheses": groups, "associations": list(self.events), "ambiguous_frames": list(self.ambiguous),
                 "competing_hypotheses": competitors, "previous_supported_conflicts": earlier_conflicts,
-                "pairs": self.distances,
+                "pairs": list(self.distances),
                 "contradictions": [d for d in self.distances if d["p95_mm"] > self.rules["max_disagreement_mm"]],
                 "support_frames": groups[0]["support_frames"] if accepted else [],
                 "region_xyz_mm": source_region.tolist() if accepted else [],

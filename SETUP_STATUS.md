@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-01 UTC. Source-aware M1 native verification
+
+The frozen M1 replay reproduces all 48 legacy TP-context rejections.
+The native verifier uses complete-link association tied to the discovery
+source and the local acquisition attempt. It releases two regions in
+replay. One passes independent echo and geometric checks. The other
+has an uncertain source image with insufficient qualifying echoes.
+The frozen replay gate blocks both new simulator runs. Original
+readiness remains NOT_READY.
+
+[Protocol, both replay sessions, and evidence](docs/research/sonogym_mbb_m1_native_verifier.md)
+
 ## 2026-12-01 UTC. Active ultrasound target-localization feasibility
 
 Both frozen-M1 Stage 2 sessions completed 102 scan images and 24 active

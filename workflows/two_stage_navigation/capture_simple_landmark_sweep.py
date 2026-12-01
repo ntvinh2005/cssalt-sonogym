@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--record-robot", action="store_true")
     parser.add_argument("--local-verification", type=Path)
     parser.add_argument("--verification-inputs", type=Path)
-    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous", "feasibility"))
+    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous", "feasibility", "m1-native"))
     parser.add_argument("--direct-target-checkpoint", type=Path)
     parser.add_argument("--direct-target-t4", type=Path)
     parser.add_argument("--direct-target-readiness", type=Path)
@@ -156,16 +156,23 @@ def main():
         active = LiveVerification(args.local_verification, args.verification_inputs,
                                   asdict(region), args.seed, args.stage1_session)
     direct = None
-    feasibility = args.direct_target_mode == "feasibility"
+    native = args.direct_target_mode == "m1-native"
+    feasibility = native or args.direct_target_mode == "feasibility"
     if args.direct_target_mode:
         from workflows.mbb_target_verification.live import LiveTarget, observed_tp_context
 
         actor_class = LiveTarget
-        if feasibility:
+        if native:
+            from workflows.mbb_target_verification.native_live import NativeTarget
+
+            actor_class = NativeTarget
+        elif feasibility:
             from workflows.mbb_target_verification.feasibility import FeasibilityTarget
 
             actor_class = FeasibilityTarget
         direct = actor_class(args.direct_target_mode, *direct_inputs, stage1_hash, args.stage1_session)
+        if native:
+            direct.l5_boundary = region.ambiguous_z[0]
     volume = None if args.evaluator_segmentation is None or active else np.asarray(
         nib.load(args.evaluator_segmentation).dataobj, dtype=np.uint8,
     )
@@ -263,13 +270,16 @@ def main():
             raise ValueError("initial waypoint budget differs from the frozen protocol")
 
         def trajectory():
-            nonlocal direct_local
+            nonlocal direct_local, direct_accepted
             for waypoint in waypoints:
                 yield waypoint
                 if feasibility and direct.results and direct.frames[-1]["requested_relative_pose_index"] == list(waypoint[1]):
                     direct_local = True
                     yield from direct.local_waypoints(limits)
                     direct_local = False
+                    if native and direct.accepted:
+                        direct_accepted = True
+                        return
                     continue
                 if direct is not None and direct.source is not None and any(
                     r["longitudinal_context"] for r in direct.results
