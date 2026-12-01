@@ -279,6 +279,14 @@ def common_localization(frames, data):
             "common_ids": [r["acquisition_id"] for i, r in enumerate(frames["M1"]) if common[i]]}
 
 
+def shuffle_label_audit(perturbation, category):
+    kind = np.where(category <= 1, "supervised_negative",
+                    np.where(category <= 3, "supported", "diagnostic"))
+    counts = Counter(f"{original} -> {donor}" for original, donor in zip(kind, kind[perturbation["mapping"]]))
+    return {**{k: v for k, v in perturbation.items() if k != "mapping"},
+            "original_to_donor_supervision": dict(counts)}
+
+
 def run(opts):
     torch.set_num_threads(2)
     opts.models = opts.training / "run-53623441/models"
@@ -300,6 +308,8 @@ def run(opts):
                                              "primary_pose_clean_ids": [r["acquisition_id"] for r in subset(rows, primary)],
                                              "strict_overlap_excluded_ids": [r["acquisition_id"] for r in subset(rows, strict)]})
     data = label_after_seal(opts, rows, opts.output / "labels")
+    write_json(opts.output / "shuffle_label_audit.json",
+               shuffle_label_audit(read_json(where / "perturbation.json"), data["kind"]))
     with np.load(opts.reference, allow_pickle=False) as archive:
         geometry = (cKDTree(archive["annotation_core"]), cKDTree(archive["annotation_uncertainty_region"]),
                     nib.load(opts.labels).affine)

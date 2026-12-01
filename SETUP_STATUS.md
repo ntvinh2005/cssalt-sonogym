@@ -1,5 +1,20 @@
 # Setup status
 
+## 2026-12-01 UTC. Matched-pose ultrasound and Stage 2 shadow verification
+
+The frozen M1 detects 49/51 supported positives on 96 fresh geometry-guided
+images. B0 reaches 1.000 PR-AUC on the full cohort and on the 43-image
+subset excluding overlap with training, historical prospective images, and
+audited pretraining poses. The primary matched comparison contains six
+discordant neighborhoods. Both B0 and M1 rank all six correctly. The
+original readiness gate fails on B0 gain and the shuffle control.
+
+The M1 shadow integration completes 102 synchronized B-mode acquisitions
+with historical Stage 1 context. Six of eight detections have offline target
+support. Two are out of plane. The robot releases no accepted region.
+
+[Protocol, matched comparisons, and shadow results](docs/research/sonogym_mbb_direct_target_verification.md)
+
 ## 2026-12-01 UTC. Direct ultrasound target training
 
 The four arms completed on the frozen s0010 split. On 39 new

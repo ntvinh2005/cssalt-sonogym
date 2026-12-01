@@ -259,6 +259,8 @@ def spatial_review(rows, references, output):
     for label, color, kind in (("Offline supported", "#19765e", True), ("Offline unsupported or uncertain", "#e35c3c", False)):
         matches = [r for r in detected if (r.get("visibility") in POSITIVE) == kind]
         if matches:
+            point_sets = np.concatenate([np.asarray(r["candidate_xyz_mm"]) for r in matches])
+            bx.scatter(*point_sets.T, color=color, s=8, alpha=.25)
             xyz = np.stack([np.asarray(r["center_robot_base_mm"]) for r in matches])
             bx.scatter(*xyz.T, color=color, s=19, marker="x", label=label)
     bx.set(xlabel="X (mm)", ylabel="Y (mm)", zlabel="Z (mm)",
@@ -284,9 +286,9 @@ def shadow_video(session, rows, images, heatmaps, assets, references, status, ou
 
     def trajectory_pixel(xyz):
         x, _, z = np.clip((np.asarray(xyz) - low) / np.maximum(high - low, 1), 0, 1)
-        return int(990 + x * 250), int(460 - z * 295)
+        return int(1012 + x * 240), int(460 - z * 295)
 
-    zeros = [(990, 165), (1240, 460)]
+    zeros = [(1012, 165), (1252, 460)]
     try:
         for i, (row, image, heat, mask) in enumerate(zip(rows, images, heatmaps, assets)):
             camera = cv2.imread(str(session / f"public/robot/{i:03d}.jpg"))
@@ -323,9 +325,13 @@ def shadow_video(session, rows, images, heatmaps, assets, references, status, ou
             if row["model_detected"]:
                 cv2.drawMarker(canvas, trajectory_pixel(row["center_robot_base_mm"]), (74, 186, 247),
                                cv2.MARKER_CROSS, 12, 2)
-            put(canvas, "Executed trajectory (base X,Z)", 989, 145, .43)
+            put(canvas, "Executed trajectory (base X,Z)", 1009, 145, .43)
             put(canvas, "Gray: reference (offline)", 1004, 484, .43)
             put(canvas, "Orange: M1 detection", 1004, 507, .43)
+            if row["model_detected"]:
+                for point in row["candidate_xyz_mm"]:
+                    cv2.circle(canvas, trajectory_pixel(point), 1, (74, 186, 247), -1)
+                put(canvas, f"Region extent: {row['candidate_extent_mm']:.2f} mm", 1004, 530, .43)
             title = "Stage 2 / shadow diagnostic" if status["mode"] == "shadow" else "Stage 2 / autonomous"
             put(canvas, f"SonoGym s0010  |  {title}  |  frame {i + 1:03d}/{len(rows):03d}", 22, 43, .72)
             score = row.get("confidence")
