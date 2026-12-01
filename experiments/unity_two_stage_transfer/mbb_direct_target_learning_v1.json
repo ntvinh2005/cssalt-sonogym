@@ -19,7 +19,8 @@
     "requires_independent_anatomical_review": true
   },
   "pilot": {
-    "sequences_per_recording": 40,
+    "sequences_per_recording": 34,
+    "existing_oblique_extension_frames": 24,
     "recordings": ["2026121700", "2026121702", "2026121900", "2026121901"],
     "minimum_positive_frames": 15,
     "minimum_supported_recordings": 2,
