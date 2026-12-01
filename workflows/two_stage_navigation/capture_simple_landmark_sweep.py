@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--record-robot", action="store_true")
     parser.add_argument("--local-verification", type=Path)
     parser.add_argument("--verification-inputs", type=Path)
-    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous"))
+    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous", "feasibility"))
     parser.add_argument("--direct-target-checkpoint", type=Path)
     parser.add_argument("--direct-target-t4", type=Path)
     parser.add_argument("--direct-target-readiness", type=Path)
@@ -156,10 +156,16 @@ def main():
         active = LiveVerification(args.local_verification, args.verification_inputs,
                                   asdict(region), args.seed, args.stage1_session)
     direct = None
+    feasibility = args.direct_target_mode == "feasibility"
     if args.direct_target_mode:
-        from workflows.mbb_target_verification.live import ACTOR_FIELDS, LiveTarget, observed_tp_context
+        from workflows.mbb_target_verification.live import LiveTarget, observed_tp_context
 
-        direct = LiveTarget(args.direct_target_mode, *direct_inputs, stage1_hash, args.stage1_session)
+        actor_class = LiveTarget
+        if feasibility:
+            from workflows.mbb_target_verification.feasibility import FeasibilityTarget
+
+            actor_class = FeasibilityTarget
+        direct = actor_class(args.direct_target_mode, *direct_inputs, stage1_hash, args.stage1_session)
     volume = None if args.evaluator_segmentation is None or active else np.asarray(
         nib.load(args.evaluator_segmentation).dataobj, dtype=np.uint8,
     )
@@ -187,6 +193,10 @@ def main():
 
     scan = protocol["sonoanatomy_scan"]
     motion = protocol["motion"]
+    if feasibility and (args.seed not in direct.settings["session_seeds"]
+                        or protocol_hash != direct.settings["scan_sha256"]
+                        or motion["maximum_total_action_steps"] != direct.settings["action_steps"]):
+        raise ValueError("run differs from the frozen feasibility protocol")
     validate_episode_horizon(motion["maximum_total_action_steps"], motion["episode_length_s"])
     env = None
     completed = False
@@ -249,11 +259,18 @@ def main():
         prior_plane = None
         sweep_started = time.monotonic()
         initial_waypoint_count = len(waypoints)
+        if feasibility and initial_waypoint_count != direct.settings["initial_waypoints"]:
+            raise ValueError("initial waypoint budget differs from the frozen protocol")
 
         def trajectory():
             nonlocal direct_local
             for waypoint in waypoints:
                 yield waypoint
+                if feasibility and direct.results and direct.frames[-1]["requested_relative_pose_index"] == list(waypoint[1]):
+                    direct_local = True
+                    yield from direct.local_waypoints(limits)
+                    direct_local = False
+                    continue
                 if direct is not None and direct.source is not None and any(
                     r["longitudinal_context"] for r in direct.results
                 ):
@@ -261,7 +278,7 @@ def main():
             if active is not None:
                 yield from active.start_local(frames, images, active_probabilities, limits,
                                               initial_waypoint_count)
-            if direct is not None:
+            if direct is not None and not feasibility:
                 direct_local = True
                 yield from direct.local_waypoints(limits)
 
@@ -269,6 +286,10 @@ def main():
             if direct is not None and args.direct_target_stop_epoch and time.time() >= args.direct_target_stop_epoch:
                 failed_moves.append({"waypoint_index": waypoint_index, "requested": list(pose), "phase": plane,
                                      "reason": "campaign_capture_cutoff"})
+                break
+            if feasibility and len(actions) >= motion["maximum_total_action_steps"]:
+                failed_moves.append({"waypoint": waypoint_index, "requested": list(pose), "phase": plane,
+                                     "reason": "action_budget_exhausted"})
                 break
             target = np.asarray(pose)
             waypoint_started = time.monotonic()
@@ -284,6 +305,8 @@ def main():
                 for step_target in (*intermediates, target):
                     remaining = motion["maximum_total_action_steps"] - len(actions)
                     if remaining <= 0:
+                        if feasibility:
+                            raise TimeoutError("systematic sweep action budget exhausted")
                         raise RuntimeError("systematic sweep action budget exhausted")
                     move_proportional_target(
                         env, step_target, step_target,
@@ -331,7 +354,7 @@ def main():
             producer_advanced = producer > prior_producer
             prior_producer = max(producer, prior_producer)
             image_valid = contact_ok and producer_advanced and transition_valid and float(image.std()) > 1e-8
-            levels = region.levels_at(realized[1])
+            levels = region.levels_at(pose[1] if feasibility else realized[1])
             tp_eligible = tp_from_added_waypoints or pose in original_poses
             frame = {
                 "session_id": session, "stage1_session_id": args.stage1_session,
@@ -353,6 +376,9 @@ def main():
                 "contact_ok": contact_ok, "producer_advanced": producer_advanced,
                 "transition_valid": transition_valid, "image_valid": image_valid,
             }
+            if feasibility:
+                frame.pop("executed_relative_pose_index")
+                frame.pop("level_hypotheses")
             if robustness and direct is None:
                 nominal_position, nominal_quaternion = nominal_probe_transform(sensor, pose)
                 pos_error, rot_error = transform_error(
@@ -427,11 +453,11 @@ def main():
                 if active.add_view(frame, image, current):
                     break
             if direct is not None:
-                actor_frame = {key: frame[key] for key in ACTOR_FIELDS}
+                actor_frame = {key: frame[key] for key in direct.actor_fields}
                 if direct.observe(actor_frame, image, context_supported, direct_local):
                     direct_accepted = True
                     break
-        if args.revision:
+        if args.revision and not feasibility:
             calibration = transverse_cranial_coordinate(
                 frames, protocol["geometry"]["label_resolution_mm"], scan["translation_step_index"] / 2,
             )

@@ -34,6 +34,11 @@ ACTOR_FIELDS = (
 
 
 def authorize(mode, readiness_path):
+    if mode == "feasibility":
+        from .feasibility import protocol
+
+        protocol(readiness_path)
+        return digest(readiness_path)
     gate = read_json(readiness_path)
     if mode not in {"autonomous", "shadow"} or gate.get("selected_image_model") != "M1":
         raise ValueError("unexpected direct localization mode or selected predictor")
@@ -89,6 +94,8 @@ def candidate_from_prediction(prediction, frame, rules):
 
 
 class LiveTarget:
+    actor_fields = ACTOR_FIELDS
+
     def __init__(self, mode, checkpoint, t4, readiness, stage1_hash, stage1_id):
         self.mode = mode
         self.gate_sha = authorize(mode, readiness)
@@ -107,7 +114,7 @@ class LiveTarget:
         self.source, self.verifier = None, None
 
     def observe(self, record, image, l5_tp_context, is_local):
-        if set(record) != set(ACTOR_FIELDS):
+        if set(record) != set(self.actor_fields):
             raise ValueError("live target accepts only the public acquisition contract")
         frame = record.copy()
         if len(self.frames) != frame["frame_sequence"] or ultrasound_sha256(image) != frame["frame_sha256"]:
@@ -156,6 +163,9 @@ class LiveTarget:
         self.planned = local_targets(self.frames[self.source]["requested_relative_pose_index"], limits, self.policy)
         return self.planned
 
+    def seal_details(self):
+        return {}
+
     def seal(self, folder, failed, initial_count, final_accepted):
         path = folder / "direct_target_actor.json"
         np.savez_compressed(folder / "direct_target_heatmaps.npz", heatmaps=np.asarray(self.heatmaps))
@@ -163,14 +173,15 @@ class LiveTarget:
         write_json(path, {
             "mode": self.mode, "stage1_provenance": "historical actor-visible cf7_00",
             "threshold": THRESHOLD, "m1_sha256": self.model_sha, "readiness_sha256": self.gate_sha,
-            "actor_fields": list(ACTOR_FIELDS), "images_evaluated": len(self.frames),
+            "actor_fields": list(self.actor_fields), "images_evaluated": len(self.frames),
             "planned_initial": initial_count, "source_frame": initial, "source_for_local": self.source,
-            "accepted": bool(final_accepted and self.mode == "autonomous"), "planned_local": self.planned,
+            "accepted": bool(final_accepted and self.mode in {"autonomous", "feasibility"}), "planned_local": self.planned,
             "failed_moves": failed, "verifier": self.verifier,
             "status": ("SHADOW_NO_TARGET_RELEASED" if self.mode == "shadow" else
                        "MULTI_VIEW_VERIFIED" if final_accepted else "ABSTAINED"),
             "frames": [{**r, "acquisition_id": f["acquisition_id"], "frame_sha256": f["frame_sha256"]}
                        for r, f in zip(self.results, self.frames)],
+            **self.seal_details(),
         })
         items = (path, folder / "direct_target_heatmaps.npz", folder / "public/frames.jsonl",
                  folder / "public/ultrasound.npz")

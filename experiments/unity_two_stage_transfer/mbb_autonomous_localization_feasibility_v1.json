@@ -1,0 +1,16 @@
+{
+  "experiment": "AUTONOMOUS_LOCALIZATION_FEASIBILITY",
+  "historical_readiness": "NOT_READY",
+  "session_seeds": [
+    2026122506,
+    2026122507
+  ],
+  "initial_waypoints": 102,
+  "local_attempt_budget": 24,
+  "action_steps": 16500,
+  "threshold": 0.6232048869132996,
+  "scan_sha256": "096c2a33528ed46ef5185a2da4d534b6db137d1ea93c436f2460d9516e217f78",
+  "profile_sha256": "40fd12d51049fcbafc6243645ede7168a31e398e6a062abfd2e5da3f7dc675c2",
+  "revision_sha256": "2ecc3a1f8aa24560244409420d045e162c0f832c7ab66d96ee182cad08057ae1",
+  "readiness_sha256": "f2a5143c3654b5c01543d424ee4dd4d7c96988ccc49a2f0e7ae896e28044ebc7"
+}

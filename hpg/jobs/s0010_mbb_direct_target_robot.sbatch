@@ -27,8 +27,9 @@ stage1="${3:?Stage 1 actor result}"
 checkpoint="${4:?Frozen M1 only}"
 t4="${5:?Frozen L5 segmentation model}"
 gate="${6:?Sealed decision JSON}"
-mode="${7:?shadow or autonomous}"
+mode="${7:?shadow, autonomous or feasibility}"
 cutoff="${8:?Absolute stop epoch}"
+requested_seed="${9:-}"
 [[ "$(git rev-parse HEAD)" == "${MBB_VERIFY_COMMIT:?Expected robot implementation revision}" ]]
 [[ "$(sha256sum "$gate" | cut -d' ' -f1)" == "${MBB_GATE_SHA:?Expected examination receipt SHA}" ]]
 (( $(date +%s) + 120 < cutoff ))
@@ -37,7 +38,7 @@ capture_run_context "$out"
 trap 'capture_run_end "$out"' EXIT
 context="$out/context"
 cp "$gate" "$context/readiness.json"
-"$PYTHON" - "$original" "$context" "$mode" <<'PY'
+"$PYTHON" - "$original" "$context" "$mode" "$requested_seed" <<'PY'
 from pathlib import Path
 import sys
 
@@ -47,9 +48,22 @@ from workflows.mbb_target_verification.live import authorize
 from workflows.mbb_direct_sonographic.prepare import digest, read_json, verify
 
 origin, out = map(Path, sys.argv[1:3])
-authorize(sys.argv[3], out / "readiness.json")
+mode = sys.argv[3]
+authorize(mode, out / "readiness.json")
 study = read_json(Path("experiments/unity_two_stage_transfer/mbb_direct_target_verification_v1.json"))
 seed = study["robot_seed"]
+if mode == "feasibility":
+    from workflows.mbb_target_verification.feasibility import protocol
+
+    frozen = protocol(out / "readiness.json")
+    seed = int(sys.argv[4])
+    if seed not in frozen["session_seeds"] or seed == study["robot_seed"]:
+        raise ValueError("unapproved or previously used feasibility seed")
+    for name, key in (("protocol", "scan"), ("profile", "profile"), ("revision", "revision"),
+                      ("readiness", "readiness")):
+        extension = "json" if name == "readiness" else "yaml"
+        verify(origin / f"{name}.{extension}", frozen[f"{key}_sha256"])
+    (out / "historical_readiness.json").write_bytes((origin / "readiness.json").read_bytes())
 if seed in {*study["reserved_seeds"], *study["acquisition_seeds"]}:
     raise ValueError("robot seed is not separate from prospective or reserved sessions")
 for name in ("protocol", "profile", "revision"):
@@ -97,5 +111,15 @@ if (not run["completed_trajectory"] or run["frame_count"] != len(actor["frames"]
         or (sys.argv[2] == "shadow"
             and run["frame_count"] + len(run["failed_moves"]) != actor["planned_initial"])):
     raise SystemExit("robot capture did not finish its frozen sequence or image ledger")
+if sys.argv[2] == "feasibility":
+    commands = actor["local_commands_dispatched"]
+    if len(commands) > 24 or run["action_steps"] > 16500:
+        raise SystemExit("frozen feasibility motion or capture budget exceeded")
+    if actor["accepted"] and not any(
+        actor["frames"][i].get("source_for_local") == actor["source_for_local"]
+        and actor["frames"][i]["distinct_from_source"] and actor["frames"][i]["new_image_hash"]
+        for i in actor["verifier"]["support_frames"]
+    ):
+        raise SystemExit("accepted region lacks fresh distinct local support")
 PY
 
