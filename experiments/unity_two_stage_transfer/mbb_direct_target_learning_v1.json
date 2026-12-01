@@ -1,0 +1,35 @@
+{
+  "base_commit": "bcfc05e7dae01a6fd03f3c2b8c4507bdbbdcc042",
+  "anatomy": "s0010",
+  "coordinate_system": "scanner_RAS_mm",
+  "feature_code": "RIGHT_L5_CRANIAL_TP_ROOT_LATERAL_SAP_NECK",
+  "bone_label": 27,
+  "label_voxel_mm": 1.5,
+  "ct_sha256": "eff5e5f5829cf8cc3e413b3ac09ce455e45bc0f91f5ba37fab9b37b1fe683546",
+  "label_map_sha256": "0d435584ed7851736f044c0a9c906231ef3f139b7cda16770d3066773992a1ed",
+  "annotation": {
+    "max_centroid_mm": 3.0,
+    "max_bidirectional_p95_mm": 3.0,
+    "surface_membership_mm": 1.5,
+    "min_common_face_dice": 0.5,
+    "max_core_diameter_mm": 12.0,
+    "max_uncertainty_from_core_mm": 6.0,
+    "min_consensus_area_mm2": 4.5,
+    "consensus_match_mm": 1.5,
+    "requires_independent_anatomical_review": true
+  },
+  "pilot": {
+    "sequences_per_recording": 40,
+    "recordings": ["2026121700", "2026121702", "2026121900", "2026121901"],
+    "minimum_positive_frames": 15,
+    "minimum_supported_recordings": 2,
+    "minimum_positive_pose_cells": 3,
+    "pose_cell_mm": 3.0,
+    "pose_cell_deg": 5.0,
+    "min_visible_columns": 3,
+    "min_visible_core_fraction": 0.75,
+    "central_plane_tolerance_mm": 0.75,
+    "core_sampling_tolerance_mm": 1.5
+  },
+  "reserved_seeds": [2026121800, 2026121801, 2026121802, 2026121803]
+}
