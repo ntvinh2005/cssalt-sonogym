@@ -1,0 +1,38 @@
+{
+  "base_commit": "02270c7374f292cbc0d9944ebb1dbf60234d7e93",
+  "anatomy": "s0010",
+  "reference_sha256": "79044102231592d14a14263dd37774e55faf17d988eb1903750c4c976441d14e",
+  "reference_receipt_sha256": "69f8bd9fa2a5bb0ffc3ff9d47a26ab7444bdefb8329c633f28952b0169b81c59",
+  "labeler_sha256": "f0ac74b7c801a9ac6a6317becdd84f72ee30538c407357be572cd3cc977edfd4",
+  "historical_protocol_sha256": "a11b69a4f1ce5276d4195a68d12fabf3f0b43b362a81751554a3ac5437a9d9eb",
+  "echo_rules_sha256": "e5a004be64ab2bf4fe1b0a905c0eda48fa2c0ac7e4f6a9fdad4d6f69e5cecf8d",
+  "guidance_sha256": "468ff865b17aa20ca685254f13ad00d300fed3b1932dd173f8d38a0a9eb834cb",
+  "surface_y_sha256": "225178457241ced52c3e9afb2be9432436ae9006462888f11675120a36f4c212",
+  "surface_normal_sha256": "502a29a00a6a89376d5737e60920eed6620f24449414629d602e15fcf0b4541d",
+  "workspace": [[100, 70, 1.0], [180, 200, 3.0]],
+  "grids": [
+    {"x": [120, 165, 5], "z": [104, 168, 8], "yaw_rad": [1, 1.3, 1.5707963267948966, 1.82, 2.05, 2.3, 2.55, 2.76, 2.95, 3]},
+    {"x": [138, 156, 1.5], "z": [113, 134, 3], "yaw_rad": [1, 1.3, 1.5707963267948966, 1.82, 2.05, 2.25, 2.45, 2.6, 2.8, 3]}
+  ],
+  "historical_anchor_controls": [[135, 122.83054178391173, 1.5707963267948966], [144, 122.83054178391173, 1.5707963267948966], [150, 125.83054178391173, 2.25]],
+  "max_geometric_poses": 2000,
+  "ranking": {
+    "section_weight": 0.2,
+    "first_hit_fraction_weight": 0.55,
+    "first_hit_columns_weight": 0.25,
+    "occluded_fraction_weight": 0.22,
+    "column_normalization": 16,
+    "planned_pose_translation_mm": 3.0,
+    "planned_pose_rotation_deg": 3.0,
+    "orientation_min_separation_deg": 15.0
+  },
+  "primary": {"seed": 2026122311, "target_budget": 120, "control_budget": 40},
+  "reproduction": {"seed": 2026122312, "target_budget": 24, "control_budget": 8},
+  "reserved_seeds": [2026121800, 2026121801, 2026121802, 2026121803],
+  "capture": {"task": "Isaac-robot-US-guidance-v0", "stage1_context": "cf7_00, reference only",
+    "episode_length_s": 290.0, "maximum_total_action_steps": 16500, "maximum_steps_per_move": 360,
+    "coarse_position_tolerance_mm": 1.0, "coarse_orientation_tolerance_deg": 1.0,
+    "maximum_orientation_step_rad": 0.35, "controller_ratio": [0.02, 0.02, 0.6]},
+  "gate": {"min_positive_images": 15, "min_positive_pose_groups": 10, "min_orientation_neighborhoods": 3,
+    "min_direct_images": 5, "min_direct_pose_groups": 3}
+}
