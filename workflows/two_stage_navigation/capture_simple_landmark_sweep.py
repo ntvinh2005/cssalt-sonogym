@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--record-robot", action="store_true")
     parser.add_argument("--local-verification", type=Path)
     parser.add_argument("--verification-inputs", type=Path)
-    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous", "feasibility", "m1-native", "m1-evidence"))
+    parser.add_argument("--direct-target-mode", choices=("shadow", "autonomous", "feasibility", "m1-native", "m1-evidence", "m1-independent"))
     parser.add_argument("--direct-target-checkpoint", type=Path)
     parser.add_argument("--direct-target-t4", type=Path)
     parser.add_argument("--direct-target-readiness", type=Path)
@@ -157,13 +157,18 @@ def main():
                                   asdict(region), args.seed, args.stage1_session)
     direct = None
     evidence = args.direct_target_mode == "m1-evidence"
-    native = evidence or args.direct_target_mode == "m1-native"
+    independent = args.direct_target_mode == "m1-independent"
+    native = independent or evidence or args.direct_target_mode == "m1-native"
     feasibility = native or args.direct_target_mode == "feasibility"
     if args.direct_target_mode:
         from workflows.mbb_target_verification.live import LiveTarget, observed_tp_context
 
         actor_class = LiveTarget
-        if evidence:
+        if independent:
+            from workflows.mbb_target_verification.independent_live import IndependentTarget
+
+            actor_class = IndependentTarget
+        elif evidence:
             from workflows.mbb_target_verification.evidence_live import EvidenceTarget
 
             actor_class = EvidenceTarget

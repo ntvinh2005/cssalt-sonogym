@@ -1,0 +1,32 @@
+{
+  "experiment": "M1_INDEPENDENT_LOCAL_CONFIRMATION",
+  "historical_readiness": "NOT_READY",
+  "session_seeds": [
+    2026122508,
+    2026122509
+  ],
+  "initial_waypoints": 102,
+  "local_attempt_budget": 24,
+  "action_steps": 16500,
+  "threshold": 0.6232048869132996,
+  "scan_sha256": "096c2a33528ed46ef5185a2da4d534b6db137d1ea93c436f2460d9516e217f78",
+  "profile_sha256": "40fd12d51049fcbafc6243645ede7168a31e398e6a062abfd2e5da3f7dc675c2",
+  "revision_sha256": "2ecc3a1f8aa24560244409420d045e162c0f832c7ab66d96ee182cad08057ae1",
+  "readiness_sha256": "f2a5143c3654b5c01543d424ee4dd4d7c96988ccc49a2f0e7ae896e28044ebc7",
+  "agreement_mm": 2.0,
+  "region_extent_mm": 6.0,
+  "minimum_views": 2,
+  "source_routing": "exclusive Stage 1 L5 command band; offline anatomical confirmation required",
+  "association": "arrival-ordered complete-link; ambiguous assignments retained and never used as support",
+  "stopping": "evaluate after every scheduled attempt finishes, then stop at first accepted source or resume sweep",
+  "competition": "any separate extent-qualified hypothesis with at least two mutually distinct observations within the attempt or an earlier incompatible such hypothesis vetoes release",
+  "replay_gate": "Passing regression tests, historical inference parity and verified public actor inputs. Zero independently incorrect A4 releases. No minimum replay release count.",
+  "echo": {
+    "min_matched_columns": 3,
+    "depth_radius_px": 2,
+    "max_center_mm": 2.0,
+    "pixel_mm": 0.5
+  },
+  "acceptance": "The discovery source is always DISCOVERY_PROPOSAL_ONLY. Require at least two eligible local frames dispatched for the source attempt. Each is novel by image hash and distinct in achieved pose from the source and every confirming view. Use only those local views for confidence and final geometry.",
+  "ambiguity": "Retain all ambiguous proposal associations. Any unresolved ambiguity and any competing hypothesis with sufficient independent confirming evidence blocks release."
+}
