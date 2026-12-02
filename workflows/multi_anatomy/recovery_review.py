@@ -26,6 +26,13 @@ def motion(case, previous, study, out):
     fig, axes = plt.subplots(2, 2, figsize=(12, 9), layout="constrained")
     for cohort, items, (xy, yaw) in zip(("Previous", "Continuation"), (historical, fresh), axes, strict=True):
         xy.add_patch(plt.Rectangle(low[:2] * 1.5, *((high-low)[:2] * 1.5), fill=False, color=".5"))
+        episodes = {}
+        for row in items:
+            if row["status"] == "valid_frame":
+                episodes.setdefault(row["episode"], []).append(row["achieved"][:2])
+        for index, positions in enumerate(episodes.values()):
+            xy.plot(*(1.5 * np.asarray(positions)).T, color=".55", alpha=.32, lw=.65,
+                    label="recorded waypoint order" if index == 0 else None)
         for status, label, color in (("valid_frame", "valid", GREEN), ("tracking_timeout", "timeout", ORANGE),
                                      ("safety_stop", "guard", "#ba3434"), ("invalid_frame", "invalid frame", ".5")):
             points = [(i, r) for i, r in enumerate(items) if r["status"] == status]
@@ -110,12 +117,14 @@ def depth_figures(geometry, rows, out):
         for ax in (raw, offline):
             bmode(ax, image)
             ax.axhline(199.5, lw=.7, color="white", ls="--")
-        for key, color in (("target_geometry_mask", CYAN), ("target_visibility_mask", GREEN)):
+        for key, color in (("proximal_occluder_mask", ORANGE), ("target_geometry_mask", CYAN),
+                           ("target_visibility_mask", GREEN)):
             rr, cc = np.where(array(row["label_archive"], key)[row["label_archive_index"]])
             offline.scatter(cc, rr, color=color, s=7)
         raw.set_title(f"{row['dataset_session_id']} / {row['frame_sequence']}", fontsize=8)
         offline.set_title(row["visibility"], fontsize=8)
-    fig.suptitle("Native 140 mm B-mode | dashed: standard FOV edge | cyan: core | green: qualifying echo")
+    fig.suptitle("Native 140 mm B-mode · dashed: standard FOV edge\n"
+                 "orange: proximal bone · cyan: core · green: qualifying echo", fontsize=11)
     fig.savefig(out / "s0058-alternative-depth.png", dpi=155)
     plt.close(fig)
 

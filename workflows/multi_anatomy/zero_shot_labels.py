@@ -63,6 +63,7 @@ def label(image, flat_native, affine, volume, public, native, context):
                                          fit_corners[:, 1:] * fit[1]).tolist(),
         "posterior_tissue_path_proxy_mm": float(np.median(path)) if len(path) else None,
         "first_visible_L4_columns": int(np.count_nonzero(first & (raw == 28))),
+        "first_visible_L5_columns": int(np.count_nonzero(first & (raw == 27))),
     }, {
         "ultrasound": image, "target_geometry_mask": geometry, "target_uncertainty_mask": uncertainty,
         "target_visibility_mask": observed, "target_heatmap": heat, "valid_target_supervision_mask": valid,

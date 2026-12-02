@@ -100,8 +100,9 @@ def prepare(args):
         frozen = {**config, "guidance_sha256": digest(episode / "guidance.yaml"), "capture": capture,
                   "primary": {"seed": SEED + idx, "target_budget": len(group), "control_budget": 0}}
         write_json(episode / "protocol.json", frozen)
-        schedule = write_schedule(episode, "primary", route(group, initial), frozen, episode / "protocol.json", survey)
-        planned.append({"episode": episode.name, "seed": schedule["seed"], "waypoints": len(group)})
+        schedule = write_schedule(episode, "primary", route(list(group), initial), frozen,
+                                  episode / "protocol.json", survey)
+        planned.append({"episode": episode.name, "seed": schedule["seed"], "waypoints": len(schedule["waypoints"])})
     write_json(out / "depth_geometry.json", {"baseline": summarize_geometry(old), "diagnostic": summarize_geometry(rows),
                "baseline_nominal_depth_mm": fov_depth(core, old), "image_shape": list(SHAPE),
                "usable_depth_mm": [-.25, 139.75], "pixel_spacing_mm": PIXEL_MM,

@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-02 UTC. Multi-anatomy acquisition recovery
+
+Standard-depth acquisition now passes the per-patient pilot gate on s1082
+and s1365, with 45 and 51 supported positives. The cumulative inventory has
+343 unique standard-depth images. Frozen M1 localized zero of the 77 new
+positive views within 5 mm. A separate 140 mm diagnostic on s0058 reached
+the target in 19 of 24 acquisitions, with zero supported positives.
+The reviewed references, existing patient split and frozen M1 and A4
+are preserved. No training ran.
+
+[Motion failure audit, native depth diagnostic, and cumulative evidence](docs/research/sonogym_multi_anatomy_acquisition_recovery.md)
+
 ## 2026-12-02 UTC. Multi-anatomy frozen M1 pilot
 
 The reviewed development references and archived 38-frame replay passed

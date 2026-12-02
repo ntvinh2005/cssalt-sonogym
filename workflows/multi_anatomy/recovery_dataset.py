@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from workflows.mbb_direct_sonographic.prepare import digest, read_json, verify, write_json
+from workflows.mbb_direct_target_learning.label_pilot import NEGATIVE, POSITIVE
 from workflows.mbb_target_guided.evaluate import capture_records, csv_table, readiness, views
 from workflows.mbb_target_guided.survey import ECHO
 from .zero_shot_audit import inspect_detection
@@ -47,6 +48,12 @@ def measure(rows, echo, protocol):
     measured, checks, count, diversity, result = readiness(rows, echo, protocol)
     return {"images": len(rows), "visibility": dict(Counter(r["visibility"] for r in rows)),
             "hard_supervised_negative_images": sum(r["difficult_supervised_negative"] for r in rows),
+            "target_positive_with_prominent_L4": sum(r["visibility"] in POSITIVE
+                                                     and r["first_visible_L4_columns"] >= 20 for r in rows),
+            "frames_with_reported_L5_interface_columns": sum("first_visible_L5_columns" in r for r in rows),
+            "frames_with_prominent_L4_and_L5_interfaces": sum(r["first_visible_L4_columns"] >= 20
+                                                              and r.get("first_visible_L5_columns", 0) >= 3
+                                                              for r in rows),
             "gate": {"measures": measured, "checks": checks, "count": count,
                      "diversity": diversity, "status": result},
             "threshold_only": summarize(rows), "with_size_filter": summarize(rows, True),
@@ -119,6 +126,10 @@ def score(args):
         all_old.extend(original)
         all_new.extend(fresh)
     rows = [*all_old, *all_new]
+    for row in rows:
+        category = row["visibility"]
+        row["target_supervision_role"] = ("supported_positive" if category in POSITIVE else
+                                          "supervised_negative" if category in NEGATIVE else "excluded")
     if {r["frame_sha256"] for r in all_old} != {r["frame_sha256"] for r in old}:
         raise ValueError("Historical 114-frame cohort changed")
     write_json(args.results / "dataset_manifest.json", {"dataset_format_version": 2, "frames": rows,
