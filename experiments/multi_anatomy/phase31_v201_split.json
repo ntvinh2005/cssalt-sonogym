@@ -1,0 +1,77 @@
+{
+  "development": [
+    "s0878",
+    "s0461",
+    "s1082",
+    "s1361",
+    "s0058",
+    "s1365",
+    "s1391",
+    "s1336"
+  ],
+  "validation": [
+    "s0629",
+    "s1371"
+  ],
+  "reserved_test": [
+    "s1348",
+    "s1358"
+  ],
+  "pilot_development": [
+    "s1082",
+    "s1365",
+    "s0058"
+  ],
+  "identity_scope": "No detected exact or documented overlap. Cross-release/patient aliases remain incompletely resolved.",
+  "source": "10047263",
+  "cases": {
+    "s0878": {
+      "ct_sha256": "4b9ba2b1d3660ec5ca1ea2cb5313f24b1a8af3ae7c0130d90bb11939dc288757",
+      "l5_fingerprint": "bd03081f4ef8df9580337c4e4eae944ed3343c6c39d6a84f054fffc7c4499e7e"
+    },
+    "s0461": {
+      "ct_sha256": "61439c41a00979224ff9932b0b529ab66389b597dbb510c89253cf0201978323",
+      "l5_fingerprint": "5f3f2c92585d15e08c6081c6f6c79c7e597346aedde168e8ff4733c9ef309646"
+    },
+    "s1082": {
+      "ct_sha256": "b042f63ee7aaf55f862300386ffc7f2690143f48640270de83f810291672bf81",
+      "l5_fingerprint": "6d21551cf45864be83b6597a936cbe1eebf6df38debb7301a19c3b07ba86a8ae"
+    },
+    "s1361": {
+      "ct_sha256": "6ebd81073731e48bbb07859a8f9da7afa1d88bfd75e14c6a9ea61640ae6e9fe4",
+      "l5_fingerprint": "00a3ab83e1556c384d6ade0b48925b8d9696da31d690890697129e96fc53a956"
+    },
+    "s0058": {
+      "ct_sha256": "a1cbcbaf5ccca9d88ca86e0f1af5308d592e80558a1eb8ca3d36828b54eb859d",
+      "l5_fingerprint": "4af2c73c5c0a2bf68af92f572b1087d718ac8ab5901d9ab0ef3c8c2cb7dc2e8e"
+    },
+    "s1365": {
+      "ct_sha256": "1d09af1748b768f910806f307c5aa00caff32cb4d6c7cf35abaafbe26c01b3ac",
+      "l5_fingerprint": "c7078ef42c4dc5f9c67639bcc8a3265368887b9b06a66e408aa267e06ff0e989"
+    },
+    "s1391": {
+      "ct_sha256": "1bc1d34e19016f7cba136a640872c3f96f3cc33dc2df3fdf03fe376f3d9c0abb",
+      "l5_fingerprint": "d35c4b4f28666d70dc6fc06cb786ed7b0986d99b41e29a9f188e464c4ff55049"
+    },
+    "s1336": {
+      "ct_sha256": "85fd245763c01fa5074936a5147400896cfe091193430edd295ca75c9439c689",
+      "l5_fingerprint": "0c8879118f936f84b48dc8dad737a2920a196d76a50bbc42dfeb22cea933cd4e"
+    },
+    "s0629": {
+      "ct_sha256": "ad4c6b8c8ce1f176a7f520534408f236f02c5ada9ba1f7b0b4b5bff8765e22b8",
+      "l5_fingerprint": "4d481f7170334c5e52fe3a51a0137cc25aa61de01e54a996a6d83435430094e7"
+    },
+    "s1371": {
+      "ct_sha256": "30a17da2e3d7a6baecb7c04f7a456275fbec7e3c7e9d1b1f508031fd0341dfad",
+      "l5_fingerprint": "1b21a6e7f6a6d43de31cfae1c763de7c8aeacda3a464a49e974482f12ef0043c"
+    },
+    "s1348": {
+      "ct_sha256": "7da091842a9f92e2365ba8ec4ace8ecd4dd7b53b7a3397875f2a1d35a0303d27",
+      "l5_fingerprint": "2103d3bef58aba755eaaefd490bc891dc31eecced98ad9b47af7e60ba6b272bc"
+    },
+    "s1358": {
+      "ct_sha256": "11e3ce094db5632f7f4df2dbe5849923e9f51a7a17eeeeaf1fa6a296abb48519",
+      "l5_fingerprint": "01c350064edf13a11131e10509c377bc3c52a5064578c4ae071ed392de88df51"
+    }
+  }
+}

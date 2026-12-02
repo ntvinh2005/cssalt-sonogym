@@ -4,7 +4,7 @@ This experiment prepares adult lumbar CT subjects for SonoGym's existing ultraso
 
 ## Result
 
-See the campaign's `FINAL_STATUS.txt` for the completed layer counts. A verified source archive, a converted package, a simulator load, and a valid ultrasound capture are tracked separately.
+**The verified 102-case subset yielded 62 eligible adult lumbar cases and a sealed 8/2/2 patient split.** Conversion and simulator completion are recorded by subject in the campaign's `FINAL_STATUS.txt`.
 
 ## 1. Source and patient identity — which cases can enter the cohort?
 
@@ -42,7 +42,18 @@ The acquisition scripts and actual job submissions are in the review package.
 
 ### 1.3 Results
 
-`archive_verification.json`, `catalog.json`, `catalog.csv`, `historical_exposure.json` and `split.sha256` record the measured outcomes and denominators when their stages complete.
+| Source measure | Count |
+|---|---:|
+| Source cases inspected | 102 |
+| Eligible under the frozen screening rules | 62 |
+| Excluded | 40 |
+| Documented historical exposure IDs | 106 |
+| Comparable legacy CT hashes and L5 fingerprints | 12 and 61 |
+| Selected development / validation / reserved test | 8 / 2 / 2 |
+
+**Verdict: pass for the subset inventory and split.** Six source cases matched documented exposure and corresponding L5 fingerprints. Lower-lumbar coverage accounted for 31 exclusion flags. A subject may have several recorded flags.
+
+The frozen pilot development subjects are `s1082`, `s1365`, and `s0058`. The sealed manifest with source fingerprints is `experiments/multi_anatomy/phase31_v201_split.json`.
 
 ### 1.4 Reading it
 
