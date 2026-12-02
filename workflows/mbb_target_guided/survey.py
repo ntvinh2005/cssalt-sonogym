@@ -115,10 +115,12 @@ def evaluate_pose(i, pose, volume, affine, surf, tree, bone, masks, config, prio
     normal = plane.rotation_columns[:, 2]
     sign = 1 if normal[1] >= 0 else -1
     ee = 1000 * (plane.origin_index * LABEL_M - normal * sign * ORIGIN_M)
-    return {**entry, "core_samples_in_plane": in_plane, "core_samples_in_fov": in_fov, "core_columns": columns,
+    subtype = {}
+    if masks is not None:
+        subtype = {"predicted_tp_first_hit": int(np.count_nonzero(masks["tp"][ix, iy, iz] & first)),
+                   "predicted_sap_first_hit": int(np.count_nonzero(masks["sap"][ix, iy, iz] & first))}
+    return {**entry, **subtype, "core_samples_in_plane": in_plane, "core_samples_in_fov": in_fov, "core_columns": columns,
             "potential_first_hit_columns": hit, "proximal_bone_columns": blocked, "occluder_label_counts": dict(Counter(owners)),
-            "predicted_tp_first_hit": int(np.count_nonzero(masks["tp"][ix, iy, iz] & first)),
-            "predicted_sap_first_hit": int(np.count_nonzero(masks["sap"][ix, iy, iz] & first)),
             "predicted_l4_first_hit": int(np.count_nonzero((raw == 28) & first)),
             "nominal_ee_index_frame_mm": ee.tolist(), "nominal_rotation": plane.rotation_columns.tolist(),
             "plane_corners_ras_mm": ras[[0, 0, -1, -1], [0, -1, -1, 0]].tolist(), "score": float(score)}
@@ -160,7 +162,7 @@ def control_kind(row):
         if row["proximal_bone_columns"] == row["core_columns"]:
             return "geometric_occlusion"
         return "in_plane_near_miss"
-    tp, sap = row["predicted_tp_first_hit"], row["predicted_sap_first_hit"]
+    tp, sap = row.get("predicted_tp_first_hit", 0), row.get("predicted_sap_first_hit", 0)
     if tp >= 3 and sap == 0:
         return "tp_without_sap"
     if sap >= 3 and tp == 0:
