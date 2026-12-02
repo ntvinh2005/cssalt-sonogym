@@ -1,5 +1,15 @@
 # Setup status
 
+## 2026-12-02 UTC. Multi-anatomy patient infrastructure
+
+The official TotalSegmentator v2.0.1 subset passed its published MD5.
+The catalog screened 102 cases and admitted 62 to the adult lumbar source
+pool. A hash-locked 8/2/2 split reserves two test IDs. One pilot package,
+s1082, passed static mesh and coordinate checks. The three-patient
+simulator readiness gate remains incomplete.
+
+[Source, identity audit, geometry, and simulator procedure](docs/research/sonogym_multi_anatomy_phase31.md)
+
 ## 2026-12-01 UTC. Independent local confirmation
 
 A4 uses the discovery image to guide acquisition and requires at least two

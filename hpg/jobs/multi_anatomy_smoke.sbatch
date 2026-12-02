@@ -36,7 +36,7 @@ else
 fi
 failure=0
 for case in "${cases[@]}"; do
-    (( $(date +%s) + 180 < cutoff )) || exit 3
+    (( $(date +%s) + 65 < cutoff )) || exit 3
     root="$study/smoke/$case"
     package=()
     if [[ "$case" != s0010 ]]; then

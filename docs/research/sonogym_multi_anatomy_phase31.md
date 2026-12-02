@@ -103,7 +103,16 @@ bash REPRODUCE_PHASE31.sh expand
 
 ### 2.3 Results
 
-The exact converted, loaded, smoke-tested and simulator-ready counts are in `FINAL_STATUS.txt`. A sealed geometry package alone does not satisfy the simulator-ready gate.
+The CPU job sealed one new package, `s1082`, before the Slurm time limit. The package includes its native annotation workspace.
+
+| Static conversion measure | s1082 |
+|---|---:|
+| Conversion runtime | 97.87 s |
+| Peak process resident memory | 1,821,736 KiB |
+| L4, L5 and body mesh occupancy error | 0.0 |
+| Open mesh edges in L4, L5 and body | 0 |
+
+**Verdict: partial.** The completed package passes static geometry checks. The campaign did not complete the three-subject simulator gate. Actual loading and acquisition receipts are reported separately in `FINAL_STATUS.txt`.
 
 ### 2.4 Reading it
 
