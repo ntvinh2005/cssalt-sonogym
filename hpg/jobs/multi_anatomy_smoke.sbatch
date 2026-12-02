@@ -17,6 +17,8 @@ study="${1:?study directory}"
 cache="${2:?versioned data cache}"
 cutoff="${3:?absolute epoch cutoff}"
 shift 3
+capture_seconds="${SONOGYM_SMOKE_CAPTURE_SECONDS:-260}"
+[[ "$capture_seconds" =~ ^[1-9][0-9]*$ ]]
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="$PWD/source/spinal_surgery:$PWD/source/spinal_surgery/spinal_surgery/evaluation:$PWD:$PWD/workflows/two_stage_navigation"
 export MPLCONFIGDIR="$study/.matplotlib"
@@ -46,7 +48,7 @@ for case in "${cases[@]}"; do
     fi
     export SONOGYM_GUIDANCE_CONFIG="$root/guidance.yaml"
     if [[ ! -e "$root/capture/capture_summary.json" ]]; then
-        stop="$(( $(date +%s) + 260 ))"
+        stop="$(( $(date +%s) + capture_seconds ))"
         (( stop < cutoff )) || stop="$cutoff"
         if ! timeout --kill-after=10 "$((stop-$(date +%s)+15))" \
             "$PYTHON" -m workflows.mbb_target_guided.capture \

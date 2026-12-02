@@ -10,7 +10,7 @@
 #SBATCH --time=00:35:00
 set -euo pipefail
 [[ "${SLURM_JOB_ACCOUNT:-}" == "anest-dept" ]]
-mode="${1:?pilot or expand}"
+mode="${1:?pilot, resume-pilot or expand}"
 study="${2:?study directory}"
 runtime="${3:?runtime directory}"
 cache="${4:?versioned data cache}"
@@ -43,6 +43,8 @@ if [[ "$mode" == pilot ]]; then
         --prior-manifest experiments/unity_two_stage_transfer/mbb_direct_target_training_v1.json \
         --prior-manifest experiments/unity_two_stage_transfer/stage2_dataset_protocol_v14.yaml \
         --prior-manifest experiments/unity_two_stage_transfer/mbb_ssm_v1.json
+elif [[ "$mode" == resume-pilot ]]; then
+    [[ -s "$receipt" && -s "$catalog/split.sha256" ]]
 elif [[ "$mode" == expand ]]; then
     "$py" - "$study" <<'PY'
 import json
@@ -62,7 +64,7 @@ import json
 from pathlib import Path
 import sys
 s = json.loads(Path(sys.argv[1]).read_text())
-print(*s["pilot_development"] if sys.argv[2]=="pilot" else s["cases"].keys(),sep="\n")
+print(*s["pilot_development"] if sys.argv[2] in ("pilot", "resume-pilot") else s["cases"].keys(),sep="\n")
 PY
 )
 (( ${#cases[@]} >= 3 ))
@@ -73,7 +75,7 @@ for case in "${cases[@]}"; do
     /usr/bin/time -v "$py" -m workflows.multi_anatomy convert --source "$source_cache/$case" \
         --output "$packages/$case"
     "$py" -m workflows.multi_anatomy verify-package --package "$packages/$case"
-    if [[ "$mode" == pilot ]]; then
+    if [[ "$mode" == pilot || "$mode" == resume-pilot ]]; then
         seed="$((2026122601 + 10#${case#s}))"
         [[ -d "$study/smoke/$case" ]] || "$py" -m workflows.multi_anatomy.smoke schedule \
             --package "$packages/$case" --output "$study/smoke/$case" --seed "$seed"
