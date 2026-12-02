@@ -27,12 +27,14 @@ capture_run_context "$context"
 if [[ "${cases[0]}" == "--resume" ]]; then
     "$PYTHON" -m workflows.multi_anatomy.zero_shot_resume "$study"
     cases=(s1082/continuation s1365/continuation s0058/continuation)
+elif [[ "${cases[0]}" == "--conservative" ]]; then
+    cases=(s1082/conservative)
 fi
 trap 'capture_run_end "$context"' EXIT
 for case in "${cases[@]}"; do
     (( $(date +%s) + 75 < cutoff )) || exit 3
     root="$study/$case"
-    if [[ ! "$case" =~ ^s(1082|1365|0058)(/continuation)?$ ]]; then
+    if [[ ! "$case" =~ ^s(1082|1365|0058)(/(continuation|conservative))?$ ]]; then
         echo "Unexpected pilot scope: $case" >&2
         exit 2
     fi

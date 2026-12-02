@@ -139,6 +139,21 @@ def evaluate_episode(args, case, root, seen):
     verify(prediction / "M1.npz", seal["prediction_sha256"])
     verify(prediction / "candidates.json", seal["candidate_sha256"])
     candidates = read_json(prediction / "candidates.json")
+    output = root / "evaluation"
+    if (output / "results.json").exists():
+        prior = read_json(output / "results.json")
+        verify(prediction / "prediction_seal.json", prior["prediction_seal_sha256"])
+        rows = read_json(output / "frames.json")
+        if [r["frame_sha256"] for r in rows] != seal["frame_sha256"]:
+            raise ValueError("Cached replay and prediction identities differ")
+        if rows:
+            verify(output / "labels.npz", rows[0]["label_archive_sha256"])
+        for row in rows:
+            value = row["frame_sha256"]
+            row["duplicate_image_hash"] = value in seen
+            row["eligible_for_gate"] = value not in seen
+            seen.add(value)
+        return prior, rows
     schedule = read_json(root / "primary_manifest.json")
     protocol = read_json(root / "protocol.json")
     verify(root / "protocol.json", schedule["configuration_sha256"])
@@ -219,7 +234,9 @@ def evaluate_episode(args, case, root, seen):
 def evaluate_case(args, case, seen):
     base = args.study / case
     episodes, all_rows = {}, []
-    for mode, root in (("primary", base), ("continuation", base / "continuation")):
+    roots = (("primary", base), ("continuation", base / "continuation"),
+             ("conservative", base / "conservative"))
+    for mode, root in roots:
         if (root / "inference/prediction_seal.json").exists():
             try:
                 item, rows = evaluate_episode(args, case, root, seen)
@@ -252,9 +269,11 @@ def evaluate_case(args, case, seen):
         "threshold_only": summarize(unique), "with_size_filter": summarize(unique, True),
         "stratified": group_scores(unique),
     }
-    write_json(base / "scored_frames.json", all_rows)
-    csv_table(base / "scored_frames.csv", all_rows)
-    write_json(base / "case_results.json", result)
+    destination = args.results / case
+    destination.mkdir(exist_ok=True)
+    write_json(destination / "scored_frames.json", all_rows)
+    csv_table(destination / "scored_frames.csv", all_rows)
+    write_json(destination / "case_results.json", result)
     return result, all_rows
 
 
@@ -276,12 +295,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("study", "packages", "smoke", "review"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--results", type=Path)
     args = parser.parse_args()
+    args.results = args.results or args.study
+    args.results.mkdir(exist_ok=True)
     smoke = [row for case in CASES for row in smoke_case(args, case)]
     counts = Counter(r["visibility"] for r in smoke)
     if counts != {"TARGET_OUT_OF_PLANE": 37, "TARGET_OUT_OF_FOV": 1}:
         raise ValueError(f"Unexpected historical smoke replay: {counts}")
-    write_json(args.study / "historical_smoke_replay.json", {"counts": dict(counts), "frames": smoke})
+    write_json(args.results / "historical_smoke_replay.json", {"counts": dict(counts), "frames": smoke})
     seen = {r["frame_sha256"] for r in smoke}
     cases, dataset = {}, []
     for case in CASES:
@@ -296,10 +318,11 @@ def main():
     for row in dataset:
         row["available_for_future_training"] = False
         row["cohort_role"] = "cross-anatomy development zero-shot"
-    write_json(args.study / "dataset_manifest.json", {
+    write_json(args.results / "dataset_manifest.json", {
         "scope": "development zero-shot evidence with AI-reviewed provisional regions",
-        "dataset_format_version": 1, "fitting_executed": False, "frames": dataset})
-    write_json(args.study / "zero_shot_results.json", {
+        "dataset_format_version": 1, "fitting_executed": False,
+        "source": "TotalSegmentator v2.0.1 small (Zenodo 10047263)", "frames": dataset})
+    write_json(args.results / "zero_shot_results.json", {
         "cases": cases, "total_valid_frame_records": len(dataset), "total_unique_valid_frames": len(unique),
         "categories": dict(Counter(r["visibility"] for r in unique)),
         "pooled_threshold_only": summarize(unique), "pooled_with_size_filter": summarize(unique, True),
