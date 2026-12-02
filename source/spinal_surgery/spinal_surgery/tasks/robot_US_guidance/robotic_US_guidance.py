@@ -287,7 +287,7 @@ class roboticUSEnv(DirectRLEnv):
 
         self.vertebra_viewer = VertebraViewer(
             self.scene.num_envs,
-            len(human_usd_list),
+            len(usd_file_list),
             target_stl_file_list,
             target_traj_file_list,
             False,
