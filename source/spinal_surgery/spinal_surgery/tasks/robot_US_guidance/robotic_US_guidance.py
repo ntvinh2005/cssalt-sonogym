@@ -127,47 +127,12 @@ INIT_STATE_BED = AssetBaseCfg.InitialStateCfg(
     rot=(0.5, 0.5, 0.5, 0.5),
 )
 scale_bed = bed_cfg["scale"]
-# use stl: selected_dataset_body_contact
-human_usd_list = [
-    f"{ASSETS_DATA_DIR}/HumanModels/selected_dataset_body_from_urdf/" + p_id
-    for p_id in patient_cfg["id_list"]
-]
-human_stl_list = [
-    f"{ASSETS_DATA_DIR}/HumanModels/selected_dataset_stl/" + p_id
-    for p_id in patient_cfg["id_list"]
-]
-human_raw_list = [
-    f"{ASSETS_DATA_DIR}/HumanModels/selected_dataset/" + p_id
-    for p_id in patient_cfg["id_list"]
-]
+from spinal_surgery.assets.guidance_patient import patient_files
 
-target_anatomy = patient_cfg["target_anatomy"]
-target_stl_file_list = [
-    f"{ASSETS_DATA_DIR}/HumanModels/selected_dataset_stl/"
-    + p_id
-    + "/"
-    + str(target_anatomy)
-    + ".stl"
-    for p_id in patient_cfg["id_list"]
-]
-target_traj_file_list = [
-    f"{ASSETS_DATA_DIR}/HumanModels/selected_dataset_stl/"
-    + p_id
-    + "/"
-    + "standard_right_traj_"
-    + str(target_anatomy)[-2:]
-    + ".stl"
-    for p_id in patient_cfg["id_list"]
-]
-
-usd_file_list = [
-    human_file + "/combined_wrapwrap/combined_wrapwrap.usd"
-    for human_file in human_usd_list
-]
-label_map_file_list = [
-    human_file + "/combined_label_map.nii.gz" for human_file in human_stl_list
-]
-ct_map_file_list = [human_file + "/ct.nii.gz" for human_file in human_raw_list]
+(human_stl_list, ct_map_file_list, label_map_file_list, usd_file_list,
+ target_stl_file_list, target_traj_file_list) = map(
+    list, zip(*patient_files(f"{ASSETS_DATA_DIR}/HumanModels", patient_cfg))
+)
 
 label_res = patient_cfg["label_res"]
 scale = 1 / label_res

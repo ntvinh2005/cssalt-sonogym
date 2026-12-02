@@ -27,6 +27,11 @@ class VertebraViewer:
         self.human_to_ver_per_envs = self.human_to_ver_per_human[self.env_to_human_inds] # (N, 3)
         self.human_to_ver_per_envs_real = self.human_to_ver_per_envs * self.res # (N, 3)
 
+        if any(path is None for path in traj_file_list):
+            if if_vis or any(path is not None for path in traj_file_list):
+                raise ValueError("trajectory visualization or mixed trajectory packages require all trajectory files")
+            return
+
         # trajectory points
         self.traj_points_np_list = [pv.read(traj_file).points for traj_file in traj_file_list]
         self.traj_points_list = [torch.tensor(self.traj_points_np, device=device)
