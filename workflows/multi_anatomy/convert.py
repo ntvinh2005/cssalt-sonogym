@@ -101,7 +101,7 @@ def configure(package, source, affine, bones, height, placement_skin):
     cfg = yaml.safe_load(BASE.read_text())
     case_id = source["case_id"]
     low_centers = np.stack([np.argwhere(bones[l]).mean(0) for l in ("L5", "L4")])
-    lx, _, lz = np.rint(low_centers.mean(0)).astype(int)
+    lx, _, lz = map(int, np.rint(low_centers.mean(0)))
     x, z = lx-8, lz
     ha = int(height[x,z])
     if ha < 0:
