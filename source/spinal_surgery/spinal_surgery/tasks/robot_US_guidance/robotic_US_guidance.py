@@ -59,6 +59,11 @@ scene_cfg_path = os.environ.get(
 )
 with open(scene_cfg_path, "r", encoding="utf-8") as scene_cfg_file:
     scene_cfg = YAML().load(scene_cfg_file)
+image_depth_samples = scene_cfg["sim"].get("image_depth_samples", 200)
+if (not isinstance(image_depth_samples, int) or image_depth_samples < 200 or
+        (image_depth_samples != 200 and
+         (scene_cfg["sim"]["us"] != "conv" or scene_cfg["observation"]["3D"]))):
+    raise ValueError("Alternative image depth requires a 2D convolutional ultrasound configuration")
 # TODO: fix observation scale
 if scene_cfg["sim"]["us"] == "net":
     scene_cfg["observation"]["scale"] = scene_cfg["observation"]["scale_net"]
@@ -145,8 +150,7 @@ class roboticUSEnvCfg(DirectRLEnvCfg):
     episode_length_s = scene_cfg["sim"]["episode_length"]  # 300
     action_scale = 1
     action_space = 3
-    # USSlicer emits channel-first policy observations with (H, W) = (200, 150).
-    observation_space = [1, 200, 150]
+    observation_space = [1, image_depth_samples, 150]
     state_space = 0
     observation_scale = scene_cfg["observation"]["scale"]
 
@@ -216,6 +220,7 @@ class roboticUSEnv(DirectRLEnv):
         # construct US simulator
 
         us_cfg = YAML().load(open(f"{PACKAGE_DIR}/lab/sensors/cfgs/us_cfg.yaml", "r"))
+        us_cfg["image_size"][1] = image_depth_samples
         us_generative_cfg = YAML().load(
             open(f"{PACKAGE_DIR}/lab/sensors/cfgs/us_generative_cfg.yaml", "r")
         )

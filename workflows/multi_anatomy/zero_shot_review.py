@@ -157,8 +157,9 @@ def bmode(ax, image, scale=True):
     v1, v2 = np.percentile(image, [3, 99])
     ax.imshow(image, cmap="gray", vmin=v1, vmax=v2)
     if scale:
-        ax.plot((8, 28), (187, 187), color="white", lw=1.5)
-        ax.text(8, 183, "10 mm", color="white", fontsize=6)
+        bottom = image.shape[0] - 13
+        ax.plot((8, 28), (bottom, bottom), color="white", lw=1.5)
+        ax.text(8, bottom - 4, "10 mm", color="white", fontsize=6)
     ax.axis("off")
 
 
@@ -214,7 +215,7 @@ def figures_for_examples(case, rows, out):
         plt.close(fig)
 
 
-def video(case, rows, out):
+def video(case, rows, out, *, model=True):
     panels = [(r, Path(r["capture_directory"]) / "camera" / f"{r['frame_sequence']:03d}.jpg") for r in rows]
     available = [(r, p) for r, p in panels if p.is_file()]
     if not available:
@@ -229,18 +230,24 @@ def video(case, rows, out):
             rgb = cv2.imread(str(camera))
             if rgb is None:
                 raise ValueError(f"Could not decode {camera}")
-            image, heat, _, _ = get_frame(r)
+            image = np.load(r["public_bmode_path"], allow_pickle=False)
             a, b = np.percentile(image, [3, 99])
             y = np.uint8(np.clip((image - a) / max(b-a, 1e-8), 0, 1) * 255)
-            raw = cv2.resize(cv2.cvtColor(y, cv2.COLOR_GRAY2BGR), (300, 400))
-            hot = cv2.resize(cv2.applyColorMap(np.uint8(255*heat), cv2.COLORMAP_MAGMA), (300, 400))
-            depth = cv2.resize(heat.astype(np.float32), (300, 400))
+            width = round(400 * y.shape[1] / y.shape[0])
+            dimensions = (width, 400)
+            raw = cv2.resize(cv2.cvtColor(y, cv2.COLOR_GRAY2BGR), dimensions)
             canvas = np.zeros((size[1], size[0], 3), dtype=np.uint8)
             canvas[44:514, :690] = cv2.resize(rgb, (690, 470))
-            canvas[80:480, 715:1015] = np.where(depth[..., None] >= .25,
-                                               cv2.addWeighted(raw, .55, hot, .45, 0), raw)
-            cv2.putText(canvas, f"{case}   frame {r['frame_sequence']}   M1 {r['confidence']:.3f}   "
-                        f"{'size-eligible' if r['direct_candidate'] else 'abstain'}",
+            if model:
+                heat = array(r["inference_archive"], "heatmaps")[r["inference_archive_index"]]
+                hot = cv2.resize(cv2.applyColorMap(np.uint8(255*heat), cv2.COLORMAP_MAGMA), dimensions)
+                depth = cv2.resize(heat.astype(np.float32), dimensions)
+                raw = np.where(depth[..., None] >= .25, cv2.addWeighted(raw, .55, hot, .45, 0), raw)
+                label = f"M1 {r['confidence']:.3f}   {'size-eligible' if r['direct_candidate'] else 'abstain'}"
+            else:
+                label = f"{image.shape[0] * .5:g} mm native B-mode"
+            canvas[80:480, 715:715+width] = raw
+            cv2.putText(canvas, f"{case}   frame {r['frame_sequence']}   {label}",
                         (14, 28), cv2.FONT_HERSHEY_SIMPLEX, .68, (245, 245, 245), 1, cv2.LINE_AA)
             writer.write(canvas)
     finally:

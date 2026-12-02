@@ -80,7 +80,7 @@ def family(angle_rad):
     return "near_transverse" if abs(angle_rad - np.pi) <= np.deg2rad(20) else "oblique"
 
 
-def evaluate_pose(i, pose, volume, affine, surf, tree, bone, masks, config, prior):
+def evaluate_pose(i, pose, volume, affine, surf, tree, bone, masks, config, prior, *, shape=SHAPE):
     ix, iz = map(int, pose[:2])
     normal = surf[1][ix, iz].astype(float)
     static_ok = (np.all(np.isfinite(normal)) and np.linalg.norm(normal) > 0
@@ -91,14 +91,14 @@ def evaluate_pose(i, pose, volume, affine, surf, tree, bone, masks, config, prio
     if not static_ok:
         return entry
     plane = plane_from_reduced_pose(realized_pose_index=np.asarray(pose), surface_y_index=surf[0],
-                                    surface_normals=surf[1], width=SHAPE[1], depth=SHAPE[0],
+                                    surface_normals=surf[1], width=shape[1], depth=shape[0],
                                     image_resolution_m=PIXEL_MM / 1000, label_resolution_m=LABEL_M,
                                     probe_height_m=PROBE_M, image_origin_height_m=ORIGIN_M)
     grid = plane.coordinates_index
     ras = nib.affines.apply_affine(affine, grid)
     fit = np.array([ras[0, 0], ras[0, 1] - ras[0, 0], ras[1, 0] - ras[0, 0]])
     geometry, in_plane, in_fov = project_surface(
-        tree.data, fit, SHAPE, prior["central_plane_tolerance_mm"], PIXEL_MM,
+        tree.data, fit, shape, prior["central_plane_tolerance_mm"], PIXEL_MM,
     )
     interior = ((grid > 0) & (grid < np.array(volume.shape) - 1)).all(axis=-1)
     geometry &= interior

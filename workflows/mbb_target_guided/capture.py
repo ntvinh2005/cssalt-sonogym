@@ -35,6 +35,17 @@ def validate_schedule(args):
     return protocol, manifest
 
 
+def staged_translation_targets(current, target, maximum_mm):
+    """Translate at the current yaw before rotating at the requested location."""
+    import numpy as np
+
+    if not np.isfinite(maximum_mm) or maximum_mm <= 0:
+        raise ValueError("Invalid translation staging distance")
+    delta = target[:2] - current[:2]
+    steps = max(1, int(np.ceil(np.linalg.norm(delta) * 1.5 / maximum_mm)))
+    return [np.r_[current[:2] + delta * i / steps, current[2]] for i in range(1, steps + 1)]
+
+
 def run(args, app, protocol, manifest):
     import cv2
     import gymnasium as gym
@@ -82,6 +93,10 @@ def run(args, app, protocol, manifest):
         env = gym.make(motion["task"], cfg=cfg, render_mode="rgb_array" if args.record_robot else None)
         simulator = env.unwrapped
         sensor = simulator.US_slicer
+        expected_shape = tuple(motion.get("image_shape", [200, 150]))
+        if (tuple(reversed(sensor.img_size)) != expected_shape or
+                not np.isclose(sensor.img_res, .0005, atol=1e-10, rtol=0)):
+            raise RuntimeError("Live ultrasound sampling does not match the frozen capture geometry")
         sensor.capture_snapshot_enabled = True
         sensor.capture_session_id = sensor.capture_reset_id = destination.name
         stage = "reset"
@@ -111,11 +126,16 @@ def run(args, app, protocol, manifest):
                 attempts.write(json.dumps({**marker, "status": "attempt_started"}) + "\n")
                 attempted.append(i)
                 move_start = len(actions)
-                stage_targets = staged_orientation_targets(
-                    current_realized_pose(simulator), target, maximum_step_rad=motion["maximum_orientation_step_rad"],
-                )
+                current = current_realized_pose(simulator)
+                if "translation_stage_mm" in motion:
+                    translation = staged_translation_targets(current, target, motion["translation_stage_mm"])
+                    orientation_origin = translation[-1]
+                else:
+                    translation, orientation_origin = [], current
+                stage_targets = staged_orientation_targets(orientation_origin, target, maximum_step_rad=motion.get(
+                    "orientation_stage_rad", motion["maximum_orientation_step_rad"]))
                 try:
-                    for goal in (*stage_targets, target):
+                    for goal in (*translation, *stage_targets, target):
                         remaining = motion["maximum_total_action_steps"] - len(actions)
                         if remaining <= 0:
                             raise RuntimeError("total action budget exhausted")
@@ -137,6 +157,8 @@ def run(args, app, protocol, manifest):
                     break
                 snapshot = sensor.copy_latest_acquisition_snapshot()
                 bmode = np.asarray(snapshot["clean_ultrasound"][0, :, :, 0].detach().cpu(), dtype=np.float32)
+                if bmode.shape != expected_shape:
+                    raise ValueError("Captured B-mode has unexpected shape")
                 producer = int(snapshot["producer_sequence"])
                 pose_error, angle_error = tracking_errors(simulator, target)
                 contact = surface_proxy_ok(simulator) and not bool(sensor.no_collide[0].item())
