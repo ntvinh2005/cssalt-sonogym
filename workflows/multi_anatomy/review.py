@@ -111,6 +111,33 @@ def ultrasound(root, output):
     plt.close(fig)
 
 
+def cohort(root, output):
+    """Compare one verified acquisition per view from each patient ledger."""
+    cases = sorted(p for p in root.iterdir() if (p/"smoke_validation.json").exists())
+    views = ("transverse", "oblique", "longitudinal")
+    fig, axes = plt.subplots(len(views), len(cases), squeeze=False,
+                             figsize=(3*len(cases), 9), layout="constrained")
+    for col, patient in enumerate(cases):
+        receipt = json.loads((patient/"smoke_validation.json").read_text())
+        if not receipt["pass"]:
+            raise ValueError(f"unverified cohort capture: {patient.name}")
+        with np.load(patient/"imaging_plane_review.npz", allow_pickle=False) as data:
+            images = data["bmode"]
+        for row, view in enumerate(views):
+            frame = next(f["frame"] for f in receipt["metrics"] if f["valid"] and f["view"] == view)
+            image = images[frame]
+            lower, upper = np.percentile(image, [3, 99])
+            ax = axes[row, col]
+            ax.imshow(image, cmap="gray", vmin=lower, vmax=upper)
+            ax.plot([8, 28], [187, 187], color="white", lw=2)
+            ax.text(8, 182, "10 mm", color="white", fontsize=7)
+            ax.set_title(f"{patient.name} / {view}")
+            ax.axis("off")
+    fig.suptitle("Measured B-mode views from the SonoGym infrastructure pilot")
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
+
+
 def video(root, output):
     import cv2
     capture=root/"capture"
@@ -154,7 +181,7 @@ def video(root, output):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("kind",choices=("anatomy","ultrasound","video"))
+    p.add_argument("kind",choices=("anatomy","ultrasound","video","cohort"))
     p.add_argument("root",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--legacy-ct",type=Path)
@@ -162,4 +189,4 @@ if __name__=="__main__":
     if a.kind=="anatomy":
         anatomy(a.root,a.output,a.legacy_ct)
     else:
-        {"ultrasound":ultrasound,"video":video}[a.kind](a.root,a.output)
+        {"ultrasound":ultrasound,"video":video,"cohort":cohort}[a.kind](a.root,a.output)

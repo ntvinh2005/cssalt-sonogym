@@ -4,9 +4,11 @@
 
 The official TotalSegmentator v2.0.1 subset passed its published MD5.
 The catalog screened 102 cases and admitted 62 to the adult lumbar source
-pool. A hash-locked 8/2/2 split reserves two test IDs. One pilot package,
-s1082, passed static mesh and coordinate checks. The three-patient
-simulator readiness gate remains incomplete.
+pool. All 12 packages in the hash-locked 8/2/2 split passed static
+integrity, loader-path, mesh and coordinate checks. The three development
+pilots recorded 38 valid B-mode frames, and the s0010 regression recorded
+three. Nine additional packages have static checks. The cohort is ready
+for Phase 3.2 annotation within the development partition.
 
 [Source, identity audit, geometry, and simulator procedure](docs/research/sonogym_multi_anatomy_phase31.md)
 
