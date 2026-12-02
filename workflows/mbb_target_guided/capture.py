@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 from time import monotonic, time
+import traceback
 
 
 def read_sealed(path, expected):
@@ -74,6 +75,7 @@ def run(args, app, protocol, manifest):
     stop_reason = None
     camera_error = None
     stage = "initialization"
+    error = None
     try:
         cfg = parse_env_cfg(motion["task"], device=args.device or "cuda:0", num_envs=1)
         cfg.seed, cfg.episode_length_s = seed, motion["episode_length_s"]
@@ -82,7 +84,9 @@ def run(args, app, protocol, manifest):
         sensor = simulator.US_slicer
         sensor.capture_snapshot_enabled = True
         sensor.capture_session_id = sensor.capture_reset_id = destination.name
+        stage = "reset"
         env.reset(seed=seed)
+        stage = "waypoint_validation"
         if sensor.sim_mode != "conv" or [Path(name).name for name in sensor.human_list] != [protocol["anatomy"]]:
             raise RuntimeError("unexpected simulator ultrasound mode or anatomy")
         limits = sensor.x_z_range.detach().cpu().numpy()
@@ -186,12 +190,17 @@ def run(args, app, protocol, manifest):
                     except (AttributeError, IndexError, TypeError, ValueError, RuntimeError, cv2.error) as exc:
                         camera_error = str(exc)
         stage = "finished"
+    except Exception:
+        error = traceback.format_exc()
+        (destination / "capture_error.log").write_text(error)
+        raise
     finally:
         (destination / "capture_summary.json").write_text(json.dumps({
             "scope": "privileged offline dataset acquisition", "cohort": manifest["cohort"], "seed": seed,
             "anatomy": protocol["anatomy"], "scheduled": len(manifest["waypoints"]), "attempted": len(attempted),
             "eligible_frames": valid, "recorded_frames": count, "action_steps": len(actions),
             "stop_reason": stop_reason, "exit_stage": stage, "camera_error": camera_error,
+            **({"error": error} if error else {}),
             "elapsed_seconds": monotonic() - started, "schedule_sha256": args.schedule_sha256,
             "protocol_sha256": args.protocol_sha256,
         }, indent=2) + "\n")
