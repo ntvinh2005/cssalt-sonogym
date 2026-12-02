@@ -52,10 +52,13 @@ def audit(humans, ssm, other_prior):
             continue
         ids[asset.name] = ["historical SonoGym patient package"]
         ct_hashes[file_hash(ctfile)] = asset.name
-        image = canonical_grid(nib.load(label_file))
-        fp = mask_fingerprint(np.asanyarray(image.dataobj) == 27, image.header.get_zooms()[:3])
-        if fp:
-            l5_hashes[fp] = asset.name
+        try:
+            image = canonical_grid(nib.load(label_file))
+            fp = mask_fingerprint(np.asanyarray(image.dataobj) == 27, image.header.get_zooms()[:3])
+            if fp:
+                l5_hashes[fp] = asset.name
+        except (ValueError, OSError) as exc:
+            missing_fingerprints[asset.name] = str(exc)
     for folder in (ssm / "external-ct/masks", ssm / "external-ct-expanded/masks"):
         for path in sorted(folder.glob("s*.nii.gz")):
             case = path.name.split(".")[0]
