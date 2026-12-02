@@ -22,6 +22,11 @@ def schedule(args):
         case = asset["case_id"]
         transforms = json.loads((args.package / "transforms.json").read_text())
         waypoints = transforms["smoke_waypoints"]
+        if args.supplement_center:
+            x, _, z = transforms["posterior_skin_anchor_index"]
+            angles = {w["view"]: w["command_index"][2] for w in waypoints}
+            waypoints.extend({"view": view, "command_index": [x, z, angle]}
+                             for view, angle in reversed(tuple(angles.items())))
         cfg = args.package / "guidance.yaml"
     else:
         case = "s0010"
@@ -140,7 +145,11 @@ def main():
     cli.add_argument("--humans",type=Path)
     cli.add_argument("--output",type=Path,required=True)
     cli.add_argument("--seed",type=int)
+    cli.add_argument("--supplement-center", action="store_true",
+                     help="append one central waypoint per configured view for a coverage repeat")
     args=cli.parse_args()
+    if args.supplement_center and (args.mode != "schedule" or not args.package):
+        cli.error("--supplement-center requires schedule mode and a converted package")
     {"schedule":schedule,"inspect":inspect}[args.mode](args)
 
 
