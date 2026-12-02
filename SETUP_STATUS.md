@@ -1,5 +1,16 @@
 # Setup status
 
+## 2026-12-02 UTC. Multi-anatomy frozen M1 pilot
+
+The reviewed development references and archived 38-frame replay passed
+integrity checks. Fresh target-guided capture produced 114 unique frames
+on s1082, s1365 and s0058. Frozen M1 detected 2 of 19 supported positives
+and localized 1 within 2 mm. None of the three cases met the inherited
+dataset acquisition criteria. Training, autonomous localization and the
+reserved patient and seed evaluations remain outside this pilot.
+
+[Geometry audit, acquisition funnel, frozen evaluation and reproduction](docs/research/sonogym_multi_anatomy_zero_shot.md)
+
 ## 2026-12-02 UTC. Multi-anatomy patient infrastructure
 
 The official TotalSegmentator v2.0.1 subset passed its published MD5.

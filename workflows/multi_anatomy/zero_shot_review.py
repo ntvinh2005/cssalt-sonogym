@@ -83,10 +83,18 @@ def anatomy(case, package, core, envelope, profiles, rows, out):
             key = "executed_plane_corners_ras_mm"
             selected = [r for r in rows if r["direct_candidate"]]
             if selected:
-                points = np.asarray([r["candidate_center_ct_RAS_mm"] for r in selected]) - pos
-                ax.scatter(*points.T, c=PURPLE, s=14, label="size-eligible M1 center")
+                regions = []
+                for row in selected:
+                    archive = Path(row["inference_archive"]).with_name("candidates.json")
+                    candidate = model_candidates(archive)[row["inference_archive_index"]]
+                    pixels = np.asarray(candidate["candidate_pixels"])
+                    corners = np.asarray(row[key])
+                    regions.append(corners[0] + pixels[:, :1] * (corners[3] - corners[0]) / 199
+                                   + pixels[:, 1:] * (corners[1] - corners[0]) / 149)
+                points = np.concatenate(regions) - pos
+                ax.scatter(*points.T, c=PURPLE, s=8, label="size-eligible M1 region pixels")
                 ax.legend(loc="upper left", fontsize=7)
-            title = "Achieved image planes and M1 centers"
+            title = "Achieved image planes and M1 regions"
         else:
             in_plane = [r for r in profiles if r.get("core_samples_in_plane")]
             choices = []
@@ -131,6 +139,11 @@ def array(path, key):
         return data[key]
 
 
+@lru_cache(maxsize=8)
+def model_candidates(path):
+    return read_json(path)
+
+
 def get_frame(row):
     idx = row["label_archive_index"]
     image = np.load(row["public_bmode_path"], allow_pickle=False)
@@ -151,13 +164,17 @@ def bmode(ax, image, scale=True):
 
 def figures_for_examples(case, rows, out):
     groups = [
-        [r for r in rows if r["visibility"] in POSITIVE and r["model_detected"]],
+        [r for r in rows if r["visibility"] in POSITIVE and r["direct_candidate"]
+         and r["distance_3d_core_mm"] <= 2],
+        [r for r in rows if r["visibility"] in POSITIVE and r["direct_candidate"]
+         and r["distance_3d_core_mm"] > 2],
         [r for r in rows if r["visibility"] in POSITIVE and not r["model_detected"]],
         [r for r in rows if r["visibility"] in ("TARGET_OUT_OF_PLANE", "TARGET_OUT_OF_FOV") and r["model_detected"]],
         [r for r in rows if r["difficult_supervised_negative"] and not r["model_detected"]],
         [r for r in rows if r["visibility"] in ("TARGET_OCCLUDED", "VISIBILITY_UNCERTAIN")],
     ]
-    names = ("Detection on positive", "Miss", "False detection", "Difficult negative", "Diagnostic evidence")
+    names = ("Positive within 2 mm", "Displaced positive detection", "Miss",
+             "False detection", "Difficult negative", "Diagnostic evidence")
     chosen = [(max(g, key=lambda r: r["confidence"]), name) for g, name in zip(groups, names) if g]
     if not chosen and rows:
         chosen = [(max(rows, key=lambda r: r["confidence"]), "Highest frozen M1 confidence")]
