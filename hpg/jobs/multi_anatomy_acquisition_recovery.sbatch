@@ -16,7 +16,10 @@ SONOGYM_PROJECT_DIR="$checkout"
 study="${1:?study directory}"
 case="${2:?subject}"
 cutoff="${3:?capture cutoff in epoch seconds}"
-[[ "$case" == s1365 || "$case" == s1082 || "$case" == s0058-depth ]]
+case "$case" in
+    s1365|s1082|s0058-depth|s0878|s1361|s1391|s1336|s0629|s1371) ;;
+    *) exit 2 ;;
+esac
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="$PWD/source/spinal_surgery:$PWD/source/spinal_surgery/spinal_surgery/evaluation:$PWD/workflows/two_stage_navigation:$PWD"

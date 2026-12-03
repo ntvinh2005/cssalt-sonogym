@@ -13,7 +13,7 @@ from workflows.mbb_direct_target_learning.label_pilot import (
 from workflows.mbb_target_training.prospective import patient_to_base
 
 
-def label(image, flat_native, affine, volume, public, native, context):
+def label(image, flat_native, affine, volume, public, native, context, *, include_level_masks=False):
     core, envelope, tree, bone, echo, rules = context
     pixel = echo["pixel_mm"]
     if not np.allclose([native["label_resolution_m"], native["image_resolution_m"], native["image_origin_height_m"]],
@@ -70,4 +70,6 @@ def label(image, flat_native, affine, volume, public, native, context):
         "potential_first_visible_core_mask": hits, "proximal_occluder_mask": occluders, "first_bone_mask": first,
         "qualifying_echo_mask": signal, "target_projection_robot_base_mm": coordinates,
         "plane_row_column_basis_ras_mm": fit[[0, 2, 1]],
+        **({"first_visible_L4_mask": first & (raw == 28), "first_visible_L5_mask": first & (raw == 27)}
+           if include_level_masks else {}),
     }, (rotation, offset)

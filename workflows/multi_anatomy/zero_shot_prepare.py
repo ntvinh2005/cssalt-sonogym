@@ -147,11 +147,12 @@ def picks(rows, geometry, initial):
     return route(targets + controls, initial=initial)
 
 
-def prepare_case(args, case, split, exposure, historical, old):
+def prepare_case(args, case, split, exposure, historical, old, *,
+                 reference_bundle=None, seed=None, grid=(16, 12), select_primary=True):
     out = args.output / case
     out.mkdir(exist_ok=False)
     package = args.packages / case
-    core, envelope, reference = read_reference(args.review, case)
+    core, envelope, reference = (read_reference(args.review, case) if reference_bundle is None else reference_bundle)
     label, volume, core_index, audit, manifest = checked_package(package, case, split, exposure, core)
     write_json(out / "reference_and_geometry.json", {"reference": reference, **audit})
     np.savez_compressed(out / "reference.npz", annotation_core=core, annotation_uncertainty_region=envelope)
@@ -178,11 +179,11 @@ def prepare_case(args, case, split, exposure, historical, old):
         "reference_sha256": digest(out / "reference.npz"), "guidance_sha256": digest(guidance),
         "geometry_only_planning_without_SAP_TP_subtype_masks": True,
         "capture": {k: v for k, v in old["capture"].items() if k != "stage1_context"},
-        "primary": {"seed": CASES[case][2], "target_budget": 120, "control_budget": 40},
+        "primary": {"seed": CASES[case][2] if seed is None else seed, "target_budget": 120, "control_budget": 40},
     }
     write_json(out / "protocol.json", protocol)
-    xs = np.unique(np.rint(np.linspace(lower[0], upper[0], 16)).astype(int))
-    zs = np.unique(np.rint(np.linspace(lower[1], upper[1], 12)).astype(int))
+    xs = np.unique(np.rint(np.linspace(lower[0], upper[0], grid[0])).astype(int))
+    zs = np.unique(np.rint(np.linspace(lower[1], upper[1], grid[1])).astype(int))
     angles = [1., 1.3, np.pi/2, 1.82, 2.05, 2.3, 2.55, 2.76, 2.95, 3.]
     bone = [int(k) for k, v in yaml.safe_load(CONVERSION.read_text()).items() if v == 13]
     tree = cKDTree(core)
@@ -191,7 +192,7 @@ def prepare_case(args, case, split, exposure, historical, old):
             for i, pose in enumerate(product(xs, zs, angles))]
     write_json(out / "survey.json", rows)
     initial = cfg["sim"]["patient_xz_init_range"][0]
-    selected = picks(rows, protocol, initial)
+    selected = picks(rows, protocol, initial) if select_primary else []
     if selected:
         write_schedule(out, "primary", selected, protocol, out / "protocol.json", out / "survey.json")
     result = {
@@ -206,6 +207,7 @@ def prepare_case(args, case, split, exposure, historical, old):
     }
     write_json(out / "survey_summary.json", result)
     print(case, result, flush=True)
+    return protocol, rows
 
 
 def main():

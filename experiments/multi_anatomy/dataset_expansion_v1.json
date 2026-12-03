@@ -1,0 +1,27 @@
+{
+  "acquisition_base_commit": "d239b9838ad6f85b11a55515001f66954b818949",
+  "historical_fine_tuning_artifact": "artifacts/multi-anatomy-m1-fit-232005",
+  "reviewed_development_approval_sha256": "d8127d004d2645110f0931838a8c7c6fa524f181ff4e95a759e1e8fbf0bbc138",
+  "patient_split_sha256": "a6086c4b148066846b3426547ed96ea1e15be615a24be09072fd453b66a6f59f",
+  "frozen_M1_sha256": "b7070702569154ec76d2e0cbbed6a65d246c330738fab5fd8413666cde5d41ff",
+  "frozen_M1_threshold": 0.6232048869132996,
+  "phase32_annotation_protocol_sha256": "64d14d4706078f8941498672ae769b02c9c7edabc5e8d3a11fed329fc9776e79",
+  "development_primary_seed": {
+    "s0878": 2026123600,
+    "s1361": 2026123640,
+    "s1391": 2026123680,
+    "s1336": 2026123720
+  },
+  "development_held": ["s0461"],
+  "validation": ["s0629", "s1371"],
+  "primary_command_budget_per_subject": 144,
+  "maximum_geometric_candidates_per_subject": 2000,
+  "second_batch_maximum_attempts": 72,
+  "second_batch_requires": "at least one primary target-supported image and new physically distinct geometric candidates",
+  "motion_integrity_thresholds": {"translation_mm": 1.0, "rotation_deg": 1.0},
+  "image_shape": [200, 150],
+  "pixel_spacing_mm": 0.5,
+  "cutoff_epoch_s": 1796270372,
+  "model_training": false,
+  "clinical_target_validation": "NOT_ESTABLISHED"
+}

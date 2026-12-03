@@ -46,7 +46,7 @@ def fov_depth(core, profiles):
     }
 
 
-def anatomy(case, package, core, envelope, profiles, rows, out):
+def anatomy(case, package, core, envelope, profiles, rows, out, *, model=True):
     source = read_json(package / "annotation/manifest.json")
     image = nib.load(source["native_ct"])
     voxel = nib.affines.apply_affine(np.linalg.inv(image.affine), core)
@@ -79,9 +79,10 @@ def anatomy(case, package, core, envelope, profiles, rows, out):
         ax.scatter(*cloud.T, s=1.1, c="#879294", alpha=.33)
         ax.scatter(*(core - pos).T, c=GREEN, s=20, alpha=.95)
         if actual:
-            choices = sorted(rows, key=lambda r: (r["image_supported_core_columns"], r["confidence"]), reverse=True)[:3]
+            choices = sorted(rows, key=lambda r: (r["image_supported_core_columns"],
+                                                   r["confidence"] if model else 0), reverse=True)[:3]
             key = "executed_plane_corners_ras_mm"
-            selected = [r for r in rows if r["direct_candidate"]]
+            selected = [r for r in rows if r["direct_candidate"]] if model else []
             if selected:
                 regions = []
                 for row in selected:
@@ -94,7 +95,7 @@ def anatomy(case, package, core, envelope, profiles, rows, out):
                 points = np.concatenate(regions) - pos
                 ax.scatter(*points.T, c=PURPLE, s=8, label="size-eligible M1 region pixels")
                 ax.legend(loc="upper left", fontsize=7)
-            title = "Achieved image planes and M1 regions"
+            title = "Achieved image planes and M1 regions" if model else "Achieved image planes"
         else:
             in_plane = [r for r in profiles if r.get("core_samples_in_plane")]
             choices = []

@@ -92,9 +92,10 @@ def ranked_views(rows, previous, protocol, budget):
     return selected
 
 
-def refine_survey(survey, package, reference, protocol, margin):
+def refine_survey(survey, package, reference, protocol, margin, *, maximum=2500, centers=None):
     low, high = np.asarray(protocol["workspace"])
-    centers = [r["command"] for r in survey if r["potential_first_hit_columns"] >= 3]
+    if centers is None:
+        centers = [r["command"] for r in survey if r["potential_first_hit_columns"] >= 3]
     seen = {tuple(np.round(r["command"], 6)) for r in survey}
     configurations = []
     for dx, dz, yaw in product((-1, 0, 1), (-1, 0, 1), (-.12, -.06, 0, .06, .12)):
@@ -114,8 +115,9 @@ def refine_survey(survey, package, reference, protocol, margin):
         tree = cKDTree(data["annotation_core"])
     bone = [int(k) for k, v in yaml.safe_load(CONVERSION.read_text()).items() if v == 13]
     rules = read_json(HISTORICAL)["pilot"]
-    return [evaluate_pose(i + 10000, p, volume, nii.affine, surface, tree, bone, None, protocol, rules)
-            for i, p in enumerate(configurations[:2500])]
+    start = max(10000, max((p["candidate_id"] for p in survey), default=-1) + 1)
+    return [evaluate_pose(i + start, p, volume, nii.affine, surface, tree, bone, None, protocol, rules)
+            for i, p in enumerate(configurations[:maximum])]
 
 
 def make_episodes(out, source, protocol, survey, selected, settings):

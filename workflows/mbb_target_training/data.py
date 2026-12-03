@@ -34,17 +34,18 @@ def near(left, right, mm, deg):
     return (distance <= mm) & (angle <= deg)
 
 
-def label_record(row, arrays, index):
-    image, heat, echo, uncertainty, valid, classes, target_world = (arrays[k][index] for k in ARRAYS)
+def label_record(row, arrays, index, *, require_semantic=True):
+    image, heat, echo, uncertainty, valid, target_world = (arrays[k][index] for k in ARRAYS if k != "anatomical_labels")
+    classes = arrays["anatomical_labels"][index] if require_semantic else None
     if image.shape != (200, 150) or ultrasound_sha256(image) != row["frame_sha256"]:
         raise ValueError("image identity or calibration failed")
-    if not all(x.shape == image.shape for x in (heat, echo, uncertainty, valid, classes)):
+    if not all(x.shape == image.shape for x in (heat, echo, uncertainty, valid, target_world[..., 0])):
         raise ValueError("mask geometry differs from the image")
     positive = heat > 0
     category = CATEGORIES.index(row["visibility"])
     if (not np.isfinite(heat).all() or heat.min() < 0 or heat.max() > 1 or (positive & (~valid | ~echo)).any()
             or bool(positive.any()) != (category in (2, 3)) or bool(valid.any()) != (category <= 3)
-            or not set(np.unique(classes)) <= {0, 1, 2, 3, 255}):
+            or (classes is not None and (classes.shape != image.shape or not set(np.unique(classes)) <= {0, 1, 2, 3, 255}))):
         raise ValueError("frozen supervision mask or labels failed")
     grid = project_image(row, image.shape, .5)
     if positive.any() and np.linalg.norm(grid[positive] - target_world[positive], axis=-1).max() > .0015:
@@ -53,7 +54,7 @@ def label_record(row, arrays, index):
     if not np.allclose(np.linalg.norm(corners[1:] - corners[0], axis=1), .5, atol=1e-5):
         raise ValueError("recorded image spacing differs from 0.5 mm")
     return {"images": image, "heat": heat, "echo": echo, "uncertainty": uncertainty,
-            "valid": valid, "semantic": classes, "kind": category,
+            "valid": valid, **({"semantic": classes} if classes is not None else {}), "kind": category,
             "pose": np.r_[row["actor_base_to_ee_position_m"], np.ravel(row["actor_base_to_ee_rotation_columns"])],
             "grid_frame": corners}
 
