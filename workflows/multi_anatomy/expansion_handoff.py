@@ -208,6 +208,11 @@ def build(study, commit, started, jobs):
           if p.is_file() and p.parent.name in comparison and p.suffix in (".json", ".png", ".npz")],
         *[p for key in ("development", "continuation") for p in (study / key).glob("s*/plan.json")],
         *[p for key in ("development", "continuation") for p in (study / key).glob("s*/labeling_report.json")],
+        *[p for name in ("reference_and_geometry.json", "survey_summary.json", "guidance.yaml")
+          for p in (study / "development/geometry").glob(f"s*/{name}")],
+        *[p for key in ("development", "continuation")
+          for name in ("primary_manifest.json", "primary_manifest.sha256", "protocol.json", "capture/capture_summary.json")
+          for p in (study / key).glob(f"s*/episode-*/{name}")],
     ]
     evidence = sorted(set(evidence))
     sums = study / "REVIEW.SHA256SUMS"
