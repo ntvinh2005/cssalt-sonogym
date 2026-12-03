@@ -23,6 +23,7 @@ parser.add_argument("--output-dir", required=True)
 parser.add_argument("--assets-data-dir", required=True)
 parser.add_argument("--anatomy-package", type=Path)
 parser.add_argument("--synchronized-pose", action="store_true")
+parser.add_argument("--raster-stop-epoch", default=0, type=int)
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args()
 
@@ -84,6 +85,7 @@ SUPPORTED_PROTOCOL_IDS = frozenset(
         "sonogym-stage1-l4-confirmation-v2",
         "sonogym-stage1-group-a-confirmation-v1",
         "sonogym-stage1-multi-anatomy-capture-v1",
+        "sonogym-stage1-multilane-capture-v1",
     }
 )
 LUMBAR_LABELS = frozenset(RAW_LABEL_NAMES)
@@ -126,11 +128,14 @@ def load_protocol() -> tuple[dict, dict, Path]:
     if protocol["protocol_id"] not in SUPPORTED_PROTOCOL_IDS:
         raise RuntimeError("unexpected protocol identity")
     campaign = protocol["protocol_id"] == "sonogym-stage1-multi-anatomy-capture-v1"
-    if args.synchronized_pose and not campaign:
-        raise RuntimeError("synchronized capture requires the multi-anatomy protocol")
-    if campaign != (args.anatomy_package is not None):
-        raise RuntimeError("a converted package is required only by the multi-anatomy capture protocol")
-    if campaign:
+    raster = protocol["protocol_id"] == "sonogym-stage1-multilane-capture-v1"
+    if args.synchronized_pose and not (campaign or raster):
+        raise RuntimeError("synchronized capture requires a matching protocol")
+    if raster and not args.synchronized_pose:
+        raise RuntimeError("multilane capture requires synchronized pose")
+    if not raster and campaign != (args.anatomy_package is not None):
+        raise RuntimeError("unexpected anatomy package for this capture protocol")
+    if campaign or raster:
         guidance = Path(os.environ["SONOGYM_GUIDANCE_CONFIG"])
         if file_sha256(guidance) != protocol["guidance_sha256"]:
             raise RuntimeError("guidance differs from frozen acquisition schedule")
@@ -392,6 +397,8 @@ def raw_label_slice(unwrapped, raw_volume: np.ndarray) -> tuple[np.ndarray, np.n
 
 def main() -> int:
     protocol, session, protocol_path = load_protocol()
+    raster = protocol.get("raster")
+    raster_receipts: list[dict[str, object]] = []
     output_dir = Path(args.output_dir).resolve()
     public_dir = output_dir / "public"
     privileged_dir = output_dir / "privileged"
@@ -425,7 +432,7 @@ def main() -> int:
             raise RuntimeError("collector requires one real conv SonoGym environment")
         sensor = unwrapped.US_slicer
         case = args.anatomy_package.name if args.anatomy_package else "s0010"
-        if args.anatomy_package:
+        if args.anatomy_package or raster:
             if [Path(name).name for name in sensor.human_list] != [case] or not math.isclose(sensor.img_res, .0005):
                 raise RuntimeError("simulator package identity or sampling differs from protocol")
             if args.synchronized_pose and not (
@@ -452,12 +459,16 @@ def main() -> int:
             package = json.loads((args.anatomy_package / "manifest.json").read_text())
             if file_sha256(raw_label_path) != package["outputs"][raw_label_path.name]:
                 raise RuntimeError("loaded label volume checksum differs from package manifest")
+        if raster and file_sha256(raw_label_path) != protocol["raw_label_sha256"]:
+            raise RuntimeError("loaded label grid differs from the frozen raster plan")
         raw_volume = np.asarray(nib.load(raw_label_path).dataobj, dtype=np.uint8)
         scan = protocol["geometry"]["longitudinal_scan"]
         target = np.asarray(
             [session["patient_x_index"], float(scan["start_z_index"]) if args.anatomy_package else 195.0,
              session["angle_rad"]], dtype=np.float64
         )
+        if raster:
+            target = np.asarray(raster["home_target"], dtype=np.float64)
         movement_policy = protocol["geometry"]["movement_policy"]
         maximum_position_error_mm = float(
             movement_policy["maximum_tracking_position_error_mm"]
@@ -502,6 +513,7 @@ def main() -> int:
             phase: str,
             requested_action: np.ndarray,
             status: dict[str, object],
+            raster_point=None,
         ) -> None:
             nonlocal previous_realized, raw_conversion_mismatches, last_acquisition, public_home
             current_pose = current_realized_pose(unwrapped)
@@ -549,7 +561,7 @@ def main() -> int:
                 unwrapped.US_slicer.us_img_tensor[0].detach().cpu().to(torch.float32).numpy()
             )
             snapshot = None
-            if args.anatomy_package:
+            if args.anatomy_package or raster:
                 snapshot = sensor.copy_latest_acquisition_snapshot()
                 acquisition = int(snapshot["acquisition_sequence"])
                 same_image = np.array_equal(ultrasound_hwt, snapshot["clean_ultrasound"][0].detach().cpu().numpy())
@@ -611,6 +623,12 @@ def main() -> int:
                     ),
                 }
             )
+            if raster_point is not None:
+                public_row.update(lane_id=raster_point["lane"], raster_waypoint_id=raster_point["id"],
+                                  planned_home_offset_mm=[raster_point["lateral_mm"], raster_point["longitudinal_mm"]],
+                                  requested_angle_rad=raster_point["target"][2],
+                                  tracking_position_error_mm=status["waypoint_position_error_mm"],
+                                  tracking_orientation_error_deg=status["waypoint_orientation_error_deg"])
             private_pose = {}
             if snapshot is not None:
                 public_row.update(
@@ -649,6 +667,8 @@ def main() -> int:
                 if lattice_error_mm > .005:
                     raise RuntimeError(f"public image calibration differs from the native lattice: {lattice_error_mm} mm")
                 private_pose["public_plane_lattice_error_mm"] = lattice_error_mm
+                if raster:
+                    public_row["relative_position_home_mm"] = ((contact - public_home[0]) @ public_home[1][:, :2]).tolist()
                 public_row.update(
                     snapshot_identity=list(observation.identity),
                     calibrated_contact_robot_base_mm=list(observation.contact_mm),
@@ -711,50 +731,59 @@ def main() -> int:
             "requested_action_sequence": [],
         }
         capture(0, "HOME_BASELINE", np.zeros(3, dtype=np.float64), baseline_status)
-        frame_sequence = 1
-        z_start = int(scan["start_z_index"])
-        z_end = int(scan["end_z_index"])
-        paths = (
-            ("OUTBOUND_CAUDAL", range(z_start - 1, z_end - 1, -1)),
-            ("RETURN_CRANIAL", range(z_end + 1, z_start + 1)),
-        )
-        scan_action_steps = 0
         maximum_action_steps = int(scan["maximum_action_steps_per_session"])
-        for phase, z_values in paths:
-            for z_index in z_values:
-                waypoint = np.asarray(
-                    [session["patient_x_index"], float(z_index), session["angle_rad"]],
-                    dtype=np.float64,
-                )
-                remaining_actions = maximum_action_steps - len(home_trajectory) - scan_action_steps
-                if remaining_actions <= 0:
-                    raise RuntimeError("frozen action-step budget exhausted before scan completion")
-                waypoint_trajectory = move_to_waypoint(
-                    env,
-                    waypoint,
-                    maximum_steps=min(8, remaining_actions),
-                    action_rows=scan_action_rows,
-                    phase=phase,
-                    frame_sequence=frame_sequence,
-                )
-                scan_action_steps += len(waypoint_trajectory)
-                status = dict(waypoint_trajectory[-1])
-                status["action_steps_since_previous_frame"] = len(waypoint_trajectory)
-                status["requested_action_sequence"] = [
-                    item["normalized_action"] for item in waypoint_trajectory
-                ]
-                capture(
-                    frame_sequence,
-                    phase,
-                    np.asarray(
-                        waypoint_trajectory[0]["normalized_action"], dtype=np.float64
-                    ),
-                    status,
-                )
-                frame_sequence += 1
+        if raster:
+            from workflows.multi_anatomy.stage1_multilane_motion import execute_raster
 
-        if frame_sequence != int(scan["expected_frames_per_complete_session"]):
-            raise RuntimeError(f"captured {frame_sequence} frames, expected {scan['expected_frames_per_complete_session']}")
+            summary.update(execute_raster(
+                env, protocol, current_realized_pose, move_to_waypoint, capture,
+                scan_action_rows, len(home_trajectory), args.raster_stop_epoch, raster_receipts,
+            ))
+            scan_action_steps = len(scan_action_rows)
+        else:
+            frame_sequence = 1
+            z_start = int(scan["start_z_index"])
+            z_end = int(scan["end_z_index"])
+            paths = (
+                ("OUTBOUND_CAUDAL", range(z_start - 1, z_end - 1, -1)),
+                ("RETURN_CRANIAL", range(z_end + 1, z_start + 1)),
+            )
+            scan_action_steps = 0
+            for phase, z_values in paths:
+                for z_index in z_values:
+                    waypoint = np.asarray(
+                        [session["patient_x_index"], float(z_index), session["angle_rad"]],
+                        dtype=np.float64,
+                    )
+                    remaining_actions = maximum_action_steps - len(home_trajectory) - scan_action_steps
+                    if remaining_actions <= 0:
+                        raise RuntimeError("frozen action-step budget exhausted before scan completion")
+                    waypoint_trajectory = move_to_waypoint(
+                        env,
+                        waypoint,
+                        maximum_steps=min(8, remaining_actions),
+                        action_rows=scan_action_rows,
+                        phase=phase,
+                        frame_sequence=frame_sequence,
+                    )
+                    scan_action_steps += len(waypoint_trajectory)
+                    status = dict(waypoint_trajectory[-1])
+                    status["action_steps_since_previous_frame"] = len(waypoint_trajectory)
+                    status["requested_action_sequence"] = [
+                        item["normalized_action"] for item in waypoint_trajectory
+                    ]
+                    capture(
+                        frame_sequence,
+                        phase,
+                        np.asarray(
+                            waypoint_trajectory[0]["normalized_action"], dtype=np.float64
+                        ),
+                        status,
+                    )
+                    frame_sequence += 1
+
+            if frame_sequence != int(scan["expected_frames_per_complete_session"]):
+                raise RuntimeError(f"captured {frame_sequence} frames, expected {scan['expected_frames_per_complete_session']}")
         total_action_steps = len(home_trajectory) + scan_action_steps
         if total_action_steps > maximum_action_steps:
             raise RuntimeError(
@@ -779,7 +808,7 @@ def main() -> int:
             },
         )
         summary.update(
-            status="PASSED",
+            status="PASSED" if not raster or not summary["raster_failures"] else "PARTIAL",
             frame_count=len(public_rows),
             home_return_steps=len(home_trajectory),
             scan_action_steps=scan_action_steps,
@@ -807,13 +836,15 @@ def main() -> int:
         return 1
     finally:
         summary["elapsed_seconds"] = round(time.monotonic() - started, 3)
-        if args.anatomy_package and summary["status"] == "FAILED":
+        if (args.anatomy_package or raster) and summary["status"] == "FAILED":
             summary["captured_prefix_frames"] = len(public_rows)
             if public_rows:
                 np.savez_compressed(public_dir / "ultrasound.npz", ultrasound=np.stack(ultrasound_frames))
                 np.savez_compressed(privileged_dir / "raw_labels.npz", raw_labels=np.stack(raw_label_frames))
                 write_jsonl(public_dir / "frames.jsonl", public_rows)
                 write_jsonl(privileged_dir / "annotations.jsonl", privileged_rows)
+        if raster:
+            write_jsonl(output_dir / "raster_commands.jsonl", raster_receipts)
         summary["home_return_action_count"] = len(home_trajectory)
         if home_trajectory:
             write_jsonl(privileged_dir / "home_actions.jsonl", home_trajectory)
