@@ -44,7 +44,8 @@ def examples(case, rows, out):
         chosen = positives[page:page + 48]
         cols = min(8, len(chosen))
         fig, axs = plt.subplots(int(np.ceil(len(chosen) / cols)), cols, squeeze=False,
-                                figsize=(2.1 * cols, 2.45 * np.ceil(len(chosen) / cols)), layout="constrained")
+                                figsize=(max(5.3, 2.1 * cols), max(3.1, 2.45 * np.ceil(len(chosen) / cols))),
+                                layout="constrained")
         for ax, row in zip(axs.flat, chosen):
             bmode(ax, np.load(row["public_bmode_path"], allow_pickle=False))
             y, x = np.where(array(row["label_archive"], "target_visibility_mask")[row["label_archive_index"]])
@@ -53,7 +54,7 @@ def examples(case, rows, out):
                          + ("direct" if row["visibility"] == "TARGET_VISIBLE" else "partial"), fontsize=8)
         for ax in list(axs.flat)[len(chosen):]:
             ax.set_axis_off()
-        fig.suptitle(f"{case} · supported target echo overlay · {page + 1}–{page + len(chosen)} of {len(positives)}")
+        fig.suptitle(f"{case} · supported target echoes · {page + 1}–{page + len(chosen)} of {len(positives)}", fontsize=12)
         fig.savefig(out / f"{case}-positive-{page // 48 + 1}.png", dpi=145)
         plt.close(fig)
 
@@ -63,6 +64,13 @@ def trajectory(case, motions, out):
     colors = {"valid_frame": "#2a8e76", "invalid_frame": "#777777",
               "tracking_timeout": "#e68a12", "safety_stop": "#bb3434",
               "attempt_without_recorded_outcome": "#aa5db9"}
+    episodes = defaultdict(list)
+    for r in motions:
+        if r["achieved"] is not None:
+            episodes[r["episode"]].append(r["achieved"][:2])
+    for i, points in enumerate(episodes.values()):
+        axes[0].plot(*(1.5 * np.asarray(points)).T, color=".7", lw=.7,
+                     label="achieved waypoint order" if i == 0 else None)
     for rank, r in enumerate(motions):
         color = colors.get(r["status"], "#879294")
         target = np.asarray(r["command"])

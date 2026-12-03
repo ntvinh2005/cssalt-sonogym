@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 
 from workflows.mbb_direct_sonographic.prepare import digest, read_json, verify, write_json
+from workflows.mbb_target_guided.evaluate import ledger
 from workflows.mbb_target_guided.survey import ECHO, HISTORICAL, balanced
-from .acquisition_recovery import make_episodes, ranked_views, refine_survey
+from .acquisition_recovery import SETTINGS, make_episodes, ranked_views, refine_survey
 from .zero_shot_prepare import HISTORICAL_CAPTURE, SPLIT, SPLIT_SHA, prepare_case
 
 DEVELOPMENT = ("s0878", "s1361", "s1391", "s1336")
@@ -75,47 +76,63 @@ def prepare(args):
 
 
 def continuation(args):
-    """Schedule new target views after observed support in the primary batch."""
+    """Schedule novel views or finish eligible commands skipped after a primary guard stop."""
     case = args.case
     if case not in DEVELOPMENT:
         raise ValueError("The continuation is limited to development cases")
     primary = args.primary / case
     report = read_json(primary / "labeling_report.json")
-    if not report["gate_measures"]["positive_images"]:
-        print(case, "no returned target evidence for a continuation")
-        return
     plan = read_json(primary / "plan.json")
     survey = read_json(primary / "survey.json")
     protocol = read_json(primary / "protocol.json")
     verify(primary / "reference.npz", protocol["reference_sha256"])
+    supports = report["gate_measures"]["positive_images"]
+    episodes = sorted(primary.glob("episode-*"))
+    events = [r for episode in episodes for r in ledger(episode / "capture/attempts.jsonl")]
+    guard_stops = sum(r["status"] == "safety_stop" and "'command_clamped': True" in r["reason"] for r in events)
+    recovery = not supports and bool(guard_stops)
+    if not (supports or recovery):
+        print(case, "no returned target evidence or interrupted eligible schedule to continue")
+        return
+    reasons = "unattempted_primary_commands_after_workspace_guard" if recovery else "novel_followup_after_supported_capture"
+    margin = np.asarray(SETTINGS["s1082"]["margin"] if guard_stops else MARGIN)
     bounds = np.asarray(protocol["workspace"])
     early = sorted((r for r in survey if r.get("core_samples_in_fov", 0) and r["candidate_id"] < 10000),
                    key=lambda r: (-r["potential_first_hit_columns"], -r["score"], r["candidate_id"]))
-    if len(survey) < 2000 and early:
+    if not recovery and len(survey) < 2000 and early:
         survey.extend(refine_survey(survey, args.packages / case, primary / "reference.npz", protocol,
-                                    np.asarray(MARGIN), maximum=2000 - len(survey),
+                                    margin, maximum=2000 - len(survey),
                                     centers=[r["command"] for r in early]))
     by_id = {r["candidate_id"]: r for r in survey}
-    previous = [by_id[r["candidate_id"]] for episode in sorted(primary.glob("episode-*"))
+    previous = [by_id[r["candidate_id"]] for episode in episodes
                 for r in read_json(episode / "primary_manifest.json")["waypoints"]]
     used = {r["candidate_id"] for r in previous}
-    eligible = [r for r in survey if r["static_feasible"] and r["candidate_id"] not in used
-                and (np.minimum(r["command"] - bounds[0], bounds[1] - r["command"]) >= MARGIN).all()]
+    if recovery:
+        attempted = {r["candidate_id"] for r in events if r["status"] == "attempt_started"}
+        available, previous = [r for r in previous if r["candidate_id"] not in attempted], [
+            r for r in previous if r["candidate_id"] in attempted]
+    else:
+        available = [r for r in survey if r["candidate_id"] not in used]
+    eligible = [r for r in available if r["static_feasible"]
+                and (np.minimum(r["command"] - bounds[0], bounds[1] - r["command"]) >= margin).all()]
     rank = sorted((r for r in eligible if r["potential_first_hit_columns"] >= 3),
                   key=lambda r: (-r["score"], -r["potential_first_hit_columns"], r["candidate_id"]))
-    targets = balanced(rank, 54, previous, protocol["ranking"], "geometry_target")
+    targets = balanced(rank, 18 if recovery else 54, previous, protocol["ranking"], "geometry_target")
     if not targets:
         print(case, "no new distinct geometrically supported view for a continuation")
         return
     ranked = ranked_views(eligible, [*previous, *targets], protocol, 36)
     controls = [r for r in ranked if r["purpose"] != "geometry_target"][:min(18, max(6, len(targets) // 3))]
     selected = targets + controls
-    settings = {**plan["settings"], "seed": plan["settings"]["seed"] + 12}
+    settings = {**plan["settings"], "seed": plan["settings"]["seed"] + 12,
+                "margin": margin.tolist(),
+                "episode_size": 12 if guard_stops else plan["settings"]["episode_size"]}
     source = args.primary / "geometry" / case
     out = args.study / case
     episodes = make_episodes(out, source, protocol, survey, selected, settings)
     write_json(out / "plan.json", {"case": case, "partition": "development",
-                                   "surveyed": len(survey), "primary_positive_count": report["gate_measures"]["positive_images"],
+                                   "surveyed": len(survey), "primary_positive_count": supports,
+                                   "purpose_of_batch": reasons, "primary_workspace_guard_stops": guard_stops,
                                    "planned_commands": len(selected), "purposes": dict(Counter(r["purpose"] for r in selected)),
                                    "planned_episodes": episodes, "settings": settings, "used_model_predictions": False})
     print(case, "followup", len(survey), len(selected), flush=True)

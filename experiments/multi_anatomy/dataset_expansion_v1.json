@@ -18,6 +18,7 @@
   "maximum_geometric_candidates_per_subject": 2000,
   "second_batch_maximum_attempts": 72,
   "second_batch_requires": "at least one primary target-supported image and new physically distinct geometric candidates",
+  "primary_motion_recovery": "After a workspace clamp, only replay safe unattempted commands from the original sealed schedule when no primary positive is available. Use the proven s1082 margin and episodes of at most 12 commands.",
   "motion_integrity_thresholds": {"translation_mm": 1.0, "rotation_deg": 1.0},
   "image_shape": [200, 150],
   "pixel_spacing_mm": 0.5,

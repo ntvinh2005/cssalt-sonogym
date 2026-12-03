@@ -52,6 +52,8 @@ def build(study, commit, started, jobs):
         "separate geometry metadata, including images with true L5 target evidence.",
         "- Permit one bounded continuation only when the primary cohort contains target-supported images and "
         "new nominally distinct views are available. Use the same local movement, echo and label criteria.",
+        "- After a workspace clamp, finish eligible primary commands that were never dispatched. Apply the "
+        "existing s1082 boundary margins and per-attempt tracking requirements. Preserve the original failure ledger.",
         "",
         "### 1.2 Setup",
         "",
@@ -86,6 +88,7 @@ def build(study, commit, started, jobs):
                       f"{d['positive_pose_groups']} | {d['orientation_neighborhoods']} | {status} |")
     report.extend(["", "| Subject | Batch | Geometry surveyed | Selected | Attempted | Valid | "
                    "Motion failures | Observed targets |", "|---|---|---:|---:|---:|---:|---:|---:|"])
+    funnels = []
     for phase in ("development", "continuation"):
         for case in sorted(APPROVED):
             folder = study / phase / case
@@ -102,7 +105,18 @@ def build(study, commit, started, jobs):
             attempted = sum(n for state, n in o.items() if state != "not_attempted")
             failed = o["tracking_timeout"] + o["safety_stop"]
             report.append(f"| {case} | {phase} | {plan['surveyed']} | {plan['planned_commands']} | {attempted} | "
-                          f"{d['valid_frames']} | {failed} | {d['gate_measures']['positive_images']} |")
+                          f"{d['valid_frames']} | {failed}/{attempted} | {d['gate_measures']['positive_images']} |")
+            frames = [r for r in read_json(folder / "labeled_frames.json") if r["eligible_for_gate"]]
+            dispositions = Counter(r["geometry_echo_disposition"] for r in frames)
+            funnels.append(
+                f"| {case} | {phase} | {len(frames)} | {sum(r['planned_first_hit_columns'] >= 3 for r in frames)} | "
+                f"{sum(r['in_plane_core_samples'] > 0 for r in frames)} | "
+                f"{sum(r['in_fov_core_samples'] > 0 for r in frames)} | "
+                f"{sum(r['first_visible_core_candidate_columns'] >= 3 for r in frames)} | "
+                f"{dispositions['qualifying_target_echo']} | {dispositions['all_projected_rays_proximally_occluded']} |")
+    report.extend(["", "| Subject | Batch | Unique valid | Planned first-interface support | "
+                   "Achieved in plane | Achieved in FOV | Achieved first-interface support | Qualified echo | "
+                   "Bone occlusion |", "|---|---|---:|---:|---:|---:|---:|---:|---:|", *funnels])
     report.extend(["", "### 1.4 Reading it", "",
                    "- The s0461 comparison identified disagreement over the extent of the same cortical transition. "
                    "The original annotation and 3.00 mm threshold were preserved.",
