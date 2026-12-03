@@ -184,7 +184,7 @@ def concatenate_sessions(
 
 
 def fit_anatomy_model(
-    features: np.ndarray, labels: np.ndarray, config: dict[str, Any]
+    features: np.ndarray, labels: np.ndarray, config: dict[str, Any], *, sample_weight: np.ndarray | None = None
 ) -> ExtraTreesClassifier:
     expected = set(range(7))
     if set(np.unique(labels)) != expected:
@@ -193,11 +193,11 @@ def fit_anatomy_model(
         n_estimators=int(config["n_estimators"]),
         max_depth=int(config["max_depth"]),
         min_samples_leaf=int(config["min_samples_leaf"]),
-        class_weight=str(config["class_weight"]),
+        class_weight=config["class_weight"],
         n_jobs=int(config["n_jobs"]),
         random_state=int(config["random_seed"]) + 1,
     )
-    model.fit(features, labels)
+    model.fit(features, labels, sample_weight=sample_weight)
     return model
 
 

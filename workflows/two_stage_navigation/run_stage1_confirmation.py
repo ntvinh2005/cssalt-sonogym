@@ -187,18 +187,27 @@ def validate_public_session(
     session_root: Path,
     session: dict[str, Any],
     forbidden: set[str],
+    *,
+    waypoints_per_direction: int = 105,
+    allow_failed_prefix: bool = False,
 ) -> tuple[list[dict[str, Any]], np.ndarray]:
     summary = read_json(session_root / "summary.json")
-    if summary.get("status") != "PASSED" or int(summary.get("frame_count", 0)) != 211:
+    frame_count = 1 + 2 * waypoints_per_direction
+    if allow_failed_prefix and summary.get("status") == "FAILED":
+        actual = int(summary.get("captured_prefix_frames", 0))
+        if not 1 < actual <= frame_count:
+            raise RuntimeError(f"no usable capture prefix: {session['session_id']}")
+        frame_count = actual
+    elif summary.get("status") != "PASSED" or int(summary.get("frame_count", 0)) != frame_count:
         raise RuntimeError(f"incomplete confirmation session: {session['session_id']}")
     rows = read_jsonl(session_root / "public" / "frames.jsonl")
     images = np.load(session_root / "public" / "ultrasound.npz")["ultrasound"]
-    if len(rows) != 211 or images.shape != (211, 200, 150):
+    if len(rows) != frame_count or images.shape != (frame_count, 200, 150):
         raise RuntimeError(f"invalid public arrays: {session['session_id']}")
     expected_phases = (
         ["HOME_BASELINE"]
-        + ["OUTBOUND_CAUDAL"] * 105
-        + ["RETURN_CRANIAL"] * 105
+        + ["OUTBOUND_CAUDAL"] * waypoints_per_direction
+        + ["RETURN_CRANIAL"] * waypoints_per_direction
     )
     position = np.zeros(2, dtype=np.float64)
     angle = 0.0
@@ -242,7 +251,7 @@ def validate_public_session(
         difference = (angle - observed_angle + math.pi) % (2.0 * math.pi) - math.pi
         if abs(difference) > 1e-9:
             raise RuntimeError(f"angle reconstruction mismatch at {identity[:2]}")
-    if [str(row["phase"]) for row in rows] != expected_phases:
+    if [str(row["phase"]) for row in rows] != expected_phases[:frame_count]:
         raise RuntimeError(f"invalid scan phases: {session['session_id']}")
     return rows, images
 

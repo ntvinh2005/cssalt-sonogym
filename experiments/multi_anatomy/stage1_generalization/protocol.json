@@ -1,0 +1,53 @@
+{
+  "schema": "sonogym-stage1-multi-anatomy-v1",
+  "base_commit": "58cc67baa054c9a02e4f249264cee89695d2ead2",
+  "medical_technical_reference": {
+    "document_id": "CSSALT-MBB-POC-MEDICAL-TECHNICAL-REFERENCE",
+    "version": "1.0",
+    "path": "docs/research/MBB_POC_MEDICAL_TECHNICAL_REFERENCE_v1.0.md",
+    "sha256": "fb402b21569c04a0b0ec868a81104d9a87378f9cde9d9b509aebda16a736ea71",
+    "applied_rules": ["REF-02", "REF-03", "TOL-04", "OBS-01", "OBS-03", "VIEW-01", "INFO-01", "INFO-02", "INFO-05", "MET-06", "MET-07", "MET-08", "DATA-01", "DATA-03", "DATA-04", "PACK-01"],
+    "clinical_validation": "NOT_ESTABLISHED"
+  },
+  "split": "experiments/multi_anatomy/phase31_v201_split.json",
+  "split_sha256": "a6086c4b148066846b3426547ed96ea1e15be615a24be09072fd453b66a6f59f",
+  "baseline_commit": "2a4b31e17455593a6fec79e97afd87e9d34b0aa1",
+  "frozen_bundle_sha256": "474c02174b7d8cd47ac448e2fab1d50da559514e3fb6aa62c2640f2b7f2933d4",
+  "baseline_confirmation_job": 51213110,
+  "baseline_fitting_capture_job": 50908807,
+  "acquisition": {
+    "priority": ["s1082", "s1365", "s1361", "s0058"],
+    "angles_rad": [2.75, 2.90, 2.65, 2.85],
+    "lateral_offsets_index": [0, 2, -2, 1],
+    "start_shifts_index": [0, 0, -4, 2],
+    "seed_base": 2026120300,
+    "half_corridor_index": 52,
+    "fallback_half_corridor_index": 19,
+    "contact_max_height_delta_mm": 65.0,
+    "physical_step_mm": 1.5,
+    "tracking_position_mm": 5.0,
+    "tracking_orientation_deg": 5.0,
+    "maximum_action_steps_per_session": 360,
+    "scope": "Anatomy-assisted placement inherited from converted package. New corridor in skin workspace; no evaluation landmarks supplied to inference."
+  },
+  "labeling": {
+    "minimum_patch_anatomy_fraction": 0.01,
+    "first_bone_echo_distance_px": 3,
+    "first_bone_neighboring_columns": 2,
+    "minimum_consistent_columns": 3,
+    "reference": "Centroid of each audited, non-truncated combined-map vertebral mask expressed in executed Home-relative longitudinal millimetres, with native-mask correspondence and direction-specific visible evidence checked separately."
+  },
+  "learning": {
+    "patient_weighting": "Equal total weight per fitting patient, then equal total weight for each class present within that patient in each objective. Original forest architecture and class objectives.",
+    "threshold_selection": "None. Both models use frozen s0010 operating point, spacing, coordinate offsets, and map logic.",
+    "historical_input": "Only train_dev sessions from job 50908807; confirmation is regression evaluation only."
+  },
+  "evaluation": {
+    "distance_thresholds_mm": [2, 5, 10],
+    "primary_distance_threshold_mm": 10,
+    "required_full_map": ["sacrum", "S1", "L5", "L4", "L3", "L2", "L1"],
+    "lower_lumbar_diagnostic_map": ["S1", "L5", "L4"],
+    "frozen_full_map_gate_unchanged": true,
+    "support_interval_is_calibrated_confidence_interval": false
+  }
+}

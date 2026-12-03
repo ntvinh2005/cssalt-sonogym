@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SonoGym Phase 1 longitudinal handoff",
+  "type": "object",
+  "required": ["schema", "patient", "session", "arm", "acquisition_scope", "coordinate_frame", "units", "map_status", "map_completeness", "robot_base_axis", "anchor", "landmarks", "lower_lumbar_boundary", "abstention_reason"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "sonogym-phase1-handoff-v1"},
+    "patient": {"type": "string"},
+    "session": {"type": "string"},
+    "arm": {"type": "string"},
+    "acquisition_scope": {"type": "string"},
+    "coordinate_frame": {"const": "EXECUTED_HOME_RELATIVE_LONGITUDINAL"},
+    "units": {"const": "mm"},
+    "map_status": {"enum": ["SUCCESS", "ABSTAIN"]},
+    "map_completeness": {"enum": ["FULL_SEVEN", "LOWER_WITH_S1_ANCHOR", "ABSTAIN"]},
+    "anchor": {"enum": ["sacrum", "S1", null]},
+    "abstention_reason": {"type": ["string", "null"]},
+    "robot_base_axis": {
+      "type": ["object", "null"],
+      "required": ["frame", "units", "home_probe_origin_mm", "increasing_cranial_axis", "along_axis_rms_error_mm", "along_axis_max_error_mm", "longitudinal_sampling_span_mm", "fitted_scale", "query_geometry_valid"],
+      "properties": {
+        "frame": {"const": "ROBOT_BASE"},
+        "units": {"const": "mm"},
+        "home_probe_origin_mm": {"$ref": "#/$defs/point"},
+        "increasing_cranial_axis": {"$ref": "#/$defs/point"},
+        "along_axis_rms_error_mm": {"type": "number", "minimum": 0},
+        "along_axis_max_error_mm": {"type": "number", "minimum": 0},
+        "longitudinal_sampling_span_mm": {"type": "number", "minimum": 30},
+        "fitted_scale": {"type": "number", "exclusiveMinimum": 0},
+        "query_geometry_valid": {"type": "boolean"}
+      }
+    },
+    "landmarks": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["level", "longitudinal_mm", "local_evidence_interval_mm", "observed_vs_inferred", "evidence_score", "source_observations_sha256", "threshold_qualified_observations_sha256", "inferred_axis_point_robot_base_mm"],
+        "properties": {
+          "level": {"enum": ["sacrum", "S1", "L5", "L4", "L3", "L2", "L1"]},
+          "longitudinal_mm": {"type": "number"},
+          "local_evidence_interval_mm": {"$ref": "#/$defs/interval"},
+          "observed_vs_inferred": {"const": "OBSERVATION_SUPPORTED_ESTIMATE"},
+          "evidence_score": {"type": "number", "minimum": 0, "maximum": 1},
+          "source_observations_sha256": {"$ref": "#/$defs/hashes"},
+          "threshold_qualified_observations_sha256": {"$ref": "#/$defs/hashes"},
+          "inferred_axis_point_robot_base_mm": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/point"}]}
+        }
+      }
+    },
+    "lower_lumbar_boundary": {
+      "type": ["object", "null"],
+      "required": ["observed_vs_inferred", "ambiguous_transition_mm", "longitudinal_interpretation_domain_mm", "separation_mm", "calibrated_probability"],
+      "properties": {
+        "observed_vs_inferred": {"const": "INFERRED_FROM_L4_L5_LANDMARK_INTERVALS"},
+        "ambiguous_transition_mm": {"$ref": "#/$defs/interval"},
+        "longitudinal_interpretation_domain_mm": {"$ref": "#/$defs/interval"},
+        "separation_mm": {"type": "number", "minimum": 10},
+        "calibrated_probability": {"type": "null"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"map_completeness": {"const": "ABSTAIN"}}},
+      "then": {"properties": {"map_status": {"const": "ABSTAIN"}, "anchor": {"type": "null"}, "landmarks": {"maxItems": 0}, "lower_lumbar_boundary": {"type": "null"}, "abstention_reason": {"type": "string"}}}
+    },
+    {
+      "if": {"properties": {"map_completeness": {"const": "FULL_SEVEN"}}},
+      "then": {"properties": {"map_status": {"const": "SUCCESS"}, "anchor": {"const": "sacrum"}, "landmarks": {"minItems": 7}, "lower_lumbar_boundary": {"type": "object"}, "abstention_reason": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"map_completeness": {"const": "LOWER_WITH_S1_ANCHOR"}}},
+      "then": {"properties": {"map_status": {"const": "SUCCESS"}, "anchor": {"const": "S1"}, "landmarks": {"minItems": 3, "maxItems": 3}, "lower_lumbar_boundary": {"type": "object"}, "abstention_reason": {"type": "null"}}}
+    }
+  ],
+  "$defs": {
+    "point": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "interval": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "hashes": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+  }
+}

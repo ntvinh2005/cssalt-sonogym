@@ -21,6 +21,7 @@ parser.add_argument("--protocol", required=True)
 parser.add_argument("--session-id", required=True)
 parser.add_argument("--output-dir", required=True)
 parser.add_argument("--assets-data-dir", required=True)
+parser.add_argument("--anatomy-package", type=Path)
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args()
 
@@ -45,6 +46,9 @@ from spinal_surgery.evaluation.two_stage_navigation.contracts import (  # noqa: 
     ActorFrame,
     FrameFreshnessGuard,
     ultrasound_sha256,
+)
+from spinal_surgery.evaluation.two_stage_navigation.ultrasound_plane_geometry import (  # noqa: E402
+    rotation_columns_from_quaternion_wxyz,
 )
 from spinal_surgery.evaluation.two_stage_navigation.coordinates import (  # noqa: E402
     ExecutedMotion,
@@ -72,6 +76,7 @@ SUPPORTED_PROTOCOL_IDS = frozenset(
         "sonogym-stage1-l4-confirmation-v1",
         "sonogym-stage1-l4-confirmation-v2",
         "sonogym-stage1-group-a-confirmation-v1",
+        "sonogym-stage1-multi-anatomy-capture-v1",
     }
 )
 LUMBAR_LABELS = frozenset(RAW_LABEL_NAMES)
@@ -113,6 +118,13 @@ def load_protocol() -> tuple[dict, dict, Path]:
     protocol = yaml.safe_load(protocol_path.read_text(encoding="utf-8"))
     if protocol["protocol_id"] not in SUPPORTED_PROTOCOL_IDS:
         raise RuntimeError("unexpected protocol identity")
+    campaign = protocol["protocol_id"] == "sonogym-stage1-multi-anatomy-capture-v1"
+    if campaign != (args.anatomy_package is not None):
+        raise RuntimeError("a converted package is required only by the multi-anatomy capture protocol")
+    if campaign:
+        guidance = Path(os.environ["SONOGYM_GUIDANCE_CONFIG"])
+        if file_sha256(guidance) != protocol["guidance_sha256"]:
+            raise RuntimeError("guidance differs from frozen acquisition schedule")
     if protocol["resource_bound_if_later_approved"]["current_protocol_authorizes_submission"]:
         raise RuntimeError("protocol must not self-authorize scheduler execution")
     sessions = {item["session_id"]: item for item in protocol["sessions"]}
@@ -387,6 +399,13 @@ def main() -> int:
         unwrapped = env.unwrapped
         if unwrapped.US_slicer.sim_mode != "conv" or unwrapped.scene.num_envs != 1:
             raise RuntimeError("collector requires one real conv SonoGym environment")
+        sensor = unwrapped.US_slicer
+        case = args.anatomy_package.name if args.anatomy_package else "s0010"
+        if args.anatomy_package:
+            if [Path(name).name for name in sensor.human_list] != [case] or not math.isclose(sensor.img_res, .0005):
+                raise RuntimeError("simulator package identity or sampling differs from protocol")
+            sensor.capture_snapshot_enabled = True
+            sensor.capture_session_id = sensor.capture_reset_id = session["session_id"]
         observation, _ = env.reset(seed=int(session["seed"]))
         if tuple(observation["policy"].shape) != (1, 1, 200, 150):
             raise RuntimeError(f"unexpected policy observation shape {observation['policy'].shape}")
@@ -398,9 +417,16 @@ def main() -> int:
             / "s0010"
             / "combined_label_map.nii.gz"
         )
+        if args.anatomy_package:
+            raw_label_path = args.anatomy_package / "combined_label_map.nii.gz"
+            package = json.loads((args.anatomy_package / "manifest.json").read_text())
+            if file_sha256(raw_label_path) != package["outputs"][raw_label_path.name]:
+                raise RuntimeError("loaded label volume checksum differs from package manifest")
         raw_volume = np.asarray(nib.load(raw_label_path).dataobj, dtype=np.uint8)
+        scan = protocol["geometry"]["longitudinal_scan"]
         target = np.asarray(
-            [session["patient_x_index"], 195.0, session["angle_rad"]], dtype=np.float64
+            [session["patient_x_index"], float(scan["start_z_index"]) if args.anatomy_package else 195.0,
+             session["angle_rad"]], dtype=np.float64
         )
         movement_policy = protocol["geometry"]["movement_policy"]
         maximum_position_error_mm = float(
@@ -437,6 +463,7 @@ def main() -> int:
         level_visible_frames: Counter[str] = Counter()
         direction_counts: Counter[str] = Counter()
         raw_conversion_mismatches = 0
+        last_acquisition = -1
 
         def capture(
             frame_sequence: int,
@@ -444,7 +471,7 @@ def main() -> int:
             requested_action: np.ndarray,
             status: dict[str, object],
         ) -> None:
-            nonlocal previous_realized, raw_conversion_mismatches
+            nonlocal previous_realized, raw_conversion_mismatches, last_acquisition
             current_pose = current_realized_pose(unwrapped)
             delta_home_mm = (current_pose[:2] - previous_realized[:2]) * 1.5
             delta_angle = float(wrap_to_pi(current_pose[2] - previous_realized[2]))
@@ -471,6 +498,15 @@ def main() -> int:
             ultrasound_hwt = (
                 unwrapped.US_slicer.us_img_tensor[0].detach().cpu().to(torch.float32).numpy()
             )
+            snapshot = None
+            if args.anatomy_package:
+                snapshot = sensor.copy_latest_acquisition_snapshot()
+                acquisition = int(snapshot["acquisition_sequence"])
+                same_image = np.array_equal(ultrasound_hwt, snapshot["clean_ultrasound"][0].detach().cpu().numpy())
+                same_lattice = torch.equal(sensor.human_img_coords, snapshot["human_img_coords"])
+                if acquisition <= last_acquisition or not same_image or not same_lattice:
+                    raise RuntimeError("ultrasound image, geometry and executed pose failed synchronization")
+                last_acquisition = acquisition
             if ultrasound_hwt.shape != (200, 150, 1):
                 raise RuntimeError(
                     f"unexpected clean ultrasound tensor shape {ultrasound_hwt.shape}"
@@ -527,6 +563,26 @@ def main() -> int:
                     ),
                 }
             )
+            private_pose = {}
+            if snapshot is not None:
+                public_row.update(
+                    actor_base_to_ee_position_m=tensor_row(snapshot["actor_base_to_ee_pos"]).tolist(),
+                    actor_base_to_ee_rotation_columns=rotation_columns_from_quaternion_wxyz(
+                        tensor_row(snapshot["actor_base_to_ee_quat"])
+                    ).tolist(),
+                    simulation_step=int(snapshot["simulation_step"]),
+                    simulation_time_s=float(snapshot["simulation_time_s"]),
+                    acquisition_sequence=last_acquisition,
+                )
+                private_pose = {
+                    "human_to_ee_position_m": tensor_row(snapshot["human_to_ee_pos"]).tolist(),
+                    "human_to_ee_rotation_columns": rotation_columns_from_quaternion_wxyz(
+                        tensor_row(snapshot["human_to_ee_quat"])
+                    ).tolist(),
+                    "image_resolution_m": float(snapshot["image_resolution_m"]),
+                    "label_resolution_m": float(snapshot["label_resolution_m"]),
+                    "image_origin_height_m": float(snapshot["image_origin_height_m"]),
+                }
             goal = tensor_row(unwrapped.goal_cmd_pose)
             position_error_mm = float(np.linalg.norm(current_pose[:2] - goal[:2]) * 1.5)
             orientation_error_deg = abs(float(wrap_to_pi(current_pose[2] - goal[2]))) * 180.0 / math.pi
@@ -538,7 +594,7 @@ def main() -> int:
                     "session_id": session["session_id"],
                     "frame_sequence": frame_sequence,
                     "frame_sha256": frame_hash,
-                    "patient_id": "s0010",
+                    "patient_id": case,
                     "anatomy_id": "vertebrae_L4",
                     "command_pose_index": current_command(unwrapped).tolist(),
                     "realized_pose_index": current_pose.tolist(),
@@ -558,6 +614,7 @@ def main() -> int:
                     "raw_label_archive": "privileged/raw_labels.npz",
                     "raw_label_archive_index": frame_sequence,
                     "raw_to_acoustic_bone_mismatch_pixels": mismatch,
+                    **private_pose,
                 }
             )
             public_rows.append(public_row)
@@ -579,7 +636,6 @@ def main() -> int:
         }
         capture(0, "HOME_BASELINE", np.zeros(3, dtype=np.float64), baseline_status)
         frame_sequence = 1
-        scan = protocol["geometry"]["longitudinal_scan"]
         z_start = int(scan["start_z_index"])
         z_end = int(scan["end_z_index"])
         paths = (
@@ -675,6 +731,13 @@ def main() -> int:
         return 1
     finally:
         summary["elapsed_seconds"] = round(time.monotonic() - started, 3)
+        if args.anatomy_package and summary["status"] == "FAILED":
+            summary["captured_prefix_frames"] = len(public_rows)
+            if public_rows:
+                np.savez_compressed(public_dir / "ultrasound.npz", ultrasound=np.stack(ultrasound_frames))
+                np.savez_compressed(privileged_dir / "raw_labels.npz", raw_labels=np.stack(raw_label_frames))
+                write_jsonl(public_dir / "frames.jsonl", public_rows)
+                write_jsonl(privileged_dir / "annotations.jsonl", privileged_rows)
         summary["home_return_action_count"] = len(home_trajectory)
         if home_trajectory:
             write_jsonl(privileged_dir / "home_actions.jsonl", home_trajectory)
