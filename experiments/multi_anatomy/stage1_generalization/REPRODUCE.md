@@ -51,3 +51,13 @@ The two recorded historical s0010 runs supply archived fitting and regression da
 To replay the analysis without simulation, point `--prepared` and `--acquired` to the original locked archive and `--output` to a fresh directory.
 The archive contains per-session prediction seals, declared inputs, model and acquisition specifications, and checkpoint manifests.
 Read `PHASE1_HANDOFF_CONTRACT.md` for the output coordinate conventions.
+
+Run the offline pose synchronization diagnostic against the original recordings.
+The 0.13 m offset is the simulator's tool-to-contact offset in `US_slicer.py` and `GTDiscreteMotionGenerator`.
+This command reads evaluator-only snapshots and preserves the sealed actor predictions.
+
+```bash
+"$runtime/envs/sonogym/bin/python" -m workflows.multi_anatomy.stage1_pose_audit \
+  "$out/acquisitions-v2" "$out/analysis/pose_synchronization_audit.json" --contact-offset-m 0.13
+"$runtime/envs/sonogym/bin/python" -m workflows.multi_anatomy.stage1_report "$out"
+```

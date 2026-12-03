@@ -1,0 +1,320 @@
+{
+  "base_commit": "58cc67baa054c9a02e4f249264cee89695d2ead2",
+  "experiment_code_commit": "0b2d463",
+  "study_protocol_sha256": "f9ccdb5d6d40584f954527c25465cdc11967bdcbf4239a80df2d308938e4b470",
+  "reference": {
+    "applied_rules": [
+      "REF-02",
+      "REF-03",
+      "TOL-04",
+      "OBS-01",
+      "OBS-03",
+      "VIEW-01",
+      "INFO-01",
+      "INFO-02",
+      "INFO-05",
+      "MET-06",
+      "MET-07",
+      "MET-08",
+      "DATA-01",
+      "DATA-03",
+      "DATA-04",
+      "PACK-01"
+    ],
+    "clinical_validation": "NOT_ESTABLISHED",
+    "document_id": "CSSALT-MBB-POC-MEDICAL-TECHNICAL-REFERENCE",
+    "path": "docs/research/MBB_POC_MEDICAL_TECHNICAL_REFERENCE_v1.0.md",
+    "sha256": "fb402b21569c04a0b0ec868a81104d9a87378f9cde9d9b509aebda16a736ea71",
+    "version": "1.0"
+  },
+  "job_ids": [
+    54003250,
+    54003585,
+    54003936,
+    54004854,
+    54005608,
+    54005952,
+    54006026,
+    54010501
+  ],
+  "capture_effective_code_receipts": {
+    "54003936": {
+      "checkout_at_launch": "58cc67baa054c9a02e4f249264cee89695d2ead2",
+      "recorded_patch_sha256": "e505896045793c9f7b4ee89d40be17550e71f3c33c71e9a79c5f57a7193a0a0f"
+    },
+    "54004854": {
+      "checkout_at_launch": "58cc67baa054c9a02e4f249264cee89695d2ead2",
+      "recorded_patch_sha256": "11a85bac2833b5b88875706bdfd150f3d325b83f168547fb92c0b160b95b458c"
+    },
+    "54005608": {
+      "checkout_at_launch": "58cc67baa054c9a02e4f249264cee89695d2ead2",
+      "recorded_patch_sha256": "7b37d8c4ab488ab774690dfb082a32cd494c988586ca5e20c0e8691fc63b78b7"
+    }
+  },
+  "acquisitions": {
+    "development_subjects_acquired": [
+      "s0058",
+      "s0461",
+      "s0878",
+      "s1082",
+      "s1336",
+      "s1361",
+      "s1365",
+      "s1391"
+    ],
+    "validation_subjects_acquired": [
+      "s0629",
+      "s1371"
+    ],
+    "new_valid_frames": 4766,
+    "new_unique_images": 4766
+  },
+  "aggregates_by_cohort": {
+    "P1-Frozen/development": {
+      "full": {
+        "session_count": 42,
+        "reference_eligible_maps": 37,
+        "geometric_successes": 0,
+        "supported_successes": 0,
+        "map_abstentions": 42,
+        "wrong_level_events": 0,
+        "emitted_events": 0,
+        "supported_correct_events": 0,
+        "expected_events": 289,
+        "median_absolute_error_mm": null,
+        "p90_absolute_error_mm": null,
+        "interval_coverage": {
+          "assessable_emissions": 0,
+          "hits": 0
+        }
+      },
+      "lower": {
+        "session_count": 42,
+        "reference_eligible_maps": 42,
+        "geometric_successes": 0,
+        "supported_successes": 0,
+        "map_abstentions": 37,
+        "wrong_level_events": 6,
+        "emitted_events": 15,
+        "supported_correct_events": 2,
+        "expected_events": 126,
+        "median_absolute_error_mm": 31.698411924070527,
+        "p90_absolute_error_mm": 45.24643323368428,
+        "interval_coverage": {
+          "assessable_emissions": 15,
+          "hits": 0
+        }
+      }
+    },
+    "P1-Frozen/validation": {
+      "full": {
+        "session_count": 8,
+        "reference_eligible_maps": 8,
+        "geometric_successes": 0,
+        "supported_successes": 0,
+        "map_abstentions": 8,
+        "wrong_level_events": 0,
+        "emitted_events": 0,
+        "supported_correct_events": 0,
+        "expected_events": 56,
+        "median_absolute_error_mm": null,
+        "p90_absolute_error_mm": null,
+        "interval_coverage": {
+          "assessable_emissions": 0,
+          "hits": 0
+        }
+      },
+      "lower": {
+        "session_count": 8,
+        "reference_eligible_maps": 8,
+        "geometric_successes": 0,
+        "supported_successes": 0,
+        "map_abstentions": 8,
+        "wrong_level_events": 0,
+        "emitted_events": 0,
+        "supported_correct_events": 0,
+        "expected_events": 24,
+        "median_absolute_error_mm": null,
+        "p90_absolute_error_mm": null,
+        "interval_coverage": {
+          "assessable_emissions": 0,
+          "hits": 0
+        }
+      }
+    },
+    "P1-Multi-LOO/development": {
+      "full": {
+        "session_count": 42,
+        "reference_eligible_maps": 37,
+        "geometric_successes": 0,
+        "supported_successes": 0,
+        "map_abstentions": 42,
+        "wrong_level_events": 0,
+        "emitted_events": 0,
+        "supported_correct_events": 0,
+        "expected_events": 289,
+        "median_absolute_error_mm": null,
+        "p90_absolute_error_mm": null,
+        "interval_coverage": {
+          "assessable_emissions": 0,
+          "hits": 0
+        }
+      },
+      "lower": {
+        "session_count": 42,
+        "reference_eligible_maps": 42,
+        "geometric_successes": 3,
+        "supported_successes": 1,
+        "map_abstentions": 28,
+        "wrong_level_events": 17,
+        "emitted_events": 42,
+        "supported_correct_events": 8,
+        "expected_events": 126,
+        "median_absolute_error_mm": 24.70748192160898,
+        "p90_absolute_error_mm": 47.749262636476345,
+        "interval_coverage": {
+          "assessable_emissions": 42,
+          "hits": 1
+        }
+      }
+    },
+    "P1-Multi/validation": {
+      "full": {
+        "session_count": 8,
+        "reference_eligible_maps": 8,
+        "geometric_successes": 0,
+        "supported_successes": 0,
+        "map_abstentions": 8,
+        "wrong_level_events": 0,
+        "emitted_events": 0,
+        "supported_correct_events": 0,
+        "expected_events": 56,
+        "median_absolute_error_mm": null,
+        "p90_absolute_error_mm": null,
+        "interval_coverage": {
+          "assessable_emissions": 0,
+          "hits": 0
+        }
+      },
+      "lower": {
+        "session_count": 8,
+        "reference_eligible_maps": 8,
+        "geometric_successes": 1,
+        "supported_successes": 0,
+        "map_abstentions": 5,
+        "wrong_level_events": 2,
+        "emitted_events": 9,
+        "supported_correct_events": 1,
+        "expected_events": 24,
+        "median_absolute_error_mm": 8.38504789557686,
+        "p90_absolute_error_mm": 17.875394668934987,
+        "interval_coverage": {
+          "assessable_emissions": 9,
+          "hits": 0
+        }
+      }
+    }
+  },
+  "s0010_archived_refit_regression": {
+    "abstention_count": 0,
+    "complete_map_session_count": 3,
+    "correct_event_count": 27,
+    "emitted_event_count": 28,
+    "event_precision": 0.9642857142857143,
+    "event_recall": 0.9642857142857143,
+    "expected_event_count": 28,
+    "maximum_localization_error_mm": 10.75,
+    "median_localization_error_mm": 3.625,
+    "p90_localization_error_mm": 8.700000000000001,
+    "per_class": {
+      "L1": {
+        "abstain": 0,
+        "correct": 4,
+        "median_correct_error_mm": 2.0,
+        "wrong_stop": 0
+      },
+      "L2": {
+        "abstain": 0,
+        "correct": 4,
+        "median_correct_error_mm": 6.0,
+        "wrong_stop": 0
+      },
+      "L3": {
+        "abstain": 0,
+        "correct": 4,
+        "median_correct_error_mm": 3.25,
+        "wrong_stop": 0
+      },
+      "L4": {
+        "abstain": 0,
+        "correct": 4,
+        "median_correct_error_mm": 2.25,
+        "wrong_stop": 0
+      },
+      "L5": {
+        "abstain": 0,
+        "correct": 4,
+        "median_correct_error_mm": 5.5,
+        "wrong_stop": 0
+      },
+      "S1": {
+        "abstain": 0,
+        "correct": 3,
+        "median_correct_error_mm": 3.75,
+        "wrong_stop": 1
+      },
+      "sacrum": {
+        "abstain": 0,
+        "correct": 4,
+        "median_correct_error_mm": 4.5,
+        "wrong_stop": 0
+      }
+    },
+    "session_count": 4,
+    "wrong_actor_stop_count": 1
+  },
+  "checkpoints_sha256": {
+    "P1-Frozen": "474c02174b7d8cd47ac448e2fab1d50da559514e3fb6aa62c2640f2b7f2933d4",
+    "P1-Multi": "5326aba013bcab16fb7bc504a02822288f2b87d5aca257ebce119a8a48dfe3b6",
+    "P1-Multi-LOO-s0058": "e7c577fdf51bd7a810cf11c90dca52c21ea3c17d523baa825895c6cc083a11ed",
+    "P1-Multi-LOO-s0461": "c8082361afa7035b20c37648c65ff036f613bfd3b62d1d3eeadfd5afd6890f75",
+    "P1-Multi-LOO-s0878": "26a2b4dc883b59869201869ad358772eaf01b810b15d30c756aa39e3ac380d84",
+    "P1-Multi-LOO-s1082": "38e703428a62276127305b8434d8f71574ea7d8af0551f7a9089d6e1378aac8f",
+    "P1-Multi-LOO-s1336": "8a015ad2d2dc3fbccdd4b6319dfc88c008858df092846c6c70ecba072b9898e3",
+    "P1-Multi-LOO-s1361": "8f491b7342dfaad8ae9ff0d46bd2942445cb2115753376be434b9758c53e7099",
+    "P1-Multi-LOO-s1365": "a58b530eafd2eeaffa3bfa49724bbd127bcbfd4a5ffa0dc5b8c49edf83b430bb",
+    "P1-Multi-LOO-s1391": "7190402c1f0c3134ddfa54a8524ba3df2b396e74ec9be358c965af365d360ef5"
+  },
+  "registered_robot_base_maps": 0,
+  "pose_sync_same_frame_mm": {
+    "count": 4766,
+    "median_mm": 1.4338689335445582,
+    "p90_mm": 3.962176413849759,
+    "maximum_mm": 18.278148345294877,
+    "at_least_2_mm": 1316,
+    "at_least_5_mm": 324,
+    "within_0_001_mm": 0
+  },
+  "pose_sync_previous_frame_mm": {
+    "count": 3747,
+    "median_mm": 1.3755190442423404e-05,
+    "p90_mm": 2.4072688860977916e-05,
+    "maximum_mm": 5.3528945269248516e-05,
+    "at_least_2_mm": 0,
+    "at_least_5_mm": 0,
+    "within_0_001_mm": 3747
+  },
+  "artifact_root": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/multi-anatomy-stage1-generalization-20261203",
+  "artifact_sha256": {
+    "baseline/baseline_reproduction_receipt.json": "c2a99b3b12d51e07229579d9298282d48e2bc604b527a487a0b5c50c70b2ced9",
+    "prepared/anatomical_coverage_audit.json": "558a498a76601190383b1c906fd1c292f5f8bd403523083eacfc643dc1c0c352",
+    "analysis/summary.json": "bc19be504976d4783e91be747d12d43683432681c0a4884083709c7a2052c4be",
+    "analysis/session_evaluation.json": "c2986962009bbcdcd4e72507551af6c9cfa7dc37dba1bd318c912eef5efd526f",
+    "analysis/pose_synchronization_audit.json": "44cb812ee18a2a9bbf84bca2d8897181fee64995474781b12612cb4dcfda0696",
+    "analysis/dataset_registry.json": "e73bd75b0cbf401604231ff383685b003c3ab4e6a7f566173a85dd06a9d50c82",
+    "analysis/integrity.json": "c7dcf12fa0dce997d2f73d56919d4ca2a4ff407cadec88a91e2055311383fed1",
+    "review-final/integrity_receipt.json": "d64382ef1ac5e69d74a1ca6765be3b66b72d9fdef939bfd29cae591e2c33cbf4",
+    "review-final/visualization_receipt.json": "f16bedf434bd1824b998afe506fb376f64d6707afa26d67a549ce00b42f3aace"
+  },
+  "ready_for_phase2_integration": false
+}

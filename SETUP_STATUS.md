@@ -1,5 +1,19 @@
 # Setup status
 
+## 2026-12-03 UTC. Multi-anatomy Phase 1 localization
+
+The archived s0010 replay recovered 28 of 28 landmarks and four of four
+maps. The new campaign acquired 4,766 B-mode frames on eight development
+and two validation anatomies. Both models yielded zero supported maps
+across eight validation sweeps. The new model recognized more single-level
+echo frames and recovered one supported lower-lumbar map in the 42
+development sweeps scored with patient-disjoint folds. The pose audit
+found that the inherited longitudinal coordinate lagged B-mode by one
+producer step. No emitted map qualified for a robot-base handoff.
+Phase 2 integration is held.
+
+[Phase 1 results, pose synchronization audit, and handoff](docs/research/PHASE1_MULTI_ANATOMY_REPORT.md)
+
 ## 2026-12-03 UTC. Multi-anatomy dataset expansion
 
 The acquisition campaign verified 533 new standard-depth frames, including

@@ -32,3 +32,8 @@ The query abstains without a valid map and registration or when outside the doma
 The representation describes longitudinal position. Estimating the anatomical identity of an oblique-slice pixel would also require image-local evidence tied to that pixel, scan-plane geometry, and evidence for competing structures.
 `calibrated_probability` remains null. Scan-direction counts establish observation support under the original rule.
 The software contract is available for further research. Deployment readiness depends on independent validation.
+
+The first multi-anatomy assessment produced zero registered robot-base queries on sweeps with an emitted map.
+The recorder's legacy Home-relative coordinate lagged the synchronized ultrasound snapshot.
+Future acquisition should compute odometry and calibrated contact position from the same public pose snapshot as B-mode.
+See [the campaign report](PHASE1_MULTI_ANATOMY_REPORT.md) for the measured timing error and its effect on the handoff.

@@ -6,14 +6,16 @@ from pathlib import Path
 
 import cv2
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
+import yaml
 
-from run_stage1_confirmation import read_json, validate_seal, write_json
+from run_stage1_confirmation import file_sha256, read_json, recursive_keys, validate_seal, write_json
+from two_stage_navigation.sonoanatomy_labels import first_bone_surface
 from .stage1_actor import FULL
 from .stage1_handoff import query_robot_base
 from .stage1_labels import ACOUSTIC
-from two_stage_navigation.sonoanatomy_labels import first_bone_surface
-import yaml
+from .stage1_prepare import PROTOCOL
 
 
 def collect(model_root):
@@ -26,14 +28,71 @@ def collect(model_root):
     return records, frames
 
 
+def verify_results(root, frozen_bundle, records, frames):
+    protocol = read_json(PROTOCOL)
+    split_path = Path(protocol["split"])
+    split = read_json(split_path)
+    if file_sha256(split_path) != protocol["split_sha256"]:
+        raise ValueError("the locked patient split differs from the executed protocol")
+    frozen = file_sha256(frozen_bundle)
+    if frozen != protocol["frozen_bundle_sha256"]:
+        raise ValueError("the original model checksum differs from the executed protocol")
+    checksums = {"P1-Frozen": frozen}
+    validation_and_test = set(split["validation"] + split["reserved_test"])
+    for path in sorted((root / "models").glob("*/training_manifest.json")):
+        validate_seal(path)
+        data = read_json(path)
+        held_out = validation_and_test | set(data["withheld_patients"])
+        if set(data["fitting_patients"]) & held_out or data["calibration_patients"]:
+            raise ValueError(f"fit or calibration uses a withheld patient in {path}")
+        checksum = file_sha256(path.with_name("stage1_group_a_multi.joblib"))
+        if checksum != data["checkpoint_sha256"]:
+            raise ValueError(f"checksum mismatch in {path.parent}")
+        checksums[data["arm"]] = checksum
+
+    required = set(read_json(PROTOCOL.with_name("PHASE1_HANDOFF_SCHEMA.json"))["required"])
+    forbidden = {"ct", "human_to_ee_position_m", "reference_coordinate_home_relative_mm",
+                 "raw_labels", "reference_mm_evaluator_only"}
+    registered = 0
+    for row in records:
+        arm, patient, session = row["arm"], row["patient"], row["session"]
+        if patient not in split[row["partition"]]:
+            raise ValueError(f"unexpected patient or partition for {session}")
+        path = root / "predictions" / arm / f"{session}.json"
+        seal = validate_seal(path)
+        value = read_json(path)
+        hand = value["handoff"]
+        expected_hashes = [entry["frame_sha256"] for entry in frames[session]]
+        if (row["actor_prediction_sha256"] != seal or value["checkpoint_sha256"] != checksums[arm]
+                or value["probability_archive_sha256"] != file_sha256(path.with_suffix(".npz"))
+                or value["frame_hashes"] != expected_hashes or required != set(hand)
+                or forbidden & recursive_keys(value)):
+            raise ValueError(f"prediction provenance or handoff payload mismatch in {path}")
+        ids = [v["level"] for v in hand["landmarks"]]
+        order = {"LOWER_WITH_S1_ANCHOR": ["S1", "L5", "L4"], "FULL_SEVEN": list(FULL), "ABSTAIN": []}
+        if (ids != order[hand["map_completeness"]] or hand["units"] != "mm"
+                or hand["session"] != session or hand["patient"] != patient or hand["arm"] != arm):
+            raise ValueError(f"handoff identity or landmark order mismatch in {path}")
+        point = hand["robot_base_axis"]
+        if point is not None and hand["map_status"] == "SUCCESS" and point["query_geometry_valid"]:
+            registered += 1
+    return {"checkpoints_sha256": checksums, "verified_actor_predictions": len(records),
+            "verified_probability_archives": len(records), "verified_handoff_payloads": len(records),
+            "emitted_maps_with_registered_robot_base_axis": registered, "split_sha256": protocol["split_sha256"]}
+
+
 def choices(records):
     cases = defaultdict(list)
     for item in records:
         if item["arm"] == "P1-Frozen":
             cases[item["patient"]].append(item)
     requested = ["s1082", "s1365", "s0058", "s0629", "s1371"]
-    return [sorted(cases[patient], key=lambda s: (not s["motion_complete"], s["session"]))[0]
-            for patient in requested if patient in cases]
+    selected = [sorted(cases[patient], key=lambda s: (not s["motion_complete"], s["session"]))[0]
+                for patient in requested if patient in cases]
+    interrupted = next((r for r in cases.get("s1082", []) if not r["motion_complete"]), None)
+    if interrupted is not None and interrupted not in selected:
+        selected.append(interrupted)
+    return selected
 
 
 def replay(path, rows, images):
@@ -48,7 +107,7 @@ def replay(path, rows, images):
         frame[4:404, 74:374] = panel
         text = [
             f"{row['patient']} {row['session']} - assisted simulation capture",
-            f"Frame {row['frame']:03d} | {row['phase']} | Home z {row['relative_position_home_mm'][1]:.2f} mm",
+            f"Frame {row['frame']:03d} | {row['phase']} | legacy z {row['relative_position_home_mm'][1]:.2f} mm",
             "Acquired B-mode replay at 15 fps",
         ]
         for i, line in enumerate(text):
@@ -94,7 +153,7 @@ def plot_sweeps(dst, root, chosen, frames):
             if value is not None:
                 axes[k, 1].axvline(value, ls="--", lw=1, color=colors(FULL.index(level)))
         axes[k, 1].axhline(.3, color="k", ls=":", lw=.8)
-        axes[k, 1].set(ylabel="Frozen per-frame evidence", xlabel="Executed longitudinal mm",
+        axes[k, 1].set(ylabel="Frozen per-frame evidence", xlabel="Legacy longitudinal mm (pose lag)",
                        ylim=(-.02, 1), title="Dashed vertical lines: evaluator reference")
         if k == 0:
             axes[k, 1].legend(ncol=4, loc="upper left", fontsize=7)
@@ -146,7 +205,9 @@ def plot_comparison(dst, records):
     plot.axhline(10., color="k", lw=.5, ls="--")
     plot.axhline(-10., color="k", lw=.5, ls="--")
     plot.set(xticks=range(len(patients)), xticklabels=patients,
-             ylabel="Signed longitudinal error (mm)", title="L4 and L5 emitted predictions | development multi results leave anatomy out")
+             ylabel="Signed longitudinal error (mm)", title="L4/L5 legacy-coordinate diagnostic | development multi results leave anatomy out")
+    plot.legend(handles=[Line2D([], [], marker="o", linestyle="none", color=f"C{i}", label=arm)
+                         for i, arm in enumerate(cohorts)])
     fig2.tight_layout()
     fig2.savefig(dst / "per_patient_longitudinal_error.png", dpi=190)
     plt.close(fig2)
@@ -179,7 +240,7 @@ def plot_handoff(dst, root, records):
     band = hand["lower_lumbar_boundary"]
     if band is not None:
         ax.axvspan(*band["ambiguous_transition_mm"], alpha=.18, color="#e49420")
-    ax.set(yticks=np.arange(7), yticklabels=FULL, xlabel="Executed Home-relative longitudinal mm",
+    ax.set(yticks=np.arange(7), yticklabels=FULL, xlabel="Legacy Home-relative longitudinal mm (pose lag)",
            title=f"{md['patient']} {md['arm']} | {hand['map_completeness']} | grey: offline vertebral extents")
     fig.tight_layout()
     fig.savefig(dst / "phase1_handoff_and_offline_spatial_reference.png", dpi=190)
@@ -230,9 +291,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("analysis", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--verify-frozen-bundle", type=Path)
     args = parser.parse_args()
     records, frames = collect(args.analysis)
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.verify_frozen_bundle:
+        verification = verify_results(args.analysis, args.verify_frozen_bundle, records, frames)
+        write_json(args.output / "integrity_receipt.json", verification)
     chosen = choices(records)
     clips = plot_sweeps(args.output, args.analysis, chosen, frames) if chosen else {}
     plot_comparison(args.output, records)
