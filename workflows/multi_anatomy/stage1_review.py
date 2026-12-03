@@ -95,7 +95,7 @@ def choices(records):
     return selected
 
 
-def replay(path, rows, images):
+def replay(path, rows, images, *, coordinate_label="legacy z"):
     writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 15.0, (448, 480))
     if not writer.isOpened():
         raise RuntimeError("OpenCV could not open the Phase 1 replay")
@@ -107,7 +107,7 @@ def replay(path, rows, images):
         frame[4:404, 74:374] = panel
         text = [
             f"{row['patient']} {row['session']} - assisted simulation capture",
-            f"Frame {row['frame']:03d} | {row['phase']} | legacy z {row['relative_position_home_mm'][1]:.2f} mm",
+            f"Frame {row['frame']:03d} | {row['phase']} | {coordinate_label} {row['relative_position_home_mm'][1]:.2f} mm",
             "Acquired B-mode replay at 15 fps",
         ]
         for i, line in enumerate(text):

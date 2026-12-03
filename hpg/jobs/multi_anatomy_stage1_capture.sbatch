@@ -22,6 +22,8 @@ trap 'capture_run_end "$job_dir"' EXIT
 plan="$study/prepared"
 capture_root="$study/${STAGE1_ACQUISITIONS_DIR:-acquisitions}"
 slots="${STAGE1_CAPTURE_SLOTS:-0 1 2 3}"
+pose_args=()
+if [[ "${STAGE1_SYNCHRONIZED_POSE:-0}" == 1 ]]; then pose_args=(--synchronized-pose); fi
 if (( $# )); then
     patients=("$@")
 else
@@ -73,7 +75,7 @@ PY
             rc=0
             timeout --kill-after=8 "$seconds" /usr/bin/time -v -o "$destination/resources.txt" \
                 "$PYTHON" workflows/two_stage_navigation/collect_observability.py \
-                --headless --device cuda:0 --assets-data-dir "$SONOGYM_ASSETS_DATA_DIR" \
+                "${pose_args[@]}" --headless --device cuda:0 --assets-data-dir "$SONOGYM_ASSETS_DATA_DIR" \
                 --anatomy-package "$data/$case" --protocol "$schedule/actor_capture.yaml" \
                 --session-id "$session" --output-dir "$destination" > "$destination/launcher.log" 2>&1 || rc=$?
             printf '%s\n' "$rc" > "$destination/exit_code.txt"

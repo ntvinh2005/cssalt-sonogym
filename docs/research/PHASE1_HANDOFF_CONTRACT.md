@@ -37,3 +37,8 @@ The first multi-anatomy assessment produced zero registered robot-base queries o
 The recorder's legacy Home-relative coordinate lagged the synchronized ultrasound snapshot.
 Future acquisition should compute odometry and calibrated contact position from the same public pose snapshot as B-mode.
 See [the campaign report](PHASE1_MULTI_ANATOMY_REPORT.md) for the measured timing error and its effect on the handoff.
+
+The recovery experiment adds a versioned robot-base projection from synchronized contact snapshots.
+It preserves Home, the bounded query, the uncalibrated evidence interval and explicit abstention.
+The longitudinal projection cannot resolve candidate identity in overlapping vertebral extents.
+See [the recovery report](PHASE1_RECOVERY_REPORT.md) for archival and fresh validation scope.

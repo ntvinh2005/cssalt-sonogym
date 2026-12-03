@@ -22,6 +22,7 @@ parser.add_argument("--session-id", required=True)
 parser.add_argument("--output-dir", required=True)
 parser.add_argument("--assets-data-dir", required=True)
 parser.add_argument("--anatomy-package", type=Path)
+parser.add_argument("--synchronized-pose", action="store_true")
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args()
 
@@ -59,6 +60,12 @@ from spinal_surgery.evaluation.two_stage_navigation.coordinates import (  # noqa
     pose_within_tolerance,
     wrap_to_pi,
 )
+
+
+if args.synchronized_pose:
+    from workflows.multi_anatomy.stage1_synchronization import (  # noqa: E402
+        CONTACT_OFFSET_MM, IMAGE_ORIGIN_OFFSET_MM, PIXEL_MM, SnapshotSequence,
+    )
 
 
 RAW_LABEL_NAMES = {
@@ -119,6 +126,8 @@ def load_protocol() -> tuple[dict, dict, Path]:
     if protocol["protocol_id"] not in SUPPORTED_PROTOCOL_IDS:
         raise RuntimeError("unexpected protocol identity")
     campaign = protocol["protocol_id"] == "sonogym-stage1-multi-anatomy-capture-v1"
+    if args.synchronized_pose and not campaign:
+        raise RuntimeError("synchronized capture requires the multi-anatomy protocol")
     if campaign != (args.anatomy_package is not None):
         raise RuntimeError("a converted package is required only by the multi-anatomy capture protocol")
     if campaign:
@@ -143,7 +152,8 @@ def tensor_row(value: torch.Tensor) -> np.ndarray:
 
 
 def current_rotation(unwrapped) -> np.ndarray:
-    quaternion = unwrapped.extras["human_to_ee_quat"]
+    quaternion = (control_snapshot(unwrapped)["human_to_ee_quat"] if args.synchronized_pose
+                  else unwrapped.extras["human_to_ee_quat"])
     return matrix_from_quat(quaternion)[0].detach().cpu().to(torch.float64).numpy()
 
 
@@ -151,8 +161,22 @@ def current_command(unwrapped) -> np.ndarray:
     return tensor_row(unwrapped.US_slicer.current_x_z_x_angle_cmd)
 
 
+def control_snapshot(unwrapped):
+    snapshot = unwrapped.US_slicer.latest_acquisition_snapshot
+    if snapshot is None or int(snapshot["producer_sequence"]) != int(unwrapped.num_step):
+        raise RuntimeError("controller has no fresh executed pose")
+    return snapshot
+
+
 def current_realized_pose(unwrapped) -> np.ndarray:
-    return tensor_row(unwrapped.cur_cmd_pose)
+    if not args.synchronized_pose:
+        return tensor_row(unwrapped.cur_cmd_pose)
+    # Native anatomy-assisted waypoint control needs the existing reduced pose.
+    # The actor export below uses only the robot-base pose from the snapshot.
+    snapshot = control_snapshot(unwrapped)
+    return tensor_row(unwrapped.gt_motion_generator.human_cmd_state_from_ee_pose(
+        snapshot["human_to_ee_pos"], snapshot["human_to_ee_quat"]
+    ))
 
 
 def tracking_errors(unwrapped, target: np.ndarray) -> tuple[float, float]:
@@ -404,6 +428,12 @@ def main() -> int:
         if args.anatomy_package:
             if [Path(name).name for name in sensor.human_list] != [case] or not math.isclose(sensor.img_res, .0005):
                 raise RuntimeError("simulator package identity or sampling differs from protocol")
+            if args.synchronized_pose and not (
+                math.isclose(sensor.height * 1000, CONTACT_OFFSET_MM)
+                and math.isclose(sensor.height_img * 1000, IMAGE_ORIGIN_OFFSET_MM)
+                and math.isclose(sensor.img_res * 1000, PIXEL_MM)
+            ):
+                raise RuntimeError("live probe calibration differs from the frozen calibration")
             sensor.capture_snapshot_enabled = True
             sensor.capture_session_id = sensor.capture_reset_id = session["session_id"]
         observation, _ = env.reset(seed=int(session["seed"]))
@@ -464,6 +494,8 @@ def main() -> int:
         direction_counts: Counter[str] = Counter()
         raw_conversion_mismatches = 0
         last_acquisition = -1
+        synchronized = SnapshotSequence(session["session_id"]) if args.synchronized_pose else None
+        public_home = None
 
         def capture(
             frame_sequence: int,
@@ -471,7 +503,7 @@ def main() -> int:
             requested_action: np.ndarray,
             status: dict[str, object],
         ) -> None:
-            nonlocal previous_realized, raw_conversion_mismatches, last_acquisition
+            nonlocal previous_realized, raw_conversion_mismatches, last_acquisition, public_home
             current_pose = current_realized_pose(unwrapped)
             delta_home_mm = (current_pose[:2] - previous_realized[:2]) * 1.5
             delta_angle = float(wrap_to_pi(current_pose[2] - previous_realized[2]))
@@ -484,6 +516,24 @@ def main() -> int:
                 and not status["terminated"]
                 and not status["truncated"]
             )
+            if synchronized is not None:
+                native = control_snapshot(unwrapped)
+                if native["session_id"] != session["session_id"] or native["reset_id"] != session["session_id"]:
+                    raise RuntimeError("snapshot belongs to another session or reset")
+                previous = synchronized.last
+                rotation = rotation_columns_from_quaternion_wxyz(tensor_row(native["actor_base_to_ee_quat"]))
+                position = tensor_row(native["actor_base_to_ee_pos"]) * 1000.0
+                contact = position + rotation[:, 2] * CONTACT_OFFSET_MM
+                if public_home is None:
+                    public_home = (contact, rotation)
+                if previous is None:
+                    delta_home_mm, delta_angle = np.zeros(2), 0.0
+                else:
+                    basis = public_home[1][:, :2]
+                    delta_home_mm = (contact - previous.contact_mm) @ basis
+                    a = np.asarray(previous.rotation)[:, 0] @ basis
+                    b = rotation[:, 0] @ basis
+                    delta_angle = float(wrap_to_pi(np.arctan2(b[1], b[0]) - np.arctan2(a[1], a[0])))
             odometry.apply(
                 ExecutedMotion(
                     delta_home_mm=delta_home_mm,
@@ -543,8 +593,6 @@ def main() -> int:
                 image_valid=image_valid,
                 home_prior_id=f"workspace-grid-v1-x{int(session['patient_x_index'])}",
             )
-            freshness.accept(actor_frame)
-            direction_counts[phase] += 1
             public_row = actor_frame.public_metadata()
             public_row.update(
                 {
@@ -583,6 +631,34 @@ def main() -> int:
                     "label_resolution_m": float(snapshot["label_resolution_m"]),
                     "image_origin_height_m": float(snapshot["image_origin_height_m"]),
                 }
+            if synchronized is not None:
+                observation = synchronized.accept(public_row, ultrasound)
+                # Check the native lattice independently in the evaluator frame.
+                local = snapshot["native_local_image_coordinates_m"].reshape(-1, 3)
+                indices = torch.linspace(0, len(local) - 1, 9, device=local.device).long()
+                local = local[indices].detach().cpu().numpy()
+                lattice = snapshot["human_img_coords"][0, indices].detach().cpu().numpy()
+                human_rotation = np.asarray(private_pose["human_to_ee_rotation_columns"])
+                human_position = np.asarray(private_pose["human_to_ee_position_m"])
+                tool_to_human = human_rotation @ np.asarray(observation.rotation).T
+                points_robot_mm = np.asarray(observation.image_origin_mm) + local @ np.asarray(observation.rotation).T * 1000
+                points_human_mm = human_position * 1000 + (points_robot_mm - position) @ tool_to_human.T
+                res_mm = private_pose["label_resolution_m"] * 1000
+                expected = np.clip(points_human_mm / res_mm, 0, np.array(raw_volume.shape) - 1)
+                lattice_error_mm = float(np.max(np.linalg.norm(expected - lattice, axis=1)) * res_mm)
+                if lattice_error_mm > .005:
+                    raise RuntimeError(f"public image calibration differs from the native lattice: {lattice_error_mm} mm")
+                private_pose["public_plane_lattice_error_mm"] = lattice_error_mm
+                public_row.update(
+                    snapshot_identity=list(observation.identity),
+                    calibrated_contact_robot_base_mm=list(observation.contact_mm),
+                    calibrated_image_origin_robot_base_mm=list(observation.image_origin_mm),
+                    home_relative_contact_robot_base_mm=(contact - public_home[0]).tolist(),
+                    relative_pose_basis="HOME_TOOL_WIDTH_AND_ELEVATION",
+                    pixel_resolution_mm=PIXEL_MM,
+                )
+            freshness.accept(actor_frame)
+            direction_counts[phase] += 1
             goal = tensor_row(unwrapped.goal_cmd_pose)
             position_error_mm = float(np.linalg.norm(current_pose[:2] - goal[:2]) * 1.5)
             orientation_error_deg = abs(float(wrap_to_pi(current_pose[2] - goal[2]))) * 180.0 / math.pi

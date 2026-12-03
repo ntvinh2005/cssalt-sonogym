@@ -28,11 +28,11 @@ def public_axis(rows):
     }
 
 
-def make_handoff(case, session, arm, actor_result, rows, acquisition_scope):
+def make_handoff(case, session, arm, actor_result, rows, acquisition_scope, *, registration=None):
     full, partial = (actor_result[name] for name in ("full", "lower"))
     selected = full if full["map_actor_status"] == "SUCCESS" else partial
     by_name = {item["anatomy"]: item for item in selected["predictions"]}
-    axis = public_axis(rows)
+    axis = public_axis(rows) if registration is None else registration
     result = {
         "schema": "sonogym-phase1-handoff-v1", "patient": case, "session": session, "arm": arm,
         "acquisition_scope": acquisition_scope, "coordinate_frame": "EXECUTED_HOME_RELATIVE_LONGITUDINAL",

@@ -1,5 +1,16 @@
 # Setup status
 
+## 2026-12-03 UTC. Phase 1 synchronization and observability recovery
+
+The new recorder measures pose from the same snapshot that renders B-mode.
+Replay recovered all 4,766 public observations. It registered 16 emitted
+multi-anatomy maps, with one supported S1/L5/L4 map. The Oracle supported
+three of 50 archived sweeps. All three fresh shortened development sweeps
+completed with 311 synchronized images. The fresh cohort yielded no
+supported lower-lumbar map. Phase 2 integration remains held.
+
+[Recovery report and reproduction](docs/research/PHASE1_RECOVERY_REPORT.md)
+
 ## 2026-12-03 UTC. Multi-anatomy Phase 1 localization
 
 The archived s0010 replay recovered 28 of 28 landmarks and four of four

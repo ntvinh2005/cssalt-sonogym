@@ -1,0 +1,125 @@
+{
+  "base_commit": "1177bcd6a38c52f27c00204843522b103162c134",
+  "previous_artifact": "artifacts/multi-anatomy-stage1-generalization-20261203",
+  "campaign_artifact": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-synchronization-observability-recovery-20261203",
+  "medical_reference_sha256": "fb402b21569c04a0b0ec868a81104d9a87378f9cde9d9b509aebda16a736ea71",
+  "job_ids": [
+    54012727,
+    54012984,
+    54014027,
+    54014220
+  ],
+  "archive": {
+    "results": {
+      "C0": {
+        "sweeps": 50,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 0
+      },
+      "C0_MULTI": {
+        "sweeps": 50,
+        "supported_lower_maps": 1,
+        "supported_full_maps": 0,
+        "registered_maps": 0
+      },
+      "C1": {
+        "sweeps": 50,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 11
+      },
+      "C2": {
+        "sweeps": 50,
+        "supported_lower_maps": 1,
+        "supported_full_maps": 0,
+        "registered_maps": 16
+      },
+      "C3_IDENTITY": {
+        "sweeps": 50,
+        "supported_lower_maps": 2,
+        "supported_full_maps": 0,
+        "registered_maps": 10
+      },
+      "C3_PRESENCE_AND_IDENTITY": {
+        "sweeps": 50,
+        "supported_lower_maps": 3,
+        "supported_full_maps": 0,
+        "registered_maps": 11
+      }
+    },
+    "frame_integrity": {
+      "fresh": false,
+      "matched_sessions": 50,
+      "original_or_fresh_frames": 4766,
+      "snapshots_available": 4766,
+      "spatial_replay_frames": 4766,
+      "unavailable_sessions": []
+    }
+  },
+  "fresh": {
+    "results": {
+      "C0": {
+        "sweeps": 0,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 0
+      },
+      "C0_MULTI": {
+        "sweeps": 0,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 0
+      },
+      "C1": {
+        "sweeps": 3,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 1
+      },
+      "C2": {
+        "sweeps": 3,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 3
+      },
+      "C3_IDENTITY": {
+        "sweeps": 3,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 1
+      },
+      "C3_PRESENCE_AND_IDENTITY": {
+        "sweeps": 3,
+        "supported_lower_maps": 0,
+        "supported_full_maps": 0,
+        "registered_maps": 1
+      }
+    },
+    "frame_integrity": {
+      "fresh": true,
+      "matched_sessions": 3,
+      "original_or_fresh_frames": 311,
+      "snapshots_available": 311,
+      "spatial_replay_frames": 311,
+      "unavailable_sessions": []
+    }
+  },
+  "ready_for_phase2_integration": false,
+  "verified_receipts_sha256": {
+    "replay/summary.json": "9ed290bbf47b211ccfc496b4338b2add81d3bc69a7c7d7a01806e1b2712c5d5f",
+    "replay/corrected_replay_manifest.json": "1ab04dc61a71f75a0e36ac110e574f4a62346e2baea767dbd8ed03de6c847ffe",
+    "replay/session_evaluation.json": "2ab9d09893232f469d8dbab8acfa8a639acb3d2b7b70525f4323465b5cb89b2c",
+    "fresh-replay/summary.json": "dd60f107611e0c24242b7c4e3a1f007c64ba788e3b8ceb71c88a1f29090ab93b",
+    "fresh-replay/observability.json": "8cb60d730c1db13e2ee0571d2286ed0fa82661477f778e368772c8f69d41b3ba",
+    "fresh-replay/session_evaluation.json": "a1a99c602dc0ea984ebccb7e5622c93357bf76982761a6bd037fb202a53c9238",
+    "review/archived_native_pose_comparison.json": "44222f803a860909948bab1f66d75e4d81ef8b1e8c56cb58bdb5e1dabfb3f9fe",
+    "review/fresh_native_pose_comparison.json": "b75a279d12118cea51b16a82fb7e86d3641f66cc63dd29385dae45595fb01ff6",
+    "review/archived_motion_audit.json": "c9100d584e1b585185c4773ff27a54abc09f4f0fa8dbf5d5747f72fb8aba3b89",
+    "review/overlap_queries.json": "d3ce09a94acaad89371a36b67f731323988ecabe772339237bf1fd09b8aa68b3",
+    "review/video_receipt.json": "a5d32b4ce5d5b6071f712894d329ee13ead982bb4537c6a68de2e04bbed33da8",
+    "PHASE1_RECOVERY_REPORT.md": "cd6331bbce593d00e3bfd48e89cab63c7a57a255c41288fc1ac717d3c11d569b",
+    "slurm_accounting.psv": "0116f1bb64fa9b569940242d8a3db6dd37cc1807e0afda7d5424d59b39f52a0e",
+    "regression.log": "cfc226142416da4cb5b6365990de16014e42b43fddc5a61528d65aecda113472"
+  }
+}
