@@ -1,0 +1,39 @@
+{
+  "artifact_root": "artifacts/multi-anatomy-dataset-expansion-20261203T005932Z",
+  "sha256": {
+    "results/dataset_registry.json": "30360a819acdd0874e516a8098813a2fb958ef82d40dca6d16110e3c52ef767b",
+    "results/dataset_audit.json": "2d887e455db215c1d9b6fd8bbc426d9a753e9db8b55e638b8b4685e42a128434",
+    "results/scaling_manifests.json": "24084d1defbd771f17f4b014c870c7825ce19507fc071d6dc1226c49f5e95d54",
+    "validation-review-sealed/validation_review.json": "30cd398b4044171519702f6c1dfce85ebec2f1db3fa07dcb326c78e88581eebd",
+    "s0461-review/review_metrics.json": "cae48ede3ac9ae52048b4999930d817a9b7ba000685215459a14a62edbcc66eb",
+    "figures/visual_receipt.json": "350251ba506b522a0d59c219bff37dbe329d608f7c1874b44004ce6a04c1a174",
+    "slurm_accounting.psv": "db236262589aefb668e0dba36095857523f32743b64511b4c1cf9b5f26f145ef",
+    "frozen_baseline.json": "904351a89cc0164814013915251db1aa8ca673b276988b9e6562b09fb3c06139",
+    "REPRODUCE.txt": "e3351024b84db200ef23f9ba53f1d888bd19ace3a67a6042b31fb7df054c59e4"
+  },
+  "new_attempted": 570,
+  "new_unique_valid": 533,
+  "new_positive": 39,
+  "new_direct": 23,
+  "standard_unique": 1479,
+  "total_supported_positives": 274,
+  "total_supervised_negatives": 886,
+  "total_hard_negatives": 547,
+  "total_excluded_from_target_loss": 319,
+  "positive_subjects": 6,
+  "archive_evaluation_unique_excluded_from_standard_pool": 135,
+  "alternative_depth_diagnostic": 24,
+  "new_development_pilot_pass": [
+    "s1361"
+  ],
+  "validation_frames": 0,
+  "training_executed": false,
+  "reserved_test_opened": false,
+  "jobs": [
+    53931154,
+    53931175,
+    53932647,
+    53938963,
+    53938997
+  ]
+}

@@ -1,5 +1,18 @@
 # Setup status
 
+## 2026-12-03 UTC. Multi-anatomy dataset expansion
+
+The acquisition campaign verified 533 new standard-depth frames, including
+39 target-supported frames across s0878, s1361 and s1336. Only s1361 passed
+the inherited acquisition gate among the new patients. The registry now
+contains 1,479 standard-depth frames and 274 supported positives across six
+development anatomies. The locked validation cohorts still have no acquired
+frames. s0629 awaits qualified anatomical review, s1371 failed annotation
+agreement, and s0461 remains held. No model training or reserved-test
+acquisition took place.
+
+[Protocol, evidence and reproduction](docs/research/sonogym_multi_anatomy_dataset_expansion.md)
+
 ## 2026-12-02 UTC. Multi-anatomy acquisition recovery
 
 Standard-depth acquisition now passes the per-patient pilot gate on s1082
