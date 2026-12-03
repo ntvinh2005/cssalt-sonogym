@@ -1,0 +1,107 @@
+{
+  "base_commit": "f5efe62d97c461dda1dfaf8727f6a1ffbc6a35a5",
+  "pipeline_commit": "fc82731",
+  "slurm_jobs": [
+    54026140,
+    54026277,
+    54034372,
+    54034400,
+    54035166
+  ],
+  "artifact_root": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-multilane-partial-reconstruction-20261203",
+  "per_patient": {
+    "s0010": {
+      "completed_lanes": 15,
+      "observed_lanes": 15,
+      "valid_raster_frames": 915,
+      "raster_failures": {},
+      "R3_surface_error": {
+        "count": 21449,
+        "median_mm": 10.922063521257723,
+        "outlier_fraction": 0.5588139307193809,
+        "p90_mm": 30.678418210413987,
+        "p95_mm": 34.16854455858815,
+        "within": {
+          "1": 0.37959811646230596,
+          "2": 0.41372558161219636,
+          "5": 0.44118606928061915
+        }
+      },
+      "R3_echo_supported_coverage": {
+        "fraction": 0.8550157591566134,
+        "hit": 7867,
+        "n": 9201
+      }
+    },
+    "s1365": {
+      "completed_lanes": 8,
+      "observed_lanes": 11,
+      "valid_raster_frames": 648,
+      "raster_failures": {
+        "LANE_CONSECUTIVE_FAILURE_CAP": 15,
+        "MOTION_NOT_CONVERGED": 9,
+        "STATIC_TRANSIT_CONTACT_UNSUPPORTED": 243
+      },
+      "R3_surface_error": {
+        "count": 15697,
+        "median_mm": 10.308762154864919,
+        "outlier_fraction": 0.5970567624386826,
+        "p90_mm": 29.727545087218584,
+        "p95_mm": 34.01401781262961,
+        "within": {
+          "1": 0.3405746320953048,
+          "2": 0.36962476906415237,
+          "5": 0.40294323756131745
+        }
+      },
+      "R3_echo_supported_coverage": {
+        "fraction": 0.7679558011049724,
+        "hit": 5560,
+        "n": 7240
+      }
+    },
+    "s1082": {
+      "completed_lanes": 0,
+      "observed_lanes": 7,
+      "valid_raster_frames": 338,
+      "raster_failures": {
+        "MOTION_NOT_CONVERGED": 12,
+        "OUTSIDE_MECHANICAL_COMMAND_RANGE": 45,
+        "STATIC_TRANSIT_CONTACT_UNSUPPORTED": 520
+      },
+      "R3_surface_error": {
+        "count": 11483,
+        "median_mm": 13.299606406965413,
+        "outlier_fraction": 0.6641992510667943,
+        "p90_mm": 31.929046273053565,
+        "p95_mm": 34.830167177383736,
+        "within": {
+          "1": 0.24096490464164416,
+          "2": 0.2879909431333275,
+          "5": 0.3358007489332056
+        }
+      },
+      "R3_echo_supported_coverage": {
+        "fraction": 0.8454891116488075,
+        "hit": 2446,
+        "n": 2893
+      }
+    }
+  },
+  "ready_for_3d_anatomical_recognition": false,
+  "artifact_sha256": {
+    "prepared/boundary_audit.json": "9f2872e1780852bad69f1b94c4ce6324fec8e7c589f4dd932ca378ce8de37973",
+    "PHASE1_MULTILANE_RECONSTRUCTION_REPORT.md": "280b99e1aa4e758154964c59902a7fa4113743190cd16826805b8d533aee000d",
+    "review/reconstruction.html": "7c6d97cabf141c2ec114a5ce3c8196b89138ac33315b7997b2192b764c5b64dd",
+    "review/fov_and_sampling_density.json": "dba611cb6a5343792c9c88b0aa13928c747d3a813ef628da6f2b739376ed2183",
+    "review/video_receipt.json": "a54a1cc0429cb76140a1633567fee4db23ea6132edefa74d4ef8572275db272e",
+    "review/s0010_chronological_bmode.mp4": "a4a0f75989d4f59bcac07c1e25a2478ec8e02a6ad95177a05b89142be1ae75f2",
+    "regression.log": "66474b413bdaa483c7d73b09ef6d50755e8b47e956cd9c45f0875b306d9a980d",
+    "clouds/s0010/evaluator/metrics.json": "59a04ef522ffe1a51b23586758bf3fce9c9671fdc4b272582a2c8f14dedad595",
+    "clouds/s0010/actor/seal.json": "b8cadf390c0d672a733934411a20c8ab731484577a78debe46670cf58d9caeb2",
+    "clouds/s1365/evaluator/metrics.json": "b05f56e7f5832008e4435b9e4a6633a293c46c2e4cb86033eb98b2138842d5ec",
+    "clouds/s1365/actor/seal.json": "2766b7f0e88fa7cd001228640c34e8d2302f0416f0dd7b4d46f677d911a01158",
+    "clouds/s1082/evaluator/metrics.json": "f6758586f80fabb2d0a8cb4a116009f0486489c0591c77b2b4d511c30ecb81d7",
+    "clouds/s1082/actor/seal.json": "1b792cfdb17ee29f6896cfbc0fea254f5272c8f5d3d0a28b758ea4057b451bcf"
+  }
+}

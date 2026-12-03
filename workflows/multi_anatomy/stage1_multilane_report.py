@@ -10,7 +10,7 @@ LEVELS = ("S1", "L5", "L4")
 
 
 def table(header, rows):
-    return "\n".join("| " + " | ".join(map(str,row)) + " | " for row in (header,["---"]*len(header),*rows))
+    return "\n".join("| " + " | ".join(map(str,row)) + " |" for row in (header,["---"]*len(header),*rows))
 
 
 def pct(value):
@@ -75,6 +75,11 @@ def report(root, protocol):
                         f"The same image count across executed lanes covered {pct(z['R3']['matched_image_count']['coverage_echo_supported']['fraction'])}. "
                         f"Qualified echoes retained {pct(oracle)} of first-visible bone rays.")
     max_err=max((m["registration_checks"]["max_sampled_lattice_error_mm"] for m in metrics),default=0)
+    max_label_delta=max((m["registration_checks"]["max_label_projection_mismatch_pixels_per_frame"] for m in metrics),default=0)
+    outlier=[m["arms"]["R3"]["error"]["outlier_fraction"] for m in metrics]
+    quality = (f"Ultrasound-only outliers beyond 5 mm make up {pct(min(outlier))} to {pct(max(outlier))} "
+               "of fused samples across the evaluated anatomies.") if outlier else "No cloud was scored."
+    training_ready = "Hold 3D recognition. Improve cortical evidence extraction and repeat guarded coverage on the difficult anatomy."
     full_table=table(["Patient","Planned lanes","Completed lanes","Lanes with frames","Valid raster frames","R1 raw points",
                       "R2 raw points","R3 raw points","R3 P95 (mm)","R3 echo coverage"],capture)
     report_text=f"""# Phase 1 multi-lane ultrasound reconstruction
@@ -124,7 +129,7 @@ R0 uses the center-most available lane under the R3 extraction rule. R1 uses the
 
 ### 2.2 Setup
 
-Capture job 54026277, actor job 54034372 and evaluator job 54034400. The controlled comparisons use the same captured inputs. Preflights and Home frames are outside the reconstruction denominators. The largest stored nine-sample native lattice alignment error was {max_err:.6f} mm, below the existing 0.005 mm numerical limit.
+Capture job 54026277, actor job 54034372 and evaluator job 54034400. The controlled comparisons use the same captured inputs. Preflights and Home frames are outside the reconstruction denominators. The largest stored nine-sample native lattice alignment error was {max_err:.6f} mm, below the existing 0.005 mm numerical limit. Independent CPU reslicing differed from captured raw labels at up to {max_label_delta} pixels per frame. Oracle matching uses the labels saved by native acquisition.
 
 ### 2.3 Results
 
@@ -170,7 +175,10 @@ Surface error measures distance to exposed 1.5 mm faces of the recorded segmenta
 
 {chr(10).join(decision)}
 - A level can fall inside the planned rectangle while remaining out of the acquired image FOV or behind another bone. The per-frame receipts and FOV appendix distinguish those mechanisms from insufficient echo and extraction loss.
-- Each exported surface consists of observed samples with holes between acquisitions. Full CT views are separate offline overlays. The test does not establish shape-recognition readiness across development anatomies.
+- {quality}
+- More lanes recover substantially more accessible geometry on the completed and near-complete rasters. s1082 also gains coverage, but its central baseline has only two valid images, so its matched-budget comparison has limited meaning.
+- {training_ready} The Oracle result supports improving cortical evidence extraction on the existing data first. R1 and R2 reveal partial geometry while the generic strongest-echo rule produces many points far from bone. Measure the precision–coverage trade-off and preserve the current split in that comparison.
+- Each exported surface consists of observed samples with holes between acquisitions. Full CT views are separate offline overlays.
 
 ### 3.5 Files
 

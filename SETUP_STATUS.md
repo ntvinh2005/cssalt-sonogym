@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-03 UTC. Phase 1 multi-lane reconstruction
+
+Fixed rasters recorded 1,901 synchronized image samples on s0010, s1365
+and s1082. Multi-lane sampling increased coverage of the acquired
+echo-supported Oracle surface. The ultrasound-only point cloud still
+placed 55.9–66.4% of fused points beyond 5 mm from the bone reference.
+The interactive review preserves all measured points and the incomplete
+rasters. The study recommends improving cortical evidence extraction
+before training a 3D recognition model.
+
+[Reconstruction results and reproduction](docs/research/PHASE1_MULTILANE_RECONSTRUCTION_REPORT.md)
+
 ## 2026-12-03 UTC. Phase 1 synchronization and observability recovery
 
 The new recorder measures pose from the same snapshot that renders B-mode.
