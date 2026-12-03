@@ -99,6 +99,7 @@ def label_case(study, packages, case):
                          "processed_segmentation_sha256": provenance["processed_labels_sha256"],
                          "public_bmode_path": str(image_path), "native_frame_path": str(native_path),
                          "capture_directory": str(capture), "historical_role": "expansion_acquisition",
+                         "source_manifest": str(schedule_file), "source_manifest_sha256": sealed_hash,
                          "acquisition_configuration": "standard_depth_200x150_at_0.5mm",
                          "acquisition_configuration_sha256": schedule["configuration_sha256"],
                          "eligible_for_future_fit": plan["partition"] == "development" and

@@ -18,6 +18,9 @@ from .zero_shot_prepare import HISTORICAL_CAPTURE, SPLIT, SPLIT_SHA
 
 HISTORICAL_POOL_SHA = "952a20fa1baaeb35bf4641f10eb07b6faeeec5b6cc8a1fa7c953a5240a14ef03"
 RECOVERY_SHA = "f93f2b281c6723806c2760a284b31537b7e5910413fe3e0b067c477b3b8fe74d"
+TRAINING_SPLIT_SHA = "3d7f48fa1af91b9c5b3b5d133d7dda5c6ca44b4952ed449ae1eee381c8ab7cf7"
+PILOT_PROTOCOL_SHA = "98884977992affd1d746f98f073067755369394ebf257700f7aab78f9113120a"
+DEPTH_INVENTORY_SHA = "1defa0e021a5d655def5aae58377938291b9092352188b7186b177ccfdf0b236"
 
 
 def enrich_legacy(row, source, manifest, role, dataset, case):
@@ -55,6 +58,9 @@ def enrich_legacy(row, source, manifest, role, dataset, case):
 def archived_frames(args):
     path = args.historical / "training_pool/manifest.json"
     verify(path, HISTORICAL_POOL_SHA)
+    verify(args.historical.parent / "mbb-direct-target-learning-050148/reference/reference.npz",
+           read_json(HISTORICAL_CAPTURE)["reference_sha256"])
+    verify(args.training / "split/split.json", TRAINING_SPLIT_SHA)
     original_split = read_json(args.training / "split/split.json")
     if original_split["source_pool_sha256"] != HISTORICAL_POOL_SHA:
         raise ValueError("s0010 fit did not freeze the expected source pool")
@@ -72,17 +78,26 @@ def archived_frames(args):
                for row in pool["frames"]]
     if len(history) != 603 or len(roles) != 603 or sum(r["visibility"] in POSITIVE for r in history) != 139:
         raise ValueError("The historical s0010 pool differs from its frozen support count")
-    holdout = [args.training / "evaluation_verified/prospective_labels/manifest.json",
-               *sorted((args.matched / "evaluation/labels").glob("pass*/manifest.json"))]
-    for path in holdout:
-        manifest = read_json(path)
-        for i, row in enumerate(manifest["frames"]):
-            history.append(enrich_legacy({**row, "label_archive_index": i}, path.with_name("labels.npz"), manifest,
-                                         "historical_prospective_evaluation", "historical_evaluation", "s0010"))
+    holdout = [[args.training / "evaluation_verified/prospective_labels/manifest.json"],
+               sorted((args.matched / "evaluation/labels").glob("pass*/manifest.json"))]
+    for sources, total in zip(holdout, (39, 96), strict=True):
+        before = len(history)
+        for path in sources:
+            manifest = read_json(path)
+            for i, row in enumerate(manifest["frames"]):
+                history.append(enrich_legacy({**row, "label_archive_index": i}, path.with_name("labels.npz"), manifest,
+                                             "historical_prospective_evaluation", "historical_evaluation", "s0010"))
+        if len(history) - before != total:
+            raise ValueError("An archived prospective cohort is missing or differs from its verified size")
     verify(args.recovery / "results/dataset_manifest.json", RECOVERY_SHA)
     recovery = read_json(args.recovery / "results/dataset_manifest.json")["frames"]
     if len(recovery) != 343 or [sum(r["visibility"] in labels for r in recovery) for labels in (POSITIVE, NEGATIVE)] != [96, 143]:
         raise ValueError("Recovery cohort differs from its frozen 343-frame audit")
+    identities = {(r["anatomy"], r["reference_npz_sha256"]) for r in recovery}
+    for case, expected in identities:
+        old_reference = args.recovery.parent / "multi-anatomy-zero-shot-180745" / case / "reference.npz"
+        verify(old_reference, expected)
+    verify(args.fit / "models/frozen_protocol.json", PILOT_PROTOCOL_SHA)
     fine_tune = read_json(args.fit / "models/frozen_protocol.json")["plans"]
     pooled_fit = set(fine_tune["pooled_development"]["fit"]["frames"])
     role_history = defaultdict(list)
@@ -92,17 +107,31 @@ def archived_frames(args):
                 role_history[sha].append(f"{arm}:{role}")
     for row in recovery:
         recovery_capture = row["cohort_role"] == "new standard-depth development acquisition"
+        frame_roles = role_history[row["frame_sha256"]]
+        protocol = Path(row["capture_directory"]).parent / "protocol.json"
+        used_for_evaluation = any(role.endswith(":evaluation") for role in frame_roles)
         row.update(dataset="standard", historical_role=row["cohort_role"],
-                   training_pilot_roles=role_history[row["frame_sha256"]],
+                   training_pilot_roles=frame_roles,
+                   reused_training_pilot_fit_and_evaluation=row["frame_sha256"] in pooled_fit and used_for_evaluation,
+                   source_manifest=str(args.recovery / "results/dataset_manifest.json"),
+                   source_manifest_sha256=RECOVERY_SHA,
                    acquisition_configuration="standard_depth_200x150_at_0.5mm",
+                   acquisition_configuration_sha256=digest(protocol),
                    eligible_for_future_fit=recovery_capture and row["frame_sha256"] in pooled_fit
-                   and row["visibility"] in (POSITIVE | NEGATIVE))
+                   and not used_for_evaluation and row["visibility"] in (POSITIVE | NEGATIVE))
+    verify(args.recovery / "s0058-depth/depth_dataset.json", DEPTH_INVENTORY_SHA)
     depth = read_json(args.recovery / "s0058-depth/depth_dataset.json")["frames"]
     if len(depth) != 24:
         raise ValueError("The alternative-depth diagnostic scope changed")
+    source = next(row for row in recovery if row["anatomy"] == "s0058")
     for row in depth:
         row.update(dataset="alternative_depth_diagnostic", historical_role="alternative_depth_diagnostic",
-                   acquisition_configuration="alternative_depth_280x150_at_0.5mm", eligible_for_future_fit=False)
+                   source_manifest=str(args.recovery / "s0058-depth/depth_dataset.json"),
+                   source_ct_sha256=source["source_ct_sha256"],
+                   reference_npz_sha256=source["reference_npz_sha256"],
+                   acquisition_configuration="alternative_depth_280x150_at_0.5mm",
+                   acquisition_configuration_sha256=digest(Path(row["capture_directory"]).parent / "protocol.json"),
+                   eligible_for_future_fit=False)
     return history + recovery + depth
 
 
@@ -182,6 +211,8 @@ def scaling(rows, locked_validation):
 
 
 def run(args):
+    if args.output.exists():
+        raise FileExistsError(f"Use a new registry destination: {args.output}")
     verify(SPLIT, SPLIT_SHA)
     split = read_json(SPLIT)
     historical = archived_frames(args)
@@ -211,7 +242,7 @@ def run(args):
                                "duplicate_role": row["historical_role"], "duplicate_archive": row["label_archive"],
                                "duplicate_index": row["label_archive_index"]})
             continue
-        row["image_path"] = row.get("public_bmode_path") or row["label_archive"]
+        row["image_path"] = row.get("public_bmode_path") or f"{row['label_archive']}::ultrasound[{row['label_archive_index']}]"
         for field, key in (("target_heatmap_path", "target_heatmap"), ("supervision_mask_path", "valid_target_supervision_mask"),
                            ("uncertainty_mask_path", "target_uncertainty_mask")):
             row[field] = f"{row['label_archive']}::{key}[{row['label_archive_index']}]"
@@ -240,7 +271,7 @@ def run(args):
                               "diversity": measured, "readiness": status, "near_pose_pairs_2mm_1deg": int(close.sum()),
                               "near_pose_cross_session_groups_2mm_1deg": [
                                   [group[i]["frame_sha256"], group[j]["frame_sha256"]] for i, j in cross]}
-    args.output.mkdir(parents=True, exist_ok=True)
+    args.output.mkdir(parents=True, exist_ok=False)
     metadata = {"version": 1, "frozen_split_sha256": SPLIT_SHA, "per_subject": summaries,
                 "exact_duplicates": duplicates, "counts_by_dataset": dict(Counter(r["dataset"] for r in rows)),
                 "standard_visibility_counts": dict(Counter(r["visibility"] for r in standard)),
@@ -252,6 +283,8 @@ def run(args):
     csv_table(args.output / "dataset_registry.csv", rows)
     csv_table(args.output / "hard_negative_inventory.csv", [
         r for r in standard if r.get("difficult_supervised_negative")])
+    csv_table(args.output / "competing_interface_inventory.csv", [
+        r for r in standard if r.get("first_visible_L4_columns", 0) >= 20])
     write_json(args.output / "scaling_manifests.json", scaling(
         standard, [r["frame_sha256"] for r in standard if r["partition"] == "validation"]))
 

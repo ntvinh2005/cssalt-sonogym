@@ -1,0 +1,35 @@
+{
+  "s0629": {
+    "center": [133, 77, 149],
+    "core": {
+      "76": [[133.3, 151.2], [133.5, 150.1], [134.5, 149.0], [135.5, 148.0], [136.4, 147.6]],
+      "77": [[132.5, 151.3], [133.1, 150.4], [134.2, 149.3], [135.0, 148.6], [136.3, 148.3]],
+      "78": [[132.4, 151.1], [133.1, 150.4], [134.2, 149.3], [135.2, 148.6], [136.4, 148.5]]
+    },
+    "plausible": {
+      "75": [[133.7, 152.1], [134.1, 150.4], [134.6, 148.6], [135.5, 147.1], [137.0, 146.6]],
+      "76": [[132.7, 152.0], [133.5, 150.8], [134.0, 149.5], [135.0, 148.5], [136.1, 147.6], [137.3, 147.5]],
+      "77": [[132.0, 152.5], [132.6, 151.0], [133.5, 150.0], [134.5, 149.0], [135.4, 148.5], [137.2, 147.7]],
+      "78": [[131.7, 151.8], [132.5, 151.0], [133.5, 150.0], [134.5, 149.0], [135.5, 148.5], [137.6, 148.5]],
+      "79": [[131.4, 151.8], [132.2, 150.6], [133.4, 150.0], [134.5, 149.0], [135.6, 148.5], [137.3, 148.8]],
+      "80": [[131.1, 151.5], [132.2, 150.4], [133.1, 149.6], [134.4, 149.1], [135.6, 148.5], [137.2, 148.5]]
+    },
+    "note": "Right L5 lateral SAP neck descends into the cranial TP root at coronal j76–78. Coronal j75 is the posterior edge where the wing starts to connect. The clearest opposing SAP-side and TP-side slopes lie near i133–136 and k148–151. Axial k146–150 shows the emerging lateral wing continuous with the right articular arch. Sagittal i132–134 separates the inferiorly inclined cortical flank from the cranial articular tip and the more anterior pedicle. Keep the shallower j79–80 flank and the proximal and distal margins within the uncertainty envelope. Disconnected L5 label islands occur away from this patch. The target marks contact with the principal bony component."
+  },
+  "s1371": {
+    "center": [186, 95, 245],
+    "core": {
+      "94": [[184.8, 246.0], [185.5, 245.0], [185.6, 244.2], [186.4, 243.6], [188.0, 243.5]],
+      "95": [[184.5, 246.0], [184.6, 245.0], [185.3, 244.5], [186.5, 244.1], [187.5, 243.5]],
+      "96": [[183.6, 246.0], [184.3, 245.2], [185.0, 244.5], [186.0, 244.5], [187.1, 244.5]]
+    },
+    "plausible": {
+      "93": [[185.5, 246.9], [185.5, 245.1], [186.2, 244.4], [187.2, 243.6], [188.8, 242.8]],
+      "94": [[184.5, 247.0], [185.0, 245.5], [185.5, 244.5], [186.3, 243.5], [187.8, 243.5], [189.2, 243.3]],
+      "95": [[183.9, 247.0], [184.5, 246.1], [184.6, 244.9], [186.0, 244.5], [187.0, 243.5], [189.0, 243.5]],
+      "96": [[182.9, 246.8], [183.5, 246.0], [184.5, 245.0], [185.0, 244.5], [186.5, 244.5], [188.5, 244.5]],
+      "97": [[182.8, 246.2], [183.3, 245.3], [184.0, 244.6], [185.0, 244.5], [187.5, 244.5]]
+    },
+    "note": "The right L5 lateral SAP-neck cortex forms the medial wall of the shallow laterally open recess above the proximal TP roof, at coronal j94–96. The trace turns out from the wall at k244–245 toward the attached lateral wing. The wing is continuous with the dominant L5 component in axial k242–244 and reaches its long lateral extent at j95–98. Sagittal i184–188 shows the L5 contour inferior and anterior to the cranial protruding articular strip, with a dark intervening recess between the superior strip and the outward TP roof. The lower posterior spur visible around j87–90 has weaker continuity with the TP wing and remains outside the annotation. Keep j93 and j97 and the low-contrast boundary of the flattening roof uncertain. Small remote L5 label islands occur outside the traced external surface."
+  }
+}

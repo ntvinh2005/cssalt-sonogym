@@ -6,6 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.spatial.distance import pdist
 
 from workflows.mbb_direct_sonographic.prepare import read_json, write_json
 from workflows.mbb_direct_target_learning.label_pilot import POSITIVE
@@ -113,7 +114,17 @@ def render(args):
             if row["visibility"] in POSITIVE:
                 mask = array(row["label_archive"], "target_visibility_mask")[row["label_archive_index"]]
                 supported_depth.append(float(.5 * np.median(np.nonzero(mask)[0])))
+        package = read_json(args.packages / case / "manifest.json")
+        centers = package["bone_centers_ras_mm"]
+        points = np.asarray([centers[level][1:] for level in ("L5", "L4", "L3") if level in centers])
+        angle = None
+        if len(points) == 3:
+            a, b = np.diff(points, axis=0)
+            angle = float(np.rad2deg(np.arccos(np.clip(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)), -1, 1))))
         results[case] = {"depth_geometry": fov_depth(core, survey), "supported_frame_target_depth_mm": supported_depth,
+                         "core_extent_mm": float(pdist(core).max()) if len(core) > 1 else 0.,
+                         "provisional_core_points": len(core), "uncertainty_region_points": len(envelope),
+                         "adjacent_L3_L4_L5_sagittal_CT_center_angle_deg": angle,
                          "actual_video": video(case, frames, args.output, model=False)}
     write_json(args.output / "visual_receipt.json", results)
 
