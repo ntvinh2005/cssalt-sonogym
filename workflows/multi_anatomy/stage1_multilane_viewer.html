@@ -25,15 +25,23 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <label><input type="checkbox" data-landmark-group="SP" checked> Spinous process</label>
 <label><input type="checkbox" data-landmark-group="TP" checked> Transverse process</label>
 <label><input type="checkbox" data-landmark-group="SAP" checked> Superior articular process</label>
+<div id="modelComparison" hidden>
+<label><input type="checkbox" id="showB1" checked> B1 landmarks</label>
+<label><input type="checkbox" id="showV2" checked> V2-C landmarks</label>
+<label><input type="checkbox" id="showGraph"> V2-C region graph</label>
+</div>
 <div id="landmarkStatus"></div><p id="landmarkDetail" aria-live="polite"></p>
 </fieldset></div>
 <fieldset><legend>Point clouds</legend><div id="layers"></div></fieldset>
 <label for="colors">Color by</label><select id="colors">
-<option value="layer">Layer</option><option value="lane">Lane</option><option value="anatomy">Anatomy · evaluator only</option>
+<option value="layer">Layer</option>
+<option data-v2 value="part">Predicted part</option><option data-v2 value="levelPred">Predicted level</option>
+<option data-v2 value="sidePred">Predicted side</option><option data-v2 value="instance">Predicted vertebral group</option>
+<option data-v2 value="partConfidence">Part confidence</option><option data-v2 value="uncertainty">Unresolved part, level or side</option><option value="lane">Lane</option><option value="anatomy">Anatomy · evaluator only</option>
 <option id="observationsOption" value="observations" hidden>Observation multiplicity · fused points</option><option id="confidenceOption" value="confidence" hidden>Confidence · learned surface</option><option value="error">Distance to CT · evaluator only</option></select>
 <p><button data-view="posterior">Posterior</button> <button data-view="lateral">Lateral</button> <button data-view="oblique">Oblique</button></p>
 <small>Oracle clouds and the CT overlay use offline labels. The calibrated contact points are the executed positions at saved images. Rendering uses quantized points; inspect the PLY files for the original coordinates.</small>
-</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div></div><div id="legend" aria-live="polite"></div></section></main>
+</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div></div><div id="legend" aria-live="polite"></div><div id="frameLink"></div></section></main>
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.getElementById('dataset').textContent);
@@ -46,7 +54,14 @@ const mode=document.getElementById('viewerMode'),size=document.getElementById('p
 const status=document.getElementById('landmarkStatus'),detail=document.getElementById('landmarkDetail');
 const groups=Array.from(document.querySelectorAll('[data-landmark-group]'));
 document.getElementById('landmarkControls').hidden=!lmEnabled;
-const groupColors={SP:'#d3aaff',TP:'#43e4cb',SAP:'#ffad77'};
+const comparison=Object.values(data).some(scene=>scene.graph);
+const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
+const frameLink=document.getElementById('frameLink');
+document.getElementById('modelComparison').hidden=!comparison;
+document.querySelectorAll('[data-v2]').forEach(opt=>opt.hidden=!comparison);
+const groupColors=comparison?{SP:'#5fde8e',TP:'#58aeff',SAP:'#ffad77'}:{SP:'#d3aaff',TP:'#43e4cb',SAP:'#ffad77'};
+const gray=[.53,.55,.58],partColors=[gray,[.25,.63,1],[1,.58,.28],[.30,.83,.50]];
+function activeLandmark(l){return !l.predictor||(l.predictor==='B1'?showB1.checked:showV2.checked);}
 function evaluator(){return !lmEnabled||mode.value==='evaluator';}
 if(!gl) { legend.textContent='WebGL is unavailable. Open the accompanying PLY files or PNGs.'; }
 else {
@@ -60,14 +75,21 @@ const al=gl.getUniformLocation(prog,'alpha'),sz=gl.getUniformLocation(prog,'poin
 const palette=[[.35,.76,1],[.98,.60,.27],[.77,.56,1],[.27,.83,.63],[.98,.77,.41],[.92,.42,.56]];
 const anatomy={25:[.65,.66,.70],26:[.97,.62,.25],27:[.30,.82,.64],28:[.41,.65,1]};
 function decode(str,type){const b=atob(str||'');const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new type(a.buffer);}
-let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item;
+let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item, projectPoint;
+function sourceLink(provenance){
+  frameLink.replaceChildren();
+  if(!provenance)return;
+  const href=item.gallery?.[provenance.frame];
+  if(href){const link=document.createElement('a');link.href=href;link.textContent='Inspect recorded B-mode and pose for frame '+provenance.frame;frameLink.append(link);}
+}
+
 for(const key of Object.keys(data)){const o=document.createElement('option');o.value=key;o.textContent=data[key].session_label||key;patient.append(o);}
 function buffer(values){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);return b;}
 function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.points);gl.deleteBuffer(l.rgb);}active={};layers.replaceChildren();item=data[patient.value];
   for(const [key,l] of Object.entries(item.layers)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=key===(item.layers.A_fused?'A_fused':item.layers.R5_fused?'R5_fused':item.layers.R4_fused?'R4_fused':'R3_fused');check.onchange=draw;
     label.append(check,' '+l.name+' ('+(l.total||l.count).toLocaleString()+(l.total?' total; '+l.count.toLocaleString()+' shown':'')+')');layers.append(label);
     const xyz=Float32Array.from(decode(l.xyz,Int16Array),v=>v/10);
-    active[key]={...l,check,label,points:buffer(xyz),rgb:null};
+    active[key]={...l,check,label,points:buffer(xyz),xyzArray:xyz,rgb:null};
   } updateMode();
 }
 function updateMode(){
@@ -78,11 +100,11 @@ function updateMode(){
   resetColors();
 }
 function renderStatus(){
-  status.replaceChildren();detail.textContent='';
+  status.replaceChildren();detail.textContent='';sourceLink();
   const entries=item.landmarks||[];
   if(!entries.length){status.textContent='Model B predictions apply to held-out sessions.';return;}
-  for(const l of entries){const el=document.createElement('p');
-    el.textContent=l.id+' · '+(l.accepted?'accepted ('+l.confidence.toFixed(2)+')':'abstained · '+l.reason);
+  for(const l of entries.filter(l=>!l.reference_only&&activeLandmark(l))){const el=document.createElement('p');
+    el.textContent=(l.predictor?l.predictor+' ':'')+l.id+' · '+(l.accepted?'accepted ('+l.confidence.toFixed(2)+')':'abstained · '+l.reason);
     status.append(el);
   }
 }
@@ -91,20 +113,42 @@ function renderLandmarks(r,sx,sy,w,h){
   overlay.replaceChildren();
   const isOn=l=>groups.some(g=>g.checked&&g.dataset.landmarkGroup===l.group);
   const project=p=>[w*.5*(1+sx*r[0].reduce((sum,x,i)=>sum+x*p[i],0)),h*.5*(1-sy*r[1].reduce((sum,x,i)=>sum+x*p[i],0))];
+  projectPoint=project;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.append(svg);
+  const addLine=(start,end,style)=>{
+    const [x1,y1]=project(start),[x2,y2]=project(end),line=document.createElementNS(svg.namespaceURI,'line');
+    Object.entries({x1,y1,x2,y2,...style}).forEach(([k,v])=>line.setAttribute(k,v));svg.append(line);
+  };
+  if(comparison&&showGraph.checked&&item.graph){
+    for(const [i,j,kind] of item.graph.edges){
+      addLine(item.graph.nodes[i].xyz,item.graph.nodes[j].xyz,
+              {stroke:kind==='same'?'#6ee1c6':'#6d9ad2','stroke-opacity':.6,'stroke-dasharray':kind==='same'?'':'4 4'});
+    }
+    for(const [i,node] of item.graph.nodes.entries()){
+      const pin=document.createElement('button'),[x,y]=project(node.xyz);
+      pin.className='lmPin';pin.style.left=x+'px';pin.style.top=y+'px';pin.textContent='Region '+(i+1);
+      pin.onclick=()=>{detail.textContent='Region '+(i+1)+' · '+node.description;sourceLink(node);};overlay.append(pin);
+    }
+  }
   const mark=(l,p,ref)=>{
     const [x,y]=project(p),button=document.createElement('button');
     button.className='lmPin';button.style.left=x+'px';button.style.top=y+'px';button.style.color=ref?'#f6dc8a':groupColors[l.group];
-    button.textContent=(ref?'CT ':'')+l.id;
+    button.textContent=(ref?'CT ':l.predictor?l.predictor+' ':'')+l.id;
     button.onclick=()=>{
-      if(ref){detail.textContent=l.id+' · offline CT\nReference XYZ '+l.reference_base_mm.map(v=>v.toFixed(2)).join(', ')+' mm\nUncertainty radius '+l.reference_radius_mm.toFixed(2)+' mm';return;}
-      detail.textContent=l.id+' · Model B\nRobot-base XYZ '+l.xyz_base_mm.map(v=>v.toFixed(2)).join(', ')+' mm\nConfidence '+l.confidence.toFixed(3)+'\n'+l.observations+' samples, '+l.frames+' frames, '+l.lanes+' lanes\nRepresentative frame '+l.frame+' · lane '+l.lane+' · row '+l.pixel_row+' · column '+l.pixel_col+(l.source_frame_lanes?.length?'\nSupporting frame/lane pairs '+l.source_frame_lanes.map(pair=>pair.join('/')).join(', '):'');
+      if(ref){sourceLink();detail.textContent=l.id+' · offline CT\nReference XYZ '+l.reference_base_mm.map(v=>v.toFixed(2)).join(', ')+' mm\nUncertainty radius '+l.reference_radius_mm.toFixed(2)+' mm';return;}
+      detail.textContent=l.id+' · '+(l.predictor||'Model B')+'\nRobot-base XYZ '+l.xyz_base_mm.map(v=>v.toFixed(2)).join(', ')+' mm\nConfidence '+l.confidence.toFixed(3)+'\n'+l.observations+' samples, '+l.frames+' frames, '+l.lanes+' lanes\nRepresentative frame '+l.frame+' · lane '+l.lane+' · row '+l.pixel_row+' · column '+l.pixel_col+(l.source_frame_lanes?.length?'\nSupporting frame/lane pairs '+l.source_frame_lanes.map(pair=>pair.join('/')).join(', '):'')+(l.factors?'\nPart evidence '+l.factors.part.map(v=>v.toFixed(2)).join('/')+' (TP/SAP/SP)\nLevel evidence '+l.factors.level.map(v=>v.toFixed(2)).join('/')+' (L4/L5)\nSide evidence '+l.factors.side.map(v=>v.toFixed(2)).join('/')+' (L/R/midline)':'');
+      sourceLink(l);
     };
     overlay.append(button);
   };
   for(const l of item.landmarks||[]){
-    if(!isOn(l))continue;
-    if(l.accepted)mark(l,l.xyz_home_mm,false);
+    if(!isOn(l)||!activeLandmark(l))continue;
+    if(l.accepted){
+      mark(l,l.xyz_home_mm,false);
+      if(evaluator()&&l.error_reference){
+        addLine(l.xyz_home_mm,l.error_reference,{stroke:l.predictor==='B1'?'#baa3f1':'#f6dc8a','stroke-dasharray':'5 4'});
+      }
+    }
     if(evaluator()&&l.reference_home_mm){
       const [x,y]=project(l.reference_home_mm);
       const ring=document.createElementNS(svg.namespaceURI,'circle');
@@ -121,12 +165,17 @@ function renderLandmarks(r,sx,sy,w,h){
 }
 function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteBuffer(l.rgb);
     const lane=decode(l.lane,Uint8Array), level=decode(l.level,Uint8Array), error=decode(l.error,Uint16Array), confidence=decode(l.confidence,Uint8Array), observations=decode(l.observations,Uint16Array), vals=new Float32Array(l.count*3);
+    const topics={part:partColors,levelPred:[gray,[.40,.65,1],[.31,.81,.64]],sidePred:[gray,[.62,.55,1],[.95,.48,.60],[.85,.86,.50]],uncertainty:[gray,[.35,.77,1]]};
+    const predicted=decode(l[colors.value],Uint8Array);
     for(let i=0;i<l.count;i++){let c=l.color;
       if(colors.value==='lane'&&lane.length)c=palette[(lane[i]||0)%palette.length];
       if(colors.value==='anatomy')c=level.length?(anatomy[level[i]]||[.58,.59,.62]):[.62,.68,.73];
       if(colors.value==='error'&&error.length){const f=Math.min(error[i]/50,1);c=[.22+.72*f,.82-.64*f,1-.76*f];}
       if(colors.value==='confidence'){const f=confidence[i]/255;c=confidence.length?[.28+.69*f,.28+.67*f,.64-.45*f]:[.46,.52,.57];}
       if(colors.value==='observations'){const f=Math.min(Math.log2(Math.max(1,observations[i]))/6,1);c=observations.length?[.29+.68*f,.50+.46*f,.82-.66*f]:[.46,.52,.57];}
+      if(predicted.length&&topics[colors.value])c=topics[colors.value][predicted[i]]||gray;
+      if(colors.value==='instance')c=predicted[i]?palette[(predicted[i]-1)%palette.length]:gray;
+      if(colors.value==='partConfidence'&&predicted.length){const f=predicted[i]/255;c=[.32+.56*f,.27+.65*f,.56-.29*f];}
       vals.set(c,i*3);
     } l.rgb=buffer(vals);
   } draw();
@@ -145,14 +194,31 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
     gl.uniform1f(al,l.alpha);gl.uniform1f(sz,l.size*dpr*(lmEnabled?Number(size.value):1));gl.drawArrays(gl.POINTS,0,l.count);
   }
   renderLandmarks(r,sx,sy,rect.width,rect.height);
-  legend.textContent=(shown.join(' · ')||'Select a point cloud')+(colors.value==='anatomy'?' | S1 orange, L5 teal, L4 blue':colors.value==='error'?' | blue at 0 mm to red at ≥5 mm':colors.value==='confidence'?' | learned depth probability mass, purple at 0 to yellow at 1':colors.value==='observations'?' | voxel observation count, blue at 1 to yellow at ≥64':'');
+  legend.textContent=(shown.join(' · ')||'Select a point cloud')+(colors.value==='anatomy'?' | S1 orange, L5 teal, L4 blue':colors.value==='error'?' | blue at 0 mm to red at ≥5 mm':colors.value==='confidence'?' | learned depth probability mass, purple at 0 to yellow at 1':colors.value==='part'?' | TP blue, SAP orange, SP green, unresolved gray':colors.value==='levelPred'?' | L4 blue, L5 teal, unresolved gray':colors.value==='sidePred'?' | left violet, right pink, midline yellow':colors.value==='uncertainty'?' | unresolved gray':colors.value==='observations'?' | voxel observation count, blue at 1 to yellow at ≥64':'');
 }
 patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors;
-mode.onchange=updateMode;size.oninput=draw;groups.forEach(control=>control.onchange=draw);
+mode.onchange=updateMode;size.oninput=draw;
+for(const control of [showB1,showV2,showGraph])control.onchange=()=>{renderStatus();draw();};groups.forEach(control=>control.onchange=draw);
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=0;draw();});
-let drag=false;canvas.addEventListener('pointerdown',e=>{drag=true;canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-canvas.addEventListener('pointermove',e=>{if(drag){yaw+=.008*e.movementX;pitch+=.008*e.movementY;draw();}});
+let drag=false,distance=0;
+canvas.addEventListener('pointerdown',e=>{drag=true;distance=0;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointerup',e=>{
+  drag=false;
+  const cloud=active.A_fused,points=item.pointSources;
+  if(!comparison||distance>4||!projectPoint||!points||!cloud?.check.checked)return;
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  let best=-1,error=64;
+  for(let i=0;i<cloud.count;i++){
+    const [a,b]=projectPoint(cloud.xyzArray.subarray(i*3,i*3+3)),d=(a-x)**2+(b-y)**2;
+    if(d<error){best=i;error=d;}
+  }
+  if(best<0)return;
+  const [frame,lane,row,col,part,level,side,group]=points[best];
+  detail.textContent='Measured vertex '+best+' · B-mode frame '+frame+', lane '+lane+', row '+row+', column '+col+
+    '\nV2-C part '+part+' · level '+level+' · side '+side+' · vertebral group '+group;
+  sourceLink({frame});
+});canvas.addEventListener('pointercancel',()=>drag=false);
+canvas.addEventListener('pointermove',e=>{if(drag){distance+=Math.abs(e.movementX)+Math.abs(e.movementY);yaw+=.008*e.movementX;pitch+=.008*e.movementY;draw();}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(5,Math.max(.45,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
 window.addEventListener('resize',draw);rebuild();
 }

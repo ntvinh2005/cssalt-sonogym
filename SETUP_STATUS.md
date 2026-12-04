@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V2
+
+The local geometry and graph model matched 1/12 supported and trainable
+held-out landmarks within 5 mm, compared with 2/12 for B1. It improved
+anatomical part and level scores over the factorized model without a
+graph. Adding Home coordinates reached 3/12 with one unsupported accept.
+Phase 1 integration remains on hold. See
+[the Model B V2 report](docs/research/PHASE1_MODEL_B_V2_REPORT.md).
+
 ## Phase 1 landmark detection on measured ultrasound geometry
 
 Model B corresponded within 5 mm on 2/18 supported landmarks from two

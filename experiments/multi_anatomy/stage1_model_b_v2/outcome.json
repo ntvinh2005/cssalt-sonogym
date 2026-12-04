@@ -1,0 +1,1023 @@
+{
+  "audit_job": 54230952,
+  "baseline_sha256": "8db1cbb66a6782c23fb7225ec555c2247b3842c948ce27f22b0b1c03d36eac41",
+  "calibration": [
+    "s1365"
+  ],
+  "clinical_validation": "NOT_ESTABLISHED",
+  "evaluation_sha256": "7b27a67a40370b0491affe1dcbea27dda4788a7aeaf76bff1ec12948d0bf25a8",
+  "fit_anatomies": [
+    "s0010",
+    "s0878",
+    "s0461",
+    "s1361",
+    "s0058",
+    "s1391"
+  ],
+  "fit_job": 54231559,
+  "frozen_checkpoints": {
+    "V2-A": {
+      "arm": "V2-A",
+      "best_epoch": 19,
+      "calibration": {
+        "accepted": 1,
+        "f1": 0.3333333333333333,
+        "matched": 1,
+        "positives": 5,
+        "precision": 1.0,
+        "threshold": 0.6
+      },
+      "checkpoint_sha256": "9325f84ff0f3c8f7c8c713391f9999387f9831d427279b357f95653c684c9bcf",
+      "fitting_seconds": 16.468421834986657,
+      "input_audit_sha256": "ceb348bada3556a1b3dd6d1ba928a1be16db87fd33caccf2b775efd9908b588a",
+      "landmarks": [
+        "L4_SP",
+        "L4_TP_L",
+        "L4_SAP_L",
+        "L5_SP",
+        "L5_TP_L"
+      ],
+      "parameter_count": 22154,
+      "protocol_sha256": "1ca67e042a5458da956ffa99cc098fc70084bddefccf72bc1399a7a0001da633",
+      "roles": {
+        "calibration": [
+          "s1365"
+        ],
+        "evaluation": [
+          "s1336",
+          "s1082"
+        ],
+        "training": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "threshold": 0.6
+    },
+    "V2-B": {
+      "arm": "V2-B",
+      "best_epoch": 27,
+      "calibration": {
+        "accepted": 1,
+        "f1": 0.3333333333333333,
+        "matched": 1,
+        "positives": 5,
+        "precision": 1.0,
+        "threshold": 0.49
+      },
+      "checkpoint_sha256": "a70f8b492af273eedbec0a18e580335ad02fd39b84907fa5dc9514e9f8b54415",
+      "fitting_seconds": 17.236224979162216,
+      "input_audit_sha256": "ceb348bada3556a1b3dd6d1ba928a1be16db87fd33caccf2b775efd9908b588a",
+      "landmarks": [
+        "L4_SP",
+        "L4_TP_L",
+        "L4_SAP_L",
+        "L5_SP",
+        "L5_TP_L"
+      ],
+      "parameter_count": 22674,
+      "protocol_sha256": "1ca67e042a5458da956ffa99cc098fc70084bddefccf72bc1399a7a0001da633",
+      "roles": {
+        "calibration": [
+          "s1365"
+        ],
+        "evaluation": [
+          "s1336",
+          "s1082"
+        ],
+        "training": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "threshold": 0.49
+    },
+    "V2-C": {
+      "arm": "V2-C",
+      "best_epoch": 30,
+      "calibration": {
+        "accepted": 3,
+        "f1": 0.75,
+        "matched": 3,
+        "positives": 5,
+        "precision": 1.0,
+        "threshold": 0.44
+      },
+      "checkpoint_sha256": "bef32cf1c3c1bcc8ecfd03f012efaf1a8436b1ed4266caaf2d8a4b43c905b47b",
+      "fitting_seconds": 37.1264646477066,
+      "input_audit_sha256": "ceb348bada3556a1b3dd6d1ba928a1be16db87fd33caccf2b775efd9908b588a",
+      "landmarks": [
+        "L4_SP",
+        "L4_TP_L",
+        "L4_SAP_L",
+        "L5_SP",
+        "L5_TP_L"
+      ],
+      "parameter_count": 44325,
+      "protocol_sha256": "1ca67e042a5458da956ffa99cc098fc70084bddefccf72bc1399a7a0001da633",
+      "roles": {
+        "calibration": [
+          "s1365"
+        ],
+        "evaluation": [
+          "s1336",
+          "s1082"
+        ],
+        "training": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "threshold": 0.44
+    },
+    "V2-C+Home": {
+      "arm": "V2-C+Home",
+      "best_epoch": 75,
+      "calibration": {
+        "accepted": 5,
+        "f1": 0.8,
+        "matched": 4,
+        "positives": 5,
+        "precision": 0.8,
+        "threshold": 0.52
+      },
+      "checkpoint_sha256": "31eb751a9171bec26cd00597d87ce5ff046c63c355376726e5c651c6d52ff008",
+      "fitting_seconds": 37.118900012690574,
+      "input_audit_sha256": "ceb348bada3556a1b3dd6d1ba928a1be16db87fd33caccf2b775efd9908b588a",
+      "landmarks": [
+        "L4_SP",
+        "L4_TP_L",
+        "L4_SAP_L",
+        "L5_SP",
+        "L5_TP_L"
+      ],
+      "parameter_count": 44469,
+      "protocol_sha256": "1ca67e042a5458da956ffa99cc098fc70084bddefccf72bc1399a7a0001da633",
+      "roles": {
+        "calibration": [
+          "s1365"
+        ],
+        "evaluation": [
+          "s1336",
+          "s1082"
+        ],
+        "training": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "threshold": 0.52
+    }
+  },
+  "independent_generalization_confirmed": false,
+  "input_audit_sha256": "ceb348bada3556a1b3dd6d1ba928a1be16db87fd33caccf2b775efd9908b588a",
+  "model_a_dependencies_sha256": "0bb3858b0648f4aee5c53d93c34968b866b64bf457eaf0a789cefd79e5b1bbb0",
+  "part_supervision_counts": {
+    "calibration": {
+      "SAP": {
+        "anatomies": [
+          "s1365"
+        ],
+        "points": 63,
+        "regions": 1
+      },
+      "SP": {
+        "anatomies": [
+          "s1365"
+        ],
+        "points": 114,
+        "regions": 2
+      },
+      "TP": {
+        "anatomies": [
+          "s1365"
+        ],
+        "points": 37,
+        "regions": 2
+      }
+    },
+    "training": {
+      "SAP": {
+        "anatomies": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "points": 355,
+        "regions": 15
+      },
+      "SP": {
+        "anatomies": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "points": 378,
+        "regions": 11
+      },
+      "TP": {
+        "anatomies": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "points": 420,
+        "regions": 12
+      }
+    }
+  },
+  "phase1_integration_ready": false,
+  "prediction_sha256": "d42c955500319e2bef952f956579cba58bf5a01e5f4ac76e04d3ee1fb7520a4f",
+  "regression_tests_passed": 10,
+  "retrospective_evaluation": [
+    "s1336",
+    "s1082"
+  ],
+  "review_job": 54232133,
+  "summary": {
+    "B0": {
+      "all_intended": {
+        "accepted": 15,
+        "accepted_reviewed": 14,
+        "accepted_supported": 12,
+        "intended": 30,
+        "matches": {
+          "10": 2,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": 13.77672979538345,
+        "median_conditional_uncertainty_distance_mm": 12.27672979538345,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 23.69418401903408,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 8,
+        "unresolved_level": 14,
+        "unsupported_reviewed": 2,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "eligible_classes": {
+        "accepted": 15,
+        "accepted_reviewed": 14,
+        "accepted_supported": 12,
+        "intended": 15,
+        "matches": {
+          "10": 2,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": 13.77672979538345,
+        "median_conditional_uncertainty_distance_mm": 12.27672979538345,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 23.69418401903408,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 8,
+        "unresolved_level": 14,
+        "unsupported_reviewed": 2,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "per_session": {
+        "s1082": {
+          "accepted": 5,
+          "accepted_reviewed": 5,
+          "accepted_supported": 3,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 10.253679298769795,
+          "median_conditional_uncertainty_distance_mm": 8.753679298769795,
+          "oracle_available": 4,
+          "p90_conditional_error_mm": 13.072119696060719,
+          "reviewed": 8,
+          "supported": 4,
+          "unresolved_bilateral_side": 3,
+          "unresolved_level": 5,
+          "unsupported_reviewed": 2,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1082_recovery": {
+          "accepted": 5,
+          "accepted_reviewed": 5,
+          "accepted_supported": 5,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 11.412446340954318,
+          "median_conditional_uncertainty_distance_mm": 9.912446340954318,
+          "oracle_available": 6,
+          "p90_conditional_error_mm": 17.17615347740586,
+          "reviewed": 8,
+          "supported": 6,
+          "unresolved_bilateral_side": 3,
+          "unresolved_level": 5,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1336": {
+          "accepted": 5,
+          "accepted_reviewed": 4,
+          "accepted_supported": 4,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 22.206874616224834,
+          "median_conditional_uncertainty_distance_mm": 20.706874616224834,
+          "oracle_available": 8,
+          "p90_conditional_error_mm": 24.753017363683423,
+          "reviewed": 8,
+          "supported": 8,
+          "unresolved_bilateral_side": 2,
+          "unresolved_level": 4,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        }
+      }
+    },
+    "B1": {
+      "all_intended": {
+        "accepted": 5,
+        "accepted_reviewed": 5,
+        "accepted_supported": 5,
+        "intended": 30,
+        "matches": {
+          "10": 3,
+          "2": 0,
+          "5": 2
+        },
+        "median_conditional_error_mm": 5.539475866901387,
+        "median_conditional_uncertainty_distance_mm": 4.039475866901387,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 29.145917494175734,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 2,
+        "unresolved_level": 1,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 2,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "eligible_classes": {
+        "accepted": 5,
+        "accepted_reviewed": 5,
+        "accepted_supported": 5,
+        "intended": 15,
+        "matches": {
+          "10": 3,
+          "2": 0,
+          "5": 2
+        },
+        "median_conditional_error_mm": 5.539475866901387,
+        "median_conditional_uncertainty_distance_mm": 4.039475866901387,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 29.145917494175734,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 2,
+        "unresolved_level": 1,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 2,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "per_session": {
+        "s1082": {
+          "accepted": 1,
+          "accepted_reviewed": 1,
+          "accepted_supported": 1,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 1
+          },
+          "median_conditional_error_mm": 2.1419186700824526,
+          "median_conditional_uncertainty_distance_mm": 0.6419186700824526,
+          "oracle_available": 4,
+          "p90_conditional_error_mm": 2.1419186700824526,
+          "reviewed": 8,
+          "supported": 4,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 1,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1082_recovery": {
+          "accepted": 1,
+          "accepted_reviewed": 1,
+          "accepted_supported": 1,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 1
+          },
+          "median_conditional_error_mm": 2.5887597921869863,
+          "median_conditional_uncertainty_distance_mm": 1.0887597921869863,
+          "oracle_available": 6,
+          "p90_conditional_error_mm": 2.5887597921869863,
+          "reviewed": 8,
+          "supported": 6,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 1,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1336": {
+          "accepted": 3,
+          "accepted_reviewed": 3,
+          "accepted_supported": 3,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 19.79254855930812,
+          "median_conditional_uncertainty_distance_mm": 18.29254855930812,
+          "oracle_available": 8,
+          "p90_conditional_error_mm": 32.263707139131604,
+          "reviewed": 8,
+          "supported": 8,
+          "unresolved_bilateral_side": 2,
+          "unresolved_level": 1,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 1,
+          "wrong_side": 0
+        }
+      }
+    },
+    "V2-A": {
+      "all_intended": {
+        "accepted": 0,
+        "accepted_reviewed": 0,
+        "accepted_supported": 0,
+        "intended": 30,
+        "matches": {
+          "10": 0,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": null,
+        "median_conditional_uncertainty_distance_mm": null,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": null,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "eligible_classes": {
+        "accepted": 0,
+        "accepted_reviewed": 0,
+        "accepted_supported": 0,
+        "intended": 15,
+        "matches": {
+          "10": 0,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": null,
+        "median_conditional_uncertainty_distance_mm": null,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": null,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "per_session": {
+        "s1082": {
+          "accepted": 0,
+          "accepted_reviewed": 0,
+          "accepted_supported": 0,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": null,
+          "median_conditional_uncertainty_distance_mm": null,
+          "oracle_available": 4,
+          "p90_conditional_error_mm": null,
+          "reviewed": 8,
+          "supported": 4,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1082_recovery": {
+          "accepted": 0,
+          "accepted_reviewed": 0,
+          "accepted_supported": 0,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": null,
+          "median_conditional_uncertainty_distance_mm": null,
+          "oracle_available": 6,
+          "p90_conditional_error_mm": null,
+          "reviewed": 8,
+          "supported": 6,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1336": {
+          "accepted": 0,
+          "accepted_reviewed": 0,
+          "accepted_supported": 0,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": null,
+          "median_conditional_uncertainty_distance_mm": null,
+          "oracle_available": 8,
+          "p90_conditional_error_mm": null,
+          "reviewed": 8,
+          "supported": 8,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        }
+      },
+      "retrieval": {
+        "1": 2,
+        "10": 6,
+        "20": 8,
+        "5": 3
+      },
+      "retrieval_denominator": 12
+    },
+    "V2-B": {
+      "all_intended": {
+        "accepted": 1,
+        "accepted_reviewed": 1,
+        "accepted_supported": 1,
+        "intended": 30,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 3.3964083558240157,
+        "median_conditional_uncertainty_distance_mm": 1.8964083558240157,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 3.3964083558240157,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "eligible_classes": {
+        "accepted": 1,
+        "accepted_reviewed": 1,
+        "accepted_supported": 1,
+        "intended": 15,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 3.3964083558240157,
+        "median_conditional_uncertainty_distance_mm": 1.8964083558240157,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 3.3964083558240157,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "level_anatomy_macro_accuracy": 0.5245392147336976,
+      "level_anatomy_macro_macro_f1": 0.39547312085646225,
+      "part_anatomy_macro_accuracy": 0.8724172363468776,
+      "part_anatomy_macro_macro_f1": 0.8472095622538311,
+      "per_session": {
+        "s1082": {
+          "accepted": 0,
+          "accepted_reviewed": 0,
+          "accepted_supported": 0,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": null,
+          "median_conditional_uncertainty_distance_mm": null,
+          "oracle_available": 4,
+          "p90_conditional_error_mm": null,
+          "reviewed": 8,
+          "supported": 4,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1082_recovery": {
+          "accepted": 0,
+          "accepted_reviewed": 0,
+          "accepted_supported": 0,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": null,
+          "median_conditional_uncertainty_distance_mm": null,
+          "oracle_available": 6,
+          "p90_conditional_error_mm": null,
+          "reviewed": 8,
+          "supported": 6,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1336": {
+          "accepted": 1,
+          "accepted_reviewed": 1,
+          "accepted_supported": 1,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 1
+          },
+          "median_conditional_error_mm": 3.3964083558240157,
+          "median_conditional_uncertainty_distance_mm": 1.8964083558240157,
+          "oracle_available": 8,
+          "p90_conditional_error_mm": 3.3964083558240157,
+          "reviewed": 8,
+          "supported": 8,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 1,
+          "wrong_level": 0,
+          "wrong_side": 0
+        }
+      },
+      "retrieval": {
+        "1": 2,
+        "10": 6,
+        "20": 8,
+        "5": 3
+      },
+      "retrieval_denominator": 12,
+      "side_anatomy_macro_accuracy": 0.6232429526077272,
+      "side_anatomy_macro_macro_f1": 0.6556861721211571
+    },
+    "V2-C": {
+      "all_intended": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 30,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "eligible_classes": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 15,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "level_anatomy_macro_accuracy": 0.7151778365835257,
+      "level_anatomy_macro_macro_f1": 0.7050629659579816,
+      "part_anatomy_macro_accuracy": 0.8757072995877819,
+      "part_anatomy_macro_macro_f1": 0.8726494462652895,
+      "per_session": {
+        "s1082": {
+          "accepted": 0,
+          "accepted_reviewed": 0,
+          "accepted_supported": 0,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": null,
+          "median_conditional_uncertainty_distance_mm": null,
+          "oracle_available": 4,
+          "p90_conditional_error_mm": null,
+          "reviewed": 8,
+          "supported": 4,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1082_recovery": {
+          "accepted": 1,
+          "accepted_reviewed": 1,
+          "accepted_supported": 1,
+          "intended": 10,
+          "matches": {
+            "10": 0,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 24.606536860274566,
+          "median_conditional_uncertainty_distance_mm": 23.106536860274566,
+          "oracle_available": 6,
+          "p90_conditional_error_mm": 24.606536860274566,
+          "reviewed": 8,
+          "supported": 6,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 1,
+          "wrong_side": 0
+        },
+        "s1336": {
+          "accepted": 1,
+          "accepted_reviewed": 1,
+          "accepted_supported": 1,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 1
+          },
+          "median_conditional_error_mm": 2.6357201153294674,
+          "median_conditional_uncertainty_distance_mm": 1.1357201153294674,
+          "oracle_available": 8,
+          "p90_conditional_error_mm": 2.6357201153294674,
+          "reviewed": 8,
+          "supported": 8,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 1,
+          "wrong_level": 0,
+          "wrong_side": 0
+        }
+      },
+      "retrieval": {
+        "1": 3,
+        "10": 8,
+        "20": 9,
+        "5": 7
+      },
+      "retrieval_denominator": 12,
+      "side_anatomy_macro_accuracy": 0.5264421230509255,
+      "side_anatomy_macro_macro_f1": 0.5945954571398129
+    },
+    "V2-C+Home": {
+      "all_intended": {
+        "accepted": 8,
+        "accepted_reviewed": 7,
+        "accepted_supported": 6,
+        "intended": 30,
+        "matches": {
+          "10": 4,
+          "2": 0,
+          "5": 3
+        },
+        "median_conditional_error_mm": 5.724695059246727,
+        "median_conditional_uncertainty_distance_mm": 4.224695059246727,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 28.189345242803924,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 1,
+        "unresolved_level": 2,
+        "unsupported_reviewed": 1,
+        "verified_observed_point_5mm": 3,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "eligible_classes": {
+        "accepted": 8,
+        "accepted_reviewed": 7,
+        "accepted_supported": 6,
+        "intended": 15,
+        "matches": {
+          "10": 4,
+          "2": 0,
+          "5": 3
+        },
+        "median_conditional_error_mm": 5.724695059246727,
+        "median_conditional_uncertainty_distance_mm": 4.224695059246727,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 28.189345242803924,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 1,
+        "unresolved_level": 2,
+        "unsupported_reviewed": 1,
+        "verified_observed_point_5mm": 3,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "level_anatomy_macro_accuracy": 0.87843463512494,
+      "level_anatomy_macro_macro_f1": 0.8779532333018252,
+      "part_anatomy_macro_accuracy": 0.8199106434185933,
+      "part_anatomy_macro_macro_f1": 0.8166400568608666,
+      "per_session": {
+        "s1082": {
+          "accepted": 2,
+          "accepted_reviewed": 2,
+          "accepted_supported": 1,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 8.259317307857906,
+          "median_conditional_uncertainty_distance_mm": 6.759317307857906,
+          "oracle_available": 4,
+          "p90_conditional_error_mm": 8.259317307857906,
+          "reviewed": 8,
+          "supported": 4,
+          "unresolved_bilateral_side": 1,
+          "unresolved_level": 0,
+          "unsupported_reviewed": 1,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1082_recovery": {
+          "accepted": 2,
+          "accepted_reviewed": 2,
+          "accepted_supported": 2,
+          "intended": 10,
+          "matches": {
+            "10": 1,
+            "2": 0,
+            "5": 1
+          },
+          "median_conditional_error_mm": 22.33242524855041,
+          "median_conditional_uncertainty_distance_mm": 20.578710629772406,
+          "oracle_available": 6,
+          "p90_conditional_error_mm": 38.592422057345935,
+          "reviewed": 8,
+          "supported": 6,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 1,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 1,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "s1336": {
+          "accepted": 4,
+          "accepted_reviewed": 3,
+          "accepted_supported": 3,
+          "intended": 10,
+          "matches": {
+            "10": 2,
+            "2": 0,
+            "5": 2
+          },
+          "median_conditional_error_mm": 3.1900728106355487,
+          "median_conditional_uncertainty_distance_mm": 1.6900728106355487,
+          "oracle_available": 8,
+          "p90_conditional_error_mm": 11.615029942977538,
+          "reviewed": 8,
+          "supported": 8,
+          "unresolved_bilateral_side": 0,
+          "unresolved_level": 1,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 2,
+          "wrong_level": 0,
+          "wrong_side": 0
+        }
+      },
+      "retrieval": {
+        "1": 6,
+        "10": 9,
+        "20": 10,
+        "5": 8
+      },
+      "retrieval_denominator": 12,
+      "side_anatomy_macro_accuracy": 0.7517346442379087,
+      "side_anatomy_macro_macro_f1": 0.7908182272500113
+    }
+  }
+}

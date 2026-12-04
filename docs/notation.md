@@ -847,3 +847,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Estimate a distribution over observed ultrasound-derived vertices and NONE for each eligible landmark, using measured XYZ in the public Home-relative frame.
 - **Intuition:** Test recognition from measured partial geometry against the fixed Home prior.
 - **Source:** approved landmark campaign and `workflows/multi_anatomy/stage1_landmark_model_b.py`.
+
+### Model B V2 ablations
+
+- **Kind:** methods.
+- **Definition:** V2-A scores observed vertices from multi-radius relative neighborhoods. V2-B adds shared part, level and side supervision. V2-C adds region graph message passing. V2-C+Home also includes Home-relative XYZ.
+- **Intuition:** Separate the effects of local surface shape, shared anatomical recognition, region relationships and absolute position.
+- **Source:** approved Model B V2 campaign and `workflows/multi_anatomy/stage1_landmark_v2_model.py`.
+
+### Eligible-candidate retrieval at K
+
+- **Kind:** metric.
+- **Definition:** Fraction of opportunities with an eligible measured candidate whose best eligible candidate ranks at or above K when measured point probabilities are sorted descending.
+- **Intuition:** Distinguishes candidate ranking from confidence rejection and missing evidence.
+- **Source:** approved Model B V2 campaign and `workflows/multi_anatomy/stage1_landmark_v2_data.py:rank_landmark`.

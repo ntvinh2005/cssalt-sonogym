@@ -1,0 +1,23 @@
+{
+  "base_commit": "43d889d0ff61e1de73dbee26baad9e13678cd251",
+  "radii_mm": [4, 8, 16],
+  "proposal_spacing_mm": 8,
+  "proposals_per_part": 6,
+  "neighbors_per_point": 3,
+  "epochs": 90,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "seed": 20261204,
+  "auxiliary_weight": 0.4,
+  "edge_weight": 0.3,
+  "dropout_fraction": 0.06,
+  "translation_mm": 3,
+  "levels": ["L4", "L5"],
+  "parts": ["TP", "SAP", "SP"],
+  "sides": ["L", "R", "M"],
+  "minimum_level_margin": 0.10,
+  "threshold_grid_step": 0.01,
+  "confidence_radius_mm": 3,
+  "diagnostic_translations_mm": [[0, 0, 0], [15, 0, 0], [-15, 0, 0], [0, 15, 0], [0, -15, 0], [0, 0, 15], [0, 0, -15]],
+  "arms": ["V2-A", "V2-B", "V2-C", "V2-C+Home"]
+}
