@@ -1,0 +1,28 @@
+{
+  "base_commit": "707799d1b5eeb8163240f681d5495bf06a49867d",
+  "medical_reference_sha256": "fb402b21569c04a0b0ec868a81104d9a87378f9cde9d9b509aebda16a736ea71",
+  "training": ["s0010", "s0878", "s0461", "s1361", "s0058", "s1391"],
+  "calibration": ["s1365"],
+  "evaluation": ["s1336", "s1082"],
+  "landmark_suffixes": ["SP", "TP_L", "TP_R", "SAP_L", "SAP_R"],
+  "levels": ["L4", "L5"],
+  "definitions": {
+    "SP": "Posterior-most midline external cortical cap of the spinous process. Use the surface medoid of the cap near the RAS posterior extreme. Exclude detached fragments and neighboring levels.",
+    "TP": "Distal lateral external cortical cap of the transverse process on the named patient side. Use the surface medoid near the RAS lateral extreme, excluding the proximal stalk and SAP.",
+    "SAP": "Dorsocranial external cortical cap of the superior articular process on the named patient side. Use the surface medoid around the dorsal rim of the superior facet, excluding inferior process and transverse process.",
+    "S1": "Deferred. A posterior median sacral crest apex alone does not reproducibly distinguish the first segment on these whole-level masks and it has no accepted two-pass definition."
+  },
+  "crop_padding_ras_mm": [34, 34, 53],
+  "nnunet_archive_sha256": "384b6ead3dd4df2b34d3fc6dc1d72c845dab76807b237a488c91d56758c06938",
+  "annotation_max_discrepancy_mm": 3.0,
+  "cap_band_mm": 2.5,
+  "reference_patch_radius_mm": 5.0,
+  "region_surface_match_mm": 2,
+  "support_min_patch_coverage": 0.25,
+  "support_min_frames": 3,
+  "support_min_extent_mm": 3.0,
+  "support_min_r2_points": 6,
+  "min_supported_training_anatomies": 4,
+  "min_supported_calibration_anatomies": 1,
+  "model_b_seed": 20261204
+}

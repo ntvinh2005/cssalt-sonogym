@@ -1,0 +1,344 @@
+{
+  "input_protocol_sha256": "cf7f0eccf571a36235bc7735cd8865da3084fa733c853dd8426504a530dd51ca",
+  "model_b_partition": {
+    "calibration": [
+      "s1365"
+    ],
+    "evaluation": [
+      "s1336",
+      "s1082"
+    ],
+    "training": [
+      "s0010",
+      "s0878",
+      "s0461",
+      "s1361",
+      "s0058",
+      "s1391"
+    ]
+  },
+  "sessions": {
+    "s0010": {
+      "actor_sha256": "5ccc96603289b857d4e32e394b510c4bf1885048d85faac7837d79c9bbecc39c",
+      "anatomy": "s0010",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/frozen.json",
+      "checkpoint_sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s0010_raster/public",
+      "threshold": 0.52
+    },
+    "s0058": {
+      "actor_sha256": "0490ca5c3215aeb7b74f728423a836e6db117ae4cad97849477c1a1d6a3cf714",
+      "anatomy": "s0058",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/frozen.json",
+      "checkpoint_sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s0058_raster/public",
+      "threshold": 0.46
+    },
+    "s0461": {
+      "actor_sha256": "82475893047cb611e628a0ac47be25ab476e9d7464a8ced86154bada78a5905d",
+      "anatomy": "s0461",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/frozen.json",
+      "checkpoint_sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s0461_raster/public",
+      "threshold": 0.5700000000000001
+    },
+    "s0878": {
+      "actor_sha256": "87d7539cbda5a701fdc4f7aae3bff512dc23f4c19e4cbe1d9eaf5c990daf2a56",
+      "anatomy": "s0878",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/frozen.json",
+      "checkpoint_sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s0878_raster/public",
+      "threshold": 0.56
+    },
+    "s1082": {
+      "actor_sha256": "c53e4c8a2ec66fd7bffa8f21f8245bf4dfabbd6d66ea8fb05ad8d4645497f384",
+      "anatomy": "s1082",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/frozen.json",
+      "checkpoint_sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s1082_raster/public",
+      "threshold": 0.53
+    },
+    "s1082_recovery": {
+      "actor_sha256": "a6300c07b144ca9b0039310d6d0e1ec7f9647af1079cb56c37d7901b1c572222",
+      "anatomy": "s1082",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/frozen.json",
+      "checkpoint_sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s1082_recovery_raster/public",
+      "threshold": 0.53
+    },
+    "s1336": {
+      "actor_sha256": "fc269a3db7652120d6eb5f7a64bd5ab6f038310a7cd1cfd3c3d79ec5ed1d9ed7",
+      "anatomy": "s1336",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/frozen.json",
+      "checkpoint_sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s1336_raster/public",
+      "threshold": 0.53
+    },
+    "s1361": {
+      "actor_sha256": "b7dc0c52cdb0d2bc1cd29be04e9cbb1a3a82f16fab0c661c1c1eb42dd32c3699",
+      "anatomy": "s1361",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/frozen.json",
+      "checkpoint_sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s1361_raster/public",
+      "threshold": 0.44
+    },
+    "s1365": {
+      "actor_sha256": "81ba94a4857547fb78cea23e38718b9b5065ebeda2c005c855510d4fb6441821",
+      "anatomy": "s1365",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/frozen.json",
+      "checkpoint_sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s1365_raster/public",
+      "threshold": 0.53
+    },
+    "s1391": {
+      "actor_sha256": "7e66db7787b84cdc8fe5748834fb9286978a268614e55c22f9f8f20f87e6ec94",
+      "anatomy": "s1391",
+      "checkpoint_manifest": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/frozen.json",
+      "checkpoint_sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b",
+      "fitting_selection_and_calibration": {
+        "calibration": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058"
+        ],
+        "fit": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058"
+        ],
+        "selection": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058"
+        ]
+      },
+      "inference_public": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-scaled-bone-surface-20261204/matched/acquisitions/s1391_raster/public",
+      "threshold": 0.47000000000000003
+    }
+  }
+}

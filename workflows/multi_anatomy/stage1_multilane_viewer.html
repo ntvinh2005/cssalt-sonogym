@@ -10,25 +10,44 @@ aside{padding:1.1rem;border-right:1px solid #303f4a}label{display:block;margin:.
 select,button{font:inherit;background:#21313d;color:#eef5fb;border:1px solid #4a6576;border-radius:.4rem;padding:.35rem .55rem}
 select{width:100%}fieldset{border:0;margin:1rem 0;padding:0}legend{font-weight:650}
 button{margin:.2rem 0}canvas{width:100%;height:76vh;display:block;touch-action:none;background:#0c131b}#legend{padding:.6rem 1rem;color:#aabac7}
+[hidden]{display:none!important}.cloudView{position:relative}.landmarkOverlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.landmarkOverlay svg{position:absolute;inset:0;width:100%;height:100%}.lmPin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;padding:.15rem .3rem;font-size:12px;border:1px solid currentColor;background:#10171eee}
+#landmarkStatus{font-size:13px;max-height:46vh;overflow:auto}#landmarkDetail{white-space:pre-line}
 small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-columns:1fr}aside{border-right:0}canvas{height:62vh}}
 </style></head>
 <body><header><h1>Phase 1 ultrasound surfaces</h1><p>Robot-base millimetres · drag to rotate · scroll to zoom</p></header>
 <main><aside>
 <label for="patient">Anatomy</label><select id="patient"></select>
+<div id="landmarkControls" hidden>
+<label for="viewerMode">View</label><select id="viewerMode"><option value="actor">Actor only</option><option value="evaluator">Offline evaluator</option></select>
+<label for="pointSize">Point size</label><input id="pointSize" type="range" min=".5" max="3" step=".1" value="1">
+<fieldset><legend>Landmarks</legend>
+<label><input type="checkbox" data-landmark-group="SP" checked> Spinous process</label>
+<label><input type="checkbox" data-landmark-group="TP" checked> Transverse process</label>
+<label><input type="checkbox" data-landmark-group="SAP" checked> Superior articular process</label>
+<div id="landmarkStatus"></div><p id="landmarkDetail" aria-live="polite"></p>
+</fieldset></div>
 <fieldset><legend>Point clouds</legend><div id="layers"></div></fieldset>
 <label for="colors">Color by</label><select id="colors">
 <option value="layer">Layer</option><option value="lane">Lane</option><option value="anatomy">Anatomy · evaluator only</option>
 <option id="observationsOption" value="observations" hidden>Observation multiplicity · fused points</option><option id="confidenceOption" value="confidence" hidden>Confidence · learned surface</option><option value="error">Distance to CT · evaluator only</option></select>
 <p><button data-view="posterior">Posterior</button> <button data-view="lateral">Lateral</button> <button data-view="oblique">Oblique</button></p>
 <small>Oracle clouds and the CT overlay use offline labels. The calibrated contact points are the executed positions at saved images. Rendering uses quantized points; inspect the PLY files for the original coordinates.</small>
-</aside><section><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="legend" aria-live="polite"></div></section></main>
+</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div></div><div id="legend" aria-live="polite"></div></section></main>
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.getElementById('dataset').textContent);
 document.getElementById('confidenceOption').hidden=!Object.values(data).some(item=>Object.values(item.layers).some(layer=>layer.confidence));
-document.getElementById('observationsOption').hidden=!Object.values(data).some(item=>item.layers.R5_fused);
+document.getElementById('observationsOption').hidden=!Object.values(data).some(item=>Object.values(item.layers).some(layer=>layer.observations));
 const canvas=document.getElementById('canvas'), gl=canvas.getContext('webgl',{antialias:true});
 const patient=document.getElementById('patient'), layers=document.getElementById('layers'), colors=document.getElementById('colors'), legend=document.getElementById('legend');
+const lmEnabled=Object.values(data).some(scene=>scene.landmarks);
+const mode=document.getElementById('viewerMode'),size=document.getElementById('pointSize'),overlay=document.getElementById('landmarkOverlay');
+const status=document.getElementById('landmarkStatus'),detail=document.getElementById('landmarkDetail');
+const groups=Array.from(document.querySelectorAll('[data-landmark-group]'));
+document.getElementById('landmarkControls').hidden=!lmEnabled;
+const groupColors={SP:'#d3aaff',TP:'#43e4cb',SAP:'#ffad77'};
+function evaluator(){return !lmEnabled||mode.value==='evaluator';}
 if(!gl) { legend.textContent='WebGL is unavailable. Open the accompanying PLY files or PNGs.'; }
 else {
 function shader(type, source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
@@ -42,14 +61,63 @@ const palette=[[.35,.76,1],[.98,.60,.27],[.77,.56,1],[.27,.83,.63],[.98,.77,.41]
 const anatomy={25:[.65,.66,.70],26:[.97,.62,.25],27:[.30,.82,.64],28:[.41,.65,1]};
 function decode(str,type){const b=atob(str||'');const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new type(a.buffer);}
 let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item;
-for(const key of Object.keys(data)){const o=document.createElement('option');o.value=key;o.textContent=key;patient.append(o);}
+for(const key of Object.keys(data)){const o=document.createElement('option');o.value=key;o.textContent=data[key].session_label||key;patient.append(o);}
 function buffer(values){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);return b;}
 function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.points);gl.deleteBuffer(l.rgb);}active={};layers.replaceChildren();item=data[patient.value];
-  for(const [key,l] of Object.entries(item.layers)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=key===(item.layers.R5_fused?'R5_fused':item.layers.R4_fused?'R4_fused':'R3_fused');check.onchange=draw;
+  for(const [key,l] of Object.entries(item.layers)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=key===(item.layers.A_fused?'A_fused':item.layers.R5_fused?'R5_fused':item.layers.R4_fused?'R4_fused':'R3_fused');check.onchange=draw;
     label.append(check,' '+l.name+' ('+(l.total||l.count).toLocaleString()+(l.total?' total; '+l.count.toLocaleString()+' shown':'')+')');layers.append(label);
     const xyz=Float32Array.from(decode(l.xyz,Int16Array),v=>v/10);
-    active[key]={...l,check,points:buffer(xyz),rgb:null};
-  } resetColors();
+    active[key]={...l,check,label,points:buffer(xyz),rgb:null};
+  } updateMode();
+}
+function updateMode(){
+  for(const l of Object.values(active))l.label.hidden=!!l.offline&&!evaluator();
+  for(const opt of colors.options)if(opt.value==='anatomy'||opt.value==='error')opt.hidden=!evaluator();
+  if(!evaluator()&&(colors.value==='anatomy'||colors.value==='error'))colors.value='layer';
+  if(lmEnabled)renderStatus();
+  resetColors();
+}
+function renderStatus(){
+  status.replaceChildren();detail.textContent='';
+  const entries=item.landmarks||[];
+  if(!entries.length){status.textContent='Model B predictions apply to held-out sessions.';return;}
+  for(const l of entries){const el=document.createElement('p');
+    el.textContent=l.id+' · '+(l.accepted?'accepted ('+l.confidence.toFixed(2)+')':'abstained · '+l.reason);
+    status.append(el);
+  }
+}
+function renderLandmarks(r,sx,sy,w,h){
+  if(!lmEnabled)return;
+  overlay.replaceChildren();
+  const isOn=l=>groups.some(g=>g.checked&&g.dataset.landmarkGroup===l.group);
+  const project=p=>[w*.5*(1+sx*r[0].reduce((sum,x,i)=>sum+x*p[i],0)),h*.5*(1-sy*r[1].reduce((sum,x,i)=>sum+x*p[i],0))];
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.append(svg);
+  const mark=(l,p,ref)=>{
+    const [x,y]=project(p),button=document.createElement('button');
+    button.className='lmPin';button.style.left=x+'px';button.style.top=y+'px';button.style.color=ref?'#f6dc8a':groupColors[l.group];
+    button.textContent=(ref?'CT ':'')+l.id;
+    button.onclick=()=>{
+      if(ref){detail.textContent=l.id+' · offline CT\nReference XYZ '+l.reference_base_mm.map(v=>v.toFixed(2)).join(', ')+' mm\nUncertainty radius '+l.reference_radius_mm.toFixed(2)+' mm';return;}
+      detail.textContent=l.id+' · Model B\nRobot-base XYZ '+l.xyz_base_mm.map(v=>v.toFixed(2)).join(', ')+' mm\nConfidence '+l.confidence.toFixed(3)+'\n'+l.observations+' samples, '+l.frames+' frames, '+l.lanes+' lanes\nRepresentative frame '+l.frame+' · lane '+l.lane+' · row '+l.pixel_row+' · column '+l.pixel_col+(l.source_frame_lanes?.length?'\nSupporting frame/lane pairs '+l.source_frame_lanes.map(pair=>pair.join('/')).join(', '):'');
+    };
+    overlay.append(button);
+  };
+  for(const l of item.landmarks||[]){
+    if(!isOn(l))continue;
+    if(l.accepted)mark(l,l.xyz_home_mm,false);
+    if(evaluator()&&l.reference_home_mm){
+      const [x,y]=project(l.reference_home_mm);
+      const ring=document.createElementNS(svg.namespaceURI,'circle');
+      Object.entries({cx:x,cy:y,r:l.reference_radius_mm*sx*w*.5,fill:'none',stroke:'#f6dc8a','stroke-width':'1.4'}).forEach(([k,v])=>ring.setAttribute(k,v));
+      svg.append(ring);
+      if(l.accepted){
+        const [x1,y1]=project(l.xyz_home_mm),line=document.createElementNS(svg.namespaceURI,'line');
+        Object.entries({x1,y1,x2:x,y2:y,stroke:'#f6dc8a','stroke-dasharray':'5 4'}).forEach(([k,v])=>line.setAttribute(k,v));
+        svg.append(line);
+      }
+      mark(l,l.reference_home_mm,true);
+    }
+  }
 }
 function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteBuffer(l.rgb);
     const lane=decode(l.lane,Uint8Array), level=decode(l.level,Uint8Array), error=decode(l.error,Uint16Array), confidence=decode(l.confidence,Uint8Array), observations=decode(l.observations,Uint16Array), vals=new Float32Array(l.count*3);
@@ -70,15 +138,17 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
   const rows=[b[0].map((x,i)=>a*x+s*b[2][i]),b[1],b[2].map((x,i)=>a*x-s*b[0][i])];
   const r=[rows[0], rows[1].map((x,i)=>d*x+t*rows[2][i]), rows[2].map((x,i)=>d*x-t*rows[1][i])];
   gl.uniformMatrix3fv(vl,false,Float32Array.from([0,1,2].flatMap(i=>r.map(q=>q[i]))));
-  const aspect=canvas.width/Math.max(canvas.height,1);gl.uniform2f(sl,zoom/(165*Math.max(1,aspect)),zoom/(165*Math.max(1,1/aspect)));
-  const shown=[];for(const l of Object.values(active)){if(!l.check.checked)continue;
+  const aspect=canvas.width/Math.max(canvas.height,1),sx=zoom/(165*Math.max(1,aspect)),sy=zoom/(165*Math.max(1,1/aspect));gl.uniform2f(sl,sx,sy);
+  const shown=[];for(const l of Object.values(active)){if(!l.check.checked||(l.offline&&!evaluator()))continue;
     shown.push(l.name);gl.bindBuffer(gl.ARRAY_BUFFER,l.points);gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,l.rgb);gl.enableVertexAttribArray(cl);gl.vertexAttribPointer(cl,3,gl.FLOAT,false,0,0);
-    gl.uniform1f(al,l.alpha);gl.uniform1f(sz,l.size*dpr);gl.drawArrays(gl.POINTS,0,l.count);
+    gl.uniform1f(al,l.alpha);gl.uniform1f(sz,l.size*dpr*(lmEnabled?Number(size.value):1));gl.drawArrays(gl.POINTS,0,l.count);
   }
+  renderLandmarks(r,sx,sy,rect.width,rect.height);
   legend.textContent=(shown.join(' · ')||'Select a point cloud')+(colors.value==='anatomy'?' | S1 orange, L5 teal, L4 blue':colors.value==='error'?' | blue at 0 mm to red at ≥5 mm':colors.value==='confidence'?' | learned depth probability mass, purple at 0 to yellow at 1':colors.value==='observations'?' | voxel observation count, blue at 1 to yellow at ≥64':'');
 }
 patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors;
+mode.onchange=updateMode;size.oninput=draw;groups.forEach(control=>control.onchange=draw);
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=0;draw();});
 let drag=false;canvas.addEventListener('pointerdown',e=>{drag=true;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);

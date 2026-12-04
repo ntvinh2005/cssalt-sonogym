@@ -833,3 +833,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Apply the R4 image model, supervision, training, calibration, projection and fusion procedure after expanding the development cohort. In each fold, hold out all recordings of one anatomy from fitting, checkpoint selection and calibration.
 - **Intuition:** Estimate the contribution of scaling Model A on the same evaluation frames and R2 references used to score the original frozen checkpoints.
 - **Source:** approved Phase 1 scaling campaign and `workflows/multi_anatomy/stage1_scaled_surface.py`.
+
+### B0 Home-relative anatomical prior
+
+- **Kind:** baseline in the Phase 1 3D landmark study.
+- **Definition:** For each eligible landmark, take the coordinate-wise median of its training-side observed references in public Home-relative millimetres.
+- **Intuition:** Estimate how much correspondence the common initialization provides before using measured anatomy.
+- **Source:** approved landmark campaign and `workflows/multi_anatomy/stage1_landmark_model_b.py`.
+
+### B1 learned geometric detector
+
+- **Kind:** model in the Phase 1 3D landmark study.
+- **Definition:** Estimate a distribution over observed ultrasound-derived vertices and NONE for each eligible landmark, using measured XYZ in the public Home-relative frame.
+- **Intuition:** Test recognition from measured partial geometry against the fixed Home prior.
+- **Source:** approved landmark campaign and `workflows/multi_anatomy/stage1_landmark_model_b.py`.

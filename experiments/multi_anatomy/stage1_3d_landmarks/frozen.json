@@ -1,0 +1,79 @@
+{
+  "B0_training_home_medians_mm": {
+    "L4_SAP_L": [
+      -33.82880565193964,
+      -9.685551656668451,
+      -57.76438920457838
+    ],
+    "L4_SP": [
+      -9.810782104339472,
+      10.59061685608458,
+      -29.95452783058616
+    ],
+    "L4_TP_L": [
+      -20.310782508626737,
+      -30.64701502339213,
+      -61.47520879382151
+    ],
+    "L5_SP": [
+      12.691309282007918,
+      12.832858684589155,
+      -30.764385026300033
+    ],
+    "L5_TP_L": [
+      10.449572604523581,
+      -34.413979775473166,
+      -64.47853668695245
+    ]
+  },
+  "best_epoch": 67,
+  "checkpoint_sha256": "8db1cbb66a6782c23fb7225ec555c2247b3842c948ce27f22b0b1c03d36eac41",
+  "configuration": {
+    "architecture": "PointNet XYZ widths 32/48/64 with global max and mean",
+    "dropout_fraction": 0.06,
+    "epochs": 80,
+    "lr": 0.002,
+    "neighborhood_mm": 3.0,
+    "score_matching_mm": 5.0,
+    "shared_translation_mm": 0.7,
+    "soft_target_sigma_mm": 1.5,
+    "weight_decay": 0.0001
+  },
+  "eligible": [
+    "L4_SP",
+    "L4_TP_L",
+    "L4_SAP_L",
+    "L5_SP",
+    "L5_TP_L"
+  ],
+  "eval_anatomies": [
+    "s1336",
+    "s1082"
+  ],
+  "gate_sha256": "5802938c964a59e27ba5814009194114cabf10468ec721b5b4443869ee422e05",
+  "input_role_sha256": {
+    "calibration": "6e0de75d68f1826db8238d23ebe9165c1b593c0bd34a04977770770ae2a6dfc7",
+    "training": "c1a605aad3f2270d32f37261a3444140110e7d3bc53978dababb3fc9f4339995"
+  },
+  "operating_point": {
+    "accepted": 1,
+    "f1": 0.3333333333333333,
+    "matched": 1,
+    "positives": 5,
+    "precision": 1.0,
+    "threshold": 0.16
+  },
+  "seed": 20261204,
+  "selection_and_calibration": [
+    "s1365"
+  ],
+  "threshold": 0.16,
+  "train_anatomies": [
+    "s0010",
+    "s0878",
+    "s0461",
+    "s1361",
+    "s0058",
+    "s1391"
+  ]
+}

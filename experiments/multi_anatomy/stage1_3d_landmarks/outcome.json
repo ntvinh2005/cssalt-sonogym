@@ -1,0 +1,299 @@
+{
+  "base_commit": "707799d1b5eeb8163240f681d5495bf06a49867d",
+  "data_policy": {
+    "ct_used_as_model_input": false,
+    "held_out_development_only": true,
+    "new_acquisition": false,
+    "phase2_modified": false,
+    "reserved_partitions_accessed": false,
+    "shape_completion": false
+  },
+  "deferred_landmark_identities": [
+    "L4_SAP_R",
+    "L4_TP_R",
+    "L5_SAP_L",
+    "L5_SAP_R",
+    "L5_TP_R",
+    "S1"
+  ],
+  "medical_reference": "1.0",
+  "model_a_manifest_sha256": "0bb3858b0648f4aee5c53d93c34968b866b64bf457eaf0a789cefd79e5b1bbb0",
+  "observability_sha256": "3a4887dac2220a5f3530ac6ba10ebee8183174db1a7e0dd5c7d79ad424ce916e",
+  "phase1_integration_ready": false,
+  "poc_references": {
+    "clinical_validation": "NOT_ESTABLISHED",
+    "intended": 90,
+    "reviewed_and_accepted": 77
+  },
+  "prediction_sha256": "ca536a03c7fc0240b9d291fef0f167378df8fe6066ed3b812680f669e273040b",
+  "slurm_jobs": [
+    54174348,
+    54174528,
+    54174709,
+    54178677,
+    54179860,
+    54180203,
+    54181473
+  ],
+  "summary": {
+    "eligible_classes": [
+      "L4_SP",
+      "L4_TP_L",
+      "L4_SAP_L",
+      "L5_SP",
+      "L5_TP_L"
+    ],
+    "metrics": {
+      "B0": {
+        "all_intended": {
+          "accepted": 15,
+          "accepted_reviewed": 14,
+          "accepted_supported": 12,
+          "intended": 30,
+          "matches": {
+            "10": 2,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 13.77672979538345,
+          "median_conditional_uncertainty_distance_mm": 12.27672979538345,
+          "oracle_available": 18,
+          "p90_conditional_error_mm": 23.69418401903408,
+          "reviewed": 24,
+          "supported": 18,
+          "unresolved_bilateral_side": 8,
+          "unresolved_level": 14,
+          "unsupported_reviewed": 2,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "eligible_classes": {
+          "accepted": 15,
+          "accepted_reviewed": 14,
+          "accepted_supported": 12,
+          "intended": 15,
+          "matches": {
+            "10": 2,
+            "2": 0,
+            "5": 0
+          },
+          "median_conditional_error_mm": 13.77672979538345,
+          "median_conditional_uncertainty_distance_mm": 12.27672979538345,
+          "oracle_available": 12,
+          "p90_conditional_error_mm": 23.69418401903408,
+          "reviewed": 14,
+          "supported": 12,
+          "unresolved_bilateral_side": 8,
+          "unresolved_level": 14,
+          "unsupported_reviewed": 2,
+          "verified_observed_point_5mm": 0,
+          "wrong_level": 0,
+          "wrong_side": 0
+        },
+        "per_session": {
+          "s1082": {
+            "accepted": 5,
+            "accepted_reviewed": 5,
+            "accepted_supported": 3,
+            "intended": 10,
+            "matches": {
+              "10": 1,
+              "2": 0,
+              "5": 0
+            },
+            "median_conditional_error_mm": 10.253679298769795,
+            "median_conditional_uncertainty_distance_mm": 8.753679298769795,
+            "oracle_available": 4,
+            "p90_conditional_error_mm": 13.072119696060719,
+            "reviewed": 8,
+            "supported": 4,
+            "unresolved_bilateral_side": 3,
+            "unresolved_level": 5,
+            "unsupported_reviewed": 2,
+            "verified_observed_point_5mm": 0,
+            "wrong_level": 0,
+            "wrong_side": 0
+          },
+          "s1082_recovery": {
+            "accepted": 5,
+            "accepted_reviewed": 5,
+            "accepted_supported": 5,
+            "intended": 10,
+            "matches": {
+              "10": 1,
+              "2": 0,
+              "5": 0
+            },
+            "median_conditional_error_mm": 11.412446340954318,
+            "median_conditional_uncertainty_distance_mm": 9.912446340954318,
+            "oracle_available": 6,
+            "p90_conditional_error_mm": 17.17615347740586,
+            "reviewed": 8,
+            "supported": 6,
+            "unresolved_bilateral_side": 3,
+            "unresolved_level": 5,
+            "unsupported_reviewed": 0,
+            "verified_observed_point_5mm": 0,
+            "wrong_level": 0,
+            "wrong_side": 0
+          },
+          "s1336": {
+            "accepted": 5,
+            "accepted_reviewed": 4,
+            "accepted_supported": 4,
+            "intended": 10,
+            "matches": {
+              "10": 0,
+              "2": 0,
+              "5": 0
+            },
+            "median_conditional_error_mm": 22.206874616224834,
+            "median_conditional_uncertainty_distance_mm": 20.706874616224834,
+            "oracle_available": 8,
+            "p90_conditional_error_mm": 24.753017363683423,
+            "reviewed": 8,
+            "supported": 8,
+            "unresolved_bilateral_side": 2,
+            "unresolved_level": 4,
+            "unsupported_reviewed": 0,
+            "verified_observed_point_5mm": 0,
+            "wrong_level": 0,
+            "wrong_side": 0
+          }
+        }
+      },
+      "B1": {
+        "all_intended": {
+          "accepted": 5,
+          "accepted_reviewed": 5,
+          "accepted_supported": 5,
+          "intended": 30,
+          "matches": {
+            "10": 3,
+            "2": 0,
+            "5": 2
+          },
+          "median_conditional_error_mm": 5.539475866901387,
+          "median_conditional_uncertainty_distance_mm": 4.039475866901387,
+          "oracle_available": 18,
+          "p90_conditional_error_mm": 29.145917494175734,
+          "reviewed": 24,
+          "supported": 18,
+          "unresolved_bilateral_side": 2,
+          "unresolved_level": 1,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 2,
+          "wrong_level": 1,
+          "wrong_side": 0
+        },
+        "eligible_classes": {
+          "accepted": 5,
+          "accepted_reviewed": 5,
+          "accepted_supported": 5,
+          "intended": 15,
+          "matches": {
+            "10": 3,
+            "2": 0,
+            "5": 2
+          },
+          "median_conditional_error_mm": 5.539475866901387,
+          "median_conditional_uncertainty_distance_mm": 4.039475866901387,
+          "oracle_available": 12,
+          "p90_conditional_error_mm": 29.145917494175734,
+          "reviewed": 14,
+          "supported": 12,
+          "unresolved_bilateral_side": 2,
+          "unresolved_level": 1,
+          "unsupported_reviewed": 0,
+          "verified_observed_point_5mm": 2,
+          "wrong_level": 1,
+          "wrong_side": 0
+        },
+        "per_session": {
+          "s1082": {
+            "accepted": 1,
+            "accepted_reviewed": 1,
+            "accepted_supported": 1,
+            "intended": 10,
+            "matches": {
+              "10": 1,
+              "2": 0,
+              "5": 1
+            },
+            "median_conditional_error_mm": 2.1419186700824526,
+            "median_conditional_uncertainty_distance_mm": 0.6419186700824526,
+            "oracle_available": 4,
+            "p90_conditional_error_mm": 2.1419186700824526,
+            "reviewed": 8,
+            "supported": 4,
+            "unresolved_bilateral_side": 0,
+            "unresolved_level": 0,
+            "unsupported_reviewed": 0,
+            "verified_observed_point_5mm": 1,
+            "wrong_level": 0,
+            "wrong_side": 0
+          },
+          "s1082_recovery": {
+            "accepted": 1,
+            "accepted_reviewed": 1,
+            "accepted_supported": 1,
+            "intended": 10,
+            "matches": {
+              "10": 1,
+              "2": 0,
+              "5": 1
+            },
+            "median_conditional_error_mm": 2.5887597921869863,
+            "median_conditional_uncertainty_distance_mm": 1.0887597921869863,
+            "oracle_available": 6,
+            "p90_conditional_error_mm": 2.5887597921869863,
+            "reviewed": 8,
+            "supported": 6,
+            "unresolved_bilateral_side": 0,
+            "unresolved_level": 0,
+            "unsupported_reviewed": 0,
+            "verified_observed_point_5mm": 1,
+            "wrong_level": 0,
+            "wrong_side": 0
+          },
+          "s1336": {
+            "accepted": 3,
+            "accepted_reviewed": 3,
+            "accepted_supported": 3,
+            "intended": 10,
+            "matches": {
+              "10": 1,
+              "2": 0,
+              "5": 0
+            },
+            "median_conditional_error_mm": 19.79254855930812,
+            "median_conditional_uncertainty_distance_mm": 18.29254855930812,
+            "oracle_available": 8,
+            "p90_conditional_error_mm": 32.263707139131604,
+            "reviewed": 8,
+            "supported": 8,
+            "unresolved_bilateral_side": 2,
+            "unresolved_level": 1,
+            "unsupported_reviewed": 0,
+            "verified_observed_point_5mm": 0,
+            "wrong_level": 1,
+            "wrong_side": 0
+          }
+        }
+      }
+    },
+    "observability_all_sessions": {
+      "ANNOTATION_UNCERTAIN": 15,
+      "OBSERVED_SUPPORTED": 61,
+      "PARTIALLY_SUPPORTED": 6,
+      "UNOBSERVED": 18
+    },
+    "observability_limit_all_sessions": {
+      "acquisition coverage": 20,
+      "annotation": 15,
+      "insufficient echo-supported local samples": 4,
+      "none at observability gate": 61
+    }
+  }
+}

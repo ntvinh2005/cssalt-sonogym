@@ -1,0 +1,189 @@
+{
+  "accepted": {
+    "s0010": [
+      "L4_SAP_L",
+      "L4_SAP_R",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_L",
+      "L5_SAP_R",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s0058": [
+      "L4_SAP_R",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_L",
+      "L5_SAP_R",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s0461": [
+      "L4_SAP_L",
+      "L4_SAP_R",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_L",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s0878": [
+      "L4_SAP_L",
+      "L4_SAP_R",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_L",
+      "L5_SAP_R",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s1082": [
+      "L4_SAP_L",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_L",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s1336": [
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_L",
+      "L5_SAP_R",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s1361": [
+      "L4_SAP_L",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_R",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s1365": [
+      "L4_SAP_L",
+      "L4_SAP_R",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SAP_R",
+      "L5_SP",
+      "L5_TP_L",
+      "L5_TP_R"
+    ],
+    "s1391": [
+      "L4_SAP_L",
+      "L4_SP",
+      "L4_TP_L",
+      "L4_TP_R",
+      "L5_SP",
+      "L5_TP_L"
+    ]
+  },
+  "adjudication": "Single AI project reviewer using exact native orthogonal slices and level geometry; proposals computed independently; no R1/R2/R5, nested Model A, or Model B predictions used for acceptance.",
+  "created_at": "2026-12-04T17:07:39.897369+00:00",
+  "rejected": {
+    "s0010": {},
+    "s0058": {
+      "L4_SAP_L": "Two-pass discrepancy or native level check did not qualify."
+    },
+    "s0461": {
+      "L5_SAP_R": "Two-pass discrepancy or native level check did not qualify."
+    },
+    "s0878": {},
+    "s1082": {
+      "L4_SAP_R": "Two-pass discrepancy or native level check did not qualify.",
+      "L5_SAP_R": "The exact axial and sagittal cuts leave continuity of the proposed dorsal rim unresolved."
+    },
+    "s1336": {
+      "L4_SAP_L": "Two-pass discrepancy or native level check did not qualify.",
+      "L4_SAP_R": "Two-pass discrepancy or native level check did not qualify."
+    },
+    "s1361": {
+      "L4_SAP_R": "The dorsal rim is not clearly separable from neighboring cortex in the exact CT views.",
+      "L5_SAP_L": "Partially sampled facet cap; the interface and rim cannot be resolved confidently."
+    },
+    "s1365": {
+      "L5_SAP_L": "Two-pass discrepancy or native level check did not qualify."
+    },
+    "s1391": {
+      "L4_SAP_R": "Two-pass discrepancy or native level check did not qualify.",
+      "L5_SAP_L": "Two-pass discrepancy or native level check did not qualify.",
+      "L5_SAP_R": "Two-pass discrepancy or native level check did not qualify.",
+      "L5_TP_R": "Two-pass discrepancy or native level check did not qualify."
+    }
+  },
+  "scope": "provisional simulator only",
+  "sources": {
+    "s0010": {
+      "annotation_sha256": "fedefd96b5c96eced803304835bf18a4b339f20f5afa28ba60ffe3eda3ea0069",
+      "native_plate_sha256": "9a3cb36f8e538de797ccde63d5f806be9143487835beeb9ee3febcfbcdeeceb3",
+      "pass_a_sha256": "7dc809d293ce47a35e4fd89e2e284c188d0e5136bfe772ab19b49327032591e1",
+      "pass_b_sha256": "c83f92f7f57fb820c15c5591f9dd326cd2c05ec51657b94e3447de1fa552adfc"
+    },
+    "s0058": {
+      "annotation_sha256": "e44f49cf27992d997946c17918114c1b13579c452b13507bfa69d824897409dd",
+      "native_plate_sha256": "df6b63f228e1e0da1c77b238889358be65b3524441f2f7d0a46724c63029a35e",
+      "pass_a_sha256": "b8f31dded4e73c39b3b239fb56f7e0db4cf5ea75f23192c2a49024039f2e4c5a",
+      "pass_b_sha256": "b3d670697b24f46a24d5a99196636ae1160d0b358d3edec69c6438be1d23807e"
+    },
+    "s0461": {
+      "annotation_sha256": "af37d9d544890ee382f2c63075b17133c085851918cdde3d1a183f1146a51af1",
+      "native_plate_sha256": "468811a63811cca740d97dfd82c6459a7a845d9e64931a56f1b2fcfe6f21c756",
+      "pass_a_sha256": "23b8bd4ce09031ef1ff1bf521315c8d1cc623451fb6f268f21718d6e21c2c482",
+      "pass_b_sha256": "5923d2e9add41f5c9e1893ae01c51d1f34c92cb97d702631f7177b8d6247e4d5"
+    },
+    "s0878": {
+      "annotation_sha256": "e1f4522d01b56981fbacb2c9c1265d053cf20c8fce60e06ab874680990ebd88a",
+      "native_plate_sha256": "53e8136c606f47f4a51c4a4036e8df7fb0ef438677c680ef4549de56e8559d35",
+      "pass_a_sha256": "a7243cc7dcab007295a3a830baaabaaecee7e1f247cf7cf074c06d39a125e6dc",
+      "pass_b_sha256": "1e2fdc6ca2a3dde248ef515e381efab4a94a030db180528e7b48cafcc2767171"
+    },
+    "s1082": {
+      "annotation_sha256": "5460947b054e7cd12f984dcccd6aa5315048337b1bfdb13c4d63fe690b96b03c",
+      "native_plate_sha256": "da7854fabfac09f0eff827a26ced921522c8bc98a2e8183759967688f1e83d0e",
+      "pass_a_sha256": "29aa7ec504f087c8fd01a4b80f104d9c6187174cfbc18518b16c0b60ef5afb1e",
+      "pass_b_sha256": "ed96299335e0fe19c547dad26b295fc6cbe0fd0b1f2ae2ca1091b2cb33674a4d"
+    },
+    "s1336": {
+      "annotation_sha256": "963aa045b9441b389193affd1d59421b812613fe3649e1a90828fdd6b7b149b7",
+      "native_plate_sha256": "b454f1e19ec0ee8487e1106ae7c02a929de8f21b0a4f1c319c468fdbea25cbd8",
+      "pass_a_sha256": "b2db1ca95205c4aa40c6a365acd3d5bacbe885e16b84284a570fb62ce4dc284b",
+      "pass_b_sha256": "cac4f98e26ced1c27fce14689a4d8a4917cc276400fb9bd7c80bbe584ba632e2"
+    },
+    "s1361": {
+      "annotation_sha256": "19e41fb34611c2d6143514dc19f07b49738579fdef4b9b8c8a55795e776f3ad7",
+      "native_plate_sha256": "f66f8b2aa36ce22a048662d33fecb5abf7edd04392a68837a033527fa7c4bc0a",
+      "pass_a_sha256": "5dc71f01604f32808608e585886acc79090ff0107b978a7e9f878cc9fcb4d927",
+      "pass_b_sha256": "a3c8210b1e0124106368d5711c0d3b53a7efd2e747b0d86290c6ce0a01aadfad"
+    },
+    "s1365": {
+      "annotation_sha256": "47bf7012496181b56d2f489e4e3fdd44d37649cf2ea7fe9575ac75e30c19df24",
+      "native_plate_sha256": "aff414ff201b238e5f9c098fdfbc866da2c384ec0a3e14ce5c5c1e8f8db7515d",
+      "pass_a_sha256": "65d00c59621ce4e4445b1e4b6adf9fe33cf77f552042b44a441be6995bd96670",
+      "pass_b_sha256": "db37f725ee8146d4d46316b2ee3b2dd44738fcbf180ef0cfcaf8e324b28bbd68"
+    },
+    "s1391": {
+      "annotation_sha256": "1945737735c1df62f0bf45c2d51f463c3486d30f7ab368ecaa724e1e2035f620",
+      "native_plate_sha256": "cc4f2fa5c8099656c259178dd778b94c33ba95a23ba20165982ac2c55dd667b9",
+      "pass_a_sha256": "5d6856d4f3625334d85fd94038cd4602a7edc29669da8bb55376d26c09a53580",
+      "pass_b_sha256": "cb07dbfe9fd7d6ea74d272007b5247d7f28dfad03b05675db6851aa98389b1c5"
+    }
+  }
+}

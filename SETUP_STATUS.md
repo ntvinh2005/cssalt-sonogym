@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 landmark detection on measured ultrasound geometry
+
+Model B corresponded within 5 mm on 2/18 supported landmarks from two
+held-out development anatomies. Both matches were the same identity in
+two s1082 sessions. The Home prior reached 0/18. Every supported held-out
+landmark had an eligible measured point. The s1336 scan produced one
+confirmed wrong-level output and zero matches within 5 mm. Phase 1
+integration remains on hold. The review includes an interactive
+reconstruction and causal replay of two archived scans.
+[Landmark pilot report](docs/research/PHASE1_3D_LANDMARK_REPORT.md).
+
 ## Phase 1 Model A scaling
 
 Nine anatomy-held-out R5 folds covered 7,543 synchronized frames in ten

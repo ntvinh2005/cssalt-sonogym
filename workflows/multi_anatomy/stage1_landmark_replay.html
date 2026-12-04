@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultrasound scan to landmark replay</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#101820;color:#e8edf1}body{max-width:1210px;margin:auto;padding:24px}
+h1{font-size:1.45rem;margin:.2rem 0}p{color:#adb9c5}a{color:#88caff}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0}
+button,select{font:inherit;background:#203347;color:#f0f5f9;border:1px solid #4b687d;border-radius:5px;padding:7px}
+input[type=range]{width:min(100%,430px);accent-color:#71c5fb}
+.grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(350px,2.3fr);gap:14px}
+section{border:1px solid #334453;border-radius:8px;background:#13212d;padding:12px}h2{font-size:1rem;margin:0 0 8px}
+canvas{display:block;max-width:100%;height:auto;background:#0b131c;border-radius:4px}
+#state{font-variant-numeric:tabular-nums}ul{margin:6px 0;padding-left:20px}li{font-size:.9rem}#results{margin-top:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<body>
+<h1>Ultrasound scan to landmark replay</h1>
+<p>Recorded simulator B-mode and executed robot poses. The trajectory is drawn from pose samples. <a href="reconstruction.html">Open the interactive 3D view</a>.</p>
+<div class="controls">
+<label for="session">Session</label><select id="session"></select>
+<button id="play" type="button">Play</button>
+<label for="step">Timeline</label><input id="step" type="range" min="0" value="0" step="1">
+<label for="speed">Speed</label><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+<p id="state" aria-live="polite"></p>
+<div class="grid">
+<section><h2>B-mode and Model A evidence</h2><canvas id="bmode" width="375" height="500" aria-label="Recorded ultrasound with selected depth pixels"></canvas></section>
+<section><h2>Accumulated 3D observations · oblique robot-base view</h2><canvas id="cloud" width="760" height="500" aria-label="Points accumulated through selected frame"></canvas>
+<p>Blue marks measured points. Pink marks executed contacts.</p></section>
+</div>
+<section id="results" hidden><h2>Model B inference after the scan</h2><ul id="landmarks"></ul></section>
+<p><a id="video" href="">Open MP4 replay</a></p>
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('dataset').textContent);
+const get=k=>document.getElementById(k),session=get('session'),slider=get('step'),speed=get('speed'),play=get('play');
+const cloud=get('cloud'),ctx=cloud.getContext('2d'),bmode=get('bmode'),imgctx=bmode.getContext('2d');
+let scene,xyz,pixelRow,pixelCol,timer=null,stamp=0;
+const colors={SP:'#d6a0e4',TP:'#7feabb',SAP:'#f4b867'};
+function decode(s,type){const bin=atob(s),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new type(bytes.buffer);}
+function project(x,y,z){const u=x*scene.camera[0][0]+y*scene.camera[0][1]+z*scene.camera[0][2],v=x*scene.camera[1][0]+y*scene.camera[1][1]+z*scene.camera[1][2];return [380+u*3,245-v*2.38];}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='Play';}
+function select(){
+  stop();scene=data[session.value];xyz=decode(scene.xyz,Int16Array);
+  pixelRow=decode(scene.row,Uint8Array);pixelCol=decode(scene.col,Uint8Array);
+  get('video').href=scene.video;slider.max=scene.frames.length;slider.value=0;render();
+}
+function render(){
+  const step=Number(slider.value),last=scene.frames.length,done=step===last,index=Math.min(step,last-1);
+  const [frame,lane,t,jpeg]=scene.frames[index],token=++stamp;
+  get('state').textContent=(done?'Scan complete':'Recorded frame '+frame+' of '+last)+'  ·  lane '+lane+'  ·  simulated time '+t.toFixed(2)+' s  ·  '+scene.offsets[index+1].toLocaleString()+' measured points';
+  imgctx.fillStyle='#0b131c';imgctx.fillRect(0,0,bmode.width,bmode.height);
+  const im=new Image();im.onload=()=>{
+    if(token!==stamp)return;
+    imgctx.drawImage(im,0,0,bmode.width,bmode.height);imgctx.fillStyle='#fbe858';
+    for(let j=scene.offsets[index];j<scene.offsets[index+1];j++)imgctx.fillRect(pixelCol[j]*2.5,pixelRow[j]*2.5,2.25,2.25);
+  };im.src='data:image/jpeg;base64,'+jpeg;
+  ctx.fillStyle='#0b131c';ctx.fillRect(0,0,cloud.width,cloud.height);
+  ctx.strokeStyle='#1c2a35';ctx.beginPath();
+  for(let x=20;x<760;x+=60){ctx.moveTo(x,20);ctx.lineTo(x,475)}
+  for(let y=20;y<=475;y+=57){ctx.moveTo(20,y);ctx.lineTo(740,y)}
+  ctx.stroke();
+  ctx.fillStyle='#4baced';
+  for(let j=0;j<scene.offsets[index+1];j++){
+    const p=j*3,[x,y]=project(xyz[p]/10,xyz[p+1]/10,xyz[p+2]/10);ctx.fillRect(x,y,1.6,1.6);
+  }
+  ctx.fillStyle='#d98ecb';
+  for(let k=0;k<=index;k++){const [x,y]=project(...scene.contacts[k]);ctx.fillRect(x,y,2.4,2.4);}
+  const [x0,y0]=project(...scene.contacts[index]);ctx.beginPath();ctx.arc(x0,y0,5,0,Math.PI*2);ctx.strokeStyle='#fdc1ed';ctx.stroke();
+  get('results').hidden=!done;
+  const list=get('landmarks');list.replaceChildren();
+  if(done){
+    for(const [key,row] of Object.entries(scene.landmarks)){
+      const li=document.createElement('li');
+      li.textContent=key+' · '+(row.accepted?'confidence '+row.confidence.toFixed(3)+' · frame '+row.frame+' · '+row.observations+' observations':'abstained · '+row.reason);
+      list.append(li);
+      if(row.accepted){
+        const [x,y]=project(...row.xyz_home_mm),c=colors[key.split('_')[1]];
+        ctx.strokeStyle=c;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.stroke();
+        ctx.font='bold 13px system-ui';ctx.fillText(key,x+8,y-5);
+      }
+    }
+  }
+}
+function begin(){
+  if(Number(slider.value)>=scene.frames.length){slider.value=0;render();}
+  play.textContent='Pause';timer=setInterval(()=>{
+    slider.value=Number(slider.value)+1;render();if(Number(slider.value)>=scene.frames.length)stop();
+  },1000/(12*Number(speed.value)));
+}
+for(const key of Object.keys(data)){const o=document.createElement('option');o.value=key;o.textContent=key;session.append(o);}
+session.onchange=select;slider.oninput=()=>{stop();render();};play.onclick=()=>timer===null?begin():stop();
+speed.onchange=()=>{if(timer!==null){stop();begin();}};select();
+</script>
+</body>
+</html>
