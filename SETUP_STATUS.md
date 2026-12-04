@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model A scaling
+
+Nine anatomy-held-out R5 folds covered 7,543 synchronized frames in ten
+sessions. The 18 frozen R4 evaluations on the six new anatomies were
+sealed before expanded fitting. The paired nine-anatomy macro fused
+outlier fraction fell from 13.7% to 3.3% and fixed R2 coverage rose from
+94.7% to 98.4%. The s1082 repeat reached 14 lanes and 685 valid frames.
+The cohort supports a retrospective landmark observability study, with
+incomplete whole-vertebra coverage. See
+[the scaled surface report](docs/research/PHASE1_SCALED_BONE_SURFACE_REPORT.md).
+
 ## Phase 1 learned observable bone surfaces
 
 On 1,901 archived raster frames, three anatomy-held-out folds reduced fused

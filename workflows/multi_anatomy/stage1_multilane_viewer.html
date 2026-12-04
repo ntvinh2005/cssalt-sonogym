@@ -25,7 +25,7 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.getElementById('dataset').textContent);
-document.getElementById('confidenceOption').hidden=!Object.values(data).some(item=>item.layers.R4_fused||item.layers.R5_fused);
+document.getElementById('confidenceOption').hidden=!Object.values(data).some(item=>Object.values(item.layers).some(layer=>layer.confidence));
 document.getElementById('observationsOption').hidden=!Object.values(data).some(item=>item.layers.R5_fused);
 const canvas=document.getElementById('canvas'), gl=canvas.getContext('webgl',{antialias:true});
 const patient=document.getElementById('patient'), layers=document.getElementById('layers'), colors=document.getElementById('colors'), legend=document.getElementById('legend');

@@ -1,0 +1,155 @@
+{
+  "ANATOMIES_ACQUIRED": 9,
+  "CLINICAL_VALIDATION": "NOT_ESTABLISHED",
+  "COMPARISON_PAIRED_BENEFIT_COUNT": 9,
+  "COMPARISON_PRIMARY_ANATOMIES": 9,
+  "CT_USED_AS_MODEL_INPUT": "NO",
+  "EXPANDED_LOAO_FOLDS": 9,
+  "FROZEN_MODEL_GENERALIZATION": {
+    "F1": {
+      "anatomies": 6,
+      "mean": {
+        "R2": 0.9516272499366102,
+        "fused_outliers": 0.1570454421522784,
+        "median_mm": 0.447767843450515,
+        "none_specificity": 0.8417072989347497,
+        "p90_mm": 9.413162988055758,
+        "p95_mm": 16.557286203085503,
+        "precision": 0.8276253066856558,
+        "raw_outliers": 0.08715375301293747,
+        "recall": 0.8459931833486171
+      }
+    },
+    "F2": {
+      "anatomies": 6,
+      "mean": {
+        "R2": 0.9291918701121814,
+        "fused_outliers": 0.11003937120822875,
+        "median_mm": 0.3826343614895856,
+        "none_specificity": 0.9190174049415654,
+        "p90_mm": 8.06930726388245,
+        "p95_mm": 19.49526459390097,
+        "precision": 0.9062276848539982,
+        "raw_outliers": 0.0489631036716783,
+        "recall": 0.8291961576048803
+      }
+    },
+    "F3": {
+      "anatomies": 6,
+      "mean": {
+        "R2": 0.9588574085436549,
+        "fused_outliers": 0.1535307678018584,
+        "median_mm": 0.4290583273943985,
+        "none_specificity": 0.889063807859741,
+        "p90_mm": 9.26207576833009,
+        "p95_mm": 17.36195734104526,
+        "precision": 0.8806351748574448,
+        "raw_outliers": 0.07047810019148695,
+        "recall": 0.8513436639343608
+      }
+    }
+  },
+  "MODEL_B_TRAINED": "NO",
+  "OUT_OF_FOLD_POINT_CLOUDS": 10,
+  "PHASE2_MODIFIED": "NO",
+  "PRIMARY_REMAINING_LIMITATION": "Incomplete full-vertebra sampling and residual errors after strongest-echo rejection. Worst fused outliers on s1082 (11.3%); lowest whole-CT S1/L5/L4 coverage on s0058 (5.6%).",
+  "R4_VS_R5_OBSERVABLE_COVERAGE": {
+    "R4": 0.9469934604159028,
+    "R5": 0.9842668792290488
+  },
+  "R4_VS_R5_OUTLIERS": {
+    "R4": {
+      "fused_outliers": 0.13724904054752768,
+      "raw_outliers": 0.06857676165323696
+    },
+    "R5": {
+      "fused_outliers": 0.03286822883010663,
+      "raw_outliers": 0.015956198721836776
+    }
+  },
+  "R4_VS_R5_PRECISION_AND_RECALL": {
+    "R4": {
+      "precision": 0.8730934336081718,
+      "recall": 0.844640234110289
+    },
+    "R5": {
+      "precision": 0.9651647200710158,
+      "recall": 0.941606370158516
+    }
+  },
+  "RASTER_COMPLETION": {
+    "s0010": {
+      "completed_lanes": 15,
+      "lanes_with_observations": 15,
+      "valid_raster_samples": 915
+    },
+    "s0058": {
+      "completed_lanes": 0,
+      "lanes_with_observations": 15,
+      "valid_raster_samples": 889
+    },
+    "s0461": {
+      "completed_lanes": 8,
+      "lanes_with_observations": 15,
+      "valid_raster_samples": 905
+    },
+    "s0878": {
+      "completed_lanes": 2,
+      "lanes_with_observations": 15,
+      "valid_raster_samples": 882
+    },
+    "s1082": {
+      "completed_lanes": 0,
+      "lanes_with_observations": 7,
+      "valid_raster_samples": 338
+    },
+    "s1082_recovery": {
+      "completed_lanes": 0,
+      "lanes_with_observations": 14,
+      "valid_raster_samples": 685
+    },
+    "s1336": {
+      "completed_lanes": 6,
+      "lanes_with_observations": 14,
+      "valid_raster_samples": 829
+    },
+    "s1361": {
+      "completed_lanes": 11,
+      "lanes_with_observations": 15,
+      "valid_raster_samples": 910
+    },
+    "s1365": {
+      "completed_lanes": 8,
+      "lanes_with_observations": 11,
+      "valid_raster_samples": 648
+    },
+    "s1391": {
+      "completed_lanes": 0,
+      "lanes_with_observations": 11,
+      "valid_raster_samples": 542
+    }
+  },
+  "READY_FOR_LANDMARK_OBSERVABILITY_STUDY": "YES, bounded retrospective study of observed surfaces only",
+  "RESERVED_PARTITIONS_UNTOUCHED": "YES",
+  "S1082_ACQUISITION_RECOVERY": "PARTIAL: 338 to 685 valid frames; seven to 14 observed lanes; zero fully complete in both",
+  "TOTAL_VALID_IMAGES": 7543,
+  "WORST_CASE_ANATOMY": {
+    "R2": "s0058",
+    "fused_outliers": "s1082",
+    "precision": "s0058",
+    "recall": "s0058",
+    "whole_ct": "s0058"
+  },
+  "jobs": {
+    "capture": [
+      54115410,
+      54115418
+    ],
+    "plan": 54115116,
+    "prepare": 54115573,
+    "provisional_review": 54116522,
+    "r4_and_r5": 54117231,
+    "r4_interrupted": 54116168,
+    "review": 54117232
+  }
+}

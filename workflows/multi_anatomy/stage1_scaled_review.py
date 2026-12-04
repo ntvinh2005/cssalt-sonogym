@@ -52,6 +52,8 @@ def viewer(study, records, directory):
             for fmt in ("raw", "fused"):
                 key = f"{arm}_{fmt}"
                 error = base / "evaluator" / f"{key}_surface_error_mm.npy"
+                if arm == "R3" and methods:
+                    error = methods[0][-1] / f"{key}_surface_error_mm.npy"
                 layers[key] = viewer_layer(read_cloud(parent / f"{key}.npz"),
                                            f"{arm} {'Oracle echo-supported' if arm == 'R2' else 'strongest echo'}, {fmt}",
                                            COLORS[arm], origin, error_path=error)
