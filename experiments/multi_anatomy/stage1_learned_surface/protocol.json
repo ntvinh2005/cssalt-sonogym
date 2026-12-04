@@ -1,0 +1,15 @@
+{
+  "base_commit": "e693af7dfeb207affc742ec01fb619969e14e924",
+  "medical_reference_sha256": "fb402b21569c04a0b0ec868a81104d9a87378f9cde9d9b509aebda16a736ea71",
+  "frame_counts": {"s0010": 915, "s1365": 648, "s1082": 338},
+  "folds": {"F1": "s0010", "F2": "s1365", "F3": "s1082"},
+  "spacing_mm": 0.5,
+  "neighborhood_mm": 1.5,
+  "matching_mm": 2.0,
+  "pose_gap_mm": 6.0,
+  "epochs": 18,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "seed": 20261203,
+  "voxel_mm": 1.5
+}

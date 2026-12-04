@@ -821,3 +821,9 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Kind:** metric
 - **Definition:** The larger of the two directed 95th-percentile surface distances after restricting the reference and prediction to the same evaluator-only anatomical neighborhood.
 - **Source:** G2, approved final Stage 2 protocol, mbb_final_registration_v1.
+
+### R4 learned observable bone surface reconstruction
+- **Kind:** method
+- **Definition:** B-mode U-Net output at each image column is a categorical distribution over sampled depths and NONE. At the strongest predicted depth, sum probability inside the fixed depth neighborhood and retain the pixel only if the mass meets the frozen calibration threshold and exceeds NONE. Project accepted pixels to robot-base millimetres and apply the historical 1.5 mm voxel representative rule.
+- **Intuition:** The model can abstain where a cortical return is unsupported. Held-out reconstruction tests whether this suppresses spurious surfaces while retaining useful acquired geometry.
+- **Source:** approved Phase 1 experiment, `workflows/multi_anatomy/stage1_learned_surface.py` and `experiments/multi_anatomy/stage1_learned_surface/protocol.json`.
