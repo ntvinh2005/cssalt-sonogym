@@ -53,7 +53,7 @@ def asset_config(patient, packages, historical):
     return asset, yaml.safe_load((asset / "guidance.yaml").read_text())
 
 
-def setup(patient, packages, historical, config, output, template):
+def setup(patient, packages, historical, config, output, template, protocol_path=PROTOCOL):
     asset, guidance = asset_config(patient, packages, historical)
     home = np.rint(np.asarray(guidance["sim"]["patient_xz_init_range"]).mean(0)[:2]).astype(int)
     f = torch.load(asset / "body_lowest_y_array.pt", map_location="cpu", weights_only=True).numpy()
@@ -130,10 +130,18 @@ def setup(patient, packages, historical, config, output, template):
         spec["sessions"] = [{"session_id": name, "split": "historical_reference" if patient == "s0010" else "development",
                              "seed": config["first_seed"] + config["capture_cases"].index(patient) * 4 + int(preflight),
                              "patient_x_index": int(home[0]), "angle_rad": config["nominal_angle_rad"]}]
-        spec["raster"] = {"protocol_sha256": file_sha256(PROTOCOL), "home_target": target, "guard_origin_xz": lower.tolist(),
+        spec["raster"] = {"protocol_sha256": file_sha256(protocol_path), "home_target": target, "guard_origin_xz": lower.tolist(),
                           "contact_mask": contacts, "waypoints": plan(home, config, (in_range, contact), preflight=preflight),
                           "preflight": preflight, "waypoint_action_limit": config["waypoint_action_limit"],
                           "lane_consecutive_failure_cap": config["lane_consecutive_failure_cap"]}
+        if config.get("recovery_extra_indices"):
+            spec["raster"]["recovery_extra_indices"] = config["recovery_extra_indices"]
+            if patient in config.get("defer_guard_edge_cases", []) and not preflight:
+                limits = np.stack((lower, upper))
+                # Retain the complete rectangle and attempt fragile guard-edge samples last.
+                spec["raster"]["waypoints"].sort(key=lambda p: bool(
+                    np.min(np.abs(limits-p["target"][:2])) <= 4
+                ))
         spec["geometry"]["longitudinal_scan"]["maximum_action_steps_per_session"] = config["total_action_limit"]
         target_spec = schedule / "actor_capture.yaml"
         target_spec.write_text(yaml.safe_dump(spec))
@@ -146,13 +154,14 @@ def main():
     p.add_argument("packages", type=Path)
     p.add_argument("historical", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--protocol", type=Path, default=PROTOCOL)
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    config = read_json(PROTOCOL)
+    config = read_json(args.protocol)
     template = yaml.safe_load(TEMPLATE.read_text())
     audit = {}
     for case in config["development_cases"] + ["s0010"]:
-        audit[case] = setup(case, args.packages, args.historical, config, args.output, template)
+        audit[case] = setup(case, args.packages, args.historical, config, args.output, template, args.protocol)
         row = audit[case]
         print(f"{case} {row['static_admissible_samples']}/{row['planned_samples']} static samples "
               f"Home {row['home_xz_index']}", flush=True)

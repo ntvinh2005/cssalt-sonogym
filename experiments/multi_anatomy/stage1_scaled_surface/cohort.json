@@ -1,0 +1,27 @@
+{
+  "base_commit": "4329c92739b522986e1b914a996330ddc153ad7e",
+  "archived_cases": [
+    "s0010",
+    "s1365",
+    "s1082"
+  ],
+  "new_cases": [
+    "s0878",
+    "s0461",
+    "s1361",
+    "s0058",
+    "s1391",
+    "s1336"
+  ],
+  "recovery_case": "s1082",
+  "frozen_r4_checkpoints": {
+    "F1": "18f97c43062ea23101c7fd7f5c551fbbb2da9dfc4a1daec69b2864c735a05382",
+    "F2": "2d2c94fe4b9f21d6ae5acad4da5e97f47f1b7295772481e0352e4daad887c9ab",
+    "F3": "7391c1331292da805c35430c5699c31a247b0151bb7d5b1ef091a3ed197b9682"
+  },
+  "frozen_r4_thresholds": {
+    "F1": 0.4,
+    "F2": 0.54,
+    "F3": 0.5700000000000001
+  }
+}

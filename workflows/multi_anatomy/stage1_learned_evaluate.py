@@ -52,10 +52,11 @@ def geometry_distance(cloud, rotation, translation, xyz_native, dims):
     return face_distances((cloud["xyz_mm"]-translation) @ rotation, xyz_native, dims)
 
 
-def evaluate_case(source, study, fold, case, cfg):
-    data_dir, output = study / "data", study / "evaluation" / case
+def evaluate_case(source, study, fold, case, cfg, *, data_dir=None, model=None,
+                  frozen_training_data=None, arm="R4", diagnostics=True):
+    data_dir, output = data_dir or study / "data", study / "evaluation" / case
     actor = study / "actor" / case
-    model = study / "folds" / fold
+    model = model or study / "folds" / fold
     baseline = read_json(BASELINE)
     radius = baseline["coverage_radius_mm"]
     outlier = baseline["outlier_distance_mm"]
@@ -66,7 +67,11 @@ def evaluate_case(source, study, fold, case, cfg):
     validate_seal(model / "frozen.json")
     validate_seal(actor / "actor.json")
     model_receipt, actor_receipt = read_json(model / "frozen.json"), read_json(actor / "actor.json")
-    if (model_receipt["held_out"] != case or case in model_receipt["training_side"]
+    anatomy = cfg.get("session_anatomies", {}).get(case, case)
+    if frozen_training_data is not None:
+        truth_hash = validate_seal(frozen_training_data / "dataset.json")
+    if ((frozen_training_data is None and model_receipt["held_out"] != anatomy)
+            or anatomy in model_receipt["training_side"]
             or actor_receipt["model_seal_sha256"] != file_sha256(model / "frozen.json")
             or actor_receipt["held_out"] != case or model_receipt["dataset_manifest_sha256"] != truth_hash
             or file_sha256(model / "checkpoint.pt") != model_receipt["checkpoint_sha256"]
@@ -88,7 +93,7 @@ def evaluate_case(source, study, fold, case, cfg):
         rows, mass, none = pred["row"], pred["confidence"], pred["none"]
     original = source / "clouds" / case
     raw3 = read_cloud(original / "actor/R3_raw.npz")
-    raw4 = read_cloud(actor / "R4_raw.npz")
+    raw4 = read_cloud(actor / f"{arm}_raw.npz")
     r3_rows = np.full(target.shape, -1, dtype=np.int16)
     r3_rows[np.searchsorted(frames, raw3["frame"]), raw3["pixel_col"]] = raw3["pixel_row"]
     r3_accept = (r3_rows >= 0).astype(float)
@@ -132,52 +137,61 @@ def evaluate_case(source, study, fold, case, cfg):
             or not np.array_equal(refs["CT"]["level"], np.concatenate(ct_levels))):
         raise ValueError("archived whole-CT reference differs from native surface sampling")
     geometry = {}
-    for arm, raw in [("R3", raw3), ("R4", raw4)]:
-        directory = original / "actor" if arm == "R3" else actor
-        fused = read_cloud(directory / f"{arm}_fused.npz")
+    for name, raw in [("R3", raw3), (arm, raw4)]:
+        directory = original / "actor" if name == "R3" else actor
+        fused = read_cloud(directory / f"{name}_fused.npz")
         for label, points in [("raw", raw), ("fused", fused)]:
             d = geometry_distance(points, rotation, translation, xyz_native, dims)
-            np.save(output / f"{arm}_{label}_surface_error_mm.npy", d)
-            geometry[f"{arm}_{label}"] = {**describe(d, outlier), **matched_geometry(points, refs, radius)}
-            if arm == "R3" and label == "fused":
+            np.save(output / f"{name}_{label}_surface_error_mm.npy", d)
+            geometry[f"{name}_{label}"] = {**describe(d, outlier), **matched_geometry(points, refs, radius)}
+            if name == "R3" and label == "fused":
                 previous = original_metrics["arms"]["R3"]
-                if (not np.isclose(geometry[f"{arm}_{label}"]["median_mm"], previous["error"]["median_mm"], atol=1e-8, rtol=0)
-                        or geometry[f"{arm}_{label}"]["coverage_echo_supported"] != previous["coverage_echo_supported"]):
+                if (not np.isclose(geometry[f"{name}_{label}"]["median_mm"], previous["error"]["median_mm"], atol=1e-8, rtol=0)
+                        or geometry[f"{name}_{label}"]["coverage_echo_supported"] != previous["coverage_echo_supported"]):
                     raise ValueError("historical R3 geometry metrics did not reproduce")
+            if name == arm:
+                high = points["score"] >= .90
+                geometry[f"{name}_{label}"]["high_confidence"] = {
+                    "score_at_least": .90, "points": int(high.sum()), "outliers": int((high & (d > outlier)).sum())}
             shallow = points["pixel_row"]*cfg["spacing_mm"] < 30
-            geometry[f"{arm}_{label}"]["shallow_outliers"] = {
+            geometry[f"{name}_{label}"]["shallow_outliers"] = {
                 "cutoff_depth_mm": 30, "count": int((shallow & (d > outlier)).sum()),
                 "total_shallow": int(shallow.sum()), "total_points": len(d),
                 "per_raster_column": ratio((shallow & (d > outlier)).sum(), target.size)}
-    # Reproject threshold sweeps from every predicted public pixel with its original snapshot.
-    public = source / "acquisitions" / f"{case}_raster" / "public"
-    dense = stack([image_points(snap, rows[i], np.arange(target.shape[1]), mass[i], meta)
-                   for i, (meta, _, snap) in enumerate(item for item in public_frames(public) if "lane_id" in item[0])])
     sweep = []
-    for t in sorted(set([0., .10, .20, .30, .40, .50, .60, .75, .90, threshold])):
-        keep = ((mass >= t) & (mass > none)).ravel()
-        cloud = fuse(subset(dense, keep), cfg["voxel_mm"])
-        d = geometry_distance(cloud, rotation, translation, xyz_native, dims)
-        sweep.append({"threshold": t, "coverage_echo_supported": coverage(cloud["xyz_mm"], refs["R2"]["xyz_mm"], radius),
-                      "number_fused": len(d), "outlier_fraction": ratio((d > outlier).sum(), len(d))})
+    if diagnostics:
+        # Reproject threshold sweeps from every predicted public pixel with its original snapshot.
+        public = source / "acquisitions" / f"{case}_raster" / "public"
+        dense = stack([image_points(snap, rows[i], np.arange(target.shape[1]), mass[i], meta)
+                       for i, (meta, _, snap) in enumerate(item for item in public_frames(public) if "lane_id" in item[0])])
+        for t in sorted(set([0., .10, .20, .30, .40, .50, .60, .75, .90, threshold])):
+            keep = ((mass >= t) & (mass > none)).ravel()
+            cloud = fuse(subset(dense, keep), cfg["voxel_mm"])
+            d = geometry_distance(cloud, rotation, translation, xyz_native, dims)
+            sweep.append({"threshold": t, "coverage_echo_supported": coverage(cloud["xyz_mm"], refs["R2"]["xyz_mm"], radius),
+                          "number_fused": len(d), "outlier_fraction": ratio((d > outlier).sum(), len(d))})
     depth, confidence = depth_and_confidence(target, rows, mass, none, threshold, cfg)
     r3_depth, _ = depth_and_confidence(target, r3_rows, r3_accept, 1-r3_accept, .5, cfg)
+    positive, negative, accepted, errors = classify(target, rows, mass, none, threshold, cfg)
+    high_error = accepted & (mass >= .90) & (negative | (positive & (errors > cfg["matching_mm"])))
     results = {
-        "case": case, "fold": fold, "matched_frames": len(frames), "labelled_columns": int(target.size),
+        "case": case, "anatomy": anatomy, "fold": fold, "matched_frames": len(frames), "labelled_columns": int(target.size),
         "calibration_threshold": threshold, "checkpoint_sha256": model_receipt["checkpoint_sha256"],
         "actor_seal_sha256": file_sha256(actor / "actor.json"),
         "coverage_radius_mm": radius, "outlier_distance_mm": outlier,
         "whole_ct_reference_sha256": file_sha256(original / "evaluator/ct_reference_surface.npz"),
         "column_metrics": {"R3": performance(target, r3_rows, r3_accept, 1-r3_accept, .5, cfg),
-                           "R4": performance(target, rows, mass, none, threshold, cfg)},
-        "R3_R4_geometry": geometry, "R4_held_out_pr_curve_descriptive_only": curve(target, rows, mass, none, np.linspace(0, 1, 101), cfg),
-        "R4_held_out_geometry_tradeoff_descriptive_only": sweep, "confidence_histogram": confidence,
-        "depth_strata": {"R3": r3_depth, "R4": depth},
+                           arm: performance(target, rows, mass, none, threshold, cfg)},
+        f"R3_{arm}_geometry": geometry,
+        f"{arm}_held_out_pr_curve_descriptive_only": curve(target, rows, mass, none, np.linspace(0, 1, 101), cfg) if diagnostics else [],
+        "high_confidence_incorrect_supervised_columns": int(high_error.sum()),
+        f"{arm}_held_out_geometry_tradeoff_descriptive_only": sweep, "confidence_histogram": confidence,
+        "depth_strata": {"R3": r3_depth, arm: depth},
         "acquisition": {k: original_metrics["archived_capture"].get(k) for k in
                         ("completed_lanes", "planned_lanes", "raster_failures", "valid_raster_samples", "lanes_with_observations")},
     }
     write_json(output / "metrics.json", results)
-    print(case, results["column_metrics"]["R4"], flush=True)
+    print(case, results["column_metrics"][arm], flush=True)
 
 
 if __name__ == "__main__":

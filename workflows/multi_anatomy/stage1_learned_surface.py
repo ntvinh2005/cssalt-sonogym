@@ -128,27 +128,30 @@ def training_data(data, manifest, cases, role):
     return TensorDataset(normalize(np.concatenate(images)), torch.from_numpy(np.concatenate(targets).astype(np.int64)))
 
 
-def fit(data, output, fold, cfg):
+def fit(data, output, fold, cfg, protocol_path=PROTOCOL):
     output.mkdir(parents=True, exist_ok=True)
     seal = output / "frozen.json"
     if seal.exists():
         validate_seal(seal)
         receipt = read_json(seal)
-        if (receipt["fold"] != fold or receipt["protocol_sha256"] != file_sha256(PROTOCOL)
+        if (receipt["fold"] != fold or receipt["protocol_sha256"] != file_sha256(protocol_path)
                 or receipt["checkpoint_sha256"] != file_sha256(output / "checkpoint.pt")
                 or receipt["dataset_manifest_sha256"] != validate_seal(data / "dataset.json")):
             raise ValueError("inconsistent existing checkpoint")
         return
     held = cfg["folds"][fold]
-    cases = [case for case in cfg["frame_counts"] if case != held]
+    sessions = cfg.get("session_anatomies", {case:case for case in cfg["frame_counts"]})
+    cases = [case for case, anatomy in sessions.items() if anatomy != held]
     validate_seal(data / "dataset.json")
     manifest = read_json(data / "dataset.json")
-    if manifest["protocol_sha256"] != file_sha256(PROTOCOL):
+    if manifest["protocol_sha256"] != file_sha256(protocol_path):
         raise ValueError("protocol and prepared data differ")
-    dataset, selection, calibration = (training_data(data, manifest, cases, role)
-                                       for role in ("fit", "selection", "calibration"))
+    roles = ("fit", "selection", "calibration")
+    role_cases = {role:[case for case in cases if role in manifest["cases"][case]["counts"]] for role in roles}
+    dataset, selection, calibration = (training_data(data, manifest, role_cases[role], role)
+                                       for role in roles)
     for role in ("fit", "selection", "calibration"):
-        if min(sum(manifest["cases"][case]["counts"][role][state] for case in cases)
+        if min(sum(manifest["cases"][case]["counts"][role][state] for case in role_cases[role])
                for state in ("positive", "negative")) <= 0:
             raise ValueError(f"{role} lacks positive or negative supervision in {fold}")
     seed = cfg["seed"] + int(fold[1:])
@@ -195,8 +198,11 @@ def fit(data, output, fold, cfg):
     contenders = curve(cal_targets.numpy(), rows, scores, nones, np.linspace(0, 1, 101), cfg)
     operating = max(contenders, key=lambda v: (v["f1"] or 0, v["precision"] or 0, v["threshold"]))
     write_json(output / "calibration.json", contenders)
-    receipt = {"fold": fold, "held_out": held, "training_side": cases, "seed": seed,
-               "protocol_sha256": file_sha256(PROTOCOL), "dataset_manifest_sha256": file_sha256(data / "dataset.json"),
+    receipt = {"fold": fold, "held_out": held,
+               "training_side": sorted({sessions[c] for group in role_cases.values() for c in group}),
+               "training_side_sessions_by_role": role_cases,
+               "seed": seed,
+               "protocol_sha256": file_sha256(protocol_path), "dataset_manifest_sha256": file_sha256(data / "dataset.json"),
                "checkpoint_sha256": file_sha256(output / "checkpoint.pt"), "selected_epoch": selected,
                "threshold": operating["threshold"], "calibration_operating_point": operating,
                "selection_sha256": file_sha256(output / "history.json"),
@@ -208,15 +214,19 @@ def fit(data, output, fold, cfg):
     write_seal(seal)
 
 
-def predict(public, model_dir, output, cfg):
+def predict(public, model_dir, output, cfg, protocol_path=PROTOCOL, case=None, arm="R4"):
     seal = model_dir / "frozen.json"
     validate_seal(seal)
     receipt = read_json(seal)
     if (receipt["checkpoint_sha256"] != file_sha256(model_dir / "checkpoint.pt")
-            or receipt["protocol_sha256"] != file_sha256(PROTOCOL)):
+            or receipt["protocol_sha256"] != file_sha256(protocol_path)):
         raise ValueError("frozen checkpoint/configuration changed")
+    case = case or receipt["held_out"]
+    anatomy = cfg.get("session_anatomies", {}).get(case, case)
+    if anatomy in receipt["training_side"]:
+        raise ValueError(f"model was exposed to anatomy {anatomy}")
     checked = [(m, i, s) for m, i, s in public_frames(public) if "lane_id" in m]
-    if len(checked) != cfg["frame_counts"][receipt["held_out"]]:
+    if len(checked) != cfg["frame_counts"][case]:
         raise ValueError("unexpected public frame count")
     images = normalize(np.stack([i for _, i, _ in checked]))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -246,14 +256,14 @@ def predict(public, model_dir, output, cfg):
     depth_volume.flush()
     del depth_volume
     raw = stack(points)
-    write_cloud(output / "R4_raw", raw)
-    write_cloud(output / "R4_fused", fuse(raw, cfg["voxel_mm"]))
+    write_cloud(output / f"{arm}_raw", raw)
+    write_cloud(output / f"{arm}_fused", fuse(raw, cfg["voxel_mm"]))
     np.savez_compressed(output / "columns.npz", frame=phases, row=np.concatenate(rows).astype(np.int16),
                         confidence=np.concatenate(scores), none=np.concatenate(nones),
                         image_sha256=np.array([m["frame_sha256"] for m, _, _ in checked]))
     file = output / "actor.json"
     write_json(file, {"model_seal_sha256": file_sha256(seal), "checkpoint_sha256": receipt["checkpoint_sha256"],
-                      "held_out": receipt["held_out"], "threshold": receipt["threshold"], "raster_frames": len(checked),
+                      "held_out": case, "anatomy": anatomy, "threshold": receipt["threshold"], "raster_frames": len(checked),
                       "public_frames_sha256": file_sha256(public / "frames.jsonl"),
                       "public_ultrasound_sha256": file_sha256(public / "ultrasound.npz"),
                       "files": {p.name: file_sha256(p) for p in output.iterdir()

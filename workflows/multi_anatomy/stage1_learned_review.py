@@ -79,7 +79,7 @@ def point_viewer(source, study, review, cases):
     (review / "reconstruction.html").write_text(template.replace("__DATA__", json.dumps(viewer, separators=(",", ":"))))
 
 
-def gallery(source, study, review, case, cfg):
+def gallery(source, study, review, case, cfg, *, arm="R4", n_uniform=5, n_extreme=3):
     data_dir, actor = study / "data", study / "actor" / case
     output = review / "gallery" / case
     output.mkdir(parents=True, exist_ok=True)
@@ -95,10 +95,10 @@ def gallery(source, study, review, case, cfg):
     miss = pos & ~match
     uncertainty = ~(pos | neg)
     r3 = read_cloud(source / "clouds" / case / "actor/R3_raw.npz")
-    examples = {int(i): "Evenly spaced raster example" for i in np.linspace(0, len(images)-1, 5, dtype=int)}
+    examples = {int(i): "Evenly spaced raster example" for i in np.linspace(0, len(images)-1, n_uniform, dtype=int)}
     for mask, name in [(match, "Most matched columns"), (wrong, "Most false detections"),
                        (miss, "Most missed echoes"), (uncertainty, "Most ignored columns")]:
-        for i in np.argsort(-mask.sum(axis=1), kind="stable")[:3]:
+        for i in np.argsort(-mask.sum(axis=1), kind="stable")[:n_extreme]:
             if mask[i].any() and i not in examples:
                 examples[int(i)] = name
     gallery_rows = []
@@ -120,11 +120,11 @@ def gallery(source, study, review, case, cfg):
         axes[1].scatter(x[pos[i]], reference[i,pos[i]]*cfg["spacing_mm"], s=4, c="#7d7aff", label="Interface")
         axes[1].scatter(x[pos[i]], target[i,pos[i]]*cfg["spacing_mm"], s=2, c="#5fe8ff", label="Qualified echo")
         axes[1].legend(loc="upper right", fontsize=6, title="Gold columns are ignored", title_fontsize=6)
-        axes[2].set_title("R4 depth probability")
+        axes[2].set_title(f"{arm} depth probability")
         depth = probability[i,:-1].astype(float)
         axes[2].imshow(depth, cmap="inferno", vmin=0, vmax=.5, alpha=np.clip(depth*6, 0, .85),
                        extent=(-.25, 74.75, 99.75, -.25), aspect="equal")
-        axes[3].set_title("R4 scored detections")
+        axes[3].set_title(f"{arm} scored detections")
         for mask, values, color, label in [(match, row, "#62eea5", "Matched"),
                                            (wrong, row, "#f76f7d", "False detection"),
                                            (miss, target, "#f6cc52", "Missed echo"),

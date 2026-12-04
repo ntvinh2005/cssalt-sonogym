@@ -1,6 +1,7 @@
 """Execute a fixed raster through the existing guarded waypoint interface."""
 
 from collections import Counter
+from heapq import heappop, heappush
 import time
 
 import numpy as np
@@ -20,6 +21,57 @@ def transit(start, stop):
     return [np.r_[start[:2] + (stop[:2] - start[:2]) * i / n, stop[2]] for i in range(1, n + 1)]
 
 
+
+def segment_supported(start, stop, origin, mask):
+    a, b = np.asarray(start)[:2], np.asarray(stop)[:2]
+    n = max(2, int(np.ceil(np.linalg.norm(b-a)*2)))
+    return all(supported(a+t*(b-a), origin, mask) for t in np.linspace(0, 1, n))
+
+
+def contact_detour(start, stop, origin, mask, extra):
+    """Plan a bounded unsupported-cell bypass using only the posterior contact mask."""
+    if not supported(start, origin, mask) or not supported(stop, origin, mask):
+        return None
+    source = tuple(np.rint(start[:2]).astype(int))
+    target = tuple(np.rint(stop[:2]).astype(int))
+
+    def distance(p):
+        return abs(p[0]-target[0])+abs(p[1]-target[1])
+
+    limit = distance(source)+extra
+    pending = [(distance(source), 0, source)]
+    shortest = {source: 0}
+    parent = {}
+    while pending:
+        _, n, p = heappop(pending)
+        if n != shortest[p]:
+            continue
+        if p == target:
+            nodes = [target]
+            while nodes[-1] != source:
+                nodes.append(parent[nodes[-1]])
+            nodes = [np.r_[xy, stop[2]] for xy in reversed(nodes[1:])] + [stop]
+            current, route, ix = start, [], 0
+            while ix < len(nodes):
+                last = ix
+                for j in range(ix+1, min(ix+4, len(nodes))):
+                    if np.linalg.norm(nodes[j][:2]-current[:2]) <= 4 and segment_supported(current, nodes[j], origin, mask):
+                        last = j
+                if not segment_supported(current, nodes[last], origin, mask):
+                    return None
+                current = nodes[last]
+                route.append(current)
+                ix = last+1
+            return route
+        for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            q = (p[0]+dx, p[1]+dz)
+            if n+1+distance(q) <= limit and n+1 < shortest.get(q, limit+1) and supported(q, origin, mask):
+                shortest[q] = n+1
+                parent[q] = p
+                heappush(pending, (n+1+distance(q), n+1, q))
+    return None
+
+
 def execute_raster(env, protocol, realized, move, record, action_rows, home_actions, deadline, receipts):
     raster = protocol["raster"]
     mask = raster["contact_mask"]
@@ -31,6 +83,7 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
     halted = None
     frame = 1
     current_lane = None
+    extra = int(raster.get("recovery_extra_indices", 0))
     for point in raster["waypoints"]:
         lane = point["lane"]
         if current_lane != lane:
@@ -57,23 +110,30 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
         route = transit(start, target)
         # The proposed motion stays inside the frozen support mask. The native
         # controller still checks every executed action and the acquired contact.
-        deviation = target[:2] - start[:2]
-        sample_count = max(2, int(np.ceil(np.linalg.norm(deviation) * 2)))
-        if not all(supported(start[:2] + t * deviation, origin, mask)
-                   for t in np.linspace(0, 1, sample_count)):
-            receipt["failure"] = "STATIC_TRANSIT_CONTACT_UNSUPPORTED"
-            continue
+        recovery = False
+        if not segment_supported(start, target, origin, mask):
+            route = contact_detour(start, target, origin, mask, extra) if extra else None
+            if route is None:
+                receipt["failure"] = "STATIC_TRANSIT_CONTACT_UNSUPPORTED"
+                if extra:
+                    receipt["start_outside_static_support"] = not supported(start, origin, mask)
+                continue
+            recovery = True
+            receipt["contact_detour_waypoints"] = [p.tolist() for p in route]
         receipt["dispatch_action_index"] = len(action_rows)
         try:
             history = []
             for waypoint in route:
+                if recovery and not segment_supported(realized(env.unwrapped), waypoint, origin, mask):
+                    raise RuntimeError("waypoint command failed: realigned detour would leave contact support")
                 remaining = budget - home_actions - len(action_rows)
                 if remaining <= 0:
                     raise RuntimeError("ACTION_BUDGET")
                 distinct_index = len(action_rows)
                 try:
                     history.extend(move(env, waypoint, maximum_steps=min(raster["waypoint_action_limit"], remaining),
-                                        action_rows=action_rows, phase=point["direction"], frame_sequence=frame))
+                                        action_rows=action_rows, phase=point["direction"], frame_sequence=frame,
+                                        **({"require_contact": True} if recovery else {})))
                 finally:
                     for action in action_rows[distinct_index:]:
                         action.update(lane_id=lane, raster_waypoint_id=point["id"])
@@ -119,4 +179,8 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
         "lane_valid_samples": dict(accepted),
         "raster_failures": dict(Counter(r["failure"] for r in receipts if not r["valid"])),
         "capture_halted": halted,
+        **({"detours_attempted": sum("contact_detour_waypoints" in r for r in receipts),
+            "detours_completed": sum("contact_detour_waypoints" in r and r["valid"] for r in receipts),
+            "unsupported_start_rejections": sum(r.get("start_outside_static_support", False) for r in receipts)}
+           if extra else {}),
     }

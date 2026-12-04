@@ -324,6 +324,7 @@ def move_to_waypoint(
     action_rows: list[dict[str, object]],
     phase: str,
     frame_sequence: int,
+    require_contact: bool = False,
 ) -> list[dict[str, object]]:
     trajectory: list[dict[str, object]] = []
     command_range = (
@@ -358,6 +359,7 @@ def move_to_waypoint(
             or status["command_clamped"]
             or not status["command_mapping_valid"]
             or not status["command_progressed"]
+            or (require_contact and (status["native_no_collide"] or not status["surface_proxy_ok"]))
         ):
             raise RuntimeError(f"waypoint command failed at action {step + 1}: {status}")
         if status["terminated"] or status["truncated"]:

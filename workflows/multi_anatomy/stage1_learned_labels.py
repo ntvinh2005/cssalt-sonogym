@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import nibabel as nib
@@ -45,10 +46,12 @@ def supervision(image, hit, inside, agrees, r2, rules, tolerance):
     }
 
 
-def lane_roles(metadata, gap_mm):
+def lane_roles(metadata, gap_mm, allow_buffer=False):
     ids = np.array([m["lane_id"] for m in metadata])
     lanes, counts = np.unique(ids, return_counts=True)
     eligible = lanes[counts >= 10]
+    if allow_buffer and len(eligible) < 2:
+        return np.full(len(ids), "buffer", dtype="<U11"), {"reason": "too few lane blocks"}
     width = 2 if len(eligible) >= 9 else 1
     selection, calibration = eligible[:width], eligible[-width:]
     # One complete neighboring lane is a buffer on both sides of fitting lanes.
@@ -58,12 +61,18 @@ def lane_roles(metadata, gap_mm):
     roles[(ids > selection[-1]+1) & (ids < calibration[0]-1)] = "fit"
     origin = np.array([m["calibrated_image_origin_robot_base_mm"] for m in metadata])
     nonfit = np.isin(roles, ["selection", "calibration"])
+    if allow_buffer and not (np.any(roles == "selection") and np.any(roles == "calibration")):
+        return np.full(len(ids), "buffer", dtype="<U11"), {"reason": "no distinct end blocks"}
     nearest = cKDTree(origin[nonfit]).query(origin)[0]
     before = int((roles == "fit").sum())
     roles[(roles == "fit") & (nearest < gap_mm)] = "buffer"
     if not all(np.any(roles == role) for role in ("fit", "selection", "calibration")):
+        if allow_buffer:
+            return np.full(len(ids), "buffer", dtype="<U11"), {"reason": "insufficient separated poses"}
         raise ValueError(f"insufficient spatial separation in observed lanes {lanes}")
     if cKDTree(origin[roles == "selection"]).query(origin[roles == "calibration"])[0].min() < gap_mm:
+        if allow_buffer:
+            return np.full(len(ids), "buffer", dtype="<U11"), {"reason": "selection and calibration overlap"}
         raise ValueError("selection and calibration contain neighboring poses")
     return roles, {"removed_close_fit_frames": before-int((roles == "fit").sum()),
                    "minimum_retained_fit_to_selection_or_calibration_mm": float(nearest[roles == "fit"].min()),
@@ -71,31 +80,61 @@ def lane_roles(metadata, gap_mm):
 
 
 
-def frame_assignments(output, folds):
+def frame_assignments(output, folds, sessions=None):
     with (output / "frame_assignments.csv").open("w", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow(["anatomy", "frame", "lane", "image_sha256", "positive", "none", "ignore", *folds])
-        for case in folds.values():
+        header = ["anatomy", "frame", "lane", "image_sha256", "positive", "none", "ignore", *folds]
+        if sessions is not None:
+            header.insert(1, "session")
+        writer.writerow(header)
+        for case, anatomy in (sessions or {c:c for c in folds.values()}).items():
+            identity = [anatomy, case] if sessions is not None else [case]
             with np.load(output / f"{case}.npz", allow_pickle=False) as data:
                 target = data["target"]
                 none = target == 200
                 positive = (target >= 0) & ~none
                 for i, (frame, lane, sha, role) in enumerate(zip(
                         data["frame"], data["lane"], data["image_sha256"], data["roles"])):
-                    writer.writerow([case, frame, lane, sha, positive[i].sum(), none[i].sum(),
+                    writer.writerow([*identity, frame, lane, sha, positive[i].sum(), none[i].sum(),
                                      (target[i] == IGNORE).sum(),
-                                     *("held_out" if case == held else role for held in folds.values())])
+                                     *("held_out" if anatomy == held else role for held in folds.values())])
 
 
-def prepare(source, output, cfg):
+
+def grouped_roles(source, sessions, gap):
+    groups = defaultdict(list)
+    for case, anatomy in sessions.items():
+        metadata = read_jsonl(source / "acquisitions" / f"{case}_raster" / "public/frames.jsonl")
+        groups[anatomy].append((case, metadata[1:]))
+    hashes = Counter(r["frame_sha256"] for group in groups.values() for _, rows in group for r in rows)
+    result = {}
+    for group in groups.values():
+        together = [row for _, rows in group for row in rows]
+        roles, split = lane_roles(together, gap, allow_buffer=True)
+        start = 0
+        previous_waypoints = set()
+        for case, rows in group:
+            block = roles[start:start+len(rows)].copy()
+            duplicate = np.array([hashes[r["frame_sha256"]] > 1 for r in rows])
+            repeat = np.array([r["raster_waypoint_id"] in previous_waypoints for r in rows])
+            block[duplicate | repeat] = "buffer"
+            result[case] = block, {**split, "exact_duplicate_frames_buffered": int(duplicate.sum()),
+                                   "cross_session_repeat_frames_buffered": int(repeat.sum())}
+            previous_waypoints.update(r["raster_waypoint_id"] for r in rows if hashes[r["frame_sha256"]] == 1)
+            start += len(rows)
+    return result
+
+
+def prepare(source, output, cfg, protocol_path=PROTOCOL):
     output.mkdir(parents=True, exist_ok=True)
     manifest_file = output / "dataset.json"
+    sessions = cfg.get("session_anatomies")
     if manifest_file.is_file():
         validate_seal(manifest_file)
         for case, entry in read_json(manifest_file)["cases"].items():
             if file_sha256(output / f"{case}.npz") != entry["dataset_sha256"]:
                 raise ValueError("prepared dataset checksum mismatch")
-        frame_assignments(output, cfg["folds"])
+        frame_assignments(output, cfg["folds"], sessions)
         return
     baseline = read_json(BASELINE)
     rules = read_json(Path(baseline["echo_rule_source"]))
@@ -105,12 +144,13 @@ def prepare(source, output, cfg):
     source_ids = [int(k) for k, v in yaml.safe_load(SOURCE_MAP.read_text()).items() if int(v) == 13]
     bone = np.isin(np.arange(256), source_ids)
     seen = set()
-    manifest = {"protocol_sha256": file_sha256(PROTOCOL), "source": str(source),
+    manifest = {"protocol_sha256": file_sha256(protocol_path), "source": str(source),
                 "rules_sha256": file_sha256(Path(baseline["echo_rule_source"])),
                 "boundary_audit_sha256": file_sha256(audit_path), "label_conversion_sha256": file_sha256(SOURCE_MAP),
                 "definitions": {"positive": "one qualified R2 echo with verified native-ray correspondence",
                                 "negative": "entire sampled ray inside verified native lattice and no bone",
                                 "ignore": "all other columns"}, "cases": {}}
+    by_session = grouped_roles(source, sessions, cfg["pose_gap_mm"]) if sessions else {}
     for case, expected in cfg["frame_counts"].items():
         capture = source / "acquisitions" / f"{case}_raster"
         public, private = capture / "public", capture / "privileged"
@@ -161,7 +201,7 @@ def prepare(source, output, cfg):
                 raise ValueError("archived geometry, calibration or synchronization mismatch")
             if i == 0:
                 continue
-            if meta["frame_sha256"] in seen:
+            if sessions is None and meta["frame_sha256"] in seen:
                 raise ValueError("exact cross-frame B-mode duplicate")
             seen.add(meta["frame_sha256"])
             # Reuse the archived evaluator's center-sample native-lattice convention.
@@ -195,7 +235,7 @@ def prepare(source, output, cfg):
             interfaces.append(interface)
         if len(images) != expected:
             raise ValueError("a valid raster frame is missing")
-        roles, split = lane_roles(metadata, cfg["pose_gap_mm"])
+        roles, split = by_session[case] if sessions else lane_roles(metadata, cfg["pose_gap_mm"])
         target = np.stack(targets)
         role_counts = {}
         for role in ["all", *np.unique(roles)]:
@@ -220,7 +260,7 @@ def prepare(source, output, cfg):
         print(case, role_counts, flush=True)
     write_json(manifest_file, manifest)
     write_seal(manifest_file)
-    frame_assignments(output, cfg["folds"])
+    frame_assignments(output, cfg["folds"], sessions)
 
 
 if __name__ == "__main__":
