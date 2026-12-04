@@ -1,6 +1,7 @@
 """Audit archived raster acquisitions and prepare per-column supervision."""
 
 import argparse
+import csv
 from pathlib import Path
 
 import nibabel as nib
@@ -69,6 +70,23 @@ def lane_roles(metadata, gap_mm):
                    "lanes": {r: np.unique(ids[roles == r]).tolist() for r in np.unique(roles)}}
 
 
+
+def frame_assignments(output, folds):
+    with (output / "frame_assignments.csv").open("w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["anatomy", "frame", "lane", "image_sha256", "positive", "none", "ignore", *folds])
+        for case in folds.values():
+            with np.load(output / f"{case}.npz", allow_pickle=False) as data:
+                target = data["target"]
+                none = target == 200
+                positive = (target >= 0) & ~none
+                for i, (frame, lane, sha, role) in enumerate(zip(
+                        data["frame"], data["lane"], data["image_sha256"], data["roles"])):
+                    writer.writerow([case, frame, lane, sha, positive[i].sum(), none[i].sum(),
+                                     (target[i] == IGNORE).sum(),
+                                     *("held_out" if case == held else role for held in folds.values())])
+
+
 def prepare(source, output, cfg):
     output.mkdir(parents=True, exist_ok=True)
     manifest_file = output / "dataset.json"
@@ -77,6 +95,7 @@ def prepare(source, output, cfg):
         for case, entry in read_json(manifest_file)["cases"].items():
             if file_sha256(output / f"{case}.npz") != entry["dataset_sha256"]:
                 raise ValueError("prepared dataset checksum mismatch")
+        frame_assignments(output, cfg["folds"])
         return
     baseline = read_json(BASELINE)
     rules = read_json(Path(baseline["echo_rule_source"]))
@@ -201,6 +220,7 @@ def prepare(source, output, cfg):
         print(case, role_counts, flush=True)
     write_json(manifest_file, manifest)
     write_seal(manifest_file)
+    frame_assignments(output, cfg["folds"])
 
 
 if __name__ == "__main__":

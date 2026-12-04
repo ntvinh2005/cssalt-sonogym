@@ -19,7 +19,7 @@ git rev-parse HEAD > "$output_dir/base_at_launch.txt"
 git status --short > "$output_dir/git_status_at_launch.txt"
 "$python" -c 'import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name(), flush=True)'
 "$python" -m unittest -v tests/test_stage1_learned_surface.py tests/test_stage1_multilane.py \
-    | tee "$output_dir/regression.txt"
+    2>&1 | tee "$output_dir/regression.txt"
 for entry in F1:s0010 F2:s1365 F3:s1082; do
     fold="${entry%:*}"
     case_id="${entry#*:}"

@@ -1,0 +1,134 @@
+{
+  "CLINICAL_VALIDATION": "NOT_ESTABLISHED",
+  "CT_USED_AS_MODEL_INPUT": "NO",
+  "GROUND_TRUTH_AUDIT": {
+    "NONE_columns": 76249,
+    "archive_R1_R2": "REPRODUCED",
+    "frames": 1901,
+    "ignore_columns": 35350,
+    "positive_columns": 173551
+  },
+  "HELD_OUT_SURFACE_PRECISION": {
+    "s0010": 0.86719809606674,
+    "s1082": 0.8421830118998769,
+    "s1365": 0.9194834617127322
+  },
+  "HELD_OUT_SURFACE_RECALL": {
+    "s0010": 0.8875720272393923,
+    "s1082": 0.8160636182902584,
+    "s1365": 0.8450604516872336
+  },
+  "LOAO_FOLDS_COMPLETED": 3,
+  "NEW_ACQUISITION_EXECUTED": "NO",
+  "PHASE2_MODIFIED": "NO",
+  "PRIMARY_REMAINING_LIMITATION": "Incomplete lower-lumbar acquisition footprint, with substantial residual R4 outliers on s1082.",
+  "R3_VS_R4_OBSERVABLE_COVERAGE": {
+    "s0010": [
+      {
+        "fraction": 0.8550157591566134,
+        "hit": 7867,
+        "n": 9201
+      },
+      {
+        "fraction": 0.9597869796761221,
+        "hit": 8831,
+        "n": 9201
+      }
+    ],
+    "s1082": [
+      {
+        "fraction": 0.8454891116488075,
+        "hit": 2446,
+        "n": 2893
+      },
+      {
+        "fraction": 0.9626685101970273,
+        "hit": 2785,
+        "n": 2893
+      }
+    ],
+    "s1365": [
+      {
+        "fraction": 0.7679558011049724,
+        "hit": 5560,
+        "n": 7240
+      },
+      {
+        "fraction": 0.9211325966850828,
+        "hit": 6669,
+        "n": 7240
+      }
+    ]
+  },
+  "R3_VS_R4_OUTLIER_FRACTION": {
+    "s0010": [
+      0.5588139307193809,
+      0.08046834215825192
+    ],
+    "s1082": [
+      0.6641992510667943,
+      0.22609862462260985
+    ],
+    "s1365": [
+      0.5970567624386826,
+      0.08744323582215652
+    ]
+  },
+  "READY_FOR_3D_LANDMARK_DETECTION": "NO",
+  "RESERVED_TEST_UNTOUCHED": "YES",
+  "SHAPE_COMPLETION_EXECUTED": "NO",
+  "STRUCTURED_NOISE_REDUCTION": {
+    "s0010": [
+      67856,
+      49
+    ],
+    "s1082": [
+      22223,
+      3304
+    ],
+    "s1365": [
+      44270,
+      1752
+    ]
+  },
+  "elapsed_to_completed_evaluation_s": 1015,
+  "evaluation_job": 54089130,
+  "folds": {
+    "s0010": {
+      "R4_whole_level_CT_coverage": {
+        "fraction": 0.2725099100232807,
+        "hit": 4331,
+        "n": 15893
+      },
+      "actor_seal_sha256": "017c817f417f2253cbb2c81a756edfb82887eae37e1ba1b3035a96deb3f10bfa",
+      "checkpoint_sha256": "18f97c43062ea23101c7fd7f5c551fbbb2da9dfc4a1daec69b2864c735a05382",
+      "frames": 915,
+      "threshold": 0.4
+    },
+    "s1082": {
+      "R4_whole_level_CT_coverage": {
+        "fraction": 0.07320375205492699,
+        "hit": 1514,
+        "n": 20682
+      },
+      "actor_seal_sha256": "f86b5c0b6d3cc03ee191146351a19a79c82fe7cd8cd4342a0d2822e7b3e3a85d",
+      "checkpoint_sha256": "7391c1331292da805c35430c5699c31a247b0151bb7d5b1ef091a3ed197b9682",
+      "frames": 338,
+      "threshold": 0.5700000000000001
+    },
+    "s1365": {
+      "R4_whole_level_CT_coverage": {
+        "fraction": 0.15587167070217917,
+        "hit": 3090,
+        "n": 19824
+      },
+      "actor_seal_sha256": "03a82e67649133be2697162f8049500632900be41f1daa3ad52c4e6a0f08b2f4",
+      "checkpoint_sha256": "2d2c94fe4b9f21d6ae5acad4da5e97f47f1b7295772481e0352e4daad887c9ab",
+      "frames": 648,
+      "threshold": 0.54
+    }
+  },
+  "label_job": 54088975,
+  "regression_passed": 10,
+  "training_job": 54088978
+}

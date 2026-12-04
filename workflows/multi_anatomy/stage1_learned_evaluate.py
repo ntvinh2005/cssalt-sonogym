@@ -147,7 +147,7 @@ def evaluate_case(source, study, fold, case, cfg):
             shallow = points["pixel_row"]*cfg["spacing_mm"] < 30
             geometry[f"{arm}_{label}"]["shallow_outliers"] = {
                 "cutoff_depth_mm": 30, "count": int((shallow & (d > outlier)).sum()),
-                "total_shallow": int(shallow.sum()), "total_points": len(points),
+                "total_shallow": int(shallow.sum()), "total_points": len(d),
                 "per_raster_column": ratio((shallow & (d > outlier)).sum(), target.size)}
     # Reproject threshold sweeps from every predicted public pixel with its original snapshot.
     public = source / "acquisitions" / f"{case}_raster" / "public"
@@ -174,7 +174,7 @@ def evaluate_case(source, study, fold, case, cfg):
         "R4_held_out_geometry_tradeoff_descriptive_only": sweep, "confidence_histogram": confidence,
         "depth_strata": {"R3": r3_depth, "R4": depth},
         "acquisition": {k: original_metrics["archived_capture"].get(k) for k in
-                        ("completed_lanes", "planned_lanes", "failure_counts", "raster_frames")},
+                        ("completed_lanes", "planned_lanes", "raster_failures", "valid_raster_samples", "lanes_with_observations")},
     }
     write_json(output / "metrics.json", results)
     print(case, results["column_metrics"]["R4"], flush=True)

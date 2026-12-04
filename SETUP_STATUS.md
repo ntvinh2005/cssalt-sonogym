@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 learned observable bone surfaces
+
+On 1,901 archived raster frames, three anatomy-held-out folds reduced fused
+outliers beyond 5 mm and improved fixed R2 coverage within 2 mm on every
+case. s1082 retained 22.6% outliers and sampled whole-level CT coverage of
+7.3%. Landmark detection remains on hold. All inputs were B-mode for
+inference. Phase 2 and reserved partitions were untouched. See
+[the experiment report](docs/research/PHASE1_LEARNED_BONE_SURFACE_REPORT.md)
+and the compact outcome in
+`experiments/multi_anatomy/stage1_learned_surface/outcome.json`.
+
 ## 2026-12-03 UTC. Phase 1 multi-lane reconstruction
 
 Fixed rasters recorded 1,901 synchronized image samples on s0010, s1365
