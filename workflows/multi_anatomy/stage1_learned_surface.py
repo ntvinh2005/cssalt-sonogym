@@ -233,8 +233,8 @@ def predict(public, model_dir, output, cfg, protocol_path=PROTOCOL, case=None, a
     model = SurfaceUNet().to(device).eval()
     model.load_state_dict(torch.load(model_dir / "checkpoint.pt", map_location=device, weights_only=True))
     output.mkdir(parents=True, exist_ok=True)
-    depth_volume = np.lib.format.open_memmap(output / "probabilities.npy", mode="w+", dtype=np.float16,
-                                            shape=(len(checked), 201, 150))
+    # Write a regular array after inference to avoid mapped writes on shared storage.
+    depth_volume = np.empty((len(checked), 201, 150), dtype=np.float16)
     rows, scores, nones = [], [], []
     start = 0
     phases = []
@@ -253,7 +253,9 @@ def predict(public, model_dir, output, cfg, protocol_path=PROTOCOL, case=None, a
             scores.append(score)
             nones.append(none)
             start += len(batch)
-    depth_volume.flush()
+    temporary = output / "probabilities.tmp.npy"
+    np.save(temporary, depth_volume, allow_pickle=False)
+    temporary.replace(output / "probabilities.npy")
     del depth_volume
     raw = stack(points)
     write_cloud(output / f"{arm}_raw", raw)
