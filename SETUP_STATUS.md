@@ -1,5 +1,17 @@
 # Setup status
 
+## Phase 1 Model B V4
+
+Across ten archived sessions, the shared simulator orientation was verified
+and qualified sacral echoes were present. The caudal cortex detector passed
+0/3 retrospective sessions. The consecutive L5/L4 sequence was unresolved.
+SP-guided laterality reached 24.5% anatomy-macro balanced accuracy versus
+58.6% for the frozen head and 64.0% for the geometric midpoint comparator.
+V4-S abstained on all 30 opportunities and verified 0/12 supported trainable
+landmarks within 5 mm. Hierarchical retrieval reached 9/12 at a matched
+20-vertex budget using 4 mm suppression. Phase 2 remains on hold.
+[Model B V4 report](docs/research/PHASE1_MODEL_B_V4_REPORT.md).
+
 ## Phase 1 Model B V3
 
 All V3 decoders verified 1/12 supported trainable landmarks within 5 mm,

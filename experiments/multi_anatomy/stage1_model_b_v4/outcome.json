@@ -1,0 +1,485 @@
+{
+  "V4_S_strict": 0,
+  "V4_S_summary": {
+    "all_intended": {
+      "accepted": 0,
+      "accepted_reviewed": 0,
+      "accepted_supported": 0,
+      "intended": 30,
+      "matches": {
+        "10": 0,
+        "2": 0,
+        "5": 0
+      },
+      "median_conditional_error_mm": null,
+      "median_conditional_uncertainty_distance_mm": null,
+      "oracle_available": 18,
+      "p90_conditional_error_mm": null,
+      "reviewed": 24,
+      "supported": 18,
+      "unresolved_bilateral_side": 0,
+      "unresolved_level": 0,
+      "unsupported_reviewed": 0,
+      "verified_observed_point_5mm": 0,
+      "wrong_level": 0,
+      "wrong_side": 0
+    },
+    "eligible_classes": {
+      "accepted": 0,
+      "accepted_reviewed": 0,
+      "accepted_supported": 0,
+      "intended": 15,
+      "matches": {
+        "10": 0,
+        "2": 0,
+        "5": 0
+      },
+      "median_conditional_error_mm": null,
+      "median_conditional_uncertainty_distance_mm": null,
+      "oracle_available": 12,
+      "p90_conditional_error_mm": null,
+      "reviewed": 14,
+      "supported": 12,
+      "unresolved_bilateral_side": 0,
+      "unresolved_level": 0,
+      "unsupported_reviewed": 0,
+      "verified_observed_point_5mm": 0,
+      "wrong_level": 0,
+      "wrong_side": 0
+    },
+    "laterality_macro": {
+      "SP": {
+        "balanced_accuracy": 0.24481177606177607,
+        "by_anatomy": {
+          "s1082": {
+            "balanced": 0.0,
+            "confusion": [
+              [
+                0,
+                0,
+                0,
+                168
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                109
+              ]
+            ],
+            "correct": 0,
+            "decisions": 0,
+            "labelled": 277
+          },
+          "s1336": {
+            "balanced": 0.48962355212355213,
+            "confusion": [
+              [
+                37,
+                0,
+                0,
+                75
+              ],
+              [
+                0,
+                38,
+                0,
+                36
+              ],
+              [
+                0,
+                0,
+                60,
+                36
+              ]
+            ],
+            "correct": 135,
+            "decisions": 135,
+            "labelled": 282
+          }
+        }
+      },
+      "geometry": {
+        "balanced_accuracy": 0.6400584316295326,
+        "by_anatomy": {
+          "s1082": {
+            "balanced": 0.3217835299257318,
+            "confusion": [
+              [
+                85,
+                0,
+                0,
+                83
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                94,
+                15,
+                0
+              ]
+            ],
+            "correct": 100,
+            "decisions": 194,
+            "labelled": 277
+          },
+          "s1336": {
+            "balanced": 0.9583333333333334,
+            "confusion": [
+              [
+                112,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                74,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                84,
+                0
+              ]
+            ],
+            "correct": 270,
+            "decisions": 282,
+            "labelled": 282
+          }
+        }
+      },
+      "learned": {
+        "balanced_accuracy": 0.5860728848114168,
+        "by_anatomy": {
+          "s1082": {
+            "balanced": 0.45885211882918303,
+            "confusion": [
+              [
+                17,
+                140,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                89,
+                0
+              ]
+            ],
+            "correct": 106,
+            "decisions": 277,
+            "labelled": 277
+          },
+          "s1336": {
+            "balanced": 0.7132936507936507,
+            "confusion": [
+              [
+                39,
+                73,
+                0,
+                0
+              ],
+              [
+                0,
+                74,
+                0,
+                0
+              ],
+              [
+                0,
+                20,
+                76,
+                0
+              ]
+            ],
+            "correct": 189,
+            "decisions": 282,
+            "labelled": 282
+          }
+        }
+      },
+      "oracle_reviewed_SP": {
+        "balanced_accuracy": 0.5659756660330055,
+        "by_anatomy": {
+          "s1082": {
+            "balanced": 0.4616917868064657,
+            "confusion": [
+              [
+                1,
+                0,
+                0,
+                167
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                100,
+                9
+              ]
+            ],
+            "correct": 101,
+            "decisions": 101,
+            "labelled": 277
+          },
+          "s1336": {
+            "balanced": 0.6702595452595452,
+            "confusion": [
+              [
+                62,
+                0,
+                0,
+                50
+              ],
+              [
+                0,
+                40,
+                0,
+                34
+              ],
+              [
+                0,
+                0,
+                88,
+                8
+              ]
+            ],
+            "correct": 190,
+            "decisions": 190,
+            "labelled": 282
+          }
+        }
+      }
+    },
+    "per_session": {
+      "s1082": {
+        "accepted": 0,
+        "accepted_reviewed": 0,
+        "accepted_supported": 0,
+        "intended": 10,
+        "matches": {
+          "10": 0,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": null,
+        "median_conditional_uncertainty_distance_mm": null,
+        "oracle_available": 4,
+        "p90_conditional_error_mm": null,
+        "reviewed": 8,
+        "supported": 4,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "s1082_recovery": {
+        "accepted": 0,
+        "accepted_reviewed": 0,
+        "accepted_supported": 0,
+        "intended": 10,
+        "matches": {
+          "10": 0,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": null,
+        "median_conditional_uncertainty_distance_mm": null,
+        "oracle_available": 6,
+        "p90_conditional_error_mm": null,
+        "reviewed": 8,
+        "supported": 6,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "s1336": {
+        "accepted": 0,
+        "accepted_reviewed": 0,
+        "accepted_supported": 0,
+        "intended": 10,
+        "matches": {
+          "10": 0,
+          "2": 0,
+          "5": 0
+        },
+        "median_conditional_error_mm": null,
+        "median_conditional_uncertainty_distance_mm": null,
+        "oracle_available": 8,
+        "p90_conditional_error_mm": null,
+        "reviewed": 8,
+        "supported": 8,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 0,
+        "wrong_level": 0,
+        "wrong_side": 0
+      }
+    },
+    "risk_coverage": [
+      {
+        "budget": 0,
+        "hits": 0,
+        "strict": 0,
+        "unsupported": 0
+      },
+      {
+        "budget": 1,
+        "hits": 0,
+        "strict": 0,
+        "unsupported": 0
+      },
+      {
+        "budget": 2,
+        "hits": 0,
+        "strict": 0,
+        "unsupported": 0
+      }
+    ],
+    "strict_accepted": 0,
+    "strict_ceiling": {
+      "4": {
+        "hierarchical": {
+          "20": 9,
+          "80": 9
+        },
+        "primary": {
+          "20": 8,
+          "80": 8
+        }
+      },
+      "8": {
+        "hierarchical": {
+          "20": 7,
+          "80": 7
+        },
+        "primary": {
+          "20": 6,
+          "80": 6
+        }
+      }
+    }
+  },
+  "absolute_counting": {
+    "absolute_enabled": false,
+    "calibration": {
+      "counting_candidate": false,
+      "reasons": [
+        "no measured narrowing across the cranial end of the broad region",
+        "first interval compatible with an unobserved instance"
+      ],
+      "relative_instance_count": 4,
+      "relative_vertex_order": [
+        4891,
+        3931,
+        2863,
+        1889
+      ],
+      "tentative": [
+        {
+          "if_consecutive": "L5",
+          "if_first_missing": "L4",
+          "vertex": 4891
+        },
+        {
+          "if_consecutive": "L4",
+          "if_first_missing": "L3",
+          "vertex": 3931
+        }
+      ]
+    },
+    "two_strict_SP_localizations": false
+  },
+  "comparison_baseline_sha256": "cd30236b507fb369c4ee48452039f80db3aa03560d4587de45b325da56cb7f9c",
+  "evaluation_sha256": "a50ef554740d329cf08833ce8bb65ee3a6db0a873500332c25c4ff89f6801018",
+  "historical_B1_strict": 2,
+  "observability_sha256": "2d1e6625796ac703ece8cffa6f8b067f0c2203ccc577c5921ad1c40d6e51f294",
+  "orientation_verified": 10,
+  "phase2_modified": false,
+  "reserved_partitions_used": false,
+  "review": {
+    "actor_prediction_sha256": "fd948aad117794c798b3ec368e16071651d239bcccb7a41835e33d498ca50b52",
+    "observed_echo_frame_panels": 10,
+    "sessions": {
+      "s0010": {
+        "points": 12141,
+        "sources": 10
+      },
+      "s0058": {
+        "points": 7665,
+        "sources": 7
+      },
+      "s0461": {
+        "points": 12198,
+        "sources": 7
+      },
+      "s0878": {
+        "points": 14002,
+        "sources": 8
+      },
+      "s1082": {
+        "points": 5395,
+        "sources": 8
+      },
+      "s1082_recovery": {
+        "points": 14540,
+        "sources": 8
+      },
+      "s1336": {
+        "points": 11001,
+        "sources": 11
+      },
+      "s1361": {
+        "points": 11420,
+        "sources": 11
+      },
+      "s1365": {
+        "points": 9710,
+        "sources": 10
+      },
+      "s1391": {
+        "points": 9053,
+        "sources": 6
+      }
+    }
+  },
+  "sacrum_recognition_passed_evaluation_sessions": 0,
+  "side_anatomy_macro": {
+    "SP": 0.24481177606177607,
+    "geometry": 0.6400584316295326,
+    "learned": 0.5860728848114168,
+    "oracle_reviewed_SP": 0.5659756660330055
+  }
+}

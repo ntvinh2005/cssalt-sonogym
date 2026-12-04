@@ -29,6 +29,14 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <label><input type="checkbox" id="showB1" checked> B1 landmarks</label>
 <label><input type="checkbox" id="showV2" checked> V2-C landmarks</label>
 <label><input type="checkbox" id="showGraph"> Region graph</label>
+<div id="anatomyGuidedControls" hidden>
+<label><input type="checkbox" id="showV4S" checked> V4-S geometric laterality</label>
+<label><input type="checkbox" id="showSpProposals"> Anonymous SP instances</label>
+<label><input type="checkbox" id="showMidline" checked> Spinal midline and uncertainty</label>
+<label><input type="checkbox" id="showSacrum" checked> Broad caudal surface hypothesis</label>
+<label><input type="checkbox" id="showAnatomyAxes"> Setup orientation axes</label>
+<div id="anatomyGuidedStatus"></div>
+</div>
 <div id="structuredControls" hidden>
 <label><input type="checkbox" id="showV3R"> V3-R independent reranking</label>
 <label><input type="checkbox" id="showV3J" checked> V3-J joint assignment</label>
@@ -60,10 +68,15 @@ const mode=document.getElementById('viewerMode'),size=document.getElementById('p
 const status=document.getElementById('landmarkStatus'),detail=document.getElementById('landmarkDetail');
 const groups=Array.from(document.querySelectorAll('[data-landmark-group]'));
 document.getElementById('landmarkControls').hidden=!lmEnabled;
-const comparison=Object.values(data).some(scene=>scene.graph);
+const comparison=Object.values(data).some(scene=>scene.graph||scene.v4);
 const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
 const frameLink=document.getElementById('frameLink');
 const structured=Object.values(data).some(scene=>scene.v3);
+const anatomyGuided=Object.values(data).some(scene=>scene.v4);
+const v4S=document.getElementById('showV4S'), v4Sp=document.getElementById('showSpProposals');
+const v4Midline=document.getElementById('showMidline'), v4Sacrum=document.getElementById('showSacrum'),v4Axes=document.getElementById('showAnatomyAxes');
+const v4Status=document.getElementById('anatomyGuidedStatus');
+document.getElementById('anatomyGuidedControls').hidden=!anatomyGuided;
 const showV3R=document.getElementById('showV3R'),showV3J=document.getElementById('showV3J');
 const structuredPicker=document.getElementById('structuredLandmark');
 const assignmentDetails=document.getElementById('assignmentDetails'),candidateList=document.getElementById('candidateList');
@@ -73,7 +86,7 @@ document.querySelectorAll('[data-v2]').forEach(opt=>opt.hidden=!comparison);
 const groupColors=comparison?{SP:'#5fde8e',TP:'#58aeff',SAP:'#ffad77'}:{SP:'#d3aaff',TP:'#43e4cb',SAP:'#ffad77'};
 const gray=[.53,.55,.58],partColors=[gray,[.25,.63,1],[1,.58,.28],[.30,.83,.50]];
 function activeLandmark(l){
-  const toggles={'B1':showB1,'V2-C':showV2,'V3-R':showV3R,'V3-J':showV3J};
+  const toggles={'B1':showB1,'V2-C':showV2,'V3-R':showV3R,'V3-J':showV3J,'V4-S':v4S};
   return !l.predictor||!toggles[l.predictor]||toggles[l.predictor].checked;
 }
 function evaluator(){return !lmEnabled||mode.value==='evaluator';}
@@ -87,7 +100,7 @@ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error
 const pl=gl.getAttribLocation(prog,'pos'),cl=gl.getAttribLocation(prog,'color'),vl=gl.getUniformLocation(prog,'view'),sl=gl.getUniformLocation(prog,'scale');
 const al=gl.getUniformLocation(prog,'alpha'),sz=gl.getUniformLocation(prog,'pointSize');
 const palette=[[.35,.76,1],[.98,.60,.27],[.77,.56,1],[.27,.83,.63],[.98,.77,.41],[.92,.42,.56]];
-const anatomy={25:[.65,.66,.70],26:[.97,.62,.25],27:[.30,.82,.64],28:[.41,.65,1]};
+const anatomy={25:[.90,.62,.80],26:[.97,.62,.25],27:[.30,.82,.64],28:[.41,.65,1],29:[.91,.73,.37],30:[.60,.61,.87],31:[.71,.87,.46]};
 function decode(str,type){const b=atob(str||'');const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new type(a.buffer);}
 let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item, projectPoint, highlighted;
 function sourceLink(provenance){
@@ -120,6 +133,14 @@ function updateMode(){
   if(!evaluator()&&(colors.value==='anatomy'||colors.value==='error'))colors.value='layer';
   if(lmEnabled)renderStatus();
   renderStructured();
+  if(item.v4){
+    const a=item.v4;
+    v4Status.replaceChildren();
+    const note=line=>{const p=document.createElement('p');p.textContent=line;v4Status.append(p);};
+    note(a.counting_status);
+    a.detail_notes.forEach(note);
+    if(evaluator())a.offline.details.forEach(note);
+  }
   resetColors();
 }
 function renderStatus(){
@@ -189,6 +210,32 @@ function renderLandmarks(r,sx,sy,w,h){
     const [x1,y1]=project(start),[x2,y2]=project(end),line=document.createElementNS(svg.namespaceURI,'line');
     Object.entries({x1,y1,x2,y2,...style}).forEach(([k,v])=>line.setAttribute(k,v));svg.append(line);
   };
+  if(item.v4){
+    const a=item.v4;
+    const pin=(p,text,color,entry)=>{
+      const [x,y]=project(p),el=document.createElement('button');
+      el.className='lmPin';el.style.left=x+'px';el.style.top=y+'px';el.style.color=color;el.textContent=text;
+      el.onclick=()=>{detail.textContent=text+(entry?.frame!=null?' · recorded frame '+entry.frame:'');sourceLink(entry);};
+      overlay.append(el);
+    };
+    if(v4Midline.checked&&a.midline){
+      addLine(...a.midline.center,{stroke:'#5fde8e','stroke-width':2});
+      for(const line of a.midline.uncertainty)addLine(...line,{stroke:'#5fde8e','stroke-width':1,'stroke-dasharray':'4 4'});
+    }
+    if(v4Midline.checked&&evaluator()&&a.offline.midline){
+      addLine(...a.offline.midline,{stroke:'#ffe291','stroke-width':2,'stroke-dasharray':'5 3'});
+    }
+    if(v4Sp.checked){
+      for(const peak of a.sp)pin(peak.xyz,peak.title,'#a7efa7',peak);
+    }
+    if(v4Sacrum.checked&&a.sacrum)pin(a.sacrum.xyz,'Caudal cortex hypothesis','#e98ecd',a.sacrum);
+    if(v4Axes.checked){
+      for(const axis of a.axes){
+        addLine(axis.start,axis.end,{stroke:'#cde1ff','stroke-width':2});
+        pin(axis.end,axis.title,'#cde1ff',null);
+      }
+    }
+  }
   if(comparison&&showGraph.checked&&item.graph){
     for(const [i,j,kind] of item.graph.edges){
       addLine(item.graph.nodes[i].xyz,item.graph.nodes[j].xyz,
@@ -274,7 +321,7 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
 }
 patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors;
 mode.onchange=updateMode;size.oninput=draw;
-for(const control of [showB1,showV2,showGraph,showV3R,showV3J])control.onchange=()=>{renderStatus();draw();};
+for(const control of [showB1,showV2,showGraph,showV3R,showV3J,v4S,v4Sp,v4Midline,v4Sacrum,v4Axes])control.onchange=()=>{renderStatus();draw();};
 structuredPicker.onchange=()=>{highlighted=null;renderStructured();draw();};groups.forEach(control=>control.onchange=draw);
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=0;draw();});
 let drag=false,distance=0;

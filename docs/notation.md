@@ -875,3 +875,10 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** An opportunity is retrieved at K when one of the first K spatially distinct candidates matches the historical 5 mm geometric test and its measured ultrasound point and vertebral identity pass offline echo correspondence.
 - **Intuition:** Measure the candidate pool's achievable verified results before the decoder selects a point.
 - **Source:** approved Model B V3 campaign and `workflows/multi_anatomy/stage1_landmark_v3_oracle.py:pool_bounds`.
+
+### Model B V4 geometry
+
+- **Kind:** method.
+- **Definition:** Fit a spinal midline to distinct measured spinous-process proposals in the shared public setup frame. Assign side by signed lateral distance, with an uncertainty band and UNKNOWN outside supported extent. V4-S replaces V2-C's learned side contribution and keeps its learned part, level and direct landmark scores.
+- **Intuition:** Compare geometry and learned side on the same reviewed points. An anonymous vertebral proposal retains relative order. Absolute counting requires an observed sacral transition and a supported consecutive sequence.
+- **Source:** approved Model B V4 campaign and `workflows/multi_anatomy/stage1_landmark_v4_geometry.py`.

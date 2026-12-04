@@ -1,0 +1,11 @@
+{
+  "convention": "common RAS-aligned volume axes and fixed prone-exposure simulator setup",
+  "ras_to_robot_base": [[0, 0, -1], [1, 0, 0], [0, -1, 0]],
+  "right_robot_base": [0,1,0],
+  "cranial_robot_base": [-1,0,0],
+  "posterior_robot_base": [0,0,1],
+  "scene_euler_yxz_deg": [-90,-90,0],
+  "maximum_offline_audit_error_deg": 0.5,
+  "profile_bin_mm": 6,
+  "minimum_bilateral_probe_lanes_for_profile": 4
+}
