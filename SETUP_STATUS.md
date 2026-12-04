@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V3
+
+All V3 decoders verified 1/12 supported trainable landmarks within 5 mm,
+matching V2-C and falling below B1 at 2/12. Seven strict matches were
+available in the frozen pool and reranking selected three before
+acceptance. Explicit graph relationships changed no selected vertices.
+Training and acquisition remain on hold.
+[Oracle and structured decoding report](docs/research/PHASE1_MODEL_B_V3_REPORT.md).
+
 ## Phase 1 Model B V2
 
 The local geometry and graph model matched 1/12 supported and trainable

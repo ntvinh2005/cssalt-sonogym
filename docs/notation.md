@@ -861,3 +861,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Fraction of opportunities with an eligible measured candidate whose best eligible candidate ranks at or above K when measured point probabilities are sorted descending.
 - **Intuition:** Distinguishes candidate ranking from confidence rejection and missing evidence.
 - **Source:** approved Model B V2 campaign and `workflows/multi_anatomy/stage1_landmark_v2_data.py:rank_landmark`.
+
+### Model B V3 decoder arms
+
+- **Kind:** methods.
+- **Definition:** V3-R independently reranks spatially distinct observed candidates. V3-J assigns vertices or NONE jointly, with graph compatibility and vertex uniqueness. V3-J-NoGraph removes explicit graph compatibility from the same joint assignment.
+- **Intuition:** Separate multi-candidate scoring, joint assignment and the incremental use of a frozen graph.
+- **Source:** approved Model B V3 campaign and `workflows/multi_anatomy/stage1_landmark_v3_decoder.py`.
+
+### Strict region retrieval
+
+- **Kind:** metric.
+- **Definition:** An opportunity is retrieved at K when one of the first K spatially distinct candidates matches the historical 5 mm geometric test and its measured ultrasound point and vertebral identity pass offline echo correspondence.
+- **Intuition:** Measure the candidate pool's achievable verified results before the decoder selects a point.
+- **Source:** approved Model B V3 campaign and `workflows/multi_anatomy/stage1_landmark_v3_oracle.py:pool_bounds`.

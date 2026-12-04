@@ -1,0 +1,10 @@
+{
+  "base_commit": "26d6d15156f479ece3030a318f6feb1f97091b7f",
+  "nms_radii_mm": [4, 8, 12],
+  "retrieval_k": [1, 5, 10, 20, 50],
+  "candidate_pair_pool_k": 10,
+  "candidate_pair_radius_mm": 8,
+  "candidate_pair_weight": 0.25,
+  "oracle_correct_probability": 0.95,
+  "confidence_radius_mm": 3
+}

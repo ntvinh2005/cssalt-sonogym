@@ -1,0 +1,12 @@
+{
+  "region_radius_mm": 8,
+  "candidates_per_landmark": 20,
+  "legacy_confidence_radius_mm": 3,
+  "peak_log_ratio_weight": 0.25,
+  "graph_pair_weight": 0.15,
+  "graph_log_ratio_limit": 1.0,
+  "minimum_point_level_margin": 0.10,
+  "minimum_configuration_level_log_odds": 0.22314355131420976,
+  "beam_width": 128,
+  "threshold_grid_step": 0.01
+}

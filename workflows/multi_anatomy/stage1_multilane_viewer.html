@@ -12,7 +12,7 @@ select{width:100%}fieldset{border:0;margin:1rem 0;padding:0}legend{font-weight:6
 button{margin:.2rem 0}canvas{width:100%;height:76vh;display:block;touch-action:none;background:#0c131b}#legend{padding:.6rem 1rem;color:#aabac7}
 [hidden]{display:none!important}.cloudView{position:relative}.landmarkOverlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .landmarkOverlay svg{position:absolute;inset:0;width:100%;height:100%}.lmPin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;padding:.15rem .3rem;font-size:12px;border:1px solid currentColor;background:#10171eee}
-#landmarkStatus{font-size:13px;max-height:46vh;overflow:auto}#landmarkDetail{white-space:pre-line}
+#landmarkStatus{font-size:13px;max-height:46vh;overflow:auto} #candidateList{max-height:18rem;overflow:auto}#landmarkDetail{white-space:pre-line}
 small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-columns:1fr}aside{border-right:0}canvas{height:62vh}}
 </style></head>
 <body><header><h1>Phase 1 ultrasound surfaces</h1><p>Robot-base millimetres · drag to rotate · scroll to zoom</p></header>
@@ -28,7 +28,13 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <div id="modelComparison" hidden>
 <label><input type="checkbox" id="showB1" checked> B1 landmarks</label>
 <label><input type="checkbox" id="showV2" checked> V2-C landmarks</label>
-<label><input type="checkbox" id="showGraph"> V2-C region graph</label>
+<label><input type="checkbox" id="showGraph"> Region graph</label>
+<div id="structuredControls" hidden>
+<label><input type="checkbox" id="showV3R"> V3-R independent reranking</label>
+<label><input type="checkbox" id="showV3J" checked> V3-J joint assignment</label>
+<label for="structuredLandmark">Inspect candidate pool</label><select id="structuredLandmark"></select>
+<div id="assignmentDetails"></div><div id="candidateList"></div>
+</div>
 </div>
 <div id="landmarkStatus"></div><p id="landmarkDetail" aria-live="polite"></p>
 </fieldset></div>
@@ -57,11 +63,19 @@ document.getElementById('landmarkControls').hidden=!lmEnabled;
 const comparison=Object.values(data).some(scene=>scene.graph);
 const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
 const frameLink=document.getElementById('frameLink');
+const structured=Object.values(data).some(scene=>scene.v3);
+const showV3R=document.getElementById('showV3R'),showV3J=document.getElementById('showV3J');
+const structuredPicker=document.getElementById('structuredLandmark');
+const assignmentDetails=document.getElementById('assignmentDetails'),candidateList=document.getElementById('candidateList');
+document.getElementById('structuredControls').hidden=!structured;
 document.getElementById('modelComparison').hidden=!comparison;
 document.querySelectorAll('[data-v2]').forEach(opt=>opt.hidden=!comparison);
 const groupColors=comparison?{SP:'#5fde8e',TP:'#58aeff',SAP:'#ffad77'}:{SP:'#d3aaff',TP:'#43e4cb',SAP:'#ffad77'};
 const gray=[.53,.55,.58],partColors=[gray,[.25,.63,1],[1,.58,.28],[.30,.83,.50]];
-function activeLandmark(l){return !l.predictor||(l.predictor==='B1'?showB1.checked:showV2.checked);}
+function activeLandmark(l){
+  const toggles={'B1':showB1,'V2-C':showV2,'V3-R':showV3R,'V3-J':showV3J};
+  return !l.predictor||!toggles[l.predictor]||toggles[l.predictor].checked;
+}
 function evaluator(){return !lmEnabled||mode.value==='evaluator';}
 if(!gl) { legend.textContent='WebGL is unavailable. Open the accompanying PLY files or PNGs.'; }
 else {
@@ -75,7 +89,7 @@ const al=gl.getUniformLocation(prog,'alpha'),sz=gl.getUniformLocation(prog,'poin
 const palette=[[.35,.76,1],[.98,.60,.27],[.77,.56,1],[.27,.83,.63],[.98,.77,.41],[.92,.42,.56]];
 const anatomy={25:[.65,.66,.70],26:[.97,.62,.25],27:[.30,.82,.64],28:[.41,.65,1]};
 function decode(str,type){const b=atob(str||'');const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new type(a.buffer);}
-let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item, projectPoint;
+let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item, projectPoint, highlighted;
 function sourceLink(provenance){
   frameLink.replaceChildren();
   if(!provenance)return;
@@ -90,13 +104,22 @@ function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.point
     label.append(check,' '+l.name+' ('+(l.total||l.count).toLocaleString()+(l.total?' total; '+l.count.toLocaleString()+' shown':'')+')');layers.append(label);
     const xyz=Float32Array.from(decode(l.xyz,Int16Array),v=>v/10);
     active[key]={...l,check,label,points:buffer(xyz),xyzArray:xyz,rgb:null};
-  } updateMode();
+  }
+  if(item.v3){
+    structuredPicker.replaceChildren();
+    for(const name of Object.keys(item.v3.candidates)){
+      const opt=document.createElement('option');opt.value=name;opt.textContent=name;structuredPicker.append(opt);
+    }
+  }
+  highlighted=null;
+  updateMode();
 }
 function updateMode(){
   for(const l of Object.values(active))l.label.hidden=!!l.offline&&!evaluator();
   for(const opt of colors.options)if(opt.value==='anatomy'||opt.value==='error')opt.hidden=!evaluator();
   if(!evaluator()&&(colors.value==='anatomy'||colors.value==='error'))colors.value='layer';
   if(lmEnabled)renderStatus();
+  renderStructured();
   resetColors();
 }
 function renderStatus(){
@@ -106,6 +129,53 @@ function renderStatus(){
   for(const l of entries.filter(l=>!l.reference_only&&activeLandmark(l))){const el=document.createElement('p');
     el.textContent=(l.predictor?l.predictor+' ':'')+l.id+' · '+(l.accepted?'accepted ('+l.confidence.toFixed(2)+')':'abstained · '+l.reason);
     status.append(el);
+  }
+}
+function renderStructured(){
+  if(!item.v3)return;
+  assignmentDetails.replaceChildren();candidateList.replaceChildren();
+  const name=structuredPicker.value;
+  const note=text=>{const p=document.createElement('p');p.textContent=text;assignmentDetails.append(p);};
+  for(const arm of ['V3-R','V3-J','V3-J-NoGraph']){
+    const decoded=item.v3.arms[arm],call=decoded.calls[name];
+    if(!call)continue;
+    const decision=call.accepted?'accepted':call.failure_reason||'abstained';
+    note(arm+' · '+(call.selected?'candidate '+call.rank:'NONE')+' · '+decision);
+    if(arm==='V3-J'){
+      const alt=decoded.alternative_level_hypothesis;
+      const rival=alt.level_exchanged[name];
+      const gap=decoded.runner_up_gap;
+      note('Configuration level log-odds '+alt.level_log_odds.toFixed(2)+(rival?' · alternate '+rival.level:'')+
+        (gap!=null?' · beam runner-up gap '+gap.toFixed(2):''));
+      for(const pair of decoded.relationships.filter(p=>p.landmarks.includes(name))){
+        const other=pair.landmarks.find(k=>k!==name);
+        note('Graph with '+other+' · same '+pair.graph_same.toFixed(2)+' · L4→L5 '+pair.graph_order_L4_to_L5.toFixed(2)+
+          ' · L5→L4 '+pair.graph_order_L5_to_L4.toFixed(2));
+      }
+    }
+  }
+  if(evaluator()&&item.v3.oracle[name]){
+    const o=item.v3.oracle[name],ceiling=o.distinct_retrieval?.['8'];
+    note('Offline Oracle · '+o.observability+' · '+o.eligible_vertices+' eligible points · '+o.strict_vertices+' verified points');
+    if(ceiling)note('Eligible region rank '+(ceiling.eligible_rank??'unavailable')+' · verified rank '+(ceiling.strict_rank??'unavailable'));
+    if(o.oracle)for(const key of ['part','level','side','part_level','part_level_side']){
+      const outcome=o.oracle[key];note('Oracle '+key.replaceAll('_',' + ')+' · rank '+(outcome.new_rank??'unavailable')+
+        ' · gate-only '+(outcome.gate_only_evaluable?(outcome.gate_only_accept?'accept':'reject'):'unverified'));
+    }
+  }
+  for(const c of item.v3.candidates[name]||[]){
+    const button=document.createElement('button');
+    button.textContent='#'+c.rank+' · score '+c.unary.toFixed(2)+' · mass '+c.confidence.toFixed(3);
+    button.onclick=()=>{
+      highlighted=c;
+      detail.textContent=name+' · candidate '+c.rank+'\nDirect log score (relative) '+c.direct_log_score_up_to_constant.toFixed(3)+
+        ' · NONE '+c.none.toFixed(3)+'\nXYZ '+c.xyz_base_mm.map(x=>x.toFixed(2)).join(', ')+' mm'+
+        '\nPart (TP/SAP/SP) '+c.factors.part.map(x=>x.toFixed(2)).join('/')+'\nLevel (L4/L5) '+c.factors.level.map(x=>x.toFixed(2)).join('/')+
+        '\nSide (L/R/midline) '+c.factors.side.map(x=>x.toFixed(2)).join('/')+
+        '\nFrame '+c.frame+' · lane '+c.lane+' · pixel '+c.pixel_row+', '+c.pixel_col+' · region '+(c.graph_region+1);
+      sourceLink(c);draw();
+    };
+    candidateList.append(button);
   }
 }
 function renderLandmarks(r,sx,sy,w,h){
@@ -129,6 +199,12 @@ function renderLandmarks(r,sx,sy,w,h){
       pin.className='lmPin';pin.style.left=x+'px';pin.style.top=y+'px';pin.textContent='Region '+(i+1);
       pin.onclick=()=>{detail.textContent='Region '+(i+1)+' · '+node.description;sourceLink(node);};overlay.append(pin);
     }
+  }
+  if(highlighted){
+    const [cx,cy]=project(highlighted.xyz_home_mm);
+    const marker=document.createElementNS(svg.namespaceURI,'circle');
+    Object.entries({cx,cy,r:9,stroke:'#ffdf71','stroke-width':2,fill:'none'}).forEach(([k,v])=>marker.setAttribute(k,v));
+    svg.append(marker);
   }
   const mark=(l,p,ref)=>{
     const [x,y]=project(p),button=document.createElement('button');
@@ -198,7 +274,8 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
 }
 patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors;
 mode.onchange=updateMode;size.oninput=draw;
-for(const control of [showB1,showV2,showGraph])control.onchange=()=>{renderStatus();draw();};groups.forEach(control=>control.onchange=draw);
+for(const control of [showB1,showV2,showGraph,showV3R,showV3J])control.onchange=()=>{renderStatus();draw();};
+structuredPicker.onchange=()=>{highlighted=null;renderStructured();draw();};groups.forEach(control=>control.onchange=draw);
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=0;draw();});
 let drag=false,distance=0;
 canvas.addEventListener('pointerdown',e=>{drag=true;distance=0;canvas.setPointerCapture(e.pointerId);});

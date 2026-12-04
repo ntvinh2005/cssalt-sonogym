@@ -1,0 +1,800 @@
+{
+  "V3_evaluation_sha256": "cd30236b507fb369c4ee48452039f80db3aa03560d4587de45b325da56cb7f9c",
+  "V3_prediction_sha256": "bc50bbc951cd84b094ae4634129918a9ac1b8b823dbf20199f88170572e45400",
+  "checkpoint": "3ebde5c46edbfe00350cc8b85d7d952b54cf531abe312147eaf3582d108b44f2",
+  "decoder_protocol_sha256": "78238be7677bc0122e15609aedde2572fed91e421be1747fd04d6c73844b289a",
+  "frozen_operating_points": {
+    "V3-J": {
+      "accepted": 3,
+      "f1": 0.75,
+      "geometric_matches": 3,
+      "precision": 1.0,
+      "reviewed": 5,
+      "strict_matches": 3,
+      "supported": 5,
+      "threshold": 0.44,
+      "unsupported_accepts": 0
+    },
+    "V3-J-NoGraph": {
+      "accepted": 3,
+      "f1": 0.75,
+      "geometric_matches": 3,
+      "precision": 1.0,
+      "reviewed": 5,
+      "strict_matches": 3,
+      "supported": 5,
+      "threshold": 0.44,
+      "unsupported_accepts": 0
+    },
+    "V3-R": {
+      "accepted": 3,
+      "f1": 0.75,
+      "geometric_matches": 3,
+      "precision": 1.0,
+      "reviewed": 5,
+      "strict_matches": 3,
+      "supported": 5,
+      "threshold": 0.44,
+      "unsupported_accepts": 0
+    }
+  },
+  "jobs": [
+    54236685,
+    54237120,
+    54237131,
+    54237826
+  ],
+  "oracle": {
+    "direct_only_top1": 1,
+    "evaluable": 12,
+    "factors": {
+      "level": {
+        "common_mask_baseline_top1": 10,
+        "common_mask_corrected_top1": 11,
+        "common_mask_denom": 12,
+        "factor_mask_baseline_top1": 4,
+        "factor_mask_corrected_top1": 7,
+        "factor_mask_denom": 12,
+        "full_vertex_baseline_top1": 3,
+        "full_vertex_corrected_top1": 3,
+        "gate_only_corrected_accepts": 1,
+        "gate_only_denominator": 4,
+        "gate_only_original_accepts": 1,
+        "gate_only_strict_accepts": 1,
+        "score_only_strict_accepts": 1
+      },
+      "part": {
+        "common_mask_baseline_top1": 10,
+        "common_mask_corrected_top1": 11,
+        "common_mask_denom": 12,
+        "factor_mask_baseline_top1": 10,
+        "factor_mask_corrected_top1": 11,
+        "factor_mask_denom": 12,
+        "full_vertex_baseline_top1": 3,
+        "full_vertex_corrected_top1": 3,
+        "gate_only_corrected_accepts": 1,
+        "gate_only_denominator": 2,
+        "gate_only_original_accepts": 1,
+        "gate_only_strict_accepts": 1,
+        "score_only_strict_accepts": 1
+      },
+      "part_level": {
+        "common_mask_baseline_top1": 10,
+        "common_mask_corrected_top1": 11,
+        "common_mask_denom": 12,
+        "factor_mask_baseline_top1": 10,
+        "factor_mask_corrected_top1": 11,
+        "factor_mask_denom": 12,
+        "full_vertex_baseline_top1": 3,
+        "full_vertex_corrected_top1": 3,
+        "gate_only_corrected_accepts": 1,
+        "gate_only_denominator": 2,
+        "gate_only_original_accepts": 1,
+        "gate_only_strict_accepts": 1,
+        "score_only_strict_accepts": 1
+      },
+      "part_level_side": {
+        "common_mask_baseline_top1": 10,
+        "common_mask_corrected_top1": 11,
+        "common_mask_denom": 12,
+        "factor_mask_baseline_top1": 10,
+        "factor_mask_corrected_top1": 11,
+        "factor_mask_denom": 12,
+        "full_vertex_baseline_top1": 3,
+        "full_vertex_corrected_top1": 4,
+        "gate_only_corrected_accepts": 1,
+        "gate_only_denominator": 2,
+        "gate_only_original_accepts": 1,
+        "gate_only_strict_accepts": 1,
+        "score_only_strict_accepts": 1
+      },
+      "side": {
+        "common_mask_baseline_top1": 10,
+        "common_mask_corrected_top1": 11,
+        "common_mask_denom": 12,
+        "factor_mask_baseline_top1": 10,
+        "factor_mask_corrected_top1": 11,
+        "factor_mask_denom": 12,
+        "full_vertex_baseline_top1": 3,
+        "full_vertex_corrected_top1": 6,
+        "gate_only_corrected_accepts": 1,
+        "gate_only_denominator": 2,
+        "gate_only_original_accepts": 1,
+        "gate_only_strict_accepts": 1,
+        "score_only_strict_accepts": 1
+      }
+    },
+    "flag_counts": {
+      "confidence_gate": 10,
+      "eligible_top_beyond_5mm_or_unverified": 2,
+      "level_gate": 3,
+      "none_gate": 2,
+      "ranking": 9,
+      "side_gate": 1,
+      "wrong_level_if_labelled": 1
+    },
+    "pair_baseline_strict_hits": 4,
+    "pair_oracle_strict_hits": 6,
+    "pairs_with_both_strict_options": 4,
+    "point": {
+      "1": {
+        "eligible": 3,
+        "strict": 1
+      },
+      "10": {
+        "eligible": 8,
+        "strict": 8
+      },
+      "20": {
+        "eligible": 9,
+        "strict": 9
+      },
+      "5": {
+        "eligible": 7,
+        "strict": 5
+      },
+      "50": {
+        "eligible": 10,
+        "strict": 9
+      }
+    },
+    "regions": {
+      "12": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 7,
+          "strict": 4
+        },
+        "20": {
+          "eligible": 7,
+          "strict": 4
+        },
+        "5": {
+          "eligible": 7,
+          "strict": 4
+        },
+        "50": {
+          "eligible": 7,
+          "strict": 4
+        }
+      },
+      "4": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 9,
+          "strict": 8
+        },
+        "20": {
+          "eligible": 9,
+          "strict": 8
+        },
+        "5": {
+          "eligible": 9,
+          "strict": 7
+        },
+        "50": {
+          "eligible": 11,
+          "strict": 9
+        }
+      },
+      "8": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 8,
+          "strict": 6
+        },
+        "20": {
+          "eligible": 9,
+          "strict": 7
+        },
+        "5": {
+          "eligible": 8,
+          "strict": 6
+        },
+        "50": {
+          "eligible": 10,
+          "strict": 7
+        }
+      }
+    }
+  },
+  "oracle_sha256": "0aa1794599683871ece923748bce684a9190b804a6877bf180845b4bea0f3806",
+  "regression_tests_in_slurm": 9,
+  "results": {
+    "B1": {
+      "all_intended": {
+        "accepted": 5,
+        "accepted_reviewed": 5,
+        "accepted_supported": 5,
+        "intended": 30,
+        "matches": {
+          "10": 3,
+          "2": 0,
+          "5": 2
+        },
+        "median_conditional_error_mm": 5.539475866901387,
+        "median_conditional_uncertainty_distance_mm": 4.039475866901387,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 29.145917494175734,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 2,
+        "unresolved_level": 1,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 2,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "candidate_and_assignment_failures": {
+        "strict_available_but_NONE": 0,
+        "strict_available_but_selected_other": 2,
+        "strict_missing_from_pool": 7,
+        "strict_selected_but_rejected": 1
+      },
+      "distinct_retrieval": {
+        "1": {
+          "eligible": 4,
+          "strict": 3
+        },
+        "10": {
+          "eligible": 10,
+          "strict": 5
+        },
+        "20": {
+          "eligible": 10,
+          "strict": 5
+        },
+        "5": {
+          "eligible": 7,
+          "strict": 4
+        }
+      },
+      "eligible_classes": {
+        "accepted": 5,
+        "accepted_reviewed": 5,
+        "accepted_supported": 5,
+        "intended": 15,
+        "matches": {
+          "10": 3,
+          "2": 0,
+          "5": 2
+        },
+        "median_conditional_error_mm": 5.539475866901387,
+        "median_conditional_uncertainty_distance_mm": 4.039475866901387,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 29.145917494175734,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 2,
+        "unresolved_level": 1,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 2,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "per_anatomy": {
+        "s1082": {
+          "accepted": 2,
+          "intended": 20,
+          "matches_5mm": 2,
+          "strict": 2,
+          "supported": 10,
+          "supported_trainable": 8
+        },
+        "s1336": {
+          "accepted": 3,
+          "intended": 10,
+          "matches_5mm": 0,
+          "strict": 0,
+          "supported": 8,
+          "supported_trainable": 4
+        }
+      },
+      "strict_accepted": 2
+    },
+    "V2-C": {
+      "all_intended": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 30,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "candidate_and_assignment_failures": {
+        "strict_available_but_NONE": 0,
+        "strict_available_but_selected_other": 6,
+        "strict_missing_from_pool": 5,
+        "strict_selected_but_rejected": 0
+      },
+      "distinct_retrieval": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 8,
+          "strict": 6
+        },
+        "20": {
+          "eligible": 9,
+          "strict": 7
+        },
+        "5": {
+          "eligible": 8,
+          "strict": 6
+        }
+      },
+      "eligible_classes": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 15,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "per_anatomy": {
+        "s1082": {
+          "accepted": 1,
+          "intended": 20,
+          "matches_5mm": 0,
+          "strict": 0,
+          "supported": 10,
+          "supported_trainable": 8
+        },
+        "s1336": {
+          "accepted": 1,
+          "intended": 10,
+          "matches_5mm": 1,
+          "strict": 1,
+          "supported": 8,
+          "supported_trainable": 4
+        }
+      },
+      "strict_accepted": 1
+    },
+    "V2-C+Home": {
+      "all_intended": {
+        "accepted": 8,
+        "accepted_reviewed": 7,
+        "accepted_supported": 6,
+        "intended": 30,
+        "matches": {
+          "10": 4,
+          "2": 0,
+          "5": 3
+        },
+        "median_conditional_error_mm": 5.724695059246727,
+        "median_conditional_uncertainty_distance_mm": 4.224695059246727,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 28.189345242803924,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 1,
+        "unresolved_level": 2,
+        "unsupported_reviewed": 1,
+        "verified_observed_point_5mm": 3,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "candidate_and_assignment_failures": {
+        "strict_available_but_NONE": 0,
+        "strict_available_but_selected_other": 2,
+        "strict_missing_from_pool": 5,
+        "strict_selected_but_rejected": 2
+      },
+      "distinct_retrieval": {
+        "1": {
+          "eligible": 6,
+          "strict": 5
+        },
+        "10": {
+          "eligible": 10,
+          "strict": 7
+        },
+        "20": {
+          "eligible": 10,
+          "strict": 7
+        },
+        "5": {
+          "eligible": 9,
+          "strict": 7
+        }
+      },
+      "eligible_classes": {
+        "accepted": 8,
+        "accepted_reviewed": 7,
+        "accepted_supported": 6,
+        "intended": 15,
+        "matches": {
+          "10": 4,
+          "2": 0,
+          "5": 3
+        },
+        "median_conditional_error_mm": 5.724695059246727,
+        "median_conditional_uncertainty_distance_mm": 4.224695059246727,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 28.189345242803924,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 1,
+        "unresolved_level": 2,
+        "unsupported_reviewed": 1,
+        "verified_observed_point_5mm": 3,
+        "wrong_level": 0,
+        "wrong_side": 0
+      },
+      "per_anatomy": {
+        "s1082": {
+          "accepted": 4,
+          "intended": 20,
+          "matches_5mm": 1,
+          "strict": 1,
+          "supported": 10,
+          "supported_trainable": 8
+        },
+        "s1336": {
+          "accepted": 4,
+          "intended": 10,
+          "matches_5mm": 2,
+          "strict": 2,
+          "supported": 8,
+          "supported_trainable": 4
+        }
+      },
+      "strict_accepted": 3
+    },
+    "V3-J": {
+      "all_intended": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 30,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "candidate_and_assignment_failures": {
+        "strict_available_but_NONE": 0,
+        "strict_available_but_selected_other": 4,
+        "strict_missing_from_pool": 5,
+        "strict_selected_but_rejected": 2
+      },
+      "distinct_retrieval": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 8,
+          "strict": 6
+        },
+        "20": {
+          "eligible": 9,
+          "strict": 7
+        },
+        "5": {
+          "eligible": 8,
+          "strict": 6
+        }
+      },
+      "eligible_classes": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 15,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "per_anatomy": {
+        "s1082": {
+          "accepted": 1,
+          "intended": 20,
+          "matches_5mm": 0,
+          "strict": 0,
+          "supported": 10,
+          "supported_trainable": 8
+        },
+        "s1336": {
+          "accepted": 1,
+          "intended": 10,
+          "matches_5mm": 1,
+          "strict": 1,
+          "supported": 8,
+          "supported_trainable": 4
+        }
+      },
+      "strict_accepted": 1
+    },
+    "V3-J-NoGraph": {
+      "all_intended": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 30,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "candidate_and_assignment_failures": {
+        "strict_available_but_NONE": 0,
+        "strict_available_but_selected_other": 4,
+        "strict_missing_from_pool": 5,
+        "strict_selected_but_rejected": 2
+      },
+      "distinct_retrieval": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 8,
+          "strict": 6
+        },
+        "20": {
+          "eligible": 9,
+          "strict": 7
+        },
+        "5": {
+          "eligible": 8,
+          "strict": 6
+        }
+      },
+      "eligible_classes": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 15,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "per_anatomy": {
+        "s1082": {
+          "accepted": 1,
+          "intended": 20,
+          "matches_5mm": 0,
+          "strict": 0,
+          "supported": 10,
+          "supported_trainable": 8
+        },
+        "s1336": {
+          "accepted": 1,
+          "intended": 10,
+          "matches_5mm": 1,
+          "strict": 1,
+          "supported": 8,
+          "supported_trainable": 4
+        }
+      },
+      "strict_accepted": 1
+    },
+    "V3-R": {
+      "all_intended": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 30,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 18,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 24,
+        "supported": 18,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "candidate_and_assignment_failures": {
+        "strict_available_but_NONE": 0,
+        "strict_available_but_selected_other": 4,
+        "strict_missing_from_pool": 5,
+        "strict_selected_but_rejected": 2
+      },
+      "distinct_retrieval": {
+        "1": {
+          "eligible": 3,
+          "strict": 1
+        },
+        "10": {
+          "eligible": 8,
+          "strict": 6
+        },
+        "20": {
+          "eligible": 9,
+          "strict": 7
+        },
+        "5": {
+          "eligible": 8,
+          "strict": 6
+        }
+      },
+      "eligible_classes": {
+        "accepted": 2,
+        "accepted_reviewed": 2,
+        "accepted_supported": 2,
+        "intended": 15,
+        "matches": {
+          "10": 1,
+          "2": 0,
+          "5": 1
+        },
+        "median_conditional_error_mm": 13.621128487802016,
+        "median_conditional_uncertainty_distance_mm": 12.121128487802016,
+        "oracle_available": 12,
+        "p90_conditional_error_mm": 22.409455185780057,
+        "reviewed": 14,
+        "supported": 12,
+        "unresolved_bilateral_side": 0,
+        "unresolved_level": 0,
+        "unsupported_reviewed": 0,
+        "verified_observed_point_5mm": 1,
+        "wrong_level": 1,
+        "wrong_side": 0
+      },
+      "per_anatomy": {
+        "s1082": {
+          "accepted": 1,
+          "intended": 20,
+          "matches_5mm": 0,
+          "strict": 0,
+          "supported": 10,
+          "supported_trainable": 8
+        },
+        "s1336": {
+          "accepted": 1,
+          "intended": 10,
+          "matches_5mm": 1,
+          "strict": 1,
+          "supported": 8,
+          "supported_trainable": 4
+        }
+      },
+      "strict_accepted": 1
+    }
+  },
+  "review": {
+    "prediction_sha256": "bc50bbc951cd84b094ae4634129918a9ac1b8b823dbf20199f88170572e45400",
+    "sessions": {
+      "s1082": {
+        "candidate_vertices": 100,
+        "measured_points": 5395,
+        "recorded_source_pages": 64
+      },
+      "s1082_recovery": {
+        "candidate_vertices": 100,
+        "measured_points": 14540,
+        "recorded_source_pages": 78
+      },
+      "s1336": {
+        "candidate_vertices": 100,
+        "measured_points": 11001,
+        "recorded_source_pages": 82
+      }
+    }
+  }
+}
