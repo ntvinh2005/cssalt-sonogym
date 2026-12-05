@@ -910,3 +910,10 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Assign predicted and reference anonymous vertebrae one-to-one by the count of matches at each observed-point IoU threshold and then by their summed IoU. Restrict the overlap calculation to verified lumbar or sacral points. Panoptic Quality is the sum of matched IoUs divided by half the sum of evaluable predicted and reference instance counts.
 - **Intuition:** Measure observed ownership independently of ID numbering and disclose clusters with insufficient verification.
 - **Source:** `workflows/multi_anatomy/stage1_landmark_v6_grouping.py:match_instances`.
+
+### Model B V6.1 region association arms
+
+- **Kind:** methods.
+- **Definition:** G1 detects longitudinal peaks from measured anatomical proposals and assigns regions by peak compatibility. G2 adds measured geometric region relations and group-level vetoes. G3 permits evidence-based splits and merges with measured-point refinement. L1 substitutes a symmetric logistic region-pair score in the G3 decoder.
+- **Intuition:** Compare proposal evidence with raw density and measure the incremental value of geometric and learned region association.
+- **Source:** `experiments/multi_anatomy/stage1_model_b_v6_1/protocol.json` and the approved Model B V6.1 campaign.

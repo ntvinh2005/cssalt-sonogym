@@ -50,7 +50,14 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <label for="semanticModel">Semantic model</label><select id="semanticModel"></select><p id="semanticDetails" aria-live="polite"></p>
 <div id="instanceControls" hidden><label for="instanceModel">Instance model</label><select id="instanceModel"></select>
 <label for="instanceSelection">Inspect instance</label><select id="instanceSelection"></select><p id="instanceDetails" aria-live="polite"></p></div>
-<div id="blindControls" hidden><label for="annotationClass">Region label</label>
+<div id="regionAssociationControls" hidden>
+<label for="regionSelection">Inspect measured region</label><select id="regionSelection"></select>
+<label><input id="positiveRegionEdges" type="checkbox"> Supporting region links</label>
+<label><input id="negativeRegionEdges" type="checkbox"> Conflicting region links</label>
+<label><input id="regionProfileToggle" type="checkbox"> Longitudinal profiles and hypotheses</label>
+<svg id="longitudinalProfile" viewBox="0 0 280 115" width="100%" aria-label="Longitudinal semantic profiles"></svg>
+<p id="regionAssociationDetails" aria-live="polite"></p>
+</div><div id="blindControls" hidden><label for="annotationClass">Region label</label>
 <select id="annotationClass"><option>TP</option><option>SAP</option><option>SP</option><option>Sacrum</option><option>Other</option><option>Unknown</option></select>
 <p>Click a fused vertex to add or remove it from the selected region.</p>
 <button id="exportAnnotations">Export selected indices</button><p id="annotationCount"></p></div>
@@ -66,6 +73,10 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <option data-instance value="instanceConfidence" hidden>Instance assignment score</option>
 <option data-instance value="instanceReference" hidden>Reference instances (offline)</option>
 <option data-instance value="instanceErrors" hidden>Merge and split errors (offline)</option>
+<option data-region-association value="regionProposal" hidden>Measured anatomical proposals</option>
+<option data-region-association value="initialInstance" hidden>Initial instance groups</option>
+<option data-region-association value="regionChanges" hidden>Split, merge and refinement</option>
+<option data-region-association value="regionMixed" hidden>Mixed-owner proposals (offline)</option>
 <option data-semantic value="semanticReference" hidden>CT-derived reference · evaluator only</option>
 <option data-semantic value="semanticOriginal" hidden>Original V5 labels · evaluator only</option>
 <option data-semantic value="semanticCoarse" hidden>Coarse labels · evaluator only</option>
@@ -79,7 +90,7 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <option id="observationsOption" value="observations" hidden>Observation multiplicity · fused points</option><option id="confidenceOption" value="confidence" hidden>Confidence · learned surface</option><option value="error">Distance to CT · evaluator only</option></select>
 <p><button data-view="posterior">Posterior</button> <button data-view="lateral">Lateral</button> <button data-view="oblique">Oblique</button></p>
 <small>Oracle clouds and the CT overlay use offline labels. The calibrated contact points are the executed positions at saved images. Rendering uses quantized points; inspect the PLY files for the original coordinates.</small>
-</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div></div><div id="legend" aria-live="polite"></div><div id="frameLink"></div></section></main>
+</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div><svg id="regionGraph" class="landmarkOverlay" width="100%" height="100%" aria-hidden="true"></svg></div><div id="legend" aria-live="polite"></div><div id="frameLink"></div></section></main>
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.getElementById('dataset').textContent);
@@ -96,10 +107,14 @@ const comparison=Object.values(data).some(scene=>scene.graph||scene.v4);
 const semantic=Object.values(data).some(scene=>scene.v5), semanticModel=document.getElementById('semanticModel');
 const semanticDetails=document.getElementById('semanticDetails'), blindControls=document.getElementById('blindControls');
 const annotationClass=document.getElementById('annotationClass'), annotationCount=document.getElementById('annotationCount');
-const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality','semanticOriginal','semanticCoarse','semanticFine','instanceReference','instanceErrors'];
+const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality','semanticOriginal','semanticCoarse','semanticFine','instanceReference','instanceErrors','regionMixed'];
 document.getElementById('semanticControls').hidden=!semantic;
 const instanceModel=document.getElementById('instanceModel'), instanceSelection=document.getElementById('instanceSelection');
 const instanceControls=document.getElementById('instanceControls'), instanceDetails=document.getElementById('instanceDetails');
+const regionControls=document.getElementById('regionAssociationControls'), regionSelection=document.getElementById('regionSelection');
+const regionDetails=document.getElementById('regionAssociationDetails'), regionGraph=document.getElementById('regionGraph');
+const profileCanvas=document.getElementById('longitudinalProfile'), profileToggle=document.getElementById('regionProfileToggle');
+const positiveEdges=document.getElementById('positiveRegionEdges'),negativeEdges=document.getElementById('negativeRegionEdges');
 document.getElementById('blindOption').hidden=!semantic;
 if(semantic)document.getElementById('landmarkResults').hidden=true;
 const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
@@ -171,6 +186,13 @@ function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.point
     const opt=document.createElement('option');opt.value=name;opt.textContent=name;instanceModel.append(opt);
   }
   setInstanceSelection();
+  regionSelection.replaceChildren();
+  if(item.v61){
+    for(const id of [-1,...item.v61.regions.map(r=>r.id)]){
+      const opt=document.createElement('option');opt.value=String(id);opt.textContent=id<0?'All measured regions':'Region '+(id+1);regionSelection.append(opt);
+    }
+    regionSelection.value='-1';
+  }
   highlighted=null;
   updateMode();
 }
@@ -198,6 +220,61 @@ function updateInstance(){
   if(item.v6&&evaluator()&&colors.value==='instanceErrors')
     instanceDetails.textContent+=' · green matched · red merged · amber fragmented · purple unmatched · dark gray unevaluable';
 }
+function regionSvg(name,fields){
+  const element=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [key,val] of Object.entries(fields))element.setAttribute(key,String(val));
+  return element;
+}
+function updateRegionAssociation(){
+  const show=!!item.v61&&!blinded();
+  const g=show?item.v61.arms[instanceModel.value]:null;
+  regionControls.hidden=!show;
+  for(const opt of document.querySelectorAll('[data-region-association]')){
+    opt.hidden=!show||(offlineColors.includes(opt.value)&&!evaluator())
+      ||(['initialInstance','regionChanges'].includes(opt.value)&&!g);
+  }
+  if(colors.selectedOptions[0]?.hidden)colors.value='layer';
+  const n=Number(regionSelection.value);
+  const r=show&&n>=0?item.v61.regions[n]:null;
+  const f=r&&g?g.alternatives[n]:null;
+  const names=['TP','SAP','SP','Sacrum','Other'];
+  const composition=r?r.semantics.map((v,j)=>names[j]+' '+Math.round(100*v)+'%').join(' · '):'';
+  regionDetails.textContent=r?('Region '+(n+1)+' · '+r.vertices+' points · '+r.frames+' source frames · '+r.lanes+' lanes · '+composition+
+    ' · robot-base centroid '+r.center.map(v=>v.toFixed(1)).join(', ')+' mm · setup-axis span '+r.interval[0].map((v,j)=>(r.interval[1][j]-v).toFixed(1)).join(', ')+' mm'+
+    (f?' · '+(f.final<0?'unassigned':'instance '+(f.final+1))+' · '+f.reason+
+      ' · alternatives '+(f.alternatives.map(([i,s])=>'peak '+(i+1)+' ('+s+')').join(', ')||'none'):'')
+    +(evaluator()&&r.offline?' · verified owners '+Object.values(r.offline.owner_counts).join(' / '):'')):
+    (g?g.profile_peaks_mm.length+' candidate peaks · '+g.changes.length+' split/merge decisions · '+g.refined+' boundary vertices':'');
+  profileCanvas.hidden=!show||!g||!profileToggle.checked;
+  profileCanvas.style.display=profileCanvas.hidden?"none":"block";
+  profileCanvas.replaceChildren();
+  if(profileCanvas.hidden||!g.longitudinal_mm.length)return;
+  const lo=g.longitudinal_mm[0],hi=g.longitudinal_mm.at(-1);
+  const maximum=Math.max(1e-6,...g.profile.flat());
+  const x=s=>8+264*(s-lo)/Math.max(hi-lo,1e-6);
+  g.profile.forEach((row,j)=>{
+    const dots=row.map((v,i)=>x(g.longitudinal_mm[i])+','+(87-74*v/maximum)).join(' ');
+    profileCanvas.append(regionSvg('polyline',{points:dots,fill:'none',stroke:['#50acff','#ff9f58','#59d998','#aab4bf','#eeeef0'][j],'stroke-width':j===4?2:1}));
+  });
+  g.profile_peaks_mm.forEach(s=>profileCanvas.append(regionSvg('line',{x1:x(s),x2:x(s),y1:5,y2:86,stroke:'#fff','stroke-dasharray':'3,4'})));
+  const legend=regionSvg('text',{x:8,y:109,fill:'#dce7f1','font-size':10});
+  legend.textContent='TP · SAP · SP · Other · combined | cranial coordinate →';
+  profileCanvas.append(legend);
+}
+function renderRegionLinks(){
+  regionGraph.replaceChildren();
+  const g=item.v61?.arms[instanceModel.value];
+  if(blinded()||!g||!projectPoint||!active.A_fused?.check.checked)return;
+  const selected=Number(regionSelection.value);
+  for(const [entries,on,color] of [[g.positive_edges,positiveEdges.checked,'#5adc99'],[g.negative_edges,negativeEdges.checked,'#ff7066']]){
+    if(!on)continue;
+    const displayed=selected<0?entries.slice(0,110):entries.filter(e=>e[0]===selected||e[1]===selected);
+    for(const [i,j] of displayed){
+      const [a,b]=[i,j].map(k=>projectPoint(item.v61.regions[k].view_center));
+      regionGraph.append(regionSvg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,opacity:.62,'stroke-width':1.2}));
+    }
+  }
+}
 function updateMode(){
   for(const l of Object.values(active))l.label.hidden=!!l.offline&&!evaluator();
   for(const opt of colors.options)if(offlineColors.includes(opt.value))opt.hidden=!evaluator()||(!semantic&&opt.value.startsWith('semantic'));
@@ -218,6 +295,7 @@ function updateMode(){
     semanticDetails.textContent=blinded()?'':(noPredictions?'Reference and geometry review':'TP blue · SAP orange · SP green · Sacrum purple · Other light gray · Unknown dark gray');
   }
   updateInstance();
+  updateRegionAssociation();
   if(lmEnabled)renderStatus();
   renderStructured();
   if(item.v4){
@@ -400,6 +478,12 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
     const instanceConfidence=decode(instancePrediction?.instanceConfidence,Uint8Array);
     const instanceErrors=decode(instancePrediction?.instanceErrors,Uint8Array);
     const chosenPart=decode(v5Prediction?.semanticPred,Uint8Array);
+    const regional=l===active.A_fused&&item.v61&&!blinded();
+    const regions=regional?decode(l.regionProposal,Uint16Array):[];
+    const mixed=regional&&evaluator()?decode(l.regionMixed,Uint8Array):[];
+    const initial=regional?decode(instancePrediction?.initialInstance,Uint16Array):[];
+    const changes=regional?decode(instancePrediction?.regionChanges,Uint8Array):[];
+    const inspected=regional?Number(regionSelection.value):-1;
     const selection=blinded()?0:Number(instanceSelection.value)||0;
     const semanticPalette=[[.17,.22,.28],[.25,.65,.91],[.99,.56,.21],[.31,.72,.42],[.64,.39,.88],[.68,.72,.76]];
     const qualityPalette=[[.17,.22,.28],[.84,.28,.33],[.32,.38,.47],[.99,.72,.31],[.87,.30,.66],[.28,.69,.86],[.31,.78,.51]];
@@ -427,6 +511,11 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
       }
       if(instanceErrors.length&&chosen==='instanceErrors')
         c=[semanticPalette[0],[.28,.73,.51],[.93,.38,.28],[.86,.67,.29],[.61,.40,.88]][instanceErrors[i]];
+      if(regions.length&&chosen==='regionProposal')c=instanceColor(regions[i]);
+      if(mixed.length&&chosen==='regionMixed')c=[[.21,.25,.31],[.29,.74,.56],[.96,.27,.28]][mixed[i]];
+      if(initial.length&&chosen==='initialInstance')c=instanceColor(initial[i]);
+      if(changes.length&&chosen==='regionChanges')c=[[.25,.28,.32],[.78,.51,.91],[.26,.81,.77],[.98,.73,.34]][changes[i]];
+      if(inspected>=0&&regions[i]!==inspected+1)c=[.13,.17,.21];
       if(selection&&instanceValues.length&&instanceValues[i]!==selection)c=[.13,.17,.21];
       vals.set(c,i*3);
     } l.rgb=buffer(vals);
@@ -446,14 +535,18 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
     gl.uniform1f(al,l.alpha);gl.uniform1f(sz,l.size*dpr*(lmEnabled?Number(size.value):1));gl.drawArrays(gl.POINTS,0,l.count);
   }
   renderLandmarks(r,sx,sy,rect.width,rect.height);
+  renderRegionLinks();
   legend.textContent=(shown.join(' · ')||'Select a point cloud')+(colors.value==='anatomy'?' | S1 orange, L5 teal, L4 blue':colors.value==='error'?' | blue at 0 mm to red at ≥5 mm':colors.value==='confidence'?' | learned depth probability mass, purple at 0 to yellow at 1':colors.value==='part'?' | TP blue, SAP orange, SP green, unresolved gray':colors.value==='levelPred'?' | L4 blue, L5 teal, unresolved gray':colors.value==='sidePred'?' | left violet, right pink, midline yellow':colors.value==='uncertainty'?' | unresolved gray':colors.value==='observations'?' | voxel observation count, blue at 1 to yellow at ≥64':'');
 }
-patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors;
+patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=()=>{updateInstance();updateRegionAssociation();resetColors();};
 mode.onchange=updateMode;size.oninput=draw;
 if(semantic){
   semanticModel.onchange=resetColors;
   instanceModel.onchange=()=>{setInstanceSelection();updateMode();};
   instanceSelection.onchange=()=>{updateInstance();resetColors();};
+  regionSelection.onchange=()=>{updateRegionAssociation();resetColors();};
+  profileToggle.onchange=updateRegionAssociation;
+  positiveEdges.onchange=negativeEdges.onchange=draw;
   document.getElementById('exportAnnotations').onclick=()=>{
     const data=JSON.stringify({reference:'Measured fused cloud indices',sessions:Object.fromEntries(Object.entries(marked).map(([key,val])=>[key,{
       cloud_sha256:scenesHash(key),selections:Object.entries(val).map(([index,label])=>({index:Number(index),label}))
@@ -487,6 +580,11 @@ canvas.addEventListener('pointerup',e=>{
       if(best in selection)delete selection[best];else selection[best]=annotationClass.value;
       annotationCount.textContent=Object.keys(selection).length+' selected vertices';
       draw();return;
+    }
+    if(item.v61){
+      const region=decode(item.layers.A_fused.regionProposal,Uint16Array)[best];
+      regionSelection.value=String(region-1);
+      updateRegionAssociation();resetColors();
     }
     const v5Prediction=item.v5.predictions[semanticModel.value];
     const values=v5Prediction?decode(v5Prediction.semanticPred,Uint8Array):[];

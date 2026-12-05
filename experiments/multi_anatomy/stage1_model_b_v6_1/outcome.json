@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "G1": {
+      "calibration_050": 2,
+      "retro_025": 12,
+      "retro_050": 8,
+      "retro_macro_PQ": 0.3401739638595267,
+      "right_target_matches": 112
+    },
+    "G1-raw-density": {
+      "calibration_050": 1,
+      "retro_025": 10,
+      "retro_050": 10,
+      "retro_macro_PQ": 0.4626095064728339,
+      "right_target_matches": 250
+    },
+    "G2": {
+      "calibration_050": 2,
+      "retro_025": 11,
+      "retro_050": 9,
+      "retro_macro_PQ": 0.4203618771562482,
+      "right_target_matches": 110
+    },
+    "G3": {
+      "calibration_050": 2,
+      "retro_025": 11,
+      "retro_050": 8,
+      "retro_macro_PQ": 0.3648765762175857,
+      "right_target_matches": 70
+    },
+    "I0": {
+      "calibration_050": 1,
+      "retro_025": 6,
+      "retro_050": 3,
+      "retro_macro_PQ": 0.1496278465691231,
+      "right_target_matches": 0
+    },
+    "I0-S": {
+      "calibration_050": 0,
+      "retro_025": 11,
+      "retro_050": 8,
+      "retro_macro_PQ": 0.32151560125929163,
+      "right_target_matches": 156
+    },
+    "L1": {
+      "calibration_050": 2,
+      "retro_025": 11,
+      "retro_050": 10,
+      "retro_macro_PQ": 0.466447256441757,
+      "right_target_matches": 111
+    },
+    "L1-geometry": {
+      "calibration_050": 2,
+      "retro_025": 12,
+      "retro_050": 9,
+      "retro_macro_PQ": 0.40289757711823715,
+      "right_target_matches": 111
+    }
+  },
+  "calibration_gate": {
+    "L1_trained": true,
+    "geometric_criterion_met": false,
+    "operational_minimum_strict": 3,
+    "proposal_oracle_ceiling": 5,
+    "reason": "geometric error and sufficient oracle headroom"
+  },
+  "evaluation_sha256": "996d37e5908a2987178f95e0cea9763dc3508667659fbc3f142edec2b2f33dc7",
+  "prediction_sha256": "32fc7d11e8df7ee7e568a7c94beabbebd712c6e911b04ec2478e0e200ce257c7",
+  "selected_geometry": "G2",
+  "selected_learned": "L1-geometry"
+}

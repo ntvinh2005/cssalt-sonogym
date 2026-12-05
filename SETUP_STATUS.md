@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V6.1
+
+Geometry-based region association (G2) reached 2/5 strict calibration and
+9/15 retrospective vertebral matches versus 0/5 and 8/15 for frozen I0-S.
+It recovered fewer right-side TP/SAP vertices, 110/285 versus 156/285.
+Proposal ownership was recoverable by the offline assignment diagnostic,
+while observed SAP proposals frequently mixed owners. The calibration
+gate remains unmet. Absolute numbering and Phase 2 remain on hold.
+[Model B V6.1 report](docs/research/PHASE1_MODEL_B_V6_1_REPORT.md).
+
 ## Phase 1 Model B V6
 
 Qualified same-ray transfer and fusion consistency yielded 36,801 measured
