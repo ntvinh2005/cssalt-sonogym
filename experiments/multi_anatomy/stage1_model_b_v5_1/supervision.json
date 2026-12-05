@@ -1,0 +1,14 @@
+{
+  "review_seed": 1051,
+  "review_spacing_mm": 12,
+  "reviewed_patch_radius_mm": 4,
+  "other_native_codes": [1, 2, 3, 7],
+  "lumbar_processed_codes": [27, 28, 29, 30, 31],
+  "sacrum_processed_code": 25,
+  "unresolved_S1_processed_code": 26,
+  "minimum_fitting_anatomies": 4,
+  "minimum_calibration_anatomies": 1,
+  "minimum_points_per_anatomy": 20,
+  "minimum_frames_per_anatomy": 3,
+  "scope": "An accepted Other patch only extends over admitted historical same-subregion and same-level, same-side vertices within 4 mm of a reviewed anchor; ambiguous candidates remain masked. No population-wide extrapolation."
+}

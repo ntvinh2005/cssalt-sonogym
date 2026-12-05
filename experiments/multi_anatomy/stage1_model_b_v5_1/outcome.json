@@ -1,0 +1,95 @@
+{
+  "calibration_selected": "R2-61",
+  "coarse_lumbar": 37459,
+  "coarse_sacrum": 25075,
+  "dataset_sha256": "140db909cfccac630f64d4ba94359aacfec624032517fec3c0340b392856c089",
+  "evaluation_sha256": "c24f55d7521acff3ca0dba6440beee19d71ef8a2341f070331917b2ddd26dc46",
+  "expanded_anatomy_macro": {
+    "E0-61": {
+      "balanced_accuracy": 0.8282865683653606,
+      "mIoU": 0.6515653032944524,
+      "macro_F1": 0.7620016398561109
+    },
+    "E1-61": {
+      "balanced_accuracy": 0.8990659774164935,
+      "mIoU": 0.7712652875033126,
+      "macro_F1": 0.8539977121348733
+    },
+    "E2-61": {
+      "balanced_accuracy": 0.8988020933761447,
+      "mIoU": 0.7400790748681396,
+      "macro_F1": 0.831588002687822
+    }
+  },
+  "fine_supervised": 36385,
+  "fused_points": 107125,
+  "historical_four_anatomy_macro": {
+    "E0-61": {
+      "balanced_accuracy": 0.884094068226269,
+      "mIoU": 0.758923841093778,
+      "macro_F1": 0.8601790631920813
+    },
+    "E1-61": {
+      "balanced_accuracy": 0.9297664362130089,
+      "mIoU": 0.8487722420739414,
+      "macro_F1": 0.9150556974189409
+    },
+    "E2-61": {
+      "balanced_accuracy": 0.9276760177822914,
+      "mIoU": 0.8259096730499424,
+      "macro_F1": 0.9016400759324816
+    },
+    "R0-61": {
+      "balanced_accuracy": 0.8489133118899619,
+      "mIoU": 0.6888277028709872,
+      "macro_F1": 0.8035928172855085
+    },
+    "R1-61": {
+      "balanced_accuracy": 0.8542048844626104,
+      "mIoU": 0.6365070192214484,
+      "macro_F1": 0.7601924162474896
+    },
+    "R2-113": {
+      "balanced_accuracy": 0.963789691572579,
+      "mIoU": 0.9101580694590142,
+      "macro_F1": 0.9518828771450717
+    },
+    "R2-257": {
+      "balanced_accuracy": 0.9477899178289082,
+      "mIoU": 0.8981412639992945,
+      "macro_F1": 0.9456494598589439
+    },
+    "R2-61": {
+      "balanced_accuracy": 0.9568827685440922,
+      "mIoU": 0.8741612691711009,
+      "macro_F1": 0.9311235812974203
+    },
+    "R2-region-61": {
+      "balanced_accuracy": 0.9392016596093922,
+      "mIoU": 0.8269181021806924,
+      "macro_F1": 0.9026021917033954
+    },
+    "V5-S1": {
+      "balanced_accuracy": 0.836641060327282,
+      "mIoU": 0.6865569520769874,
+      "macro_F1": 0.7957397117588628
+    }
+  },
+  "instance_training_ready": false,
+  "model_a_modified": false,
+  "new_acquisition": false,
+  "other_fitting_anatomies": [
+    "s0010",
+    "s0461",
+    "s0878",
+    "s1361",
+    "s1391"
+  ],
+  "other_fused": 502,
+  "other_raw": 4259,
+  "phase2_modified": false,
+  "review": {
+    "no_external_human_review": true,
+    "simulation_only": true
+  }
+}

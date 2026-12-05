@@ -1,0 +1,283 @@
+{
+  "decisions": {
+    "s0010-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s0010-2-0": [
+      "unresolved",
+      "Sparse deep pedicular or pedicle-border candidate without adequate distinct cortical support."
+    ],
+    "s0010-3-0": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0010-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0010-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0010-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s0010-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s0058-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s0058-3-0": [
+      "unresolved",
+      "At the edge or in weak signal on this recorded plane. Laminar CT position alone is insufficient."
+    ],
+    "s0058-3-1": [
+      "unresolved",
+      "At the edge or in weak signal on this recorded plane. Laminar CT position alone is insufficient."
+    ],
+    "s0058-3-2": [
+      "unresolved",
+      "At the edge or in weak signal on this recorded plane. Laminar CT position alone is insufficient."
+    ],
+    "s0058-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s0058-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s0461-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s0461-3-0": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s0461-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0461-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0461-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s0461-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s0878-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s0878-2-0": [
+      "unresolved",
+      "Sparse deep pedicular or pedicle-border candidate without adequate distinct cortical support."
+    ],
+    "s0878-3-0": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0878-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0878-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s0878-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s0878-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s1082-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s1082-2-0": [
+      "unresolved",
+      "Sparse deep pedicular or pedicle-border candidate without adequate distinct cortical support."
+    ],
+    "s1082-3-0": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1082-3-1": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1082-3-2": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1082-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s1082-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s1082_recovery-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s1082_recovery-2-0": [
+      "unresolved",
+      "Sparse deep pedicular or pedicle-border candidate without adequate distinct cortical support."
+    ],
+    "s1082_recovery-3-0": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1082_recovery-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1082_recovery-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1082_recovery-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s1082_recovery-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s1336-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s1336-3-0": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1336-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1336-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1336-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s1336-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s1361-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s1361-2-0": [
+      "unresolved",
+      "Sparse deep pedicular or pedicle-border candidate without adequate distinct cortical support."
+    ],
+    "s1361-3-0": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1361-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1361-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1361-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s1361-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s1365-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s1365-3-0": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1365-3-1": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1365-3-2": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1365-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s1365-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ],
+    "s1391-1-0": [
+      "unresolved",
+      "Deep body candidate is sparse or the recorded return does not establish a distinct echo away from the posterior-element shadow."
+    ],
+    "s1391-2-0": [
+      "unresolved",
+      "Sparse deep pedicular or pedicle-border candidate without adequate distinct cortical support."
+    ],
+    "s1391-3-0": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1391-3-1": [
+      "unresolved",
+      "Laminar proposal too close to TP or facet transition, weak echo, or inadequate standalone patch confidence."
+    ],
+    "s1391-3-2": [
+      "accepted",
+      "Multiplanar cortical anchor on the posterior laminar arch with matched echo support. Admit only the local same-owner lamina patch."
+    ],
+    "s1391-7-0": [
+      "unresolved",
+      "Facet overlap prevents independent separation of the inferior articular surface from adjacent SAP in this limited review."
+    ],
+    "s1391-boundary": [
+      "rejected",
+      "Mixed native subregion margin retained as IGNORE."
+    ]
+  },
+  "pending_sha256": "017ccdb4c7ad3b571449d74cf6a14fa2c6c536d701d1e6ccd2fb31f52685b80f",
+  "review_image_sha256": {
+    "s0010": "aebb54b5b370fd26f8385d0be9c99d244f158d701300a07da0eaa139814105f6",
+    "s0058": "91999973e5ea5f7a56f2264a81c5461f7ce413cfafd5db43a52ea7647b8ab787",
+    "s0461": "7bb6d0735de7704b62a840b72b99834203117f80b482e12e49fe59907a277867",
+    "s0878": "7af47c02fdf224837e5fbced5c00e60d56c932b8c63fffc3c529fd1353a6431c",
+    "s1082": "54cb34dea4744f276810add26bdf9769b83646a0fde55323cb6b99f33fc4e06c",
+    "s1082_recovery": "07f822c4ca579f04d36e8efba20b0b07a0b602be9151ea9d65386299856fc7d0",
+    "s1336": "3d99626708f439ed7911b36670a0be75bd5c36710f1efe9b83076adefd17e916",
+    "s1361": "3ab785314e21558412bce58cd25df779bd43b104fefcff28131a49c16e2dde56",
+    "s1365": "3929691a9c4cc38d9f28f8b805f5cde37603216b1aeadabf8b651545a7d6c5f0",
+    "s1391": "20af3bf495c1f420eb570543c9f65b7b998a69d58c86f716d1a50bc52c56c91d"
+  },
+  "reviewer": "Project AI agent, provisional simulator-only review",
+  "scope": "Review without V5.1 predictions using native sagittal, coronal, and axial CT, the source recorded B-mode pixel and measured neighborhood. Historical CT checkpoint and R2 remain source dependencies. No independent human review."
+}

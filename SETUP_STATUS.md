@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V5.1
+
+Extended training and radius-aware sampling recovered learned 3D semantic
+segmentation. On the historical four-class labels, the calibration-selected
+model reached 93.1% anatomy-macro F1 versus 79.6% for the statistical baseline,
+with SAP F1 of 87.9% and 44/63 regions matched. A separate five-class pilot
+adds 502 verified-by-project-review lamina labels under Other. The remaining
+complement, right-sided calibration and independent anatomical validation
+limit the result. Vertebral instance training and Phase 2 remain on hold.
+[Model B V5.1 report](docs/research/PHASE1_MODEL_B_V5_1_REPORT.md).
+
 ## Phase 1 Model B V5
 
 The archived CT-to-measured transfer provided 35,883 fused provisional

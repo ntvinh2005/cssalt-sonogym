@@ -60,6 +60,9 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <option data-semantic value="semanticConfidence" hidden>Semantic confidence</option>
 <option data-semantic value="semanticRegion" hidden>Predicted regions</option>
 <option data-semantic value="semanticReference" hidden>CT-derived reference · evaluator only</option>
+<option data-semantic value="semanticOriginal" hidden>Original V5 labels · evaluator only</option>
+<option data-semantic value="semanticCoarse" hidden>Coarse labels · evaluator only</option>
+<option data-semantic value="semanticFine" hidden>Fine lumbar labels · evaluator only</option>
 <option data-semantic value="semanticQuality" hidden>Label validity · evaluator only</option>
 <option data-semantic value="semanticError" hidden>Correct / incorrect · evaluator only</option>
 <option data-semantic value="semanticV2" hidden>V2-C part · historical</option>
@@ -86,7 +89,7 @@ const comparison=Object.values(data).some(scene=>scene.graph||scene.v4);
 const semantic=Object.values(data).some(scene=>scene.v5), semanticModel=document.getElementById('semanticModel');
 const semanticDetails=document.getElementById('semanticDetails'), blindControls=document.getElementById('blindControls');
 const annotationClass=document.getElementById('annotationClass'), annotationCount=document.getElementById('annotationCount');
-const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality'];
+const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality','semanticOriginal','semanticCoarse','semanticFine'];
 document.getElementById('semanticControls').hidden=!semantic;
 document.getElementById('blindOption').hidden=!semantic;
 if(semantic)document.getElementById('landmarkResults').hidden=true;
@@ -166,7 +169,8 @@ function updateMode(){
     for(const opt of document.querySelectorAll('[data-semantic]')){
       opt.hidden=blinded()||(offlineColors.includes(opt.value)&&!evaluator())||
         (['semanticPred','semanticConfidence','semanticRegion','semanticError'].includes(opt.value)&&noPredictions)||
-        (opt.value==='semanticV2'&&!item.layers.A_fused.semanticV2);
+        (opt.value==='semanticV2'&&!item.layers.A_fused.semanticV2)||
+        (['semanticOriginal','semanticCoarse','semanticFine'].includes(opt.value)&&!item.layers.A_fused[opt.value]);
     }
     if(blinded()||colors.selectedOptions[0]?.hidden)colors.value='layer';
     colors.disabled=blinded();
@@ -357,7 +361,8 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
       if(predicted.length&&topics[colors.value])c=topics[colors.value][predicted[i]]||gray;
       if(colors.value==='instance')c=predicted[i]?palette[(predicted[i]-1)%palette.length]:gray;
       if(colors.value==='partConfidence'&&predicted.length){const f=predicted[i]/255;c=[.32+.56*f,.27+.65*f,.56-.29*f];}
-      if(predicted.length&&['semanticPred','semanticReference','semanticV2'].includes(chosen))c=semanticPalette[predicted[i]]||semanticPalette[0];
+      if(predicted.length&&['semanticPred','semanticReference','semanticV2','semanticOriginal','semanticFine'].includes(chosen))c=semanticPalette[predicted[i]]||semanticPalette[0];
+      if(predicted.length&&chosen==='semanticCoarse')c=[semanticPalette[0],semanticPalette[4],[.30,.70,.67]][predicted[i]];
       if(predicted.length&&chosen==='semanticQuality')c=qualityPalette[predicted[i]]||semanticPalette[0];
       if(predicted.length&&chosen==='semanticError')c=[semanticPalette[0],[.27,.75,.46],[.90,.35,.30],[.93,.69,.28]][predicted[i]];
       if(predicted.length&&chosen==='semanticRegion')c=predicted[i]?palette[(predicted[i]-1)%palette.length]:semanticPalette[0];

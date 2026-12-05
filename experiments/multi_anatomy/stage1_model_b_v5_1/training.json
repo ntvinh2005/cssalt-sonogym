@@ -1,0 +1,19 @@
+{
+  "base_commit": "56ed4c47253dcc2067b90a34608e3bfea3fa0d82",
+  "overfit_session": "s0010",
+  "overfit_steps": 400,
+  "overfit_seed": 61,
+  "learning_rate": 0.0015,
+  "weight_decay": 0.0001,
+  "minimum_steps": 350,
+  "maximum_steps": 750,
+  "augmentation_bank_steps": 84,
+  "evaluation_interval": 50,
+  "patience_steps": 250,
+  "radius_mm": [4, 8, 16],
+  "hierarchical_head_weights": [1, 1],
+  "seeds": {"R0": [61], "R1": [61], "R2": [61, 113, 257], "R2-region": [61], "E0": [61], "E1": [61], "E2": [61]},
+  "region_balance_if_p90_p10_exceeds": 3,
+  "historical_classes": ["TP", "SAP", "SP", "Sacrum"],
+  "intended_classes": ["TP", "SAP", "SP", "Sacrum", "Other"]
+}

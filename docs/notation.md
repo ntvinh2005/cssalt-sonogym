@@ -889,3 +889,10 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** S0 uses measured centroid-relative XYZ and global pooling. S1 uses statistical neighborhood descriptors and the same pooling architecture. S2 learns pairwise messages from measured point offsets and feature differences at multiple radii. S2-common and S3 use that architecture with TP, SAP and SP and compare expanded and historical cap supervision.
 - **Intuition:** Compare supervision coverage and learned neighborhood geometry on identical measured reconstructions.
 - **Source:** approved Model B V5 campaign and `workflows/multi_anatomy/stage1_landmark_v5_model.py`.
+
+### Model B V5.1 recovery arms
+
+- **Kind:** methods.
+- **Definition:** R0 extends historical weighted EdgeConv optimization. R1 gives equal loss weight to present classes within each anatomy. R2 additionally samples measured neighbors from actual radius sets. R2-region averages region losses within each class. E0, E1 and E2 use the same expanded reference and compare statistical geometry, flat EdgeConv and coarse-to-fine EdgeConv, respectively.
+- **Intuition:** Separate optimization duration, anatomical supervision balance, physical neighborhood coverage and semantic head design on matched measurements.
+- **Source:** approved Model B V5.1 campaign and `experiments/multi_anatomy/stage1_model_b_v5_1/training.json`.
