@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V6.2
+
+With G2 fixed, the calibration-selected TP/SP-weighted profile recovered
+11/15 retrospective vertebrae at IoU ≥0.50 versus 9/15 for G2. Calibration
+remained at 2/5 despite better seed locations. Right-target anonymous
+ownership improved to 188/285 versus 110/285 for G2, while overall SAP
+ownership fell to 52/395. Mixed proposals and association remain limiting.
+[Model B V6.2 report](docs/research/PHASE1_MODEL_B_V6_2_REPORT.md).
+
 ## Phase 1 Model B V6.1
 
 Geometry-based region association (G2) reached 2/5 strict calibration and

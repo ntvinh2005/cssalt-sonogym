@@ -917,3 +917,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** G1 detects longitudinal peaks from measured anatomical proposals and assigns regions by peak compatibility. G2 adds measured geometric region relations and group-level vetoes. G3 permits evidence-based splits and merges with measured-point refinement. L1 substitutes a symmetric logistic region-pair score in the G3 decoder.
 - **Intuition:** Compare proposal evidence with raw density and measure the incremental value of geometric and learned region association.
 - **Source:** `experiments/multi_anatomy/stage1_model_b_v6_1/protocol.json` and the approved Model B V6.1 campaign.
+
+### Model B V6.2 candidate-generation arms
+
+- **Kind:** methods.
+- **Definition:** H0 uses the historical raw-density profile, H1 the V6.1 semantic region profile, H2 the same region profile after signed part-offset correction, H3 corrected TP-primary and SP-supported evidence with reduced SAP weight, and H4 full-range density confirmed and refined with corrected TP/SP votes. All feed the unchanged G2 assignment.
+- **Intuition:** Isolate candidate locations while preserving measured proposals and region association.
+- **Source:** `experiments/multi_anatomy/stage1_model_b_v6_2/protocol.json`.
+
+### Observed longitudinal peak correspondence
+
+- **Kind:** metric.
+- **Definition:** Match actor candidate coordinates to measured owner medians one-to-one by the number within a fixed millimetre tolerance, then their summed absolute errors. Compute continuous position errors on a separate unrestricted minimum-distance assignment.
+- **Intuition:** Quantify candidate recovery before region grouping and expose unmatched hypotheses.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v62_audit.py:peak_metrics`.

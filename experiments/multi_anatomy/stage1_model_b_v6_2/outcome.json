@@ -1,0 +1,141 @@
+{
+  "arms": {
+    "H0": {
+      "adjacent_both_assigned": 408,
+      "adjacent_correct_separation": 82,
+      "adjacent_wrong_join": 326,
+      "calibration_candidates_at_10mm": 2,
+      "calibration_candidates_at_5mm": 0,
+      "calibration_merge_clusters": 0,
+      "calibration_strict_matches": 1,
+      "retrospective_anatomy_macro_observed_pq": 0.45360454775432824,
+      "retrospective_relaxed_matches": 10,
+      "retrospective_strict_matches": 9,
+      "right_target_correct_vertices": 228
+    },
+    "H0-full-range": {
+      "adjacent_both_assigned": 408,
+      "adjacent_correct_separation": 82,
+      "adjacent_wrong_join": 326,
+      "calibration_candidates_at_10mm": 2,
+      "calibration_candidates_at_5mm": 0,
+      "calibration_merge_clusters": 0,
+      "calibration_strict_matches": 1,
+      "retrospective_anatomy_macro_observed_pq": 0.45360454775432824,
+      "retrospective_relaxed_matches": 10,
+      "retrospective_strict_matches": 9,
+      "right_target_correct_vertices": 228
+    },
+    "H1": {
+      "adjacent_both_assigned": 462,
+      "adjacent_correct_separation": 2,
+      "adjacent_wrong_join": 460,
+      "calibration_candidates_at_10mm": 2,
+      "calibration_candidates_at_5mm": 0,
+      "calibration_merge_clusters": 1,
+      "calibration_strict_matches": 2,
+      "retrospective_anatomy_macro_observed_pq": 0.4203618771562482,
+      "retrospective_relaxed_matches": 11,
+      "retrospective_strict_matches": 9,
+      "right_target_correct_vertices": 110
+    },
+    "H2": {
+      "adjacent_both_assigned": 421,
+      "adjacent_correct_separation": 3,
+      "adjacent_wrong_join": 418,
+      "calibration_candidates_at_10mm": 4,
+      "calibration_candidates_at_5mm": 4,
+      "calibration_merge_clusters": 1,
+      "calibration_strict_matches": 2,
+      "retrospective_anatomy_macro_observed_pq": 0.40036464664071025,
+      "retrospective_relaxed_matches": 11,
+      "retrospective_strict_matches": 9,
+      "right_target_correct_vertices": 188
+    },
+    "H3": {
+      "adjacent_both_assigned": 406,
+      "adjacent_correct_separation": 5,
+      "adjacent_wrong_join": 401,
+      "calibration_candidates_at_10mm": 4,
+      "calibration_candidates_at_5mm": 4,
+      "calibration_merge_clusters": 1,
+      "calibration_strict_matches": 2,
+      "retrospective_anatomy_macro_observed_pq": 0.49503087217322733,
+      "retrospective_relaxed_matches": 11,
+      "retrospective_strict_matches": 11,
+      "right_target_correct_vertices": 188
+    },
+    "H3-TP-SP": {
+      "adjacent_both_assigned": 406,
+      "adjacent_correct_separation": 5,
+      "adjacent_wrong_join": 401,
+      "calibration_candidates_at_10mm": 4,
+      "calibration_candidates_at_5mm": 4,
+      "calibration_merge_clusters": 1,
+      "calibration_strict_matches": 2,
+      "retrospective_anatomy_macro_observed_pq": 0.49503087217322733,
+      "retrospective_relaxed_matches": 11,
+      "retrospective_strict_matches": 11,
+      "right_target_correct_vertices": 188
+    },
+    "H4": {
+      "adjacent_both_assigned": 458,
+      "adjacent_correct_separation": 82,
+      "adjacent_wrong_join": 376,
+      "calibration_candidates_at_10mm": 2,
+      "calibration_candidates_at_5mm": 1,
+      "calibration_merge_clusters": 0,
+      "calibration_strict_matches": 1,
+      "retrospective_anatomy_macro_observed_pq": 0.419578178162531,
+      "retrospective_relaxed_matches": 9,
+      "retrospective_strict_matches": 8,
+      "right_target_correct_vertices": 228
+    },
+    "Oracle": {
+      "adjacent_both_assigned": 600,
+      "adjacent_correct_separation": 133,
+      "adjacent_wrong_join": 467,
+      "calibration_candidates_at_10mm": 5,
+      "calibration_candidates_at_5mm": 5,
+      "calibration_merge_clusters": 0,
+      "calibration_strict_matches": 3,
+      "retrospective_anatomy_macro_observed_pq": 0.5472987843444959,
+      "retrospective_relaxed_matches": 14,
+      "retrospective_strict_matches": 12,
+      "right_target_correct_vertices": 214
+    }
+  },
+  "base_commit": "2839f60b91fd963d702ddcf5b982021b00d711e8",
+  "calibration_gate_passed": false,
+  "calibration_selection": "H3",
+  "clinical_validation": "NOT_ESTABLISHED",
+  "denominators": {
+    "calibration_instances": 5,
+    "retrospective_adjacent_point_pairs": 960,
+    "retrospective_instances": 15,
+    "retrospective_right_target_vertices": 285
+  },
+  "external_artifact_directory": "artifacts/stage1-model-b-v6-2-20261205/",
+  "receipt_sha256": {
+    "audit": "2aa03e99040bfd77a3e518b7f47ae1de23a80e41d3cb44375060865516182691",
+    "calibration": "1015a02ce157e92ef3bca176d8fc552fe87d2cc852d25e22f33f55024acc4c0d",
+    "evaluation": "8cbd39e288a1d5ea9136f425a1e0631d4b38f888e4f480d2fe89087c6e8f3771",
+    "prediction_seal": "885348d488600baf01a25d62a905e59b4686a12982eae7a43b44a0d03dedb6db"
+  },
+  "runtime": {
+    "matplotlib": "3.10.9",
+    "numpy": "1.26.4",
+    "python": "3.10.22",
+    "scikit_learn": "1.5.2",
+    "scipy": "1.15.3",
+    "torch": "2.5.1+cu121 (CPU execution)"
+  },
+  "slurm": {
+    "account": "anest-dept",
+    "actor_inference": 54299990,
+    "audit": 54299890,
+    "calibration": 54299989,
+    "review": 54300110,
+    "scoring": 54299991
+  }
+}

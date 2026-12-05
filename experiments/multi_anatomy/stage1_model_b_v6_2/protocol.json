@@ -1,0 +1,20 @@
+{
+  "base_commit": "2839f60b91fd963d702ddcf5b982021b00d711e8",
+  "candidate_distance_mm": [5.0, 10.0],
+  "peak_confirm_radius_mm": 8.0,
+  "maximum_refinement_mm": 6.0,
+  "confirmation_minimum_vertices": 8,
+  "confirmation_minimum_part_confidence": 0.60,
+  "single_parent_minimum_vertices": 16,
+  "single_parent_minimum_part_confidence": 0.80,
+  "density_anchor_weight": 0.65,
+  "tp_primary_weights": {"0": 1.0, "1": 0.12, "2": 0.55, "4": 0.0},
+  "offset_uncertainty_cap_mm": 3.0,
+  "minimum_strict_matches": 3,
+  "maximum_merge_clusters": 2,
+  "robustness_seed": 62061,
+  "primary_arms": ["H0", "H1", "H2", "H3", "H4"],
+  "diagnostic_arms": ["H0-full-range", "H3-TP-SP"],
+  "primary_ranking": ["strict observed PQ", "relaxed instance F1", "fewer merge clusters"],
+  "task_ranking": ["mean verified TP and SAP ownership recall", "strict observed PQ", "fewer merge clusters"]
+}

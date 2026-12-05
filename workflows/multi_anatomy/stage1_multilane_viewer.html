@@ -57,6 +57,10 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <label><input id="regionProfileToggle" type="checkbox"> Longitudinal profiles and hypotheses</label>
 <svg id="longitudinalProfile" viewBox="0 0 280 115" width="100%" aria-label="Longitudinal semantic profiles"></svg>
 <p id="regionAssociationDetails" aria-live="polite"></p>
+<div id="hypothesisControls" hidden>
+<label for="hypothesisSelection">Inspect vertebral hypothesis</label><select id="hypothesisSelection"></select>
+<p id="hypothesisDetails" aria-live="polite"></p>
+</div>
 </div><div id="blindControls" hidden><label for="annotationClass">Region label</label>
 <select id="annotationClass"><option>TP</option><option>SAP</option><option>SP</option><option>Sacrum</option><option>Other</option><option>Unknown</option></select>
 <p>Click a fused vertex to add or remove it from the selected region.</p>
@@ -115,6 +119,8 @@ const regionControls=document.getElementById('regionAssociationControls'), regio
 const regionDetails=document.getElementById('regionAssociationDetails'), regionGraph=document.getElementById('regionGraph');
 const profileCanvas=document.getElementById('longitudinalProfile'), profileToggle=document.getElementById('regionProfileToggle');
 const positiveEdges=document.getElementById('positiveRegionEdges'),negativeEdges=document.getElementById('negativeRegionEdges');
+const hypothesisControls=document.getElementById('hypothesisControls'),hypothesisSelection=document.getElementById('hypothesisSelection');
+const hypothesisDetails=document.getElementById('hypothesisDetails');
 document.getElementById('blindOption').hidden=!semantic;
 if(semantic)document.getElementById('landmarkResults').hidden=true;
 const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
@@ -248,6 +254,21 @@ function updateRegionAssociation(){
   profileCanvas.hidden=!show||!g||!profileToggle.checked;
   profileCanvas.style.display=profileCanvas.hidden?"none":"block";
   profileCanvas.replaceChildren();
+  const hypotheses=show?item.v62?.arms[instanceModel.value]:null;
+  hypothesisControls.hidden=!hypotheses;
+  hypothesisSelection.replaceChildren();
+  if(hypotheses){
+    hypothesisSelection.onchange=()=>describeHypothesis(hypotheses);
+    hypotheses.decisions.forEach((d,i)=>{
+      const option=document.createElement('option');option.value=String(i);
+      option.textContent=(d.confirmed?'Peak ':'Unresolved ')+(i+1)+' · '+d.position_mm.toFixed(1)+' mm';
+      hypothesisSelection.append(option);
+    });
+    describeHypothesis(hypotheses);
+    if(!profileCanvas.hidden)renderHypothesisProfile(hypotheses);
+    return;
+  }
+  hypothesisDetails.textContent='';
   if(profileCanvas.hidden||!g.longitudinal_mm.length)return;
   const lo=g.longitudinal_mm[0],hi=g.longitudinal_mm.at(-1);
   const maximum=Math.max(1e-6,...g.profile.flat());
@@ -260,6 +281,46 @@ function updateRegionAssociation(){
   const legend=regionSvg('text',{x:8,y:109,fill:'#dce7f1','font-size':10});
   legend.textContent='TP · SAP · SP · Other · combined | cranial coordinate →';
   profileCanvas.append(legend);
+}
+function describeHypothesis(arm){
+  const d=arm.decisions[Number(hypothesisSelection.value)];
+  if(!d){hypothesisDetails.textContent='No supported peak';return;}
+  const parts=['TP','SAP','SP','Sacrum','Other'];
+  const detail=d.region_ids.map(i=>'region '+(i+1)+' '+parts[item.v62.region_part[i]]);
+  hypothesisDetails.textContent=d.reason+' · '+d.raw_mm.toFixed(1)+' → '+d.position_mm.toFixed(1)+' mm · '+
+    (detail.length?detail.join(', '):'No nearby proposal evidence');
+}
+function renderHypothesisProfile(arm){
+  const layers=[['H0-full-range','#8995a5'],['H1','#5fadff'],['H2','#4eda98']];
+  const ref=evaluator()?item.v62.offline_reference_mm:[];
+  const inspected=item.v62.arms[instanceModel.value];
+  const positions=[...layers.flatMap(([k])=>item.v62.arms[k].bins),...inspected.bins,...ref];
+  if(!positions.length)return;
+  const lo=Math.min(...positions),hi=Math.max(...positions);
+  const xx=s=>8+264*(s-lo)/Math.max(1e-6,hi-lo);
+  for(const [candidate,color] of [...layers,[instanceModel.value,'#ffd272']]){
+    const entry=item.v62.arms[candidate];
+    const curve=entry.curves.at(-1)||[];
+    const max=Math.max(1e-6,...curve);
+    const dots=curve.map((v,i)=>xx(entry.bins[i])+','+(68-57*v/max)).join(' ');
+    profileCanvas.append(regionSvg('polyline',{points:dots,fill:'none',stroke:color,'stroke-width':1.4}));
+  }
+  for(const v of ref)
+    profileCanvas.append(regionSvg('line',{x1:xx(v),x2:xx(v),y1:5,y2:73,stroke:'#f49dff','stroke-dasharray':'4,3'}));
+  arm.decisions.forEach(d=>{
+    const p=xx(d.position_mm);
+    profileCanvas.append(regionSvg('line',{x1:p,x2:p,y1:5,y2:74,stroke:d.confirmed?'#ffd272':'#ff7369',
+                                           'stroke-dasharray':d.confirmed?'2,3':'1,4'}));
+  });
+  const colors=['#50acff','#ff9f58','#59d998'];
+  item.v62.corrected_votes_mm.forEach((p,i)=>{
+    const part=item.v62.region_part[i];
+    if(part>2)return;
+    profileCanvas.append(regionSvg('circle',{cx:xx(p),cy:78+part*5,r:1.2,fill:colors[part],opacity:.64}));
+  });
+  const text=regionSvg('text',{x:8,y:108,fill:'#dce7f1','font-size':9});
+  text.textContent='raw gray · original blue · corrected green · selected amber'+(ref.length?' · ref pink':'');
+  profileCanvas.append(text);
 }
 function renderRegionLinks(){
   regionGraph.replaceChildren();
