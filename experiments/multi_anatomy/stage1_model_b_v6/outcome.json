@@ -1,0 +1,586 @@
+{
+  "arms": {
+    "I0": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.625,
+            "PQ": 0.3900925575450258,
+            "evaluable_preds": 6,
+            "mIoU": 0.6241480920720412,
+            "matches": 5,
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.2857142857142857,
+            "PQ": 0.12312549329123915,
+            "evaluable_preds": 2,
+            "mIoU": 0.430939226519337,
+            "matches": 1,
+            "precision": 0.5,
+            "recall": 0.2,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.45535714285714285,
+          "PQ": 0.25660902541813246,
+          "mIoU": 0.5275436592956891,
+          "precision": 0.6666666666666667,
+          "recall": 0.35
+        },
+        "matches": 6,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.375,
+            "PQ": 0.2992556931382462,
+            "evaluable_preds": 6,
+            "mIoU": 0.7980151817019898,
+            "matches": 3,
+            "precision": 0.5,
+            "recall": 0.3,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 2,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.1875,
+          "PQ": 0.1496278465691231,
+          "mIoU": 0.3990075908509949,
+          "precision": 0.25,
+          "recall": 0.15
+        },
+        "matches": 3,
+        "references": 15
+      }
+    },
+    "I0-S": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.8,
+            "PQ": 0.5530792494201722,
+            "evaluable_preds": 10,
+            "mIoU": 0.6913490617752152,
+            "matches": 8,
+            "precision": 0.8,
+            "recall": 0.8,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.75,
+            "PQ": 0.3576237616241214,
+            "evaluable_preds": 3,
+            "mIoU": 0.4768316821654952,
+            "matches": 3,
+            "precision": 1.0,
+            "recall": 0.6,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.775,
+          "PQ": 0.45535150552214676,
+          "mIoU": 0.5840903719703552,
+          "precision": 0.9,
+          "recall": 0.7
+        },
+        "matches": 11,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.7,
+            "PQ": 0.5052500164245137,
+            "evaluable_preds": 10,
+            "mIoU": 0.7217857377493052,
+            "matches": 7,
+            "precision": 0.7,
+            "recall": 0.7,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.25,
+            "PQ": 0.13778118609406953,
+            "evaluable_preds": 3,
+            "mIoU": 0.5511247443762781,
+            "matches": 1,
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.475,
+          "PQ": 0.32151560125929163,
+          "mIoU": 0.6364552410627917,
+          "precision": 0.5166666666666666,
+          "recall": 0.44999999999999996
+        },
+        "matches": 8,
+        "references": 15
+      }
+    },
+    "I1-61": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.16666666666666666,
+            "PQ": 0.045862157314885986,
+            "evaluable_preds": 2,
+            "mIoU": 0.2751729438893159,
+            "matches": 1,
+            "precision": 0.5,
+            "recall": 0.1,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 1,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.08333333333333333,
+          "PQ": 0.022931078657442993,
+          "mIoU": 0.13758647194465795,
+          "precision": 0.25,
+          "recall": 0.05
+        },
+        "matches": 1,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 2,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 1,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.0,
+          "PQ": 0.0,
+          "mIoU": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "matches": 0,
+        "references": 15
+      }
+    },
+    "I2-61": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 1,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 1,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.0,
+          "PQ": 0.0,
+          "mIoU": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "matches": 0,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 1,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 1,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.0,
+          "PQ": 0.0,
+          "mIoU": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "matches": 0,
+        "references": 15
+      }
+    },
+    "I3-113": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.3333333333333333,
+            "PQ": 0.09847298939119524,
+            "evaluable_preds": 2,
+            "mIoU": 0.2954189681735857,
+            "matches": 2,
+            "precision": 1.0,
+            "recall": 0.2,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.75,
+            "PQ": 0.2706606771384732,
+            "evaluable_preds": 3,
+            "mIoU": 0.3608809028512976,
+            "matches": 3,
+            "precision": 1.0,
+            "recall": 0.6,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.5416666666666666,
+          "PQ": 0.18456683326483422,
+          "mIoU": 0.32814993551244165,
+          "precision": 1.0,
+          "recall": 0.4
+        },
+        "matches": 5,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 2,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 3,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.0,
+          "PQ": 0.0,
+          "mIoU": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "matches": 0,
+        "references": 15
+      }
+    },
+    "I3-257": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.3333333333333333,
+            "PQ": 0.09485851337975058,
+            "evaluable_preds": 2,
+            "mIoU": 0.28457554013925174,
+            "matches": 2,
+            "precision": 1.0,
+            "recall": 0.2,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.5714285714285714,
+            "PQ": 0.1816082256367535,
+            "evaluable_preds": 2,
+            "mIoU": 0.3178143948643186,
+            "matches": 2,
+            "precision": 1.0,
+            "recall": 0.4,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.45238095238095233,
+          "PQ": 0.13823336950825205,
+          "mIoU": 0.3011949675017852,
+          "precision": 1.0,
+          "recall": 0.30000000000000004
+        },
+        "matches": 4,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 2,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 2,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.0,
+          "PQ": 0.0,
+          "mIoU": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "matches": 0,
+        "references": 15
+      }
+    },
+    "I3-61": {
+      "0.25": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.3076923076923077,
+            "PQ": 0.08128586310339696,
+            "evaluable_preds": 3,
+            "mIoU": 0.2641790550860401,
+            "matches": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.2,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.75,
+            "PQ": 0.2509363270102317,
+            "evaluable_preds": 3,
+            "mIoU": 0.33458176934697564,
+            "matches": 3,
+            "precision": 1.0,
+            "recall": 0.6,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.5288461538461539,
+          "PQ": 0.16611109505681435,
+          "mIoU": 0.2993804122165079,
+          "precision": 0.8333333333333333,
+          "recall": 0.4
+        },
+        "matches": 5,
+        "references": 15
+      },
+      "0.5": {
+        "anatomies": {
+          "s1082": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 3,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 10
+          },
+          "s1336": {
+            "F1": 0.0,
+            "PQ": 0.0,
+            "evaluable_preds": 3,
+            "mIoU": 0.0,
+            "matches": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "references": 5
+          }
+        },
+        "macro": {
+          "F1": 0.0,
+          "PQ": 0.0,
+          "mIoU": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "matches": 0,
+        "references": 15
+      }
+    }
+  },
+  "baseline": {
+    "anatomies": {
+      "s1082": {
+        "F1": 0.375,
+        "PQ": 0.2992556931382462,
+        "evaluable_preds": 6,
+        "mIoU": 0.7980151817019898,
+        "matches": 3,
+        "precision": 0.5,
+        "recall": 0.3,
+        "references": 10
+      },
+      "s1336": {
+        "F1": 0.0,
+        "PQ": 0.0,
+        "evaluable_preds": 2,
+        "mIoU": 0.0,
+        "matches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "references": 5
+      }
+    },
+    "macro": {
+      "F1": 0.1875,
+      "PQ": 0.1496278465691231,
+      "mIoU": 0.3990075908509949,
+      "precision": 0.25,
+      "recall": 0.15
+    },
+    "matches": 3,
+    "references": 15
+  },
+  "calibration_selected": "I3-61",
+  "dataset_sha256": "67affcacbf31359387a2d1d0c61c6192014fdc95a47a9aba5b7a5a3860794b5c",
+  "evaluation_sha256": "879c722e9b975a50cbc2c22737b29f7d0610a3faf7b28e2e9ffa7add420efd89",
+  "fused": 107125,
+  "independent_anatomical_generalization": "UNCONFIRMED",
+  "lumbar": 36801,
+  "predictions_sha256": "5ab784e7cae4e37fb90c3daa826e84e68e31be091cb6e2f399a11f598beb9758",
+  "selected": {
+    "anatomies": {
+      "s1082": {
+        "F1": 0.0,
+        "PQ": 0.0,
+        "evaluable_preds": 3,
+        "mIoU": 0.0,
+        "matches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "references": 10
+      },
+      "s1336": {
+        "F1": 0.0,
+        "PQ": 0.0,
+        "evaluable_preds": 3,
+        "mIoU": 0.0,
+        "matches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "references": 5
+      }
+    },
+    "macro": {
+      "F1": 0.0,
+      "PQ": 0.0,
+      "mIoU": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "matches": 0,
+    "references": 15
+  },
+  "semantic_geometry": {
+    "anatomies": {
+      "s1082": {
+        "F1": 0.7,
+        "PQ": 0.5052500164245137,
+        "evaluable_preds": 10,
+        "mIoU": 0.7217857377493052,
+        "matches": 7,
+        "precision": 0.7,
+        "recall": 0.7,
+        "references": 10
+      },
+      "s1336": {
+        "F1": 0.25,
+        "PQ": 0.13778118609406953,
+        "evaluable_preds": 3,
+        "mIoU": 0.5511247443762781,
+        "matches": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.2,
+        "references": 5
+      }
+    },
+    "macro": {
+      "F1": 0.475,
+      "PQ": 0.32151560125929163,
+      "mIoU": 0.6364552410627917,
+      "precision": 0.5166666666666666,
+      "recall": 0.44999999999999996
+    },
+    "matches": 8,
+    "references": 15
+  }
+}

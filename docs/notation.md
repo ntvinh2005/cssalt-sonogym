@@ -896,3 +896,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** R0 extends historical weighted EdgeConv optimization. R1 gives equal loss weight to present classes within each anatomy. R2 additionally samples measured neighbors from actual radius sets. R2-region averages region losses within each class. E0, E1 and E2 use the same expanded reference and compare statistical geometry, flat EdgeConv and coarse-to-fine EdgeConv, respectively.
 - **Intuition:** Separate optimization duration, anatomical supervision balance, physical neighborhood coverage and semantic head design on matched measurements.
 - **Source:** approved Model B V5.1 campaign and `experiments/multi_anatomy/stage1_model_b_v5_1/training.json`.
+
+### Model B V6 arms
+
+- **Kind:** methods.
+- **Definition:** I0 finds density peaks and valleys on the public longitudinal acquisition axis. I0-S uses the same procedure with a predicted non-sacral mask. I1 learns 16-dimensional instance embeddings from measured geometry with a randomly initialized V5.1 encoder. I2 learns an instance head on frozen E1 features. I3 fine-tunes E1 and adds predicted semantic probabilities to the instance head.
+- **Intuition:** Compare measured geometry clustering, learned ownership, frozen semantic transfer and joint semantic-instance learning.
+- **Source:** approved Model B V6 campaign and `experiments/multi_anatomy/stage1_model_b_v6/protocol.json`.
+
+### Observed-instance metrics
+
+- **Kind:** metrics.
+- **Definition:** Assign predicted and reference anonymous vertebrae one-to-one by the count of matches at each observed-point IoU threshold and then by their summed IoU. Restrict the overlap calculation to verified lumbar or sacral points. Panoptic Quality is the sum of matched IoUs divided by half the sum of evaluable predicted and reference instance counts.
+- **Intuition:** Measure observed ownership independently of ID numbering and disclose clusters with insufficient verification.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v6_grouping.py:match_instances`.

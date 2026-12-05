@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V6
+
+Qualified same-ray transfer and fusion consistency yielded 36,801 measured
+lumbar vertices across nine anatomies. The single-cloud exercise matched
+5/5 anonymous instances. All learned checkpoints matched 0/15 retrospective
+instances at IoU 0.50 versus 3/15 for geometry and 8/15 for geometry with E1
+foreground. The latter reached 0/5 at that threshold on calibration.
+Adjacent-owner merges and uncertain coverage prevent downstream counting.
+[Model B V6 report](docs/research/PHASE1_MODEL_B_V6_REPORT.md).
+
 ## Phase 1 Model B V5.1
 
 Extended training and radius-aware sampling recovered learned 3D semantic

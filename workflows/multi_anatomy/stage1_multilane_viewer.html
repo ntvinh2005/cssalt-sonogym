@@ -47,7 +47,9 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <div id="landmarkStatus"></div><p id="landmarkDetail" aria-live="polite"></p>
 </fieldset></div>
 <fieldset id="semanticControls" hidden><legend>Semantic segmentation</legend>
-<label for="semanticModel">Model</label><select id="semanticModel"></select><p id="semanticDetails" aria-live="polite"></p>
+<label for="semanticModel">Semantic model</label><select id="semanticModel"></select><p id="semanticDetails" aria-live="polite"></p>
+<div id="instanceControls" hidden><label for="instanceModel">Instance model</label><select id="instanceModel"></select>
+<label for="instanceSelection">Inspect instance</label><select id="instanceSelection"></select><p id="instanceDetails" aria-live="polite"></p></div>
 <div id="blindControls" hidden><label for="annotationClass">Region label</label>
 <select id="annotationClass"><option>TP</option><option>SAP</option><option>SP</option><option>Sacrum</option><option>Other</option><option>Unknown</option></select>
 <p>Click a fused vertex to add or remove it from the selected region.</p>
@@ -59,6 +61,11 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <option data-semantic value="semanticPred" hidden>Predicted semantics</option>
 <option data-semantic value="semanticConfidence" hidden>Semantic confidence</option>
 <option data-semantic value="semanticRegion" hidden>Predicted regions</option>
+<option data-instance value="instancePred" hidden>Anonymous instances</option>
+<option data-instance value="instanceCombined" hidden>Semantic parts within instances</option>
+<option data-instance value="instanceConfidence" hidden>Instance assignment score</option>
+<option data-instance value="instanceReference" hidden>Reference instances (offline)</option>
+<option data-instance value="instanceErrors" hidden>Merge and split errors (offline)</option>
 <option data-semantic value="semanticReference" hidden>CT-derived reference · evaluator only</option>
 <option data-semantic value="semanticOriginal" hidden>Original V5 labels · evaluator only</option>
 <option data-semantic value="semanticCoarse" hidden>Coarse labels · evaluator only</option>
@@ -89,8 +96,10 @@ const comparison=Object.values(data).some(scene=>scene.graph||scene.v4);
 const semantic=Object.values(data).some(scene=>scene.v5), semanticModel=document.getElementById('semanticModel');
 const semanticDetails=document.getElementById('semanticDetails'), blindControls=document.getElementById('blindControls');
 const annotationClass=document.getElementById('annotationClass'), annotationCount=document.getElementById('annotationCount');
-const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality','semanticOriginal','semanticCoarse','semanticFine'];
+const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality','semanticOriginal','semanticCoarse','semanticFine','instanceReference','instanceErrors'];
 document.getElementById('semanticControls').hidden=!semantic;
+const instanceModel=document.getElementById('instanceModel'), instanceSelection=document.getElementById('instanceSelection');
+const instanceControls=document.getElementById('instanceControls'), instanceDetails=document.getElementById('instanceDetails');
 document.getElementById('blindOption').hidden=!semantic;
 if(semantic)document.getElementById('landmarkResults').hidden=true;
 const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
@@ -113,7 +122,7 @@ function activeLandmark(l){
   const toggles={'B1':showB1,'V2-C':showV2,'V3-R':showV3R,'V3-J':showV3J,'V4-S':v4S};
   return !l.predictor||!toggles[l.predictor]||toggles[l.predictor].checked;
 }
-function evaluator(){return !lmEnabled||mode.value==='evaluator';}
+function evaluator(){return !(semantic||lmEnabled)||mode.value==='evaluator';}
 function blinded(){return semantic&&mode.value==='blind';}
 if(!gl) { legend.textContent='WebGL is unavailable. Open the accompanying PLY files or PNGs.'; }
 else {
@@ -157,8 +166,37 @@ function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.point
       const opt=document.createElement('option');opt.value=name;opt.textContent=name;structuredPicker.append(opt);
     }
   }
+  instanceModel.replaceChildren();
+  for(const name of Object.keys(item.v6?.predictions||{})){
+    const opt=document.createElement('option');opt.value=name;opt.textContent=name;instanceModel.append(opt);
+  }
+  setInstanceSelection();
   highlighted=null;
   updateMode();
+}
+function setInstanceSelection(){
+  instanceSelection.replaceChildren();
+  for(const entry of [{id:0,name:'All measured points'},...(item.v6?.predictions[instanceModel.value]?.composition||[])]){
+    const opt=document.createElement('option');opt.value=String(entry.id);
+    opt.textContent=entry.name||'Instance '+entry.id;instanceSelection.append(opt);
+  }
+  instanceSelection.value='0';
+}
+function updateInstance(){
+  instanceControls.hidden=!item.v6||blinded()||!Object.keys(item.v6.predictions).length;
+  for(const opt of document.querySelectorAll('[data-instance]')){
+    opt.hidden=!item.v6||blinded()||(offlineColors.includes(opt.value)&&!evaluator())
+      ||(!Object.keys(item.v6.predictions).length&&opt.value!=='instanceReference');
+  }
+  const p=item.v6?.predictions[instanceModel.value];
+  const n=Number(instanceSelection.value);
+  const c=p?.composition.find(record=>record.id===n);
+  const names=['Unknown','TP','SAP','SP','Sacrum','Other'];
+  instanceDetails.textContent=instanceControls.hidden||!p?'':(c?
+    c.points+' measured points · E1 composition '+c.semantics.map((v,i)=>names[i]+' '+v).join(' · '):
+    p.composition.length+' anonymous instances · '+p.unassigned+' unassigned points');
+  if(item.v6&&evaluator()&&colors.value==='instanceErrors')
+    instanceDetails.textContent+=' · green matched · red merged · amber fragmented · purple unmatched · dark gray unevaluable';
 }
 function updateMode(){
   for(const l of Object.values(active))l.label.hidden=!!l.offline&&!evaluator();
@@ -179,6 +217,7 @@ function updateMode(){
     annotationCount.textContent=Object.keys(marked[patient.value]||{}).length+' selected vertices';
     semanticDetails.textContent=blinded()?'':(noPredictions?'Reference and geometry review':'TP blue · SAP orange · SP green · Sacrum purple · Other light gray · Unknown dark gray');
   }
+  updateInstance();
   if(lmEnabled)renderStatus();
   renderStructured();
   if(item.v4){
@@ -343,6 +382,11 @@ function renderLandmarks(r,sx,sy,w,h){
     }
   }
 }
+function instanceColor(i){
+  if(!i)return [.17,.22,.28];
+  const hue=(i*.61803398875)%1, a=2*Math.PI*hue;
+  return [0,2,4].map(o=>.62+.29*Math.cos(a+o*Math.PI/3));
+}
 function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteBuffer(l.rgb);
     const lane=decode(l.lane,Uint8Array), level=decode(l.level,Uint8Array), error=decode(l.error,Uint16Array), confidence=decode(l.confidence,Uint8Array), observations=decode(l.observations,Uint16Array), vals=new Float32Array(l.count*3);
     const topics={part:partColors,levelPred:[gray,[.40,.65,1],[.31,.81,.64]],sidePred:[gray,[.62,.55,1],[.95,.48,.60],[.85,.86,.50]],uncertainty:[gray,[.35,.77,1]]};
@@ -350,6 +394,13 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
     const v5Prediction=item.v5?.predictions[semanticModel.value];
     const fromModel=l===active.A_fused&&v5Prediction?v5Prediction[chosen]:null;
     const predicted=decode(fromModel||l[chosen],chosen==='semanticRegion'?Uint16Array:Uint8Array);
+    const instancePrediction=l===active.A_fused?item.v6?.predictions[instanceModel.value]:null;
+    const instanceValues=decode(instancePrediction?.instancePred,Uint16Array);
+    const instanceReference=decode(l.instanceReference,Uint16Array);
+    const instanceConfidence=decode(instancePrediction?.instanceConfidence,Uint8Array);
+    const instanceErrors=decode(instancePrediction?.instanceErrors,Uint8Array);
+    const chosenPart=decode(v5Prediction?.semanticPred,Uint8Array);
+    const selection=blinded()?0:Number(instanceSelection.value)||0;
     const semanticPalette=[[.17,.22,.28],[.25,.65,.91],[.99,.56,.21],[.31,.72,.42],[.64,.39,.88],[.68,.72,.76]];
     const qualityPalette=[[.17,.22,.28],[.84,.28,.33],[.32,.38,.47],[.99,.72,.31],[.87,.30,.66],[.28,.69,.86],[.31,.78,.51]];
     for(let i=0;i<l.count;i++){let c=l.color;
@@ -367,6 +418,16 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
       if(predicted.length&&chosen==='semanticError')c=[semanticPalette[0],[.27,.75,.46],[.90,.35,.30],[.93,.69,.28]][predicted[i]];
       if(predicted.length&&chosen==='semanticRegion')c=predicted[i]?palette[(predicted[i]-1)%palette.length]:semanticPalette[0];
       if(predicted.length&&chosen==='semanticConfidence'){const f=predicted[i]/255;c=[.24+.71*f,.28+.60*f,.61-.44*f];}
+      if(instanceValues.length&&chosen==='instancePred')c=instanceColor(instanceValues[i]);
+      if(instanceValues.length&&chosen==='instanceCombined')
+        c=instanceValues[i]&&chosenPart.length?semanticPalette[chosenPart[i]]:semanticPalette[0];
+      if(instanceReference.length&&chosen==='instanceReference')c=instanceColor(instanceReference[i]);
+      if(instanceConfidence.length&&chosen==='instanceConfidence'){
+        const f=instanceConfidence[i]/255;c=instanceValues[i]?[.25+.73*f,.34+.48*f,.74-.59*f]:semanticPalette[0];
+      }
+      if(instanceErrors.length&&chosen==='instanceErrors')
+        c=[semanticPalette[0],[.28,.73,.51],[.93,.38,.28],[.86,.67,.29],[.61,.40,.88]][instanceErrors[i]];
+      if(selection&&instanceValues.length&&instanceValues[i]!==selection)c=[.13,.17,.21];
       vals.set(c,i*3);
     } l.rgb=buffer(vals);
   } draw();
@@ -391,6 +452,8 @@ patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors
 mode.onchange=updateMode;size.oninput=draw;
 if(semantic){
   semanticModel.onchange=resetColors;
+  instanceModel.onchange=()=>{setInstanceSelection();updateMode();};
+  instanceSelection.onchange=()=>{updateInstance();resetColors();};
   document.getElementById('exportAnnotations').onclick=()=>{
     const data=JSON.stringify({reference:'Measured fused cloud indices',sessions:Object.fromEntries(Object.entries(marked).map(([key,val])=>[key,{
       cloud_sha256:scenesHash(key),selections:Object.entries(val).map(([index,label])=>({index:Number(index),label}))
@@ -430,9 +493,13 @@ canvas.addEventListener('pointerup',e=>{
     const confidences=v5Prediction?decode(v5Prediction.semanticConfidence,Uint8Array):[];
     const names=['Unknown','TP','SAP','SP','Sacrum','Other'];
     const ref=evaluator()?decode(item.layers.A_fused.semanticReference,Uint8Array):[];
+    const v6=item.v6?.predictions[instanceModel.value];
+    const instance=v6?decode(v6.instancePred,Uint16Array)[best]:null;
+    const score=v6?decode(v6.instanceConfidence,Uint8Array)[best]/255:null;
     semanticDetails.textContent='Measured index '+best+' · frame '+frame+' · lane '+lane+' · pixel '+row+', '+col+
       (values.length?' · '+names[values[best]]+' · confidence '+(confidences[best]/255).toFixed(2):'')+
-      (ref.length?' · offline reference '+names[ref[best]]:'');
+      (ref.length?' · offline reference '+names[ref[best]]:'')+
+      (instance!==null?' · '+(instance?'instance '+instance+' · assignment '+score.toFixed(2):'unassigned'):'');
     return;
   }
   detail.textContent='Measured vertex '+best+' · B-mode frame '+frame+', lane '+lane+', row '+row+', column '+col+

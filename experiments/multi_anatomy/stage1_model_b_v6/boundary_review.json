@@ -1,0 +1,127 @@
+{
+  "decisions": {
+    "s0010-IAP_SAP-2": [
+      "UNRESOLVED",
+      "Pink-cyan junction near a facet and the B-mode sample is at the edge."
+    ],
+    "s0010-IAP_SAP-3": [
+      "UNRESOLVED",
+      "Pink-to-orange facet neighborhood and another accessible interface nearby."
+    ],
+    "s0010-lamina_SAP-0": [
+      "PROVISIONAL_LAMINA",
+      "Crosshair tracks the laminar arch across views and the echo follows the near cortex."
+    ],
+    "s0010-lamina_SAP-1": [
+      "UNRESOLVED",
+      "Outer arch near a cyan-to-blue border and the superficial echo is poorly isolated."
+    ],
+    "s0010-unknown_boundary-4": [
+      "REJECTED",
+      "Lateral image edge with no clearly supported local cortical return."
+    ],
+    "s0010-unknown_boundary-5": [
+      "UNRESOLVED",
+      "A visible echo coincides with a pink-orange articular interface."
+    ],
+    "s1082-IAP_SAP-2": [
+      "UNRESOLVED",
+      "The near facet surface crosses the pink and orange regions on the registered section."
+    ],
+    "s1082-IAP_SAP-3": [
+      "PROVISIONAL_IAP",
+      "Distinct inferior pink projection across sections and a corresponding visible local echo."
+    ],
+    "s1082-lamina_SAP-0": [
+      "UNRESOLVED",
+      "The sampled bend lies near the lamina and TP interface with weak isolated echo."
+    ],
+    "s1082-lamina_SAP-1": [
+      "UNRESOLVED",
+      "Repeat of the same junction offers no new independent anatomical support."
+    ],
+    "s1082-unknown_boundary-4": [
+      "UNRESOLVED",
+      "Blue and cyan are indistinct at the TP root near the image margin."
+    ],
+    "s1082-unknown_boundary-5": [
+      "UNRESOLVED",
+      "Blue-gray boundary and a very lateral return prevent part confirmation."
+    ],
+    "s1082_recovery-IAP_SAP-2": [
+      "UNRESOLVED",
+      "Pink facet shoulder borders the neighboring process and the return is off the streak centre."
+    ],
+    "s1082_recovery-IAP_SAP-3": [
+      "UNRESOLVED",
+      "Crosshair lies near a blue-cyan-pink confluence and the echo is near the image edge."
+    ],
+    "s1082_recovery-lamina_SAP-0": [
+      "UNRESOLVED",
+      "The point lies between laminar cyan and facet colors on the posterior rim."
+    ],
+    "s1082_recovery-lamina_SAP-1": [
+      "PROVISIONAL_LAMINA",
+      "Cyan cortical arch is coherent across views and a distinct stripe reaches the sample."
+    ],
+    "s1082_recovery-unknown_boundary-4": [
+      "S1_UNRESOLVED",
+      "The owner remains S1 with no fine semantic role."
+    ],
+    "s1082_recovery-unknown_boundary-5": [
+      "UNRESOLVED",
+      "Laminar extension near the TP root and non-isolated cortical response."
+    ],
+    "s1336-IAP_SAP-2": [
+      "PROVISIONAL_IAP",
+      "Pink inferior projection remains distinct in all three CT sections with a measurable echo at the cortical rim."
+    ],
+    "s1336-IAP_SAP-3": [
+      "UNRESOLVED",
+      "Thin mixed-color transition and edge-of-image correspondence."
+    ],
+    "s1336-lamina_SAP-0": [
+      "UNRESOLVED",
+      "Near the arch tip but the sampled B-mode is weak at the lateral margin."
+    ],
+    "s1336-lamina_SAP-1": [
+      "UNRESOLVED",
+      "Cyan is adjacent to the blue process and the echo does not isolate the contact."
+    ],
+    "s1336-unknown_boundary-4": [
+      "UNRESOLVED",
+      "Visible echo at the posterior arch near the SP base provides unresolved part ownership."
+    ],
+    "s1336-unknown_boundary-5": [
+      "REJECTED",
+      "Small isolated patch and the recorded lateral echo does not resolve the proposed cortical interface."
+    ],
+    "s1365-IAP_SAP-2": [
+      "UNRESOLVED",
+      "Pink and orange meet at the endpoint and the crosshair is at the lateral field boundary."
+    ],
+    "s1365-IAP_SAP-3": [
+      "PROVISIONAL_IAP",
+      "Distinct pink inferior cortex in the scans despite a lateral B-mode measurement."
+    ],
+    "s1365-lamina_SAP-0": [
+      "PROVISIONAL_LAMINA",
+      "The point follows the arch on the source CT and a measured stripe is preserved."
+    ],
+    "s1365-lamina_SAP-1": [
+      "UNRESOLVED",
+      "Cyan and blue meet at the measured vertex and the local return is diffuse."
+    ],
+    "s1365-unknown_boundary-4": [
+      "S1_UNRESOLVED",
+      "The S1 owner is distinct from the evaluated lumbar class and sacral reference."
+    ],
+    "s1365-unknown_boundary-5": [
+      "UNRESOLVED",
+      "Thin cortical transition is adjacent to both the cyan arch and orange facet."
+    ]
+  },
+  "panel_sha256": "6525a8255ca9d3d477c846cbf3bb527899fef55b6d1eff4d84ee63406e3a3576",
+  "reviewer": "project agent, before reading actor predictions",
+  "scope": "provisional diagnostic review only; no supervision changes"
+}
