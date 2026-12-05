@@ -931,3 +931,24 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Match actor candidate coordinates to measured owner medians one-to-one by the number within a fixed millimetre tolerance, then their summed absolute errors. Compute continuous position errors on a separate unrestricted minimum-distance assignment.
 - **Intuition:** Quantify candidate recovery before region grouping and expose unmatched hypotheses.
 - **Source:** `workflows/multi_anatomy/stage1_landmark_v62_audit.py:peak_metrics`.
+
+### Model B V7 direct anatomical identification arms
+
+- **Kind:** method
+- **Definition:** C0 matches independent monotone TP, SAP and SP sequences to sacrum-relative measured references. C1 seeds sequence alignment from the stronger TP side. C2 selects the strongest eligible sequence and refines supported numbers with complementary sequences. C3 applies fitting-side part offsets and their measured spread before C2 alignment. The output attaches partial or complete identities to existing measured vertices.
+- **Intuition:** Observed anatomical parts can support a shared vertebral order even when whole measured vertebrae cannot be separated cleanly.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v7.py:count`.
+
+### Observed proposal ownership purity
+
+- **Kind:** metric
+- **Definition:** For a proposed anatomical region (R), use the fraction of its verified lumbar vertices belonging to the most represented verified vertebral owner.
+- **Intuition:** It describes the severity of mixed ownership in an observed proposal whose boundaries may be imperfect.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v7_study.py:purity`.
+
+### Measured anatomical identity accuracy
+
+- **Kind:** metric
+- **Definition:** The numerator is the number of original measured vertices whose applicable part, absolute level and side equal their verified references. Total accuracy divides by all measured vertices with jointly evaluable references. Conditional accuracy divides by that same mask restricted to complete predicted identities. Sacrum has a part-only identity.
+- **Intuition:** The total accuracy charges abstention against reference coverage, while the conditional accuracy describes accepted assignments. A group with the correct shape and the wrong absolute level receives no joint credit.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v7_study.py:evaluate`.

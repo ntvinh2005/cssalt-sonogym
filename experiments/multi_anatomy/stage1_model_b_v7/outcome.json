@@ -1,0 +1,364 @@
+{
+  "arena": "CPU only",
+  "base_commit": "ff19942d41f3228098b0fc821ee366dec2a708d7",
+  "calibration": {
+    "E1-61": {
+      "C0": {
+        "joint": [
+          1661,
+          2942
+        ],
+        "level": [
+          173,
+          4643
+        ],
+        "lumbar_joint": [
+          0,
+          1244
+        ]
+      },
+      "C1": {
+        "joint": [
+          1676,
+          2942
+        ],
+        "level": [
+          1056,
+          4643
+        ],
+        "lumbar_joint": [
+          15,
+          1244
+        ]
+      },
+      "C2": {
+        "joint": [
+          1676,
+          2942
+        ],
+        "level": [
+          1056,
+          4643
+        ],
+        "lumbar_joint": [
+          15,
+          1244
+        ]
+      },
+      "C3": {
+        "joint": [
+          1923,
+          2942
+        ],
+        "level": [
+          1335,
+          4643
+        ],
+        "lumbar_joint": [
+          262,
+          1244
+        ]
+      }
+    },
+    "R2-61": {
+      "C0": {
+        "joint": [
+          1652,
+          2942
+        ],
+        "level": [
+          1,
+          4643
+        ],
+        "lumbar_joint": [
+          0,
+          1244
+        ]
+      },
+      "C1": {
+        "joint": [
+          1652,
+          2942
+        ],
+        "level": [
+          13,
+          4643
+        ],
+        "lumbar_joint": [
+          0,
+          1244
+        ]
+      },
+      "C2": {
+        "joint": [
+          1652,
+          2942
+        ],
+        "level": [
+          13,
+          4643
+        ],
+        "lumbar_joint": [
+          0,
+          1244
+        ]
+      },
+      "C3": {
+        "dominant_region_identity": {
+          "dominant_region_correct": 6,
+          "dominant_region_total": 25
+        },
+        "joint": {
+          "assigned": 1885,
+          "correct": 1656,
+          "reference": 2942
+        },
+        "laterality": {
+          "assigned": 768,
+          "correct": 768,
+          "reference": 1244
+        },
+        "level": {
+          "assigned": 1315,
+          "correct": 182,
+          "reference": 4643
+        },
+        "lumbar_joint": {
+          "assigned": 233,
+          "correct": 4,
+          "reference": 1244
+        },
+        "measured": 9710,
+        "sacrum": {
+          "assigned": 1652,
+          "correct": 1652,
+          "reference": 1698
+        },
+        "semantic": {
+          "assigned": 2918,
+          "correct": 2782,
+          "reference": 2975
+        },
+        "targets": {
+          "L4_SAP_R": {
+            "assigned": 5,
+            "correct": 0,
+            "reference": 5
+          },
+          "L4_TP_R": {
+            "assigned": 0,
+            "correct": 0,
+            "reference": 0
+          },
+          "L5_SAP_R": {
+            "assigned": 0,
+            "correct": 0,
+            "reference": 0
+          },
+          "L5_TP_R": {
+            "assigned": 0,
+            "correct": 0,
+            "reference": 0
+          }
+        },
+        "unresolved": 4918
+      }
+    }
+  },
+  "calibration_gate_passed": false,
+  "calibration_ranking": [
+    "C3",
+    "C0",
+    "C1",
+    "C2"
+  ],
+  "clinical_validation": "NOT_ESTABLISHED",
+  "compact_arm_counts_order": [
+    "correct",
+    "reference"
+  ],
+  "external_artifact_directory": "artifacts/stage1-model-b-v7-20261205",
+  "principal": "R2-61",
+  "retrospective": {
+    "E1-61": {
+      "C0": {
+        "joint": [
+          5442,
+          8253
+        ],
+        "level": [
+          644,
+          9242
+        ],
+        "lumbar_joint": [
+          236,
+          2667
+        ]
+      },
+      "C1": {
+        "joint": [
+          5568,
+          8253
+        ],
+        "level": [
+          2807,
+          9242
+        ],
+        "lumbar_joint": [
+          362,
+          2667
+        ]
+      },
+      "C2": {
+        "joint": [
+          5568,
+          8253
+        ],
+        "level": [
+          2807,
+          9242
+        ],
+        "lumbar_joint": [
+          362,
+          2667
+        ]
+      },
+      "C3": {
+        "joint": [
+          5550,
+          8253
+        ],
+        "level": [
+          3115,
+          9242
+        ],
+        "lumbar_joint": [
+          344,
+          2667
+        ]
+      }
+    },
+    "R2-61": {
+      "C0": {
+        "joint": [
+          5960,
+          8253
+        ],
+        "level": [
+          1467,
+          9242
+        ],
+        "lumbar_joint": [
+          639,
+          2667
+        ]
+      },
+      "C1": {
+        "joint": [
+          6015,
+          8253
+        ],
+        "level": [
+          2328,
+          9242
+        ],
+        "lumbar_joint": [
+          694,
+          2667
+        ]
+      },
+      "C2": {
+        "joint": [
+          6015,
+          8253
+        ],
+        "level": [
+          2328,
+          9242
+        ],
+        "lumbar_joint": [
+          694,
+          2667
+        ]
+      },
+      "C3": {
+        "dominant_region_identity": {
+          "dominant_region_correct": 26,
+          "dominant_region_total": 63
+        },
+        "joint": {
+          "assigned": 6040,
+          "correct": 6007,
+          "reference": 8253
+        },
+        "laterality": {
+          "assigned": 1403,
+          "correct": 1394,
+          "reference": 2667
+        },
+        "level": {
+          "assigned": 2587,
+          "correct": 1986,
+          "reference": 9242
+        },
+        "lumbar_joint": {
+          "assigned": 718,
+          "correct": 686,
+          "reference": 2667
+        },
+        "measured": 30936,
+        "sacrum": {
+          "assigned": 5321,
+          "correct": 5321,
+          "reference": 5586
+        },
+        "semantic": {
+          "assigned": 8220,
+          "correct": 7877,
+          "reference": 8385
+        },
+        "targets": {
+          "L4_SAP_R": {
+            "assigned": 0,
+            "correct": 0,
+            "reference": 64
+          },
+          "L4_TP_R": {
+            "assigned": 100,
+            "correct": 100,
+            "reference": 115
+          },
+          "L5_SAP_R": {
+            "assigned": 0,
+            "correct": 0,
+            "reference": 48
+          },
+          "L5_TP_R": {
+            "assigned": 57,
+            "correct": 57,
+            "reference": 58
+          }
+        },
+        "unresolved": 13266
+      }
+    }
+  },
+  "review_map_sessions": [
+    "s0010",
+    "s0058",
+    "s0461",
+    "s0878",
+    "s1082",
+    "s1082_recovery",
+    "s1336",
+    "s1361",
+    "s1365",
+    "s1391"
+  ],
+  "seals": {
+    "calibration": "7e0298b2b578046f9c66f9a231771d5435ccd56eb539c2890d5ae2497e213f08",
+    "evaluation": "57f97dde0982c3ab52d873e8805f781fa1a4d263bcb652ef616a1a5ff1b32c1a",
+    "predictions": "418c248bb02d940dd333d28b4baf8fcca738f310ebf94f9a147e167894a0cd69"
+  },
+  "selected": "C3"
+}

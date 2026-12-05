@@ -1,0 +1,142 @@
+// Exercise the standalone review in actual Chromium WebGL using DevTools.
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [chrome,root]=process.argv.slice(2);
+const directory=mkdtempSync(join(tmpdir(),'sonogym-v7-browser-'));
+const child=spawn(chrome,[
+  '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
+  '--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--no-default-browser-check',
+  '--remote-debugging-port=0','--window-size=1480,1000','--user-data-dir='+directory,'about:blank'
+],{stdio:['ignore','ignore','pipe']});
+let commandId=0, socket;
+let stderr='';
+const errors=[];
+const sha256=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const server=await new Promise((done,fail)=>{
+  const timer=setTimeout(()=>fail(Error(stderr||'Chromium startup timeout')),25000);
+  child.stderr.on('data',b=>{
+    stderr+=b.toString();
+    const found=stderr.match(/DevTools listening on ws:\/\/(127\.0\.0\.1:[0-9]+)/);
+    if(found){clearTimeout(timer);done(found[1]);}
+  });
+  child.on('error',fail);
+  child.on('exit',()=>fail(Error(stderr||'Chromium exited')));
+});
+try {
+  const targets=await (await fetch('http://'+server+'/json/list')).json();
+  socket=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+  await new Promise((done,fail)=>{
+    socket.addEventListener('open',done,{once:true});
+    socket.addEventListener('error',fail,{once:true});
+  });
+  const replies=new Map();
+  socket.addEventListener('message',({data})=>{
+    const msg=JSON.parse(data);
+    if(msg.id){replies.get(msg.id)?.(msg);replies.delete(msg.id);}
+    if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.text+' '+msg.params.exceptionDetails.exception?.description);
+  });
+  const cmd=(method,params={})=>new Promise((done,fail)=>{
+    const id=++commandId;
+    replies.set(id,m=>m.error?fail(Error(JSON.stringify(m.error))):done(m.result));
+    socket.send(JSON.stringify({id,method,params}));
+  });
+  const evaluate=async expression=>{
+    const r=await cmd('Runtime.evaluate',{expression,returnByValue:true});
+    if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
+    return r.result.value;
+  };
+  async function open(name){
+    const location=pathToFileURL(resolve(root,name)).href;
+    await cmd('Page.navigate',{url:location});
+    for(let i=0;i<100;i++){
+      if(await evaluate('location.href==='+JSON.stringify(location)+' && document.readyState==="complete" && !!document.querySelector("#atlasSequence p")'))return;
+      await new Promise(r=>setTimeout(r,250));
+    }
+    throw Error('Viewer unavailable '+name+' '+errors.join('\n')+' '+stderr.slice(-1200));
+  }
+  await cmd('Page.enable');await cmd('Runtime.enable');
+  const actorFile='anatomical_spine_map_actor.html', offlineFile='anatomical_spine_map.html';
+  await open(actorFile);
+  const actor=await evaluate(`(()=>{
+    const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
+    const c=document.querySelector('#canvas');
+    const gl=c.getContext('webgl');
+    if(!gl)throw Error('WebGL context missing');
+    const baseline=c.toDataURL();
+    const s=JSON.parse(document.querySelector('#dataset').textContent);
+    if(Object.values(s).some(q=>q.v7.offline||q.layers.CT_ref||q.v7.regions.some(r=>r.reference)))throw Error('Evaluator data in actor export');
+    let n=0, selectedLabels=0;
+    for(const [sid,q] of Object.entries(s)){
+      sel('patient',sid);sel('colors','atlasIdentity');
+      const label=document.querySelector('#landmarkOverlay .lmPin');
+      if(label){label.click();selectedLabels++;}
+      else sel('atlasRegion','0');
+      if(document.querySelector('#atlasReadout').hidden||!document.querySelector('#atlasReadout').textContent.includes('measured vertices'))throw Error('Region inspection failed '+sid);
+      sel('atlasRegion','-1');
+      sel('atlasFrame',Object.keys(q.v7.frames)[0]);
+      const framePixels=c.toDataURL();
+      sel('atlasFrame','');
+      if(framePixels===c.toDataURL())throw Error('Frame selection does not affect rendering '+sid);
+      sel('atlasLane',Object.keys(q.v7.lanes)[0]);
+      const lanePixels=c.toDataURL();
+      sel('atlasLane','');
+      if(lanePixels===c.toDataURL())throw Error('Lane selection does not affect rendering '+sid);
+      sel('colors','atlasLevelColor');
+      if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Missing level legend');
+      n++;
+    }
+    const box=c.getBoundingClientRect();
+    const debug=gl.getExtension('WEBGL_debug_renderer_info');
+    return {scenes:n,selectedLabels,pngBytes:baseline.length,width:c.width,height:c.height,
+      xy:[Math.round(box.x+box.width*.5),Math.round(box.y+Math.min(box.height*.5,280))],
+      renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
+      glError:gl.getError(),webglVersion:gl.getParameter(gl.VERSION)};
+  })()`);
+  if(actor.glError!==0)throw Error('GL error '+actor.glError);
+  const [x,y]=actor.xy;
+  const snapshot='(()=>{document.getElementById("colors").dispatchEvent(new Event("change"));return document.getElementById("canvas").toDataURL();})()';
+  const before=await evaluate(snapshot);
+  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',buttons:1,clickCount:1});
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+78,y:y+36,button:'left',buttons:1});
+  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',x:x+78,y:y+36,button:'left',clickCount:1});
+  const after=await evaluate(snapshot);
+  if(before===after)throw Error('Mouse drag did not rotate cloud');
+  await cmd('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX:0,deltaY:-95});
+  const zoomed=await evaluate(snapshot);
+  if(after===zoomed)throw Error('Mouse wheel did not zoom');
+  await evaluate(`(()=>{
+    const a=document.querySelector('#patient');
+    a.value='s1336';a.dispatchEvent(new Event('change'));
+    const q=document.querySelector('#atlasRegion');
+    const t=[...q.options].find(o=>o.textContent.includes('L4 TP R'));
+    if(!t)throw Error('s1336 L4 TP R proposal was absent from the annotated map');
+    q.value=t.value; q.dispatchEvent(new Event('change'));
+    if(!document.querySelector('#atlasReadout').textContent.includes('L4_TP_R'))throw Error('Missing anatomical readout');
+  })()`);
+  const screenshot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  writeFileSync(join(root,'native_webgl_review.png'),Buffer.from(screenshot.data,'base64'));
+  await open(offlineFile);
+  const evaluator=await evaluate(`(()=>{
+    const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
+    const mode=()=>document.querySelector('#colors option[value="atlasErrors"]');
+    if(!mode().hidden)throw Error('Evaluator colors exposed in actor mode');
+    sel('viewerMode','evaluator');sel('colors','atlasErrors');sel('atlasRegion','0');
+    if(mode().hidden||!document.querySelector('#legend').textContent.includes('Abstained'))throw Error('Evaluator overlay missing');
+    sel('viewerMode','blind');
+    if(!document.querySelector('#atlasControls').hidden||!mode().hidden)throw Error('Blinding leak');
+    return true;
+  })()`);
+  if(errors.length)throw Error(errors.join('\n'));
+  const evidence={native_browser_webgl:true,actor,evaluator,rotation:true,zoom:true,
+    html_sha256:{[actorFile]:sha256(join(root,actorFile)),[offlineFile]:sha256(join(root,offlineFile))}};
+  writeFileSync(join(root,'viewer_test.json'),JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence));
+} finally {
+  socket?.close();
+  child.kill();
+}

@@ -12,6 +12,9 @@ select{width:100%}fieldset{border:0;margin:1rem 0;padding:0}legend{font-weight:6
 button{margin:.2rem 0}canvas{width:100%;height:76vh;display:block;touch-action:none;background:#0c131b}#legend{padding:.6rem 1rem;color:#aabac7}
 [hidden]{display:none!important}.cloudView{position:relative}.landmarkOverlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .landmarkOverlay svg{position:absolute;inset:0;width:100%;height:100%}.lmPin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;padding:.15rem .3rem;font-size:12px;border:1px solid currentColor;background:#10171eee}
+.anatomicalMap aside{max-height:calc(100vh - 7rem);overflow-y:auto;box-sizing:border-box}
+.atlasReadout{position:absolute;right:1rem;bottom:1rem;max-width:min(380px,55%);color:#e7edf3;background:#17232eee;border:1px solid #446073;border-radius:.5rem;padding:.6rem .8rem;white-space:pre-line;line-height:1.45;font-size:13px;pointer-events:none}
+@media(max-width:700px){.anatomicalMap aside{max-height:none;overflow-y:visible}.atlasReadout{max-width:85%}}
 #landmarkStatus{font-size:13px;max-height:46vh;overflow:auto} #candidateList{max-height:18rem;overflow:auto}#landmarkDetail{white-space:pre-line}
 small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-columns:1fr}aside{border-right:0}canvas{height:62vh}}
 </style></head>
@@ -46,7 +49,7 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 </div>
 <div id="landmarkStatus"></div><p id="landmarkDetail" aria-live="polite"></p>
 </fieldset></div>
-<fieldset id="semanticControls" hidden><legend>Semantic segmentation</legend>
+<div id="atlasColorTop"></div><fieldset id="semanticControls" hidden><legend>Semantic segmentation</legend>
 <label for="semanticModel">Semantic model</label><select id="semanticModel"></select><p id="semanticDetails" aria-live="polite"></p>
 <div id="instanceControls" hidden><label for="instanceModel">Instance model</label><select id="instanceModel"></select>
 <label for="instanceSelection">Inspect instance</label><select id="instanceSelection"></select><p id="instanceDetails" aria-live="polite"></p></div>
@@ -66,7 +69,20 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <p>Click a fused vertex to add or remove it from the selected region.</p>
 <button id="exportAnnotations">Export selected indices</button><p id="annotationCount"></p></div>
 </fieldset>
-<fieldset><legend>Point clouds</legend><div id="layers"></div></fieldset>
+<div id="atlasControls" hidden>
+<label for="atlasPart">Anatomical part filter</label><select id="atlasPart"></select>
+<label for="atlasLevel">Level filter</label><select id="atlasLevel"></select>
+<label for="atlasSide">Side filter</label><select id="atlasSide"></select>
+<label for="atlasRegion">Measured region</label><select id="atlasRegion"></select>
+<label for="atlasLane">Contributing scan lane</label><select id="atlasLane"></select>
+<label for="atlasFrame">Contributing frame</label><input id="atlasFrame" type="number" min="0" placeholder="All frames">
+<label><input id="atlasUnknown" type="checkbox" checked> Show unresolved points</label>
+<label><input id="atlasLabels" type="checkbox" checked> Label measured regions</label>
+<label><input id="atlasLines" type="checkbox" checked> Leader lines</label>
+<label><input id="atlasEvidence" type="checkbox"> Counting sequences and sacral edge</label>
+<p id="atlasDetail" aria-live="polite" style="white-space:pre-line"></p>
+<details><summary>Sequence analysis</summary><div id="atlasSequence"></div></details>
+</div><fieldset><legend>Point clouds</legend><div id="layers"></div></fieldset>
 <label for="colors">Color by</label><select id="colors">
 <option value="layer">Layer</option>
 <option data-semantic value="semanticPred" hidden>Predicted semantics</option>
@@ -94,10 +110,11 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <option id="observationsOption" value="observations" hidden>Observation multiplicity · fused points</option><option id="confidenceOption" value="confidence" hidden>Confidence · learned surface</option><option value="error">Distance to CT · evaluator only</option></select>
 <p><button data-view="posterior">Posterior</button> <button data-view="lateral">Lateral</button> <button data-view="oblique">Oblique</button></p>
 <small>Oracle clouds and the CT overlay use offline labels. The calibrated contact points are the executed positions at saved images. Rendering uses quantized points; inspect the PLY files for the original coordinates.</small>
-</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div><svg id="regionGraph" class="landmarkOverlay" width="100%" height="100%" aria-hidden="true"></svg></div><div id="legend" aria-live="polite"></div><div id="frameLink"></div></section></main>
+</aside><section><div class="cloudView"><canvas id="canvas" aria-label="Interactive point clouds"></canvas><div id="landmarkOverlay" class="landmarkOverlay"></div><output id="atlasReadout" class="atlasReadout" hidden></output><svg id="regionGraph" class="landmarkOverlay" width="100%" height="100%" aria-hidden="true"></svg></div><div id="legend" aria-live="polite"></div><div id="frameLink"></div></section></main>
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.getElementById('dataset').textContent);
+const v7Enabled=Object.values(data).some(s=>s.v7);
 document.getElementById('confidenceOption').hidden=!Object.values(data).some(item=>Object.values(item.layers).some(layer=>layer.confidence));
 document.getElementById('observationsOption').hidden=!Object.values(data).some(item=>Object.values(item.layers).some(layer=>layer.observations));
 const canvas=document.getElementById('canvas'), gl=canvas.getContext('webgl',{antialias:true});
@@ -149,7 +166,7 @@ if(!gl) { legend.textContent='WebGL is unavailable. Open the accompanying PLY fi
 else {
 function shader(type, source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 const prog=gl.createProgram();
-gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec3 pos;attribute vec3 color;uniform mat3 view;uniform vec2 scale;uniform float pointSize;varying vec3 c;void main(){vec3 p=view*pos;c=color;gl_Position=vec4(p.xy*scale,p.z/600.,1.);gl_PointSize=pointSize;}'));
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec3 pos;attribute vec3 color;attribute float visibility;uniform vec2 pan;uniform mat3 view;uniform vec2 scale;uniform float pointSize;varying vec3 c;void main(){vec3 p=view*pos;c=color;gl_Position=visibility>0.5?vec4(p.xy*scale+pan,p.z/600.,1.):vec4(2.,2.,2.,1.);gl_PointSize=pointSize;}'));
 gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 c;uniform float alpha;void main(){vec2 p=gl_PointCoord-vec2(.5);if(dot(p,p)>.25)discard;gl_FragColor=vec4(c,alpha);}'));
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 const pl=gl.getAttribLocation(prog,'pos'),cl=gl.getAttribLocation(prog,'color'),vl=gl.getUniformLocation(prog,'view'),sl=gl.getUniformLocation(prog,'scale');
@@ -157,6 +174,8 @@ const al=gl.getUniformLocation(prog,'alpha'),sz=gl.getUniformLocation(prog,'poin
 const palette=[[.35,.76,1],[.98,.60,.27],[.77,.56,1],[.27,.83,.63],[.98,.77,.41],[.92,.42,.56]];
 const anatomy={25:[.90,.62,.80],26:[.97,.62,.25],27:[.30,.82,.64],28:[.41,.65,1],29:[.91,.73,.37],30:[.60,.61,.87],31:[.71,.87,.46]};
 function decode(str,type){const b=atob(str||'');const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new type(a.buffer);}
+const visibilityLocation=gl.getAttribLocation(prog,'visibility'),panLocation=gl.getUniformLocation(prog,'pan');
+let panX=0,panY=0;
 let view='posterior', yaw=0, pitch=0, zoom=1, active={}, item, projectPoint, highlighted;
 function sourceLink(provenance){
   frameLink.replaceChildren();
@@ -167,7 +186,7 @@ function sourceLink(provenance){
 
 for(const key of Object.keys(data)){const o=document.createElement('option');o.value=key;o.textContent=data[key].session_label||key;patient.append(o);}
 function buffer(values){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);return b;}
-function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.points);gl.deleteBuffer(l.rgb);}active={};layers.replaceChildren();item=data[patient.value];
+function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.points);gl.deleteBuffer(l.rgb);if(l.visibility)gl.deleteBuffer(l.visibility);}active={};layers.replaceChildren();item=data[patient.value];
   for(const [key,l] of Object.entries(item.layers)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=key===(item.layers.A_fused?'A_fused':item.layers.R5_fused?'R5_fused':item.layers.R4_fused?'R4_fused':'R3_fused');check.onchange=draw;
     label.append(check,' '+l.name+' ('+(l.total||l.count).toLocaleString()+(l.total?' total; '+l.count.toLocaleString()+' shown':'')+')');layers.append(label);
     const xyz=Float32Array.from(decode(l.xyz,Int16Array),v=>v/10);
@@ -200,6 +219,7 @@ function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.point
     regionSelection.value='-1';
   }
   highlighted=null;
+  if(v7Enabled)initializeAtlas();
   updateMode();
 }
 function setInstanceSelection(){
@@ -367,6 +387,7 @@ function updateMode(){
     a.detail_notes.forEach(note);
     if(evaluator())a.offline.details.forEach(note);
   }
+  if(v7Enabled)updateAtlas();
   resetColors();
 }
 function renderStatus(){
@@ -429,7 +450,7 @@ function renderLandmarks(r,sx,sy,w,h){
   if(!lmEnabled)return;
   overlay.replaceChildren();
   const isOn=l=>groups.some(g=>g.checked&&g.dataset.landmarkGroup===l.group);
-  const project=p=>[w*.5*(1+sx*r[0].reduce((sum,x,i)=>sum+x*p[i],0)),h*.5*(1-sy*r[1].reduce((sum,x,i)=>sum+x*p[i],0))];
+  const project=p=>[w*.5*(1+panX+sx*r[0].reduce((sum,x,i)=>sum+x*p[i],0)),h*.5*(1-panY-sy*r[1].reduce((sum,x,i)=>sum+x*p[i],0))];
   projectPoint=project;
   if(blinded()){
     for(const index of Object.keys(marked[patient.value]||{})){
@@ -440,6 +461,7 @@ function renderLandmarks(r,sx,sy,w,h){
     }
     return;
   }
+  if(v7Enabled){renderAtlas(w,h);return;}
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.append(svg);
   const addLine=(start,end,style)=>{
     const [x1,y1]=project(start),[x2,y2]=project(end),line=document.createElementNS(svg.namespaceURI,'line');
@@ -548,6 +570,9 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
     const selection=blinded()?0:Number(instanceSelection.value)||0;
     const semanticPalette=[[.17,.22,.28],[.25,.65,.91],[.99,.56,.21],[.31,.72,.42],[.64,.39,.88],[.68,.72,.76]];
     const qualityPalette=[[.17,.22,.28],[.84,.28,.33],[.32,.38,.47],[.99,.72,.31],[.87,.30,.66],[.28,.69,.86],[.31,.78,.51]];
+    const atlasColor=v7Enabled?v7Appearance(l,chosen):null;
+    if(l.visibility){gl.deleteBuffer(l.visibility);l.visibility=null;}
+    if(atlasColor&&v7Visible)l.visibility=buffer(v7Visible);
     for(let i=0;i<l.count;i++){let c=l.color;
       if(colors.value==='lane'&&lane.length)c=palette[(lane[i]||0)%palette.length];
       if(colors.value==='anatomy')c=level.length?(anatomy[level[i]]||[.58,.59,.62]):[.62,.68,.73];
@@ -578,7 +603,7 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
       if(changes.length&&chosen==='regionChanges')c=[[.25,.28,.32],[.78,.51,.91],[.26,.81,.77],[.98,.73,.34]][changes[i]];
       if(inspected>=0&&regions[i]!==inspected+1)c=[.13,.17,.21];
       if(selection&&instanceValues.length&&instanceValues[i]!==selection)c=[.13,.17,.21];
-      vals.set(c,i*3);
+      vals.set(atlasColor?.(i)||c,i*3);
     } l.rgb=buffer(vals);
   } draw();
 }
@@ -590,16 +615,24 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
   const r=[rows[0], rows[1].map((x,i)=>d*x+t*rows[2][i]), rows[2].map((x,i)=>d*x-t*rows[1][i])];
   gl.uniformMatrix3fv(vl,false,Float32Array.from([0,1,2].flatMap(i=>r.map(q=>q[i]))));
   const aspect=canvas.width/Math.max(canvas.height,1),sx=zoom/(165*Math.max(1,aspect)),sy=zoom/(165*Math.max(1,1/aspect));gl.uniform2f(sl,sx,sy);
+  gl.uniform2f(panLocation,panX,panY);
   const shown=[];for(const l of Object.values(active)){if(!l.check.checked||(l.offline&&!evaluator()))continue;
     shown.push(l.name);gl.bindBuffer(gl.ARRAY_BUFFER,l.points);gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,l.rgb);gl.enableVertexAttribArray(cl);gl.vertexAttribPointer(cl,3,gl.FLOAT,false,0,0);
+    if(l.visibility){
+      gl.bindBuffer(gl.ARRAY_BUFFER,l.visibility);gl.enableVertexAttribArray(visibilityLocation);
+      gl.vertexAttribPointer(visibilityLocation,1,gl.FLOAT,false,0,0);
+    }else{
+      gl.disableVertexAttribArray(visibilityLocation);gl.vertexAttrib1f(visibilityLocation,1);
+    }
     gl.uniform1f(al,l.alpha);gl.uniform1f(sz,l.size*dpr*(lmEnabled?Number(size.value):1));gl.drawArrays(gl.POINTS,0,l.count);
   }
   renderLandmarks(r,sx,sy,rect.width,rect.height);
   renderRegionLinks();
   legend.textContent=(shown.join(' · ')||'Select a point cloud')+(colors.value==='anatomy'?' | S1 orange, L5 teal, L4 blue':colors.value==='error'?' | blue at 0 mm to red at ≥5 mm':colors.value==='confidence'?' | learned depth probability mass, purple at 0 to yellow at 1':colors.value==='part'?' | TP blue, SAP orange, SP green, unresolved gray':colors.value==='levelPred'?' | L4 blue, L5 teal, unresolved gray':colors.value==='sidePred'?' | left violet, right pink, midline yellow':colors.value==='uncertainty'?' | unresolved gray':colors.value==='observations'?' | voxel observation count, blue at 1 to yellow at ≥64':'');
+  if(v7Enabled&&!blinded())atlasLegend();
 }
-patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=()=>{updateInstance();updateRegionAssociation();resetColors();};
+patient.onchange=()=>{yaw=pitch=panX=panY=0;zoom=1;rebuild();};colors.onchange=()=>{updateInstance();updateRegionAssociation();resetColors();};
 mode.onchange=updateMode;size.oninput=draw;
 if(semantic){
   semanticModel.onchange=resetColors;
@@ -620,7 +653,7 @@ if(semantic){
 function scenesHash(key){return data[key].v5.cloud_sha256;}
 for(const control of [showB1,showV2,showGraph,showV3R,showV3J,v4S,v4Sp,v4Midline,v4Sacrum,v4Axes])control.onchange=()=>{renderStatus();draw();};
 structuredPicker.onchange=()=>{highlighted=null;renderStructured();draw();};groups.forEach(control=>control.onchange=draw);
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=0;draw();});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=panX=panY=0;draw();});
 let drag=false,distance=0;
 canvas.addEventListener('pointerdown',e=>{drag=true;distance=0;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointerup',e=>{
@@ -630,6 +663,7 @@ canvas.addEventListener('pointerup',e=>{
   const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
   let best=-1,error=64;
   for(let i=0;i<cloud.count;i++){
+    if(v7Enabled&&v7Visible&&!v7Visible[i])continue;
     const [a,b]=projectPoint(cloud.xyzArray.subarray(i*3,i*3+3)),d=(a-x)**2+(b-y)**2;
     if(d<error){best=i;error=d;}
   }
@@ -642,6 +676,7 @@ canvas.addEventListener('pointerup',e=>{
       annotationCount.textContent=Object.keys(selection).length+' selected vertices';
       draw();return;
     }
+    if(v7Enabled){selectAtlasVertex(best);return;}
     if(item.v61){
       const region=decode(item.layers.A_fused.regionProposal,Uint16Array)[best];
       regionSelection.value=String(region-1);
@@ -665,8 +700,9 @@ canvas.addEventListener('pointerup',e=>{
     '\nV2-C part '+part+' · level '+level+' · side '+side+' · vertebral group '+group;
   sourceLink({frame});
 });canvas.addEventListener('pointercancel',()=>drag=false);
-canvas.addEventListener('pointermove',e=>{if(drag){distance+=Math.abs(e.movementX)+Math.abs(e.movementY);yaw+=.008*e.movementX;pitch+=.008*e.movementY;draw();}});
+canvas.addEventListener('pointermove',e=>{if(drag){distance+=Math.abs(e.movementX)+Math.abs(e.movementY);if(v7Enabled&&e.shiftKey){panX+=2*e.movementX/canvas.clientWidth;panY-=2*e.movementY/canvas.clientHeight;}else{yaw+=.008*e.movementX;pitch+=.008*e.movementY;}draw();}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(5,Math.max(.45,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
+/* V7_VIEWER_EXTENSION */
 window.addEventListener('resize',draw);rebuild();
 }
 </script></body></html>

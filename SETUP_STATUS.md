@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V7
+
+Direct sacrum-anchored identification from frozen R2 regions recovered
+157/285 right-target vertices retrospectively, all TP in s1336. The
+s1365 sacral edge was 56.5 mm from its measured reference and only
+4/1,244 lumbar joint-reference vertices were identified. The direct
+identification calibration gate failed. Annotated measured maps cover
+all ten sessions and retain unresolved regions and assignment evidence.
+[Model B V7 report](docs/research/PHASE1_MODEL_B_V7_REPORT.md).
+
 ## Phase 1 Model B V6.2
 
 With G2 fixed, the calibration-selected TP/SP-weighted profile recovered
