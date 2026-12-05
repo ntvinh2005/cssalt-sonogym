@@ -1,0 +1,100 @@
+{
+  "dataset": {
+    "fitting": [
+      "s0010",
+      "s0058",
+      "s0461",
+      "s0878",
+      "s1361",
+      "s1391"
+    ],
+    "calibration": [
+      "s1365"
+    ],
+    "retrospective": [
+      "s1082",
+      "s1082_recovery",
+      "s1336"
+    ],
+    "retro_unique_anatomies": 2,
+    "measured_vertices": 107125
+  },
+  "selected": "P3",
+  "gate_passed": false,
+  "calibration_lumbar_joint": {
+    "correct": 392,
+    "assigned": 700,
+    "reference": 1244
+  },
+  "calibration_correct_levels_ge_six": 4,
+  "calibration_start_l5_validated": true,
+  "retrospective_lumbar_joint": {
+    "correct": 636,
+    "assigned": 921,
+    "reference": 2667
+  },
+  "retrospective_right_targets": {
+    "L4_SAP_R": {
+      "correct": 0,
+      "level": 0,
+      "part": 64,
+      "reference": 64,
+      "side": 64,
+      "unassigned": 64,
+      "unassigned_level": 64,
+      "wrong": 0,
+      "wrong_level": 0
+    },
+    "L4_TP_R": {
+      "correct": 100,
+      "level": 100,
+      "part": 112,
+      "reference": 115,
+      "side": 112,
+      "unassigned": 15,
+      "unassigned_level": 15,
+      "wrong": 0,
+      "wrong_level": 0
+    },
+    "L5_SAP_R": {
+      "correct": 0,
+      "level": 0,
+      "part": 48,
+      "reference": 48,
+      "side": 48,
+      "unassigned": 48,
+      "unassigned_level": 48,
+      "wrong": 0,
+      "wrong_level": 0
+    },
+    "L5_TP_R": {
+      "correct": 57,
+      "level": 57,
+      "part": 57,
+      "reference": 58,
+      "side": 57,
+      "unassigned": 1,
+      "unassigned_level": 1,
+      "wrong": 0,
+      "wrong_level": 0
+    }
+  },
+  "duplicate_slots_all_sessions": {
+    "b4_e1": 21,
+    "p3": 13
+  },
+  "jobs": {
+    "controls": 54349657,
+    "study": 54350190,
+    "review_exports": 54350245,
+    "browser_recheck": 54351999
+  },
+  "clinical_validation": "NOT_ESTABLISHED",
+  "artifact_directory": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v7-2-20261205",
+  "results_sha256": {
+    "calibration.json": "ea47879c6267c64c6212f35baa7dc05f092735d8f52e174ded8ea3f47fc60e29",
+    "controls.json": "87126f7953aabeaf16f23164fa8b0985dff5a1ffdc60caa37ebbcf2e62bd0662",
+    "predictions.json": "7b7053161e36b906a04a55304c427955d4b7b781d76a6131abb0534f39b72d08",
+    "evaluation.json": "70a5507e06e1a2ffd81dcfbfef1475a2548e09e5c70d9e3e7a0354b49d718b84"
+  }
+}

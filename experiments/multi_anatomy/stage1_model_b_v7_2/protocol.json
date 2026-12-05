@@ -1,0 +1,22 @@
+{
+  "base_commit": "12c349eff018be53295edd1efa42fd03de2c9c0e",
+  "principal_anchor": "E1",
+  "arms": ["P0", "P1", "P2", "P3", "P3-R2", "P3-consensus"],
+  "selection": ["P2", "P3"],
+  "sacral_neighbor_mm": 6,
+  "sacral_depth_spacing_fraction": 0.35,
+  "sacral_overlap_fraction": 0.55,
+  "strong_caudad_fraction": 0.75,
+  "primary_min_weight": 0.43,
+  "short_spacing_fraction": 0.58,
+  "duplicate_evidence_fraction": 0.68,
+  "insert_gap_spacing_fraction": 1.55,
+  "insert_clearance_spacing_fraction": 0.63,
+  "insert_endpoint_spacing": [0.72, 1.40],
+  "insert_single_weight": 0.80,
+  "insert_pair_weight": 0.36,
+  "supplementary_radius_mm": 12,
+  "whole_margin": 0.20,
+  "whole_support": 0.65,
+  "minimum_l5_votes": 2
+}

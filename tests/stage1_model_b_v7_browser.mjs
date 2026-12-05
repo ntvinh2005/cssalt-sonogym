@@ -91,6 +91,13 @@ try {
         const order=c.toDataURL();
         sel('colors','atlasAnchorSupport');
         if(order===c.toDataURL())throw Error('Relative order and anchor support do not render distinctly '+sid);
+        if(q.v7.recovery.counting){
+          const supportPixels=c.toDataURL();
+          sel('colors','atlasCaudal');
+          if(sid==='s1365'&&supportPixels===c.toDataURL())throw Error('Caudal overlay did not render');
+          const trace=document.querySelector('#atlasSequence').textContent;
+          if(!trace.includes('Primary sequence')||!trace.includes('Complementary matches')||!trace.includes('Caudal exclusions'))throw Error('Missing counting trace '+sid);
+        }
         const e=document.querySelector('#atlasEvidence');
         e.checked=true;e.dispatchEvent(new Event('change'));
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
@@ -99,25 +106,43 @@ try {
       if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Missing level legend');
       n++;
     }
-    const box=c.getBoundingClientRect();
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
     return {scenes:n,selectedLabels,pngBytes:baseline.length,width:c.width,height:c.height,
-      xy:[Math.round(box.x+box.width*.5),Math.round(box.y+Math.min(box.height*.5,280))],
       renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
       glError:gl.getError(),webglVersion:gl.getParameter(gl.VERSION)};
   })()`);
   if(actor.glError!==0)throw Error('GL error '+actor.glError);
-  const [x,y]=actor.xy;
-  const snapshot='(()=>{document.getElementById("colors").dispatchEvent(new Event("change"));return document.getElementById("canvas").toDataURL();})()';
+  const visibleCanvasPoint=()=>evaluate(`(()=>{
+    const c=document.querySelector('#canvas'),box=c.getBoundingClientRect();
+    for(const fracY of [.26,.42,.62])for(const fracX of [.70,.25,.5]){
+      const x=Math.round(box.left+box.width*fracX),y=Math.round(box.top+box.height*fracY);
+      if(document.elementFromPoint(x,y)===c)return [x,y];
+    }
+    throw Error('No unobstructed canvas point for pointer verification');
+  })()`);
+  // Capture during a draw, before Chromium clears the non-preserved drawing buffer.
+  const snapshot=`(()=>{
+    document.getElementById('colors').dispatchEvent(new Event('change'));
+    return document.getElementById('canvas').toDataURL();
+  })()`;
+  const drag=async modifiers=>{
+    const [x,y]=await visibleCanvasPoint();
+    await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x,y,modifiers});
+    await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',buttons:1,clickCount:1,modifiers});
+    await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+78,y:y+36,button:'left',buttons:1,modifiers});
+    await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',x:x+78,y:y+36,button:'left',clickCount:1,modifiers});
+  };
   const before=await evaluate(snapshot);
-  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',buttons:1,clickCount:1});
-  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+78,y:y+36,button:'left',buttons:1});
-  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',x:x+78,y:y+36,button:'left',clickCount:1});
+  await drag(0);
   const after=await evaluate(snapshot);
   if(before===after)throw Error('Mouse drag did not rotate cloud');
+  await drag(8);
+  const panned=await evaluate(snapshot);
+  if(after===panned)throw Error('Shift-drag did not pan cloud');
+  const [x,y]=await visibleCanvasPoint();
   await cmd('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX:0,deltaY:-95});
   const zoomed=await evaluate(snapshot);
-  if(after===zoomed)throw Error('Mouse wheel did not zoom');
+  if(panned===zoomed)throw Error('Mouse wheel did not zoom');
   await evaluate(`(()=>{
     const a=document.querySelector('#patient');
     a.value='s1336';a.dispatchEvent(new Event('change'));
@@ -145,7 +170,7 @@ try {
     return true;
   })()`);
   if(errors.length)throw Error(errors.join('\n'));
-  const evidence={native_browser_webgl:true,actor,evaluator,rotation:true,zoom:true,
+  const evidence={native_browser_webgl:true,actor,evaluator,rotation:true,pan:true,zoom:true,
     html_sha256:{[actorFile]:sha256(join(root,actorFile)),[offlineFile]:sha256(join(root,offlineFile))}};
   writeFileSync(join(root,'viewer_test.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify(evidence));

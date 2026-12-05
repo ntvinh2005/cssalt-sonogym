@@ -1,5 +1,11 @@
 # Setup status
 
+## Phase 1 Model B V7.2
+
+Primary sequence initialization reduced duplicate measured vertebral positions.
+The selected P3 map failed the lumbar calibration gate and left both right SAP
+targets unnumbered. [Model B V7.2 report](docs/research/PHASE1_MODEL_B_V7_2_REPORT.md).
+
 ## Phase 1 Model B V7.1
 
 V7.1 reproduced V7 exactly and recovered 64/64 L4 right SAP points

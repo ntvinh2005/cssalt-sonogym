@@ -42,13 +42,13 @@ def actor_evidence(d,a,base,arr,comparison):
             "comparison":comparison,"comparison_level":encode(arr["calibration_comparator_level"],"u1")}
 
 
-def panels(out,sid,coord,scene,arr,old,prob,error):
+def panels(out,sid,coord,scene,arr,old,prob,error,method="V7.1"):
     v=scene["v7"]
     full=sid in DETAILS
     views=("posterior","lateral","oblique") if full else ("posterior",)
     fig,axes=plt.subplots(len(views),5,figsize=(15,4.6*len(views)),squeeze=False,
                           layout="constrained",facecolor="white")
-    top=("Frozen R2 semantic surfaces","V7 absolute map","V7.1 relative positions","V7.1 absolute map","Offline identity errors")
+    top=("Frozen R2 semantic surfaces","V7 absolute map",f"{method} relative positions",f"{method} absolute map","Offline identity errors")
     prediction=[SEMANTIC[prob.argmax(1)+1],mode(LEVEL,old["part"],old["level"])]
     pal=plt.get_cmap("tab20")
     rel=pal((arr["relative"]%20)/20)[:,:3]
@@ -85,7 +85,7 @@ def panels(out,sid,coord,scene,arr,old,prob,error):
     plt.close(fig)
 
 
-def profile_figure(out,sid,data,reference_note):
+def profile_figure(out,sid,data,reference_note,previous_positions=()):
     fig,(ax,seq)=plt.subplots(2,1,figsize=(11,5.6),layout="constrained",sharex=True)
     for k in ("R2","E1"):
         a=data["anchor_comparisons"][k]
@@ -110,6 +110,13 @@ def profile_figure(out,sid,data,reference_note):
     for i,x in enumerate(d["relative_positions_mm"]):
         seq.axvline(x,color="#2b7855",alpha=.55)
         seq.text(x,1.02,f"V{i+1}",transform=seq.get_xaxis_transform(),fontsize=7,ha="center")
+    if previous_positions:
+        for i,x in enumerate(previous_positions):
+            seq.axvline(x,color="#b95534",alpha=.6,linestyle="--",label="V7.1 B4 positions" if i==0 else None)
+        for i,x in enumerate(d["sequence_trace"]["initial_positions_mm"]):
+            seq.scatter(x,-.55,marker="D",color="#183b68",s=18,label="V7.2 primary positions" if i==0 else None)
+        seq.plot([],[],color="#2b7855",label="V7.2 final positions")
+        seq.legend(fontsize=8,ncols=3,loc="lower left",bbox_to_anchor=(0,1.16))
     seq.set_xlabel("Longitudinal measured coordinate (mm; cranial increases to the right)")
     fig.suptitle(f"{sid} · edge evidence and complementary anatomical observations",fontsize=12)
     fig.savefig(out/f"{sid}_anchor_sequences.png",dpi=160)

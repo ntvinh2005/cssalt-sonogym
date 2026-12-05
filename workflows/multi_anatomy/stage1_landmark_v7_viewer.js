@@ -20,6 +20,11 @@ if(Object.values(data).some(x=>x.v7.recovery))choices.push(
   ['atlasV7Regions','Original V7 regions'],['atlasRecoveredRegions','Repaired anatomical observations'],
   ['atlasV7Levels','Original V7 absolute numbers'],['atlasComparator','Calibration-selected ablation numbers'],
   ['atlasWidthNumbers','New numbers on previously wide regions']);
+const primaryCounting=Object.values(data).some(x=>x.v7.recovery?.counting);
+if(primaryCounting){
+  choices.push(['atlasCaudal','Caudal observations excluded or withheld']);
+  choices.find(([value])=>value==='atlasComparator')[1]='A3 legacy alignment · robust E1 and whole regions';
+}
 for(const [value,label] of choices){
   if(data[Object.keys(data)[0]].v7.offline||!['atlasReference','atlasErrors'].includes(value)){
     const option=document.createElement('option');
@@ -78,6 +83,7 @@ function showAtlasRegion(vertex){
        'Supporting observations '+(companions.map(q=>'R'+(q.id+1)+' '+parts[q.part+1]).join(', ')||'none'),
        'Consolidated fragments '+((r.sequence_fragment||[]).length>1?r.sequence_fragment.map(i=>'R'+(i+1)).join(', '):'none'));
     }
+    if(r.filter_reason)items.push('Sacral support assessment · '+r.filter_reason);
     if(evaluator()&&r.reference)items.push('Measured reference '+r.reference);
   }else{
     items.push(vertex!==undefined?'No supported region at this measured vertex':
@@ -94,16 +100,35 @@ function showAtlasRegion(vertex){
   if(item.v7.recovery){
     const u=item.v7.recovery;
     line(u.transition_reason+' · observed positions '+u.relative_centers.length);
-    line('Calibration-selected comparison '+u.comparison+' · separate absolute color mode.');
+    line('Comparison '+u.comparison+' · separate absolute color mode.');
+    if(u.counting){
+      const t=u.counting;
+      const points=values=>values.map(x=>x.toFixed(1)).join(', ')||'none';
+      const regions=ids=>ids.map(i=>'R'+(i+1)).join(', ')||'none';
+      line('Primary sequence '+(t.primary||'unresolved')+' · initial '+t.initial_positions_mm.length+
+           ' positions at '+points(t.initial_positions_mm)+' mm');
+      line('V7.1 B4 positions · '+points(u.previous_positions)+' mm');
+      line('Complementary matches '+t.complementary_matches+' · added positions '+t.insertions.length);
+      for(const added of t.insertions)line('Inserted '+added.position_mm.toFixed(1)+' mm · '+added.source+
+        ' · '+regions(added.regions)+' · '+added.reason);
+      for(const dup of t.duplicate_observations)line('Duplicate rejected · '+regions(dup.regions)+
+        ' near V'+dup.near_position+' · '+dup.reason);
+      if(t.duplicate_primary_regions.length)line('Competing primary fragments · '+regions(t.duplicate_primary_regions.flat()));
+      line('Caudal exclusions · '+regions(t.excluded_regions)+' · caudal withheld · '+regions(t.unresolved_caudal_regions));
+      for(const start of u.starts){
+        line('Start V'+start.relative+(start.selected?' · selected':'')+
+          ' · '+(start.votes.join(', ')||'no independent votes')+' · '+start.reason);
+      }
+    }
     for(const h of u.numberings.slice(0,3)){
-      line('Numbering hypothesis '+h.levels.map((k,i)=>'V'+(i+1)+'→'+(k?'L'+k:'?')).join(' · ')+
+      line('Numbering hypothesis '+h.levels.map((k,i)=>'V'+(i+(h.relative_start||1))+'→'+(k?'L'+k:'?')).join(' · ')+
         ' · score '+h.score.toFixed(2));
     }
     if(u.alignments.length>1)line('Alternative primary sequences '+u.alignments.slice(1).map(x=>x.primary+' ('+x.score.toFixed(2)+')').join(', '));
   }
   if(item.v7.refinements.length)line('Cross-sequence updates '+item.v7.refinements.map(m=>'L'+m.level+' ('+m.support.map(x=>x[0]).join(' + ')+')').join(', '));
   for(const [name,seq] of Object.entries(item.v7.sequences)){
-    line(name+' · '+seq.observations.map(o=>(o.accepted_level?'L'+o.accepted_level:'?')+
+    line(name+' · '+seq.observations.map(o=>(o.accepted_level?'L'+o.accepted_level:o.relative?'V'+o.relative:'?')+
          ' ['+o.regions.map(i=>'R'+(i+1)).join('+')+']').join(' → ')+
          (seq.missing_at_supported_levels.length?' · missing '+seq.missing_at_supported_levels.map(x=>'L'+x).join(', '):''));
   }
@@ -135,7 +160,9 @@ function v7Appearance(l,chosen){
   const oldLv=q&&chosen==='atlasV7Levels'?decode(q.baseline_level,Uint8Array):null;
   const comparison=q&&chosen==='atlasComparator'?decode(q.comparison_level,Uint8Array):null;
   const newly=q&&chosen==='atlasWidthNumbers'?decode(q.numbered_after_width_repair,Uint8Array):null;
+  const caudal=q?.counting&&chosen==='atlasCaudal'?decode(q.caudal,Uint8Array):null;
   return i=>{
+    if(caudal)return [[.23,.29,.35],[.97,.39,.28],[.95,.72,.28]][caudal[i]];
     if(rel)return rel[i]?instanceColor(rel[i]):a.part[i]===4?partColor[4]:partColor[0];
     if(prev)return instanceColor(prev[i]);
     if(supported)return [[.23,.29,.35],[.30,.81,.64],[1,.57,.29]][supported[i]];
@@ -163,7 +190,8 @@ function atlasLegend(){
     ['atlasLevelColor','atlasV7Levels','atlasComparator'].includes(colors.value)?[...levelColor.map((c,i)=>[i?'L'+i:'Unresolved',c]),['Sacrum',partColor[4]]]:
     colors.value==='atlasSideColor'?sideLabels.map((l,i)=>[l,sideColor[i]]):
     colors.value==='atlasAnchorSupport'?[['Retained sacral support',[.30,.81,.64]],['Outside sacral support',[1,.57,.29]]]:
-    colors.value==='atlasWidthNumbers'?[['Newly numbered by enabling whole regions (B1-whole)',[.95,.65,.27]]]:
+    colors.value==='atlasCaudal'?[['Clear sacral overlap',[.97,.39,.28]],['Withheld near sacrum',[.95,.72,.28]]]:
+    colors.value==='atlasWidthNumbers'?[['Previously wide region numbered in comparison',[.95,.65,.27]]]:
     colors.value==='atlasErrors'?[['Correct',[.27,.78,.48]],['Incorrect',[.94,.35,.29]],['Abstained',[.94,.73,.24]]]:[];
   for(const [label,c] of entries){
     const s=document.createElement('span');s.textContent=' ■ '+label+' ';s.style.color=rgb(c);legend.append(s);
@@ -178,9 +206,9 @@ function renderAtlas(width,height){
   const addLine=(a,b,color)=>svg.append(regionSvg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':1.2,opacity:.66}));
   const visible=r=>r.vertices.some(i=>!v7Visible||v7Visible[i]);
   if(atlas.atlasEvidence.checked){
-    for(const s of Object.values(k.sequences)){
+    for(const [name,s] of Object.entries(k.sequences)){
       const points=s.observations.map(o=>k.regions[o.regions[0]]).filter(visible).map(r=>projectPoint(r.anchor_view_mm));
-      for(let i=1;i<points.length;i++)addLine(points[i-1],points[i],'#63c5e5');
+      for(let i=1;i<points.length;i++)addLine(points[i-1],points[i],name===k.primary?'#f9d377':'#63c5e5');
     }
     if(k.recovery){
       const tones={historic:'#ff865f',R2:'#9dd69f',E1:'#73aff0',consensus:'#d99fe7'};
@@ -195,7 +223,8 @@ function renderAtlas(width,height){
         if(!r)continue;
         const p=projectPoint(r.anchor_view_mm);
         const label=regionSvg('text',{x:p[0]-15,y:p[1]+14,fill:'#91def5','font-size':11});
-        label.textContent='V'+(i+1);svg.append(label);
+        const added=k.recovery.counting?.insertions.some(q=>Math.abs(q.position_mm-k.recovery.relative_centers[i])<.01);
+        label.textContent='V'+(i+1)+(added?' · inserted':'');svg.append(label);
       }
     }else if(k.anchor.anchor_view_mm){
       const [cx,cy]=projectPoint(k.anchor.anchor_view_mm);

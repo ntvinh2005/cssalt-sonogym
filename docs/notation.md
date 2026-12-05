@@ -966,3 +966,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** An ordinal V1, V2, … assigned to an observed longitudinal position produced by monotone alignment. An absolute L1–L5 identity additionally requires a supported lumbosacral start and agreement across competitive numbering hypotheses.
 - **Intuition:** Partial anatomical order can be visualized and evaluated when absolute counting is unresolved.
 - **Source:** `workflows/multi_anatomy/stage1_landmark_v71.py:relative_decode`.
+
+### Model B V7.2 primary sequence comparisons
+
+- **Kind:** method
+- **Definition:** A0 reproduces V7 R2-C3. A1 uses the robust E1 anchor and its fitting-derived legacy positions. A2 adds soft width weighting and A3 admits whole regions. P0 uses a fixed TP primary sequence. P1 chooses the primary sequence by observed evidence. P2 permits supported insertions after complementary matching. P3 adds selective decomposition and whole-region assignment. P3-R2 and P3-consensus change the anchor.
+- **Intuition:** Hold the side comparator fixed and test whether one observed sequence can provide the initial vertebral order.
+- **Source:** `experiments/multi_anatomy/stage1_model_b_v7_2/protocol.json`.
+
+### Duplicate and missing relative positions
+
+- **Kind:** metric
+- **Definition:** In the offline audit, a relative position receives a reference owner when at least six of its measured vertices have verified lumbar ownership and over half share one level. Count additional positions mapped to the same owner as duplicates, eligible owners without a mapped position as missing, and positions without a verified majority as unresolved.
+- **Intuition:** Pairwise ordering may appear correct even when several positions represent one level.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v72_study.py:slot_audit`.

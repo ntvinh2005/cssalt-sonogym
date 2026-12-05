@@ -119,7 +119,7 @@ property char side
         idx.setdefault(q["identity"],[]).append(i)
     metadata={}
     if relative is not None:
-        metadata={k:decision[k] for k in ("relative_positions_mm","numbering_hypotheses","alignment_alternatives","transition_reason","transition_supported","compared_level_arrays") if k in decision}
+        metadata={k:decision[k] for k in ("relative_positions_mm","numbering_hypotheses","alignment_alternatives","transition_reason","transition_supported","compared_level_arrays","sequence_trace","start_evidence") if k in decision}
     freeze(root/"anatomical_regions.json",{
         "session":sid,"original_cloud_sha256":record["row"]["cloud_sha256"],
         "calibration_gate_passed":cal["calibration_gate_passed"],"calibration_sha256":receipt["calibration_sha256"],
@@ -141,7 +141,7 @@ def atlas_payload(decision, arr, known, cfg, raw, ref_by_region):
                              "sequence","status","alternatives","sacrum_relative_mm","vertices")}
         r.update(id=i,count=len(q["vertices"]),anchor_view_mm=(np.array(q["position"])@basis).tolist(),
                  frames=len(q["frames"]),lanes=len(q["lanes"]))
-        for key in ("relative","relative_confidence","source_region","subdivided","sequence_fragment","signed_mm"):
+        for key in ("relative","relative_confidence","source_region","subdivided","sequence_fragment","signed_mm","state","filter_reason","deep_overlap"):
             if key in q:
                 r[key]=q[key]
         r["reference"]=ref_by_region.get(i)
