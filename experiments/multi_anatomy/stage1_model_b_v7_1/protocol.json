@@ -1,0 +1,20 @@
+{
+  "base_commit": "39fdc7ac33f944f5477ec6b20f862cfc52a303a4",
+  "arms": ["B0", "B1-soft", "B1-whole", "B1", "B2-R2", "B2-E1", "B2-consensus", "B3", "B4", "B4-E1", "B4-consensus", "B4-fixed-TP"],
+  "selection": ["B1", "B2", "B3", "B4"],
+  "anchor_bin_mm": 5.0,
+  "anchor_window_mm": 8.0,
+  "anchor_minimum_width_mm": 15.0,
+  "anchor_density_fraction": 0.55,
+  "anchor_width_fraction": 0.55,
+  "anchor_consensus_mm": 12.0,
+  "sequence_tolerance_mm": 12.0,
+  "minimum_spacing_fraction": 0.52,
+  "spacing_penalty": 0.29,
+  "match_margin": 0.14,
+  "numbering_margin": 0.65,
+  "split_minimum_points": 12,
+  "split_minimum_share": 0.18,
+  "gap_uncertainty_fraction": 0.40,
+  "gate": {"lumbar_joint_all": 0.50, "lumbar_joint_assigned": 0.80, "numbered_levels": 4, "points_per_level": 6}
+}

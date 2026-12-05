@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V7.1
+
+V7.1 reproduced V7 exactly and recovered 64/64 L4 right SAP points
+under whole-region width eligibility, with all 48 reference L5 right SAP
+points then misnumbered. The calibration-selected B2-E1 anchor comparison
+reached 385/1,244 lumbar joint points on s1365 against a 50% gate.
+The observed-sequence B4-E1 map preserves relative order and withholds
+retrospective absolute numbering.
+[Model B V7.1 report](docs/research/PHASE1_MODEL_B_V7_1_REPORT.md).
+
 ## Phase 1 Model B V7
 
 Direct sacrum-anchored identification from frozen R2 regions recovered

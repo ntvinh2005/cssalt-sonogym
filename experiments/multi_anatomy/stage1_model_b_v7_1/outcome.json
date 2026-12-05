@@ -1,0 +1,90 @@
+{
+  "artifact_directory": "artifacts/stage1-model-b-v7-1-20261205",
+  "base_commit": "39fdc7ac33f944f5477ec6b20f862cfc52a303a4",
+  "calibration_gate_passed": false,
+  "calibration_seal": "046016c6da1f4bf56dec4c76074babfe0d4f67041709e70e2cc9b38e71818a45",
+  "clinical_validation": "NOT_ESTABLISHED",
+  "jobs": {
+    "review": 54307356,
+    "study": 54307243
+  },
+  "map": "B4-E1",
+  "measured_vertices": 107125,
+  "native_browser_webgl": true,
+  "predictions_seal": "d2132d2c692fa7d7300bd5149f8bf46eea6b2e5d898e5c7f5f9311291817ea6a",
+  "reproduction_identical_sessions": 10,
+  "retrospective": {
+    "B0": {
+      "lumbar_joint": 686,
+      "lumbar_joint_reference": 2667,
+      "right_targets": {
+        "L4_SAP_R": 0,
+        "L4_TP_R": 100,
+        "L5_SAP_R": 0,
+        "L5_TP_R": 57
+      },
+      "wrong_level": 601
+    },
+    "B1": {
+      "lumbar_joint": 891,
+      "lumbar_joint_reference": 2667,
+      "right_targets": {
+        "L4_SAP_R": 64,
+        "L4_TP_R": 100,
+        "L5_SAP_R": 0,
+        "L5_TP_R": 57
+      },
+      "wrong_level": 1327
+    },
+    "B1-soft": {
+      "lumbar_joint": 865,
+      "lumbar_joint_reference": 2667,
+      "right_targets": {
+        "L4_SAP_R": 38,
+        "L4_TP_R": 100,
+        "L5_SAP_R": 0,
+        "L5_TP_R": 57
+      },
+      "wrong_level": 982
+    },
+    "B2-E1": {
+      "lumbar_joint": 422,
+      "lumbar_joint_reference": 2667,
+      "right_targets": {
+        "L4_SAP_R": 0,
+        "L4_TP_R": 100,
+        "L5_SAP_R": 0,
+        "L5_TP_R": 57
+      },
+      "wrong_level": 102
+    },
+    "B3": {
+      "lumbar_joint": 0,
+      "lumbar_joint_reference": 2667,
+      "right_targets": {
+        "L4_SAP_R": 0,
+        "L4_TP_R": 0,
+        "L5_SAP_R": 0,
+        "L5_TP_R": 0
+      },
+      "wrong_level": 0
+    },
+    "B4-E1": {
+      "lumbar_joint": 0,
+      "lumbar_joint_reference": 2667,
+      "right_targets": {
+        "L4_SAP_R": 0,
+        "L4_TP_R": 0,
+        "L5_SAP_R": 0,
+        "L5_TP_R": 0
+      },
+      "wrong_level": 0
+    }
+  },
+  "retrospective_sessions": [
+    "s1336",
+    "s1082",
+    "s1082_recovery"
+  ],
+  "selected": "B2-E1"
+}

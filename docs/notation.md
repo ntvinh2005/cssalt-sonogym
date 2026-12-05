@@ -952,3 +952,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** The numerator is the number of original measured vertices whose applicable part, absolute level and side equal their verified references. Total accuracy divides by all measured vertices with jointly evaluable references. Conditional accuracy divides by that same mask restricted to complete predicted identities. Sacrum has a part-only identity.
 - **Intuition:** The total accuracy charges abstention against reference coverage, while the conditional accuracy describes accepted assignments. A group with the correct shape and the wrong absolute level receives no joint credit.
 - **Source:** `workflows/multi_anatomy/stage1_landmark_v7_study.py:evaluate`.
+
+### Model B V7.1 repair comparisons
+
+- **Kind:** method
+- **Definition:** B0 reproduces V7 R2-C3. B1 changes region eligibility and allows selective SAP subdivision. B2 changes the sacral support estimate and verifies the old alignment's starting identity. B3 constructs relative positions from observed sequences with historical width eligibility. B4 combines relative alignment, soft width weighting, selective subdivision and transition verification.
+- **Intuition:** Compare the effect of each repair while preserving measured vertices and reference masks.
+- **Source:** `experiments/multi_anatomy/stage1_model_b_v7_1/protocol.json`.
+
+### Relative vertebral position
+
+- **Kind:** object
+- **Definition:** An ordinal V1, V2, … assigned to an observed longitudinal position produced by monotone alignment. An absolute L1–L5 identity additionally requires a supported lumbosacral start and agreement across competitive numbering hypotheses.
+- **Intuition:** Partial anatomical order can be visualized and evaluated when absolute counting is unresolved.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v71.py:relative_decode`.

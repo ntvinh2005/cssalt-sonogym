@@ -59,6 +59,7 @@ def export_maps(out,sid,record,arr,decision,receipt,cal):
     xyz=record["xyz"]
     part,lv,side=[arr[k] for k in ("part","level","side")]
     index=np.arange(len(xyz))
+    relative=arr.get("relative")
     known=(part==3)|((lv>0)&(part>=0)&(part<3)&(side>=0))
     ids=np.array([identity(int(p),int(l),int(s)) for p,l,s in zip(part,lv,side)])
     states=np.array(["unresolved measured surface"]*len(xyz),dtype="<U70")
@@ -71,16 +72,23 @@ def export_maps(out,sid,record,arr,decision,receipt,cal):
     with (root/"anatomical_map.csv").open("w",newline="") as file:
         w=csv.writer(file)
         w.writerow(("vertex_index","x_mm","y_mm","z_mm","region_id","semantic_class","semantic_confidence",
-                    "vertebral_level","level_confidence","laterality","laterality_confidence","anatomical_identity","assignment_status","calibration_gate_passed"))
+                    "vertebral_level","level_confidence","laterality","laterality_confidence","anatomical_identity","assignment_status","calibration_gate_passed")
+                   + (("relative_position",) if relative is not None else ()))
         for i,(x,y,z) in enumerate(xyz):
             w.writerow((i,float(x),float(y),float(z),int(arr["region_id"][i]),
                         CLASSES[part[i]] if part[i]>=0 else "UNKNOWN",float(arr["confidence"][i]),
                         f"L{lv[i]}" if lv[i] else "UNKNOWN",float(arr["level_confidence"][i]),
                         SIDES[side[i]] if side[i]>=0 else "UNKNOWN",float(arr["side_confidence"][i]),
-                        ids[i],states[i],cal["calibration_gate_passed"]))
+                        ids[i],states[i],cal["calibration_gate_passed"])
+                        + ((int(relative[i]),) if relative is not None else ()))
     colors=mode(LEVEL,part,lv)
-    ply=np.empty(len(xyz),dtype=[("x","<f8"),("y","<f8"),("z","<f8"),("red","u1"),("green","u1"),("blue","u1"),
-                                ("vertex_index","<u4"),("level","u1"),("part","i1"),("side","i1")])
+    fields=[("x","<f8"),("y","<f8"),("z","<f8"),("red","u1"),("green","u1"),("blue","u1"),
+                                ("vertex_index","<u4"),("level","u1"),("part","i1"),("side","i1")]
+    if relative is not None:
+        fields.append(("relative_position","<u2"))
+    ply=np.empty(len(xyz),dtype=fields)
+    if relative is not None:
+        ply["relative_position"]=relative
     for j,k in enumerate(("x","y","z")):
         ply[k]=xyz[:,j]
     for j,k in enumerate(("red","green","blue")):
@@ -102,13 +110,16 @@ property uint vertex_index
 property uchar level
 property char part
 property char side
-end_header
+{("property ushort relative_position" + chr(10)) if relative is not None else ""}end_header
 """
         fp.write(header.encode("ascii"))
         fp.write(ply.tobytes())
     idx={}
     for i,q in enumerate(decision["regions"]):
         idx.setdefault(q["identity"],[]).append(i)
+    metadata={}
+    if relative is not None:
+        metadata={k:decision[k] for k in ("relative_positions_mm","numbering_hypotheses","alignment_alternatives","transition_reason","transition_supported","compared_level_arrays") if k in decision}
     freeze(root/"anatomical_regions.json",{
         "session":sid,"original_cloud_sha256":record["row"]["cloud_sha256"],
         "calibration_gate_passed":cal["calibration_gate_passed"],"calibration_sha256":receipt["calibration_sha256"],
@@ -118,7 +129,7 @@ end_header
         "point_count":len(xyz),"part_codes":list(CLASSES),"side_codes":list(SIDES),"identity_index":idx,
         "regions":decision["regions"],"anchor":decision["anchor"],"sequences":decision["sequences"],
         "cross_sequence_refinements":decision["cross_sequence_refinements"],"midline":decision["midline"],
-        "files_sha256":{f.name:file_sha256(f) for f in root.glob("anatomical_map.*")}})
+        "files_sha256":{f.name:file_sha256(f) for f in root.glob("anatomical_map.*")},**metadata})
     return known
 
 
@@ -130,6 +141,9 @@ def atlas_payload(decision, arr, known, cfg, raw, ref_by_region):
                              "sequence","status","alternatives","sacrum_relative_mm","vertices")}
         r.update(id=i,count=len(q["vertices"]),anchor_view_mm=(np.array(q["position"])@basis).tolist(),
                  frames=len(q["frames"]),lanes=len(q["lanes"]))
+        for key in ("relative","relative_confidence","source_region","subdivided","sequence_fragment","signed_mm"):
+            if key in q:
+                r[key]=q[key]
         r["reference"]=ref_by_region.get(i)
         regions.append(r)
     anchor={k:v for k,v in decision["anchor"].items() if k!="vertices"}

@@ -86,6 +86,15 @@ try {
       const lanePixels=c.toDataURL();
       sel('atlasLane','');
       if(lanePixels===c.toDataURL())throw Error('Lane selection does not affect rendering '+sid);
+      if(q.v7.recovery){
+        sel('colors','atlasRelative');
+        const order=c.toDataURL();
+        sel('colors','atlasAnchorSupport');
+        if(order===c.toDataURL())throw Error('Relative order and anchor support do not render distinctly '+sid);
+        const e=document.querySelector('#atlasEvidence');
+        e.checked=true;e.dispatchEvent(new Event('change'));
+        if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
+      }
       sel('colors','atlasLevelColor');
       if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Missing level legend');
       n++;
@@ -113,10 +122,14 @@ try {
     const a=document.querySelector('#patient');
     a.value='s1336';a.dispatchEvent(new Event('change'));
     const q=document.querySelector('#atlasRegion');
-    const t=[...q.options].find(o=>o.textContent.includes('L4 TP R'));
-    if(!t)throw Error('s1336 L4 TP R proposal was absent from the annotated map');
+    const data=JSON.parse(document.querySelector('#dataset').textContent);
+    const updated=data.s1336.v7.recovery;
+    const t=[...q.options].find(o=>o.textContent.includes('L4 TP R'))||
+      (updated?[...q.options].find(o=>o.textContent.includes('TP')):null);
+    if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
-    if(!document.querySelector('#atlasReadout').textContent.includes('L4_TP_R'))throw Error('Missing anatomical readout');
+    const readout=document.querySelector('#atlasReadout').textContent;
+    if(!(updated?readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);
   const screenshot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   writeFileSync(join(root,'native_webgl_review.png'),Buffer.from(screenshot.data,'base64'));

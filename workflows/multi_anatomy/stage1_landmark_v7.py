@@ -153,7 +153,7 @@ def align(position, quality, centres, tolerance):
     return mapping, weight, float(score[n,m])
 
 
-def count(xyz, regions, anchor, prior, cfg, arm, side_override=None, fragment_override=None):
+def count(xyz, regions, anchor, prior, cfg, arm, side_override=None, fragment_override=None, width_mode="historical"):
     line = midline(regions,anchor,cfg)
     sides = [geometric_side(q,line,cfg) for q in regions] if side_override is None else side_override
     shift = prior["offsets"] if arm in ("C3","C4") else {}
@@ -186,7 +186,11 @@ def count(xyz, regions, anchor, prior, cfg, arm, side_override=None, fragment_ov
     def align_sequence(sequence, targets):
         a=sequence["evidence"]
         pos,q,tol,width=a.T
-        return align(pos,q*(width<=26),targets,tol[:,None])
+        if width_mode == "historical":
+            q = q*(width<=26)
+        elif width_mode == "soft":
+            q = q/np.sqrt(1+(width/26.)**2)
+        return align(pos,q,targets,tol[:,None])
 
     initial = {n:align_sequence(seq,centres) for n,seq in sequences.items()}
     rankings = {name: value[2] + .16*len(value[0]) - .08*(len(sequences[name]["groups"])-len(value[0]))
