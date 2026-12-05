@@ -1,0 +1,23 @@
+{
+  "base_commit": "052a277c909d891bceeefed56ab0349e81a5e253",
+  "classes": ["TP", "SAP", "SP", "Sacrum", "Other"],
+  "lumbar_subregion_to_class": {"1": 4, "2": 4, "3": 4, "4": 2, "5": 0, "6": 1, "7": 4},
+  "medical_reference_sha256": "fb402b21569c04a0b0ec868a81104d9a87378f9cde9d9b509aebda16a736ea71",
+  "max_same_ray_depth_rows": 3,
+  "max_same_ray_distance_mm": 1.51,
+  "max_surface_distance_mm": 2.5,
+  "outlier_distance_mm": 5,
+  "boundary_radius_mm": 1.5,
+  "boundary_side_deadband_mm": 2,
+  "voxel_mm": 1.5,
+  "audit_radii_mm": [4, 8, 16],
+  "minimum_fitting_anatomies": 4,
+  "minimum_calibration_anatomies": 1,
+  "minimum_anatomies_per_side_for_bilateral_claim": 3,
+  "minimum_fused_points_per_anatomy": 20,
+  "minimum_frames_per_anatomy": 3,
+  "minimum_cap_agreement": 0.8,
+  "minimum_cap_overlap_fitting_anatomies": 3,
+  "minimum_reviewed_cap_overlap_per_anatomy": 10,
+  "quality_gate": "TP/SAP/SP need training-side cap concordance and a demonstrable review of the transferred subregion. The sacrum uses the separate frozen mask 25 and qualified first-visible rays. Other requires its own reviewed complement before use. All calibration counts must clear point and frame minima. Quality or diversity failures restrict the vocabulary before fitting."
+}

@@ -19,9 +19,9 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 <main><aside>
 <label for="patient">Anatomy</label><select id="patient"></select>
 <div id="landmarkControls" hidden>
-<label for="viewerMode">View</label><select id="viewerMode"><option value="actor">Actor only</option><option value="evaluator">Offline evaluator</option></select>
+<label for="viewerMode">View</label><select id="viewerMode"><option value="actor">Actor only</option><option value="evaluator">Offline evaluator</option><option id="blindOption" value="blind" hidden>Blinded annotation</option></select>
 <label for="pointSize">Point size</label><input id="pointSize" type="range" min=".5" max="3" step=".1" value="1">
-<fieldset><legend>Landmarks</legend>
+<fieldset id="landmarkResults"><legend>Landmarks</legend>
 <label><input type="checkbox" data-landmark-group="SP" checked> Spinous process</label>
 <label><input type="checkbox" data-landmark-group="TP" checked> Transverse process</label>
 <label><input type="checkbox" data-landmark-group="SAP" checked> Superior articular process</label>
@@ -46,9 +46,23 @@ small{color:#aabac7;line-height:1.4}@media(max-width:700px){main{grid-template-c
 </div>
 <div id="landmarkStatus"></div><p id="landmarkDetail" aria-live="polite"></p>
 </fieldset></div>
+<fieldset id="semanticControls" hidden><legend>Semantic segmentation</legend>
+<label for="semanticModel">Model</label><select id="semanticModel"></select><p id="semanticDetails" aria-live="polite"></p>
+<div id="blindControls" hidden><label for="annotationClass">Region label</label>
+<select id="annotationClass"><option>TP</option><option>SAP</option><option>SP</option><option>Sacrum</option><option>Other</option><option>Unknown</option></select>
+<p>Click a fused vertex to add or remove it from the selected region.</p>
+<button id="exportAnnotations">Export selected indices</button><p id="annotationCount"></p></div>
+</fieldset>
 <fieldset><legend>Point clouds</legend><div id="layers"></div></fieldset>
 <label for="colors">Color by</label><select id="colors">
 <option value="layer">Layer</option>
+<option data-semantic value="semanticPred" hidden>Predicted semantics</option>
+<option data-semantic value="semanticConfidence" hidden>Semantic confidence</option>
+<option data-semantic value="semanticRegion" hidden>Predicted regions</option>
+<option data-semantic value="semanticReference" hidden>CT-derived reference · evaluator only</option>
+<option data-semantic value="semanticQuality" hidden>Label validity · evaluator only</option>
+<option data-semantic value="semanticError" hidden>Correct / incorrect · evaluator only</option>
+<option data-semantic value="semanticV2" hidden>V2-C part · historical</option>
 <option data-v2 value="part">Predicted part</option><option data-v2 value="levelPred">Predicted level</option>
 <option data-v2 value="sidePred">Predicted side</option><option data-v2 value="instance">Predicted vertebral group</option>
 <option data-v2 value="partConfidence">Part confidence</option><option data-v2 value="uncertainty">Unresolved part, level or side</option><option value="lane">Lane</option><option value="anatomy">Anatomy · evaluator only</option>
@@ -69,6 +83,13 @@ const status=document.getElementById('landmarkStatus'),detail=document.getElemen
 const groups=Array.from(document.querySelectorAll('[data-landmark-group]'));
 document.getElementById('landmarkControls').hidden=!lmEnabled;
 const comparison=Object.values(data).some(scene=>scene.graph||scene.v4);
+const semantic=Object.values(data).some(scene=>scene.v5), semanticModel=document.getElementById('semanticModel');
+const semanticDetails=document.getElementById('semanticDetails'), blindControls=document.getElementById('blindControls');
+const annotationClass=document.getElementById('annotationClass'), annotationCount=document.getElementById('annotationCount');
+const marked={}, offlineColors=['anatomy','error','semanticReference','semanticError','semanticQuality'];
+document.getElementById('semanticControls').hidden=!semantic;
+document.getElementById('blindOption').hidden=!semantic;
+if(semantic)document.getElementById('landmarkResults').hidden=true;
 const showB1=document.getElementById('showB1'),showV2=document.getElementById('showV2'),showGraph=document.getElementById('showGraph');
 const frameLink=document.getElementById('frameLink');
 const structured=Object.values(data).some(scene=>scene.v3);
@@ -90,6 +111,7 @@ function activeLandmark(l){
   return !l.predictor||!toggles[l.predictor]||toggles[l.predictor].checked;
 }
 function evaluator(){return !lmEnabled||mode.value==='evaluator';}
+function blinded(){return semantic&&mode.value==='blind';}
 if(!gl) { legend.textContent='WebGL is unavailable. Open the accompanying PLY files or PNGs.'; }
 else {
 function shader(type, source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
@@ -118,6 +140,14 @@ function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.point
     const xyz=Float32Array.from(decode(l.xyz,Int16Array),v=>v/10);
     active[key]={...l,check,label,points:buffer(xyz),xyzArray:xyz,rgb:null};
   }
+  if(item.v5){
+    semanticModel.replaceChildren();
+    for(const model of Object.keys(item.v5.predictions)){
+      const opt=document.createElement('option');
+      opt.value=model;opt.textContent=model;semanticModel.append(opt);
+    }
+    semanticModel.value=Object.keys(item.v5.predictions)[0]||'';
+  }
   if(item.v3){
     structuredPicker.replaceChildren();
     for(const name of Object.keys(item.v3.candidates)){
@@ -129,8 +159,22 @@ function rebuild(){for(const l of Object.values(active)){gl.deleteBuffer(l.point
 }
 function updateMode(){
   for(const l of Object.values(active))l.label.hidden=!!l.offline&&!evaluator();
-  for(const opt of colors.options)if(opt.value==='anatomy'||opt.value==='error')opt.hidden=!evaluator();
-  if(!evaluator()&&(colors.value==='anatomy'||colors.value==='error'))colors.value='layer';
+  for(const opt of colors.options)if(offlineColors.includes(opt.value))opt.hidden=!evaluator()||(!semantic&&opt.value.startsWith('semantic'));
+  if(!evaluator()&&offlineColors.includes(colors.value))colors.value='layer';
+  if(semantic){
+    const noPredictions=!Object.keys(item.v5.predictions).length;
+    for(const opt of document.querySelectorAll('[data-semantic]')){
+      opt.hidden=blinded()||(offlineColors.includes(opt.value)&&!evaluator())||
+        (['semanticPred','semanticConfidence','semanticRegion','semanticError'].includes(opt.value)&&noPredictions)||
+        (opt.value==='semanticV2'&&!item.layers.A_fused.semanticV2);
+    }
+    if(blinded()||colors.selectedOptions[0]?.hidden)colors.value='layer';
+    colors.disabled=blinded();
+    semanticModel.disabled=blinded()||noPredictions;
+    blindControls.hidden=!blinded();
+    annotationCount.textContent=Object.keys(marked[patient.value]||{}).length+' selected vertices';
+    semanticDetails.textContent=blinded()?'':(noPredictions?'Reference and geometry review':'TP blue · SAP orange · SP green · Sacrum purple · Other light gray · Unknown dark gray');
+  }
   if(lmEnabled)renderStatus();
   renderStructured();
   if(item.v4){
@@ -205,6 +249,15 @@ function renderLandmarks(r,sx,sy,w,h){
   const isOn=l=>groups.some(g=>g.checked&&g.dataset.landmarkGroup===l.group);
   const project=p=>[w*.5*(1+sx*r[0].reduce((sum,x,i)=>sum+x*p[i],0)),h*.5*(1-sy*r[1].reduce((sum,x,i)=>sum+x*p[i],0))];
   projectPoint=project;
+  if(blinded()){
+    for(const index of Object.keys(marked[patient.value]||{})){
+      const [x,y]=project(active.A_fused.xyzArray.subarray(3*index,3*index+3));
+      const dot=document.createElement('span');
+      dot.style.cssText='position:absolute;width:7px;height:7px;border:2px solid #fff;border-radius:50%';
+      dot.style.left=(x-4)+'px';dot.style.top=(y-4)+'px';overlay.append(dot);
+    }
+    return;
+  }
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.append(svg);
   const addLine=(start,end,style)=>{
     const [x1,y1]=project(start),[x2,y2]=project(end),line=document.createElementNS(svg.namespaceURI,'line');
@@ -289,7 +342,12 @@ function renderLandmarks(r,sx,sy,w,h){
 function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteBuffer(l.rgb);
     const lane=decode(l.lane,Uint8Array), level=decode(l.level,Uint8Array), error=decode(l.error,Uint16Array), confidence=decode(l.confidence,Uint8Array), observations=decode(l.observations,Uint16Array), vals=new Float32Array(l.count*3);
     const topics={part:partColors,levelPred:[gray,[.40,.65,1],[.31,.81,.64]],sidePred:[gray,[.62,.55,1],[.95,.48,.60],[.85,.86,.50]],uncertainty:[gray,[.35,.77,1]]};
-    const predicted=decode(l[colors.value],Uint8Array);
+    const chosen=colors.value;
+    const v5Prediction=item.v5?.predictions[semanticModel.value];
+    const fromModel=l===active.A_fused&&v5Prediction?v5Prediction[chosen]:null;
+    const predicted=decode(fromModel||l[chosen],chosen==='semanticRegion'?Uint16Array:Uint8Array);
+    const semanticPalette=[[.17,.22,.28],[.25,.65,.91],[.99,.56,.21],[.31,.72,.42],[.64,.39,.88],[.68,.72,.76]];
+    const qualityPalette=[[.17,.22,.28],[.84,.28,.33],[.32,.38,.47],[.99,.72,.31],[.87,.30,.66],[.28,.69,.86],[.31,.78,.51]];
     for(let i=0;i<l.count;i++){let c=l.color;
       if(colors.value==='lane'&&lane.length)c=palette[(lane[i]||0)%palette.length];
       if(colors.value==='anatomy')c=level.length?(anatomy[level[i]]||[.58,.59,.62]):[.62,.68,.73];
@@ -299,6 +357,11 @@ function resetColors(){for(const l of Object.values(active)){if(l.rgb)gl.deleteB
       if(predicted.length&&topics[colors.value])c=topics[colors.value][predicted[i]]||gray;
       if(colors.value==='instance')c=predicted[i]?palette[(predicted[i]-1)%palette.length]:gray;
       if(colors.value==='partConfidence'&&predicted.length){const f=predicted[i]/255;c=[.32+.56*f,.27+.65*f,.56-.29*f];}
+      if(predicted.length&&['semanticPred','semanticReference','semanticV2'].includes(chosen))c=semanticPalette[predicted[i]]||semanticPalette[0];
+      if(predicted.length&&chosen==='semanticQuality')c=qualityPalette[predicted[i]]||semanticPalette[0];
+      if(predicted.length&&chosen==='semanticError')c=[semanticPalette[0],[.27,.75,.46],[.90,.35,.30],[.93,.69,.28]][predicted[i]];
+      if(predicted.length&&chosen==='semanticRegion')c=predicted[i]?palette[(predicted[i]-1)%palette.length]:semanticPalette[0];
+      if(predicted.length&&chosen==='semanticConfidence'){const f=predicted[i]/255;c=[.24+.71*f,.28+.60*f,.61-.44*f];}
       vals.set(c,i*3);
     } l.rgb=buffer(vals);
   } draw();
@@ -321,6 +384,18 @@ function draw(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixel
 }
 patient.onchange=()=>{yaw=pitch=0;zoom=1;rebuild();};colors.onchange=resetColors;
 mode.onchange=updateMode;size.oninput=draw;
+if(semantic){
+  semanticModel.onchange=resetColors;
+  document.getElementById('exportAnnotations').onclick=()=>{
+    const data=JSON.stringify({reference:'Measured fused cloud indices',sessions:Object.fromEntries(Object.entries(marked).map(([key,val])=>[key,{
+      cloud_sha256:scenesHash(key),selections:Object.entries(val).map(([index,label])=>({index:Number(index),label}))
+    }]))},null,2);
+    const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='V5_blinded_annotations.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+}
+function scenesHash(key){return data[key].v5.cloud_sha256;}
 for(const control of [showB1,showV2,showGraph,showV3R,showV3J,v4S,v4Sp,v4Midline,v4Sacrum,v4Axes])control.onchange=()=>{renderStatus();draw();};
 structuredPicker.onchange=()=>{highlighted=null;renderStructured();draw();};groups.forEach(control=>control.onchange=draw);
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;yaw=pitch=0;draw();});
@@ -329,7 +404,7 @@ canvas.addEventListener('pointerdown',e=>{drag=true;distance=0;canvas.setPointer
 canvas.addEventListener('pointerup',e=>{
   drag=false;
   const cloud=active.A_fused,points=item.pointSources;
-  if(!comparison||distance>4||!projectPoint||!points||!cloud?.check.checked)return;
+  if((!comparison&&!semantic)||distance>4||!projectPoint||!points||!cloud?.check.checked)return;
   const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
   let best=-1,error=64;
   for(let i=0;i<cloud.count;i++){
@@ -338,6 +413,23 @@ canvas.addEventListener('pointerup',e=>{
   }
   if(best<0)return;
   const [frame,lane,row,col,part,level,side,group]=points[best];
+  if(semantic){
+    if(blinded()){
+      const selection=marked[patient.value]||(marked[patient.value]={});
+      if(best in selection)delete selection[best];else selection[best]=annotationClass.value;
+      annotationCount.textContent=Object.keys(selection).length+' selected vertices';
+      draw();return;
+    }
+    const v5Prediction=item.v5.predictions[semanticModel.value];
+    const values=v5Prediction?decode(v5Prediction.semanticPred,Uint8Array):[];
+    const confidences=v5Prediction?decode(v5Prediction.semanticConfidence,Uint8Array):[];
+    const names=['Unknown','TP','SAP','SP','Sacrum','Other'];
+    const ref=evaluator()?decode(item.layers.A_fused.semanticReference,Uint8Array):[];
+    semanticDetails.textContent='Measured index '+best+' · frame '+frame+' · lane '+lane+' · pixel '+row+', '+col+
+      (values.length?' · '+names[values[best]]+' · confidence '+(confidences[best]/255).toFixed(2):'')+
+      (ref.length?' · offline reference '+names[ref[best]]:'');
+    return;
+  }
   detail.textContent='Measured vertex '+best+' · B-mode frame '+frame+', lane '+lane+', row '+row+', column '+col+
     '\nV2-C part '+part+' · level '+level+' · side '+side+' · vertebral group '+group;
   sourceLink({frame});

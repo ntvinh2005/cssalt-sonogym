@@ -1,0 +1,185 @@
+{
+  "class_status": {
+    "Other": "LABEL QUALITY BLOCKED",
+    "SAP": "READY FOR PILOT",
+    "SP": "READY FOR PILOT",
+    "Sacrum": "READY FOR PILOT",
+    "TP": "READY FOR PILOT"
+  },
+  "evaluation_sha256": "0c70086b7794b031422195b86b97174696775b8119b646c0f3cf009451ef3991",
+  "fitting_cap_transfer": {
+    "agree": 860,
+    "overlap": 860,
+    "reviewed": 1153
+  },
+  "fused_points": 107125,
+  "metrics": {
+    "S0-61": {
+      "automatic": {
+        "balanced_accuracy": 0.6110867979937777,
+        "mIoU": 0.49034879061276665,
+        "macro_F1": 0.5813765454580626
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.6326315386018304,
+        "mIoU": 0.5080420454171041,
+        "macro_F1": 0.5968042084950993
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.6666666666666666,
+        "mIoU": 0.4714861751152074,
+        "macro_F1": 0.5207143902796076
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.6666666666666666,
+        "mIoU": 0.44076415226857707,
+        "macro_F1": 0.4818007662835249
+      }
+    },
+    "S1-61": {
+      "automatic": {
+        "balanced_accuracy": 0.8775382809730463,
+        "mIoU": 0.6912386692569479,
+        "macro_F1": 0.7981180455523753
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.836641060327282,
+        "mIoU": 0.6865569520769874,
+        "macro_F1": 0.7957397117588628
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.6381033315610338,
+        "mIoU": 0.45610868767118773,
+        "macro_F1": 0.5379629464963704
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.7285290027075562,
+        "mIoU": 0.5120206178516867,
+        "macro_F1": 0.5869113879547312
+      }
+    },
+    "S2-113": {
+      "automatic": {
+        "balanced_accuracy": 0.25,
+        "mIoU": 0.17853711863995986,
+        "macro_F1": 0.20829670500382969
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.25,
+        "mIoU": 0.17033771142346332,
+        "macro_F1": 0.20260848263115924
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.0,
+        "mIoU": 0.0,
+        "macro_F1": 0.0
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.0,
+        "mIoU": 0.0,
+        "macro_F1": 0.0
+      }
+    },
+    "S2-257": {
+      "automatic": {
+        "balanced_accuracy": 0.25,
+        "mIoU": 0.17853711863995986,
+        "macro_F1": 0.20829670500382969
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.25,
+        "mIoU": 0.17033771142346332,
+        "macro_F1": 0.20260848263115924
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.0,
+        "mIoU": 0.0,
+        "macro_F1": 0.0
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.0,
+        "mIoU": 0.0,
+        "macro_F1": 0.0
+      }
+    },
+    "S2-61": {
+      "automatic": {
+        "balanced_accuracy": 0.25,
+        "mIoU": 0.17853711863995986,
+        "macro_F1": 0.20829670500382969
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.25,
+        "mIoU": 0.17033771142346332,
+        "macro_F1": 0.20260848263115924
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.0,
+        "mIoU": 0.0,
+        "macro_F1": 0.0
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.0,
+        "mIoU": 0.0,
+        "macro_F1": 0.0
+      }
+    },
+    "S2-common-61": {
+      "automatic": {
+        "balanced_accuracy": 0.7815373443555556,
+        "mIoU": 0.6907732641682134,
+        "macro_F1": 0.7902576740596372
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.7923913263153162,
+        "mIoU": 0.6992068002912619,
+        "macro_F1": 0.8017985685321032
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.7447593736093843,
+        "mIoU": 0.6071717081750638,
+        "macro_F1": 0.7412056327090663
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.7540898008363903,
+        "mIoU": 0.6227242277720803,
+        "macro_F1": 0.7528069229161365
+      }
+    },
+    "S3-61": {
+      "automatic": {
+        "balanced_accuracy": 0.3884393251849765,
+        "mIoU": 0.22322429067638602,
+        "macro_F1": 0.35273729858360503
+      },
+      "dense_evaluable": {
+        "balanced_accuracy": 0.45510472254391243,
+        "mIoU": 0.2685172216443826,
+        "macro_F1": 0.41651745312068267
+      },
+      "historical_reviewed_caps": {
+        "balanced_accuracy": 0.5824643536936848,
+        "mIoU": 0.4478179775642408,
+        "macro_F1": 0.5665163231756809
+      },
+      "reviewed_confirmed_transfer": {
+        "balanced_accuracy": 0.6026592419076504,
+        "mIoU": 0.47197141439741275,
+        "macro_F1": 0.589669354921043
+      }
+    }
+  },
+  "model_A_modified": false,
+  "phase_2_modified": false,
+  "provisional_fused_pilot_points": 35883,
+  "provisional_raw_pilot_points": 317743,
+  "raw_points": 754693,
+  "readiness_sha256": "fb20fd34f993b9ca696573bff77cee9a9025c37bc4bb4959ded85d661ac2c759",
+  "reserved_partitions_used": false,
+  "trainable_classes": [
+    "TP",
+    "SAP",
+    "SP",
+    "Sacrum"
+  ]
+}

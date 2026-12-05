@@ -1,0 +1,23 @@
+{
+  "arms": {"S0": [61], "S1": [61], "S2": [61, 113, 257], "S2-common": [61], "S3": [61]},
+  "principal_seed": 61,
+  "epochs": 34,
+  "patience": 8,
+  "min_epochs": 14,
+  "learning_rate": 0.0015,
+  "weight_decay": 0.0001,
+  "class_weight_power": 0.5,
+  "class_weight_cap": 4,
+  "statistical_radii_mm": [4, 8, 16],
+  "edge_radii_mm": [4, 8, 16],
+  "neighbor_ranks": [1,2,3,4,5,6,8,10,13,17,22,29,38,49,64,84],
+  "rotate_degrees": 10,
+  "jitter_mm": 0.18,
+  "random_dropout": 0.04,
+  "lane_dropout_probability": 0.25,
+  "calibration_thresholds": [0,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95],
+  "confidence_bins": 10,
+  "region_radius_mm": 4,
+  "minimum_region_vertices": 12,
+  "region_match_iou": 0.25
+}

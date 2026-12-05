@@ -1,5 +1,18 @@
 # Setup status
 
+## Phase 1 Model B V5
+
+The archived CT-to-measured transfer provided 35,883 fused provisional
+labels for TP, SAP, SP and Sacrum across the development cohort. Other
+remained label-quality blocked. On two retrospective anatomies, the
+statistical-neighborhood model reached 79.6% anatomy-macro F1 on the
+four-class transferred labels. All three four-class EdgeConv runs
+returned Sacrum only (20.3% macro F1). In the three-class ablation, dense
+supervision reached 74.1% macro F1 on reviewed caps versus 56.7% from
+sparse caps. The study isolated a semantic signal and did not establish
+readiness for vertebral instance segmentation. Phase 2 remains on hold.
+[Model B V5 report](docs/research/PHASE1_MODEL_B_V5_REPORT.md).
+
 ## Phase 1 Model B V4
 
 Across ten archived sessions, the shared simulator orientation was verified

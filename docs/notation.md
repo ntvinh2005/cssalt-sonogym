@@ -882,3 +882,10 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Fit a spinal midline to distinct measured spinous-process proposals in the shared public setup frame. Assign side by signed lateral distance, with an uncertainty band and UNKNOWN outside supported extent. V4-S replaces V2-C's learned side contribution and keeps its learned part, level and direct landmark scores.
 - **Intuition:** Compare geometry and learned side on the same reviewed points. An anonymous vertebral proposal retains relative order. Absolute counting requires an observed sacral transition and a supported consecutive sequence.
 - **Source:** approved Model B V4 campaign and `workflows/multi_anatomy/stage1_landmark_v4_geometry.py`.
+
+### Model B V5 semantic segmentation arms
+
+- **Kind:** methods.
+- **Definition:** S0 uses measured centroid-relative XYZ and global pooling. S1 uses statistical neighborhood descriptors and the same pooling architecture. S2 learns pairwise messages from measured point offsets and feature differences at multiple radii. S2-common and S3 use that architecture with TP, SAP and SP and compare expanded and historical cap supervision.
+- **Intuition:** Compare supervision coverage and learned neighborhood geometry on identical measured reconstructions.
+- **Source:** approved Model B V5 campaign and `workflows/multi_anatomy/stage1_landmark_v5_model.py`.
