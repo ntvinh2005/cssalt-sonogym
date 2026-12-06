@@ -109,7 +109,8 @@ try {
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
       }
       if(q.v7.clustering){
-        sel('atlasMethod','C3');sel('colors','atlasIdentity');
+        const comparisonMethod=q.v7.views.C3?'C3':'C0';
+        sel('atlasMethod',comparisonMethod);sel('colors','atlasIdentity');
         const full=c.toDataURL();
         sel('colors','atlasOriginal');
         const original=c.toDataURL();
@@ -118,8 +119,8 @@ try {
         if(original===c.toDataURL())throw Error('Anatomical part filter did not affect rendering');
         sel('atlasPart','');
         sel('colors','atlasSplit');sel('colors','atlasMerge');sel('colors','atlasConfidence');sel('colors','atlasUnknownColor');
-        if(!document.querySelector('#atlasSequence').textContent.includes('C3'))throw Error('Comparison arm not displayed');
-        if(q.v7.views.C3.regions.some(r=>/^L[1-5]_/.test(r.identity)))throw Error('Absolute labels in anonymous actor');
+        if(!document.querySelector('#atlasSequence').textContent.includes(comparisonMethod))throw Error('Comparison arm not displayed');
+        if(q.v7.views[comparisonMethod].regions.some(r=>/^L[1-5]_/.test(r.identity)))throw Error('Absolute labels in anonymous actor');
       }else{
         sel('colors','atlasLevelColor');
         if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Missing level legend');
@@ -165,16 +166,17 @@ try {
   if(panned===zoomed)throw Error('Mouse wheel did not zoom');
   await evaluate(`(()=>{
     const a=document.querySelector('#patient');
-    a.value='s1336';a.dispatchEvent(new Event('change'));
-    const q=document.querySelector('#atlasRegion');
     const data=JSON.parse(document.querySelector('#dataset').textContent);
-    const updated=data.s1336.v7.recovery;
+    const session=data.s1336?'s1336':Object.keys(data)[0];
+    a.value=session;a.dispatchEvent(new Event('change'));
+    const q=document.querySelector('#atlasRegion');
+    const updated=data[session].v7.recovery;
     const t=[...q.options].find(o=>o.textContent.includes('L4 TP R'))||
-      (updated||data.s1336.v7.clustering?[...q.options].find(o=>o.textContent.includes('TP')):null);
+      (updated||data[session].v7.clustering?[...q.options].find(o=>o.textContent.includes('TP')):null);
     if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
-    if(!(data.s1336.v7.clustering?readout.includes('Source components'):updated?
+    if(!(data[session].v7.clustering?readout.includes('Source components'):updated?
       readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);
   const screenshot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
@@ -188,7 +190,15 @@ try {
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
     if(isClustering&&!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices'))throw Error('Missing reference purity/coverage');
+    const review=document.querySelector('#colors option[value="referenceExpanded"]');
+    if(review){
+      if(review.hidden)throw Error('Expanded reference layer missing in evaluator mode');
+      sel('colors','referenceExpanded');
+      if(!document.querySelector('#legend').textContent.includes('Source-qualified measured vertices'))throw Error('Expanded-reference overlay missing');
+      sel('colors','referenceBoundary');sel('colors','referenceSame');sel('colors','referenceDifferent');
+    }
     sel('viewerMode','blind');
+    if(review&&!review.hidden)throw Error('Expanded reference layer leaks into blinded review');
     if(!document.querySelector('#atlasControls').hidden||!mode().hidden)throw Error('Blinding leak');
     return true;
   })()`);

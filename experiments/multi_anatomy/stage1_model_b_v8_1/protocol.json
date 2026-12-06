@@ -1,0 +1,35 @@
+{
+  "historical": {
+    "training": [
+      "s0010",
+      "s0878",
+      "s0461",
+      "s1361",
+      "s0058",
+      "s1391"
+    ],
+    "calibration": [
+      "s1365"
+    ],
+    "evaluation": [
+      "s1336",
+      "s1082"
+    ]
+  },
+  "new_training": [
+    "s0014",
+    "s0015"
+  ],
+  "historical_validation": [
+    "s0629",
+    "s1371"
+  ],
+  "prospective_calibration": [],
+  "independent_evaluation": [],
+  "seed": 2026126100,
+  "minimum_promotion_frames": 3,
+  "minimum_promotion_lanes": 2,
+  "minimum_pair_points": 3,
+  "minimum_pair_purity": 0.85,
+  "pair_radius_mm": 50
+}
