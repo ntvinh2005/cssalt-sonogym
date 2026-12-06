@@ -1,5 +1,13 @@
 # Setup status
 
+## Phase 1 Model B V8.2
+
+Two prediction-blinded readers corroborated 180 additional fitting labels.
+The release adds one scoreable SAP structure. Verified SAP and SP boundary
+counts stay at the V8.1 levels, so an anatomical-affinity comparison is
+still limited by independent supervision.
+[Model B V8.2 annotation report](docs/research/PHASE1_MODEL_B_V8_2_ANNOTATION_REPORT.md).
+
 ## Phase 1 Model B V8.1
 
 The dataset now includes eight fitting anatomies and two additional measured

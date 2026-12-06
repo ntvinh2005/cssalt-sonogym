@@ -197,7 +197,15 @@ try {
       if(!document.querySelector('#legend').textContent.includes('Source-qualified measured vertices'))throw Error('Expanded-reference overlay missing');
       sel('colors','referenceBoundary');sel('colors','referenceSame');sel('colors','referenceDifferent');
     }
+    const patch=document.querySelector('#annotationPatch');
+    if(patch){
+      const first=patch.options[1]?.value;
+      if(!first)throw Error('Missing source patches');
+      sel('annotationPatch',first);
+      if(!document.querySelector('#annotationEvidence a')?.href.includes('/source_panels/'))throw Error('Missing CT and ultrasound link');
+    }
     sel('viewerMode','blind');
+    if(patch&&document.querySelector('#annotationPatches').hidden)throw Error('Blinded patch inspection unavailable');
     if(review&&!review.hidden)throw Error('Expanded reference layer leaks into blinded review');
     if(!document.querySelector('#atlasControls').hidden||!mode().hidden)throw Error('Blinding leak');
     return true;

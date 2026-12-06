@@ -1,0 +1,60 @@
+{
+  "release": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-2-20261206/release",
+  "release_sha256": "e96e3315a7abb7c5c39479c15ad6f597b97f4f7d43ecc54de2f9bb2a89038ace",
+  "dataset_file_inventory": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-2-20261206/dataset_files.sha256",
+  "dataset_file_inventory_sha256": "8600251751ae96622e0bcd50e90a443f9f79c20b723e28a247bb40facecf4f50",
+  "published_review_zip": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-2-20261206/MODEL_B_V8_2_ANNOTATION_REVIEW.zip",
+  "review_zip_sha256": "f831ed5e01007dd8d5b5ec853c6989eb499d4805c09d875653ff322a48b3c11e",
+  "review_zip_entries": 199,
+  "review_zip_bytes": 46689829,
+  "base_revision": "60fe88c3e0cec838fedcd08e2e79d464b35d9c2f",
+  "measured_vertices": 159902,
+  "sessions": 14,
+  "independent_anatomies": 13,
+  "new_reference_points_by_session": {
+    "s0010": 23,
+    "s0014": 6,
+    "s0015": 20,
+    "s0058": 47,
+    "s0461": 38,
+    "s0878": 6,
+    "s1361": 26,
+    "s1365": 16,
+    "s1391": 14
+  },
+  "fitting_new_points_by_part": {
+    "TP": 31,
+    "SAP": 50,
+    "SP": 99
+  },
+  "fit_complete_identity": {
+    "before": 9247,
+    "after": 9427,
+    "measured": 92690
+  },
+  "calibration_complete_identity": {
+    "before": 1245,
+    "after": 1261,
+    "measured": 9710
+  },
+  "additional_verified_boundaries": {
+    "SAP": 0,
+    "SP": 0
+  },
+  "sap_positive_pairs": {
+    "V8_original_actor": 1,
+    "V8_1_expanded_patch": 17
+  },
+  "jobs": [
+    54457410,
+    54457411,
+    54457492,
+    54457493,
+    54458158,
+    54458314
+  ],
+  "passed_regression_tests": 75,
+  "native_webgl": true,
+  "training_runs": 0,
+  "clinical_validation": "NOT_ESTABLISHED"
+}

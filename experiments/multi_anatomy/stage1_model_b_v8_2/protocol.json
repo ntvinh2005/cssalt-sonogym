@@ -1,0 +1,14 @@
+{
+  "fitting": ["s0010", "s0878", "s0461", "s1361", "s0058", "s1391", "s0014", "s0015"],
+  "calibration": ["s1365"],
+  "restored_candidate_support": {"min_qualified_raw_frames": 1, "min_qualified_raw_lanes": 1},
+  "historical_candidate_support": {"min_qualified_raw_frames": 3, "min_qualified_raw_lanes": 2},
+  "measured_connectivity_mm": 4,
+  "max_review_patch_span_mm": 18,
+  "boundary_priority_radius_mm": 4,
+  "boundary_owner_exclusion_mm": 1.5,
+  "independent_review_required": true,
+  "additional_reviews_propagate_labels": false,
+  "evaluation_prediction_source": "sealed V8.1 R2-61 and V8 C0/C1 arrays",
+  "clinical_validation": "NOT_ESTABLISHED"
+}

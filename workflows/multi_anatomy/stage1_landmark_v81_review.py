@@ -5,6 +5,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import re
+from shutil import copyfile
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -58,7 +59,66 @@ atlasLegend=function(){
 """
 
 
-def render(work, dataset, v8, output, sessions):
+PATCH_VIEW = '''
+const patchGroup=document.getElementById('annotationPatches');
+const patchPart=document.getElementById('annotationPart');
+const patchPicker=document.getElementById('annotationPatch');
+const patchInfo=document.getElementById('annotationEvidence');
+let patchScene=null, patchMask=null;
+function annotationPatchVisibility(){
+  const patches=item.v7.offline?.referenceReview?.patches;
+  patchGroup.hidden=!patches?.length||!(evaluator()||blinded());
+  if(patches&&patchScene!==item){
+    patchScene=item;
+    patchPart.value='';
+    annotationPatchOptions();
+    patchMask=null;
+    patchInfo.replaceChildren();
+  }
+}
+function annotationPatchOptions(){
+  const patches=item.v7.offline?.referenceReview?.patches||[];
+  options(patchPicker,[['','Choose a measured patch'],...patches.flatMap((p,i)=>
+    patchPart.value===''||String(p.part)===patchPart.value?[[i,p.patch]]:[])]);
+}
+patchPart.onchange=()=>{
+  annotationPatchOptions();
+  patchPicker.onchange();
+};
+patchPicker.onchange=()=>{
+  const selected=item.v7.offline?.referenceReview?.patches?.[patchPicker.value];
+  patchInfo.replaceChildren();
+  patchMask=null;
+  if(selected){
+    patchMask=new Uint8Array(item.layers.A_fused.count);
+    for(const i of selected.vertices)patchMask[i]=1;
+    const a=document.createElement('a');
+    a.href=selected.panel;
+    a.target='_blank';
+    a.textContent='Inspect CT and ultrasound source';
+    const summary=selected.patch+' · '+selected.vertices.length+' measured points';
+    const status=blinded()?'':' · '+selected.accepted+' agreed · '+selected.disputed+' disputed';
+    patchInfo.append(summary+status,document.createElement('br'),a);
+  }
+  resetColors();
+};
+const v82Appearance=v7Appearance;
+v7Appearance=function(l,mode){
+  const known=v82Appearance(l,mode);
+  if(l===active.A_fused&&patchMask&&(evaluator()||blinded())&&!patchGroup.hidden){
+    return i=>patchMask[i]?[1,.7,.2]:[.25,.30,.36];
+  }
+  return known;
+};
+const v82Legend=atlasLegend;
+atlasLegend=function(){
+  v82Legend();
+  annotationPatchVisibility();
+};
+'''
+
+
+def render(work, dataset, v8, output, sessions, review_patches=None):
     output.mkdir(parents=True,exist_ok=True)
     files=sealed(dataset/"dataset.json")["sessions"]
     diag=sealed(dataset/"development_diagnostics.json")
@@ -68,6 +128,7 @@ def render(work, dataset, v8, output, sessions):
     inputs=json.loads(re.search(placeholder.replace(".*?","(.*?)"),actor_template,re.S)[2])
     actor={}
     offline={}
+    patch_rows=sealed(review_patches) if review_patches else {}
     for case in sessions:
         row=files[case]
         if row["role"]=="evaluation":
@@ -79,15 +140,17 @@ def render(work, dataset, v8, output, sessions):
         record["xyz"]=fused["xyz_mm"]
         source={"map":fusion_membership(raw,fused,1.5),"frame":raw["frame"],"lane":raw["lane"]}
         truth,refs,_=references(record,source,read_json(V8))
-        baseline={**record,"semantic":record["historical_semantic"],"side":record["historical_side"]}
+        baseline={**record,"semantic":record.get("v81_semantic",record["historical_semantic"]),
+                  "side":record.get("v81_side",record["historical_side"])}
         old_truth,old_refs,_=references(baseline,source,read_json(V8))
         origin=np.mean(record["xyz"],axis=0)
         ref_source = sealed(work/"privileged/references"/f"{case}.json")
         groups=sealed(Path(ref_source["v8_actor"]))["arms"]
         colors=np.where(truth==-2,len(refs)+1,np.maximum(truth+1,0))
         original=np.where(old_truth==-2,len(old_refs)+1,np.maximum(old_truth+1,0))
+        added=record.get("v82_added",record["semantic"]!=record["historical_semantic"])
         values={"referenceHistorical":original,"referenceExpanded":colors,
-                "referenceAdded":np.where(record["semantic"]!=record["historical_semantic"],colors,0),
+                "referenceAdded":np.where(added,colors,0),
                 "referenceUnknown":np.where(record["unresolved_reason"]!=0,record["unresolved_reason"]+1,0)}
         for choose in ("referenceBoundary","referenceSame","referenceDifferent"):
             values[choose]=np.zeros(len(truth),dtype=np.uint16)
@@ -95,7 +158,8 @@ def render(work, dataset, v8, output, sessions):
         if f.exists():
             with np.load(f,allow_pickle=False) as z:
                 edges=z["edges"]
-            for a,b,*_ in edges[edges[:,4]==0]:
+                adjacent=z["adjacent_owner_edges"] if "adjacent_owner_edges" in z else np.empty((0,6),int)
+            for a,b,*_ in np.concatenate((edges[edges[:,4]==0,:2],adjacent[:,:2]),axis=0):
                 values["referenceBoundary"][[a,b]]=colors[[a,b]]
             affinity=sealed(f.with_suffix(".json"))
             for status,key in (("same","referenceSame"),("different","referenceDifferent")):
@@ -140,6 +204,21 @@ def render(work, dataset, v8, output, sessions):
                        "identities":[r["identity"] for r in refs]+["Sacrum"],"referenceReview":{
                        "layers":{k:encode(v,"<u2") for k,v in values.items()},
                        "note":"Source-qualified measured vertices. Gray indicates no evidence in this layer."}}}}
+        if case in patch_rows:
+            annotations=[]
+            for q in patch_rows[case]:
+                if q["panel"] is None:
+                    continue
+                panel=Path(q["panel"])
+                relative=Path("source_panels")/case/panel.name
+                target=output/relative
+                target.parent.mkdir(parents=True,exist_ok=True)
+                if not target.exists():
+                    copyfile(panel,target)
+                annotations.append({"patch":q["patch"],"vertices":q["vertices"],"part":q["part"],
+                                    "accepted":len(q["agreed"]),"disputed":len(q["disputed"]),
+                                    "panel":relative.as_posix()})
+            offline[case]["v7"]["offline"]["referenceReview"]["patches"]=annotations
         fig,axes=plt.subplots(2,4,figsize=(13,7),layout="constrained")
         for j,camera in enumerate(("posterior","oblique")):
             xy=(record["xyz"]-origin)@np.asarray(scene["cameras"][camera])[:2].T
@@ -157,11 +236,20 @@ def render(work, dataset, v8, output, sessions):
     for template,payload,suffix in ((actor_template,actor,"_actor"),(eval_template,offline,"")):
         block=json.dumps(payload,separators=(",",":")).replace("</","<\\/")
         html=re.sub(placeholder,lambda m:m[1]+block+m[2],template,flags=re.S)
-        html=html.replace("V8 measured anatomical part clusters","V8.1 measured dataset review")
+        title="V8.2 anatomical annotation review" if review_patches else "V8.1 measured dataset review"
+        html=html.replace("V8 measured anatomical part clusters",title)
         html=html.replace(" · calibration selected"," · frozen V8")
         # Inject before the browser initializes the event listeners and draws the first scene.
         marker="function atlasLegend(){"
         html=html.replace(marker,EXTENSION+"\n"+marker,1)
+        if review_patches and not suffix:
+            control=('<fieldset id="annotationPatches" hidden><label for="annotationPart">Source part</label>'
+                     '<select id="annotationPart"><option value="">All</option><option value="0">TP</option>'
+                     '<option value="1">SAP</option><option value="2">SP</option></select>'
+                     '<label for="annotationPatch">Source patch</label>'
+                     '<select id="annotationPatch"></select><p id="annotationEvidence"></p></fieldset>')
+            html=html.replace('<div id="landmarkControls" hidden>',control+'<div id="landmarkControls" hidden>')
+            html=html.replace(marker,PATCH_VIEW+"\n"+marker,1)
         (output/f"dataset_review{suffix}.html").write_text(html)
 
 
@@ -170,5 +258,6 @@ if __name__=="__main__":
     for k in ("work","dataset","v8","output"):
         p.add_argument(k,type=Path)
     p.add_argument("sessions",nargs="+")
+    p.add_argument("--review-patches",type=Path)
     a=p.parse_args()
-    render(a.work,a.dataset,a.v8,a.output,a.sessions)
+    render(a.work,a.dataset,a.v8,a.output,a.sessions,a.review_patches)
