@@ -1,0 +1,334 @@
+{
+  "diagnostic_sha256": "0d1bee0d9fde76e4938ca513224325568a80493a3839dfcf4ca44b612cdd6916",
+  "hypotheses": {
+    "H1": {
+      "baseline_result": {
+        "cross_same": [
+          18,
+          32
+        ],
+        "joint": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "diagnostic_intervention": "Reference-consolidate verified observations, then independently split substantial multi-owner proposals. Unverified vertices retain a separate measured patch.",
+      "hypothesis": "Fragmented and multi-owner observations",
+      "intervention_result": {
+        "consolidate": [
+          457,
+          761,
+          1244
+        ],
+        "consolidate_cross_same": [
+          25,
+          36
+        ],
+        "duplicate_positions": [
+          1,
+          1,
+          2
+        ],
+        "split_cross_same": [
+          51,
+          100
+        ],
+        "subdivision": [
+          657,
+          813,
+          1244
+        ]
+      },
+      "measured_evidence": {
+        "by_part": {
+          "SAP": {
+            "consolidated": 73,
+            "different_owner_distances_mm": [
+              4.614,
+              48.709,
+              133.066
+            ],
+            "mixed": 29,
+            "raw": 83,
+            "same_owner_distances_mm": [
+              10.987,
+              26.924,
+              40.596
+            ],
+            "verified": 50
+          },
+          "SP": {
+            "consolidated": 180,
+            "different_owner_distances_mm": [
+              1.222,
+              47.787,
+              134.708
+            ],
+            "mixed": 12,
+            "raw": 219,
+            "same_owner_distances_mm": [
+              0.098,
+              10.392,
+              38.899
+            ],
+            "verified": 111
+          },
+          "TP": {
+            "consolidated": 163,
+            "different_owner_distances_mm": [
+              8.203,
+              56.321,
+              151.642
+            ],
+            "mixed": 0,
+            "raw": 187,
+            "same_owner_distances_mm": [
+              0.191,
+              7.554,
+              25.97
+            ],
+            "verified": 131
+          }
+        }
+      },
+      "repair_decision": "Implement evidence-supported fragment handling and separately test physical selective subdivision. Reference gains do not establish actor recoverability.",
+      "source_evidence": "stage1_landmark_v7.consolidate; stage1_landmark_v71.sequences and split_regions",
+      "verdict": "partially supported"
+    },
+    "H2": {
+      "baseline_result": {
+        "joint": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "diagnostic_intervention": "Force each eligible sequence independently with P3 insertion, assignment and numbering held fixed.",
+      "hypothesis": "Primary chain score favors more observations",
+      "intervention_result": {
+        "forced": {
+          "SAP_L": [
+            22,
+            22,
+            1244
+          ],
+          "SAP_R": [
+            0,
+            0,
+            1244
+          ],
+          "SP": [
+            392,
+            700,
+            1244
+          ],
+          "TP_L": [
+            371,
+            679,
+            1244
+          ],
+          "TP_R": [
+            185,
+            199,
+            1244
+          ]
+        },
+        "s0010_TP_L": 997,
+        "s0878_TP_R": 711
+      },
+      "measured_evidence": {
+        "SP_initial": 6,
+        "SP_initial_verified_distinct": 2,
+        "calibration_selected_SP_owners": [
+          0,
+          0,
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "repair_decision": "Test bilateral monotone TP and SAP sequences with SP supplementary. Stronger lateral chains in fitting do not imply universal superiority.",
+      "source_evidence": "stage1_landmark_v72.primary_chain; additive observation score and complementary matching total",
+      "verdict": "supported"
+    },
+    "H3": {
+      "baseline_result": {
+        "joint": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "diagnostic_intervention": "Match each supporting observation at most once on the fixed positions and rerank candidate chains using exclusive complementary contribution.",
+      "hypothesis": "Support can count one observation at distinct positions",
+      "intervention_result": {
+        "changed_joint_counts": 0,
+        "joint": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "measured_evidence": {
+        "accepted_position_reused_votes": 0,
+        "raw_repeat_by_call_site": {
+          "insertion_candidates": 2,
+          "numberings": 0,
+          "primary_chain": 663,
+          "resolve_numbering": 0,
+          "split_regions": 0
+        }
+      },
+      "repair_decision": "Defer a standalone repair. The function permits repeated provisional evaluations, but no above-threshold reuse across final development positions was found and reranking changed no joint counts. Preserve one-to-one corroboration in new bilateral matching.",
+      "source_evidence": "stage1_landmark_v71.support; stage1_landmark_v72.primary_chain, insertion_candidates and resolve_numbering",
+      "verdict": "partially supported"
+    },
+    "H4": {
+      "baseline_result": {
+        "SAP_reference": 180,
+        "joint_SAP": 0
+      },
+      "diagnostic_intervention": "Oracle association with fixed actor numbers, oracle numbering with fixed associations, both, and SAP-only reference subdivision.",
+      "hypothesis": "SAP labeling discards usable elongated surfaces",
+      "intervention_result": {
+        "association": {
+          "joint": 19,
+          "level": 163,
+          "numbered": 164,
+          "reference": 180
+        },
+        "both": {
+          "joint": 19,
+          "level": 163,
+          "numbered": 164,
+          "reference": 180
+        },
+        "numbering": {
+          "joint": 0,
+          "level": 0,
+          "numbered": 52,
+          "reference": 180
+        }
+      },
+      "measured_evidence": {
+        "SAP_source": {
+          "all_accuracy": 0.0,
+          "assigned": 20,
+          "assigned_accuracy": 0.0,
+          "correct": 0,
+          "reference": 180
+        },
+        "calibration_SAP_paths": 14
+      },
+      "repair_decision": "Test a separate downstream SAP label assignment using observed compatibility and ordinal anchors. Association raises level-only potential, and side coverage limits complete identity.",
+      "source_evidence": "stage1_landmark_v72.supplementary_match and decode; stage1_landmark_v71.split_regions",
+      "verdict": "partially supported"
+    },
+    "H5": {
+      "baseline_result": {
+        "joint": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "diagnostic_intervention": "Keep relative positions and region associations fixed. Account for skipped observations and unnumbered suffix, test exclusive start votes, reference edge with matching fitting distribution, and verified observed L5 start.",
+      "hypothesis": "Scoring suffixes favors later L5 starts",
+      "intervention_result": {
+        "exclusive_start": [
+          392,
+          700,
+          1244
+        ],
+        "full_chain": [
+          392,
+          700,
+          1244
+        ],
+        "reference_edge": [
+          0,
+          0,
+          1244
+        ],
+        "verified_L5_start": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "measured_evidence": {
+        "observed_E1_edge_error_mm": 17.242826461792
+      },
+      "repair_decision": "Defer full-chain repair. Reference start helps several fitting cases. Full-chain and exclusive-start interventions changed no joint counts on development.",
+      "source_evidence": "stage1_landmark_v72.resolve_numbering; stage1_landmark_v71.numberings",
+      "verdict": "partially supported"
+    },
+    "H6": {
+      "baseline_result": {
+        "joint": [
+          392,
+          700,
+          1244
+        ]
+      },
+      "diagnostic_intervention": "Substitute reference side with part and numbering held fixed.",
+      "hypothesis": "Limited laterality coverage caps complete identities",
+      "intervention_result": {
+        "joint_with_reference_side": 512
+      },
+      "measured_evidence": {
+        "assigned": 768,
+        "correct": 768,
+        "reference": 1244
+      },
+      "repair_decision": "Test conservative geometry-only recovery separately, preserve original side during numbering comparisons.",
+      "source_evidence": "stage1_landmark_v7.midline and geometric_side",
+      "verdict": "supported"
+    },
+    "H7": {
+      "baseline_result": {
+        "synthetic_nominal_spacing_mm": 30,
+        "synthetic_width_mm": 7
+      },
+      "diagnostic_intervention": "Compare measured spans and fragment distances against 7 mm, 30 mm, mostly unit-fragment synthetic observations. Exercise known association and transition failure cases at these scales.",
+      "hypothesis": "Synthetic fixtures underrepresent measured structure and uncertainty",
+      "intervention_result": {
+        "measured_SAP_width_max_mm": 68.5137565612793
+      },
+      "measured_evidence": {
+        "fitting_offset_spread_mm": {
+          "0": 4.837348402630311,
+          "1": 6.906016731255408,
+          "2": 6.916252016049081,
+          "4": 4.197691456804758
+        },
+        "fragment_count": [
+          1,
+          1.0,
+          2
+        ],
+        "gaps_mm": [
+          18.294,
+          26.463,
+          34.557
+        ],
+        "semantic_confidence": [
+          0.75,
+          0.948,
+          0.999
+        ],
+        "width_mm": [
+          0.949,
+          6.613,
+          95.253
+        ]
+      },
+      "repair_decision": "Retain historic tests and add fitting-derived regression fixtures.",
+      "source_evidence": "tests.test_stage1_landmark_v72; pre-alignment audited measured observations",
+      "verdict": "supported"
+    }
+  },
+  "retrospective_references_used": false
+}

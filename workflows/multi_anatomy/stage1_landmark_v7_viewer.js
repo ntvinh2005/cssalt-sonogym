@@ -25,6 +25,12 @@ if(primaryCounting){
   choices.push(['atlasCaudal','Caudal observations excluded or withheld']);
   choices.find(([value])=>value==='atlasComparator')[1]='A3 legacy alignment · robust E1 and whole regions';
 }
+const repairedComparison=Object.values(data).find(x=>x.v7.recovery?.previous_method)?.v7.recovery.previous_method;
+if(repairedComparison){
+  choices.find(([value])=>value==='atlasV7Regions')[1]=repairedComparison+' anatomical observations';
+  choices.find(([value])=>value==='atlasV7Levels')[1]=repairedComparison+' absolute numbers';
+  choices.push(['atlasNewIdentity','Changed complete identities'],['atlasCombined','Combined repair · absolute numbers']);
+}
 for(const [value,label] of choices){
   if(data[Object.keys(data)[0]].v7.offline||!['atlasReference','atlasErrors'].includes(value)){
     const option=document.createElement('option');
@@ -83,6 +89,9 @@ function showAtlasRegion(vertex){
        'Supporting observations '+(companions.map(q=>'R'+(q.id+1)+' '+parts[q.part+1]).join(', ')||'none'),
        'Consolidated fragments '+((r.sequence_fragment||[]).length>1?r.sequence_fragment.map(i=>'R'+(i+1)).join(', '):'none'));
     }
+    if(r.combined)items.push('Q-All comparison · '+r.combined.identity+
+      (r.combined.relative?' · V'+r.combined.relative:' · no relative match')+
+      ' · '+r.combined.status);
     if(r.filter_reason)items.push('Sacral support assessment · '+r.filter_reason);
     if(evaluator()&&r.reference)items.push('Measured reference '+r.reference);
   }else{
@@ -107,7 +116,7 @@ function showAtlasRegion(vertex){
       const regions=ids=>ids.map(i=>'R'+(i+1)).join(', ')||'none';
       line('Primary sequence '+(t.primary||'unresolved')+' · initial '+t.initial_positions_mm.length+
            ' positions at '+points(t.initial_positions_mm)+' mm');
-      line('V7.1 B4 positions · '+points(u.previous_positions)+' mm');
+      line((u.previous_method||'V7.1 B4')+' positions · '+points(u.previous_positions)+' mm');
       line('Complementary matches '+t.complementary_matches+' · added positions '+t.insertions.length);
       for(const added of t.insertions)line('Inserted '+added.position_mm.toFixed(1)+' mm · '+added.source+
         ' · '+regions(added.regions)+' · '+added.reason);
@@ -115,6 +124,9 @@ function showAtlasRegion(vertex){
         ' near V'+dup.near_position+' · '+dup.reason);
       if(t.duplicate_primary_regions.length)line('Competing primary fragments · '+regions(t.duplicate_primary_regions.flat()));
       line('Caudal exclusions · '+regions(t.excluded_regions)+' · caudal withheld · '+regions(t.unresolved_caudal_regions));
+      for(const q of u.independent_support||[]){
+        line('Exclusive evidence V'+q.position+' · '+q.sources.map(x=>x.sequence+' '+regions(x.regions)).join(' / '));
+      }
       for(const start of u.starts){
         line('Start V'+start.relative+(start.selected?' · selected':'')+
           ' · '+(start.votes.join(', ')||'no independent votes')+' · '+start.reason);
@@ -161,7 +173,11 @@ function v7Appearance(l,chosen){
   const comparison=q&&chosen==='atlasComparator'?decode(q.comparison_level,Uint8Array):null;
   const newly=q&&chosen==='atlasWidthNumbers'?decode(q.numbered_after_width_repair,Uint8Array):null;
   const caudal=q?.counting&&chosen==='atlasCaudal'?decode(q.caudal,Uint8Array):null;
+  const changed=q?.recovered_identity&&chosen==='atlasNewIdentity'?decode(q.recovered_identity,Uint8Array):null;
+  const combined=q?.combined_level&&chosen==='atlasCombined'?decode(q.combined_level,Uint8Array):null;
   return i=>{
+    if(combined)return a.part[i]===4?partColor[4]:levelColor[combined[i]];
+    if(changed)return changed[i]?[.31,.85,.66]:[.23,.29,.35];
     if(caudal)return [[.23,.29,.35],[.97,.39,.28],[.95,.72,.28]][caudal[i]];
     if(rel)return rel[i]?instanceColor(rel[i]):a.part[i]===4?partColor[4]:partColor[0];
     if(prev)return instanceColor(prev[i]);
@@ -187,9 +203,10 @@ function v7Appearance(l,chosen){
 function atlasLegend(){
   const rgb=c=>'rgb('+c.map(x=>Math.round(x*255)).join(',')+')';
   const entries=colors.value==='atlasPartColor'?parts.map((l,i)=>[l,partColor[i]]):
-    ['atlasLevelColor','atlasV7Levels','atlasComparator'].includes(colors.value)?[...levelColor.map((c,i)=>[i?'L'+i:'Unresolved',c]),['Sacrum',partColor[4]]]:
+    ['atlasLevelColor','atlasV7Levels','atlasComparator','atlasCombined'].includes(colors.value)?[...levelColor.map((c,i)=>[i?'L'+i:'Unresolved',c]),['Sacrum',partColor[4]]]:
     colors.value==='atlasSideColor'?sideLabels.map((l,i)=>[l,sideColor[i]]):
     colors.value==='atlasAnchorSupport'?[['Retained sacral support',[.30,.81,.64]],['Outside sacral support',[1,.57,.29]]]:
+    colors.value==='atlasNewIdentity'?[['Changed complete identity',[.31,.85,.66]]]:
     colors.value==='atlasCaudal'?[['Clear sacral overlap',[.97,.39,.28]],['Withheld near sacrum',[.95,.72,.28]]]:
     colors.value==='atlasWidthNumbers'?[['Previously wide region numbered in comparison',[.95,.65,.27]]]:
     colors.value==='atlasErrors'?[['Correct',[.27,.78,.48]],['Incorrect',[.94,.35,.29]],['Abstained',[.94,.73,.24]]]:[];

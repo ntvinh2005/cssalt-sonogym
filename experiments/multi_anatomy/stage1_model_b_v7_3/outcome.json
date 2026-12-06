@@ -1,0 +1,116 @@
+{
+  "selected": "Q0",
+  "calibration_gate_passed": false,
+  "calibration_rank": [
+    "Q0",
+    "Q1-split",
+    "Q4",
+    "Q-All-no-Q2",
+    "Q1",
+    "Q-All",
+    "Q2"
+  ],
+  "calibration_joint": {
+    "A3": {
+      "all_accuracy": 0.3215434083601286,
+      "assigned": 704,
+      "assigned_accuracy": 0.5681818181818182,
+      "correct": 400,
+      "reference": 1244
+    },
+    "Q-All": {
+      "all_accuracy": 0.0,
+      "assigned": 0,
+      "assigned_accuracy": null,
+      "correct": 0,
+      "reference": 1244
+    },
+    "Q-All-no-Q2": {
+      "all_accuracy": 0.31511254019292606,
+      "assigned": 700,
+      "assigned_accuracy": 0.56,
+      "correct": 392,
+      "reference": 1244
+    },
+    "Q-All-side": {
+      "all_accuracy": 0.0,
+      "assigned": 0,
+      "assigned_accuracy": null,
+      "correct": 0,
+      "reference": 1244
+    },
+    "Q0": {
+      "all_accuracy": 0.31511254019292606,
+      "assigned": 700,
+      "assigned_accuracy": 0.56,
+      "correct": 392,
+      "reference": 1244
+    },
+    "Q1": {
+      "all_accuracy": 0.3135048231511254,
+      "assigned": 763,
+      "assigned_accuracy": 0.5111402359108781,
+      "correct": 390,
+      "reference": 1244
+    },
+    "Q1-split": {
+      "all_accuracy": 0.31511254019292606,
+      "assigned": 700,
+      "assigned_accuracy": 0.56,
+      "correct": 392,
+      "reference": 1244
+    },
+    "Q2": {
+      "all_accuracy": 0.0,
+      "assigned": 0,
+      "assigned_accuracy": null,
+      "correct": 0,
+      "reference": 1244
+    },
+    "Q4": {
+      "all_accuracy": 0.31511254019292606,
+      "assigned": 700,
+      "assigned_accuracy": 0.56,
+      "correct": 392,
+      "reference": 1244
+    },
+    "Q6": {
+      "all_accuracy": 0.31511254019292606,
+      "assigned": 700,
+      "assigned_accuracy": 0.56,
+      "correct": 392,
+      "reference": 1244
+    }
+  },
+  "retrospective_joint_correct": {
+    "A3": 891,
+    "Q0": 636,
+    "Q1": 676,
+    "Q1-split": 636,
+    "Q2": 971,
+    "Q4": 636,
+    "Q6": 636,
+    "Q-All": 830,
+    "Q-All-no-Q2": 676,
+    "Q-All-side": 830
+  },
+  "retrospective_joint_reference": 2667,
+  "right_target_reference": 285,
+  "measured_vertices": 107125,
+  "clinical_validation": "NOT_ESTABLISHED",
+  "jobs": {
+    "diagnostics": 54384120,
+    "initial_study": 54384677,
+    "study": 54385488,
+    "review": 54385494
+  },
+  "results_sha256": {
+    "investigation.json": "f9571daf33c617c08c2c368370daade7fa23c8c269644af24792247daf7c4fd0",
+    "diagnostic_evidence.json": "0d1bee0d9fde76e4938ca513224325568a80493a3839dfcf4ca44b612cdd6916",
+    "fixed_side_subdivision.json": "a47cb97e83717fc63e945d6be96b898d3c26a6d2dc97388e5189a48efedcddbc",
+    "calibration.json": "8acc08e0da887cc7070fe03870bab78e1c552e93702cb5a925ff04f351a97dfa",
+    "predictions.json": "bf6ca464e9fcc9efa98ef6fdeae7ad738f5464bab0ae049a7ff3700d1da82e80",
+    "evaluation.json": "1226fceb2ae650caace7ae31591cc0b4cddaef15f22758415cc92b5a43ee5e14",
+    "robustness.json": "69712765643a7277aa49ae7d92c1e679b908753fe924e2c292258d992f1d6d04"
+  }
+}

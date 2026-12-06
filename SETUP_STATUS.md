@@ -1,5 +1,11 @@
 # Setup status
 
+## Phase 1 Model B V7.3
+
+Fixed-side reference subdivision recovered 657/1,244 calibration joint identities.
+No actor repair passed the unchanged gate. The selected Q0 reproduces V7.2 P3.
+[Model B V7.3 report](docs/research/PHASE1_MODEL_B_V7_3_REPORT.md).
+
 ## Phase 1 Model B V7.2
 
 Primary sequence initialization reduced duplicate measured vertebral positions.

@@ -13,8 +13,6 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import numpy as np
 
 
-REPORT = Path("docs/research/PHASE1_MODEL_B_V7_2_REPORT.md")
-CONFIG = Path("experiments/multi_anatomy/stage1_model_b_v7_2")
 HTML = ("anatomical_spine_map_actor.html", "anatomical_spine_map.html")
 RECEIPTS = ("controls", "calibration", "predictions", "evaluation")
 PLY = np.dtype([("x", "<f8"), ("y", "<f8"), ("z", "<f8"), ("r", "u1"),
@@ -70,10 +68,13 @@ def verify_map(source, expected, root):
     return len(index)
 
 
-def package(source, v6, out):
-    for name in RECEIPTS:
+def package(source, v6, out, *, version="7_2", regression_count=24, receipts=RECEIPTS):
+    report=Path(f"docs/research/PHASE1_MODEL_B_V{version}_REPORT.md")
+    config=Path(f"experiments/multi_anatomy/stage1_model_b_v{version}")
+    for name in receipts:
         verify_seal(out / (name + ".json"))
-    assert "Ran 24 tests" in (out / "regression.txt").read_text()
+    tests=(out / "regression.txt").read_text().strip()
+    assert f"Ran {regression_count} tests" in tests and tests.endswith("OK")
     native = json.loads((out / "viewer_test.json").read_text())
     assert all(native[k] is True for k in ("native_browser_webgl", "rotation", "pan", "zoom", "evaluator"))
     data = {}
@@ -106,12 +107,12 @@ def package(source, v6, out):
     payload.update(out.glob("s*_*.png"))
     payload.update(out / name for name in (*HTML, "viewer_test.json", "native_webgl_review.png", "regression.txt",
                    "START_HERE.md", "implementation_commit.txt", "export_verification.json", "slurm_accounting.psv"))
-    payload.update(out / (name + suffix) for name in RECEIPTS for suffix in (".json", ".sha256"))
+    payload.update(out / (name + suffix) for name in receipts for suffix in (".json", ".sha256"))
     files = {p.relative_to(out).as_posix(): p for p in payload if not p.is_dir()}
-    files[REPORT.name] = REPORT
-    files.update({p.name: p for p in (CONFIG / "protocol.json", CONFIG / "outcome.json")})
+    files[report.name] = report
+    files.update({p.name: p for p in (config / "protocol.json", config / "outcome.json")})
     checksum = {name: sha(p) for name, p in sorted(files.items())}
-    zip_path = out / "MODEL_B_V7_2_REVIEW.zip"
+    zip_path = out / f"MODEL_B_V{version}_REVIEW.zip"
     temp = zip_path.with_suffix(".tmp")
     with ZipFile(temp, "w", ZIP_DEFLATED) as z:
         for name, p in sorted(files.items()):

@@ -1,0 +1,15 @@
+{
+  "base_commit": "8d5150af233ca36736b3169a59c016e1ae3e625d",
+  "arms": ["A3", "Q0", "Q1", "Q1-split", "Q2", "Q4", "Q6", "Q-All", "Q-All-no-Q2", "Q-All-side"],
+  "selection": ["Q0", "Q1", "Q1-split", "Q2", "Q4", "Q-All", "Q-All-no-Q2"],
+  "laterality_arms": ["Q6", "Q-All-side"],
+  "fragment_spacing_fraction": 0.70,
+  "fragment_lateral_mm": 10.0,
+  "fragment_other_weight": 0.62,
+  "bilateral_tolerance_spacing_fraction": 0.53,
+  "label_minimum_share": 0.52,
+  "label_minimum_margin": 0.23,
+  "label_minimum_confidence": 0.76,
+  "local_side_spacing_fraction": 1.10,
+  "local_side_maximum_mad_mm": 3.0
+}

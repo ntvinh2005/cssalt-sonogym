@@ -95,6 +95,11 @@ try {
           const supportPixels=c.toDataURL();
           sel('colors','atlasCaudal');
           if(sid==='s1365'&&supportPixels===c.toDataURL())throw Error('Caudal overlay did not render');
+          if(q.v7.recovery.previous_method){
+            sel('colors','atlasCombined');
+            if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Combined repair layer missing '+sid);
+            if(q.v7.recovery.independent_support.length&&!document.querySelector('#atlasSequence').textContent.includes('Exclusive evidence'))throw Error('Missing exclusive evidence display '+sid);
+          }
           const trace=document.querySelector('#atlasSequence').textContent;
           if(!trace.includes('Primary sequence')||!trace.includes('Complementary matches')||!trace.includes('Caudal exclusions'))throw Error('Missing counting trace '+sid);
         }

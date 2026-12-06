@@ -980,3 +980,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** In the offline audit, a relative position receives a reference owner when at least six of its measured vertices have verified lumbar ownership and over half share one level. Count additional positions mapped to the same owner as duplicates, eligible owners without a mapped position as missing, and positions without a verified majority as unresolved.
 - **Intuition:** Pairwise ordering may appear correct even when several positions represent one level.
 - **Source:** `workflows/multi_anatomy/stage1_landmark_v72_study.py:slot_audit`.
+
+### Model B V7.3 failure investigations and repair comparisons
+
+- **Kind:** method
+- **Definition:** H1 tests fragmented and multi-owner observations. H2 forces primary sequences. H3 audits reused support. H4 separates SAP association and numbering. H5 compares L5 starting decisions. H6 tests laterality. H7 compares regression fixtures to measured observations. Q0 reproduces P3, Q1 changes fragment consolidation, Q1-split moves existing subdivisions before counting, Q2 aligns bilateral TP and SAP, Q4 labels remaining SAP surfaces, Q6 tests laterality, and Q-All combines the numbering-side repairs.
+- **Intuition:** Change one source of error at a time on fitting and calibration before combining repairs.
+- **Source:** `experiments/multi_anatomy/stage1_model_b_v7_3`.
+
+### Observed relative correspondence
+
+- **Kind:** metric
+- **Definition:** Count vertices associated with a relative position whose dominant verified owner equals the vertex's verified owner. Use the full target reference denominator and the owner rule in [Duplicate and missing relative positions](#duplicate-and-missing-relative-positions).
+- **Intuition:** Measures the association independently from the absolute number assigned to that position.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v73_evaluation.py:diagnose`.
