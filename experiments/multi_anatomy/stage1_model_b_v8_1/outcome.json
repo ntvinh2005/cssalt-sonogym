@@ -1,0 +1,188 @@
+{
+  "artifact_root": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206",
+  "base_revision": "a8e9e458801ffdd5439fd97158984c0e9eef4456",
+  "checksum_entries": 262,
+  "clinical_validation": "NOT_ESTABLISHED",
+  "dataset_file_manifest_sha256": "22d31130d75426aa527c33ca1659f00b58639085777155a2e67fb92d60b1af38",
+  "dataset_manifest": "release/dataset.json",
+  "dataset_manifest_sha256": "75d805919fb649e6ded85c61acdb31e168e07b6120c75d9ff5feddb4ba7744f3",
+  "elapsed_to_archive_seconds": 2305,
+  "fine_labels": 56676,
+  "fitting_pair_counts": {
+    "SAP": {
+      "different": 130,
+      "same": 16
+    },
+    "SP": {
+      "different": 413,
+      "same": 175
+    },
+    "TP": {
+      "different": 279,
+      "same": 55
+    },
+    "ambiguous": 174
+  },
+  "fused_vertices": 159902,
+  "historical_added_labels": 48,
+  "independent_evaluation": [],
+  "independent_recorded_anatomies": 13,
+  "lumbar_complete": 15823,
+  "lumbar_owner": 56920,
+  "measured_sessions": 14,
+  "model_training": false,
+  "native_webgl_job": 54456060,
+  "nested_fitting": {
+    "D6": [
+      "s0010",
+      "s0878",
+      "s0461",
+      "s1361",
+      "s0058",
+      "s1391"
+    ],
+    "largest_verified_fitting": [
+      "s0010",
+      "s0878",
+      "s0461",
+      "s1361",
+      "s0058",
+      "s1391",
+      "s0014",
+      "s0015"
+    ]
+  },
+  "new_independent_verified_boundaries": 0,
+  "regression_tests_passed": 70,
+  "review_archive": "MODEL_B_V8_1_DATASET_REVIEW.zip",
+  "review_archive_created": "2026-12-06T15:44:01-05:00",
+  "review_sha256": "0f9e17b2df1a23308b0dad2c02aa641125106950da0678bcd99ab265a917d74f",
+  "sessions": {
+    "s0010": {
+      "anatomy": "s0010",
+      "cloud_sha256": "9b4d499d9b4a54e5d0cb2c28dd4791026335f912657503a0d9e3bbae2e8a0d11",
+      "expanded_reference_sha256": "23374a3a3bb3072052ba313019992ae1b9fe1c62fc8e9570b29bbac9f672b99f",
+      "frozen_clusters_sha256": "ff36a0ca52ef9712ddc36d0b191fbf3580f210dcb39e30d0b9b68dd008da383f",
+      "historical_reference_sha256": "c11e87072c1bdc80fa7108d1ae0467903b5461fcbc32a450fb4563e764fb2777",
+      "measured_vertices": 12141,
+      "role": "training"
+    },
+    "s0014": {
+      "anatomy": "s0014",
+      "cloud_sha256": "00a9be385fdc78de8dcacedea8c3c8bffe97c22bdd845406e345def1b5fb6c1a",
+      "expanded_reference_sha256": "d7bfd9c942ee36f15d4dbc32b4726347853f11ce9b189bb4b0626ff361429ccf",
+      "frozen_clusters_sha256": "b57effc8390c939ddcb92ec39cefef048b405d32e924366c546a52e262bb60dc",
+      "measured_vertices": 11605,
+      "role": "new_training"
+    },
+    "s0015": {
+      "anatomy": "s0015",
+      "cloud_sha256": "48f94767311dc607839cf14b05328a24d373c6ee3551362d31f27e479b2505a1",
+      "expanded_reference_sha256": "6170a6bcbf83182a159f4072c9f645db4ad117ac08e762a1c736aa412b7168f4",
+      "frozen_clusters_sha256": "596b7dc5ff586f64e84ba3218999711fe3ddd12f2983fc72cecd19f528d80ef8",
+      "measured_vertices": 14606,
+      "role": "new_training"
+    },
+    "s0058": {
+      "anatomy": "s0058",
+      "cloud_sha256": "4f92078f214fa32b47a7606c408ad9fa72fdbf608c4adb1e38f01ffd8339d265",
+      "expanded_reference_sha256": "8bd9710c438edf4d6dd44e5d458e5d02ba00cd60cec28d9396d30271cd9cdd3e",
+      "frozen_clusters_sha256": "9d9bff14f7841e76f765272a2295ce6b034aa15bccc5a5a6cfda8064e615bacb",
+      "historical_reference_sha256": "0f54c7a9e8ca91048afdae05c5a788b6125f722c2e242eeabeceade7ca502716",
+      "measured_vertices": 7665,
+      "role": "training"
+    },
+    "s0461": {
+      "anatomy": "s0461",
+      "cloud_sha256": "ff8d53b22cfeed71a41ce1f4e3f405c9a46a36f3b1636456020d8eb6de5bb8b1",
+      "expanded_reference_sha256": "6d2a4cd5dd7e250d80759f8136fab3bedcb85b8bc5b2b3408a924ff5191e5bde",
+      "frozen_clusters_sha256": "711a9098232177781899ac70c263fca1907ffdd7cc933ca156e0791446e3773c",
+      "historical_reference_sha256": "a97660677ac79b074dd3389ae66f8df3ebb7d656a89a32afbc1e27510077f006",
+      "measured_vertices": 12198,
+      "role": "training"
+    },
+    "s0629": {
+      "anatomy": "s0629",
+      "cloud_sha256": "42f5236ba71db460178cfe2558cdaf628edfb1b5c65bb4c3c6f0984b1234d31b",
+      "expanded_reference_sha256": "9d9e61c2b170cd21061117ce98906f614ec4df785bbdaff0bba786d7a3977489",
+      "frozen_clusters_sha256": "c3f1974d87e5c8a9b72ce2e92e198eb44c565cb605fa172d35037930e21d8f1c",
+      "measured_vertices": 13177,
+      "role": "historical_validation"
+    },
+    "s0878": {
+      "anatomy": "s0878",
+      "cloud_sha256": "d840b274df0917283de145c7ff8b3c6d61b9d34cb2b2ecb5ba5fb7adadfacddd",
+      "expanded_reference_sha256": "57ade02c449e406fe5f36a2f2259e2a33b8536acb334287f7f488daff7500df1",
+      "frozen_clusters_sha256": "25394fc42fc08574490b11de777a6d9c7ff85d2d53b5ae86002a7e63bdb35720",
+      "historical_reference_sha256": "aaddc6863d0e38dd2a82aaae455d18b536713cb0d703e3f732054c795cf738bd",
+      "measured_vertices": 14002,
+      "role": "training"
+    },
+    "s1082": {
+      "anatomy": "s1082",
+      "cloud_sha256": "ac5cb0650003a5bb5171daec3682c02b82b7251fdc26e3cae2ac64b1a1560566",
+      "frozen_clusters_sha256": "0803f094617b0d465ae597f9c58c51ec3f230882fa756f85994e7222c11f272b",
+      "historical_reference_sha256": "77985d58c976f086f2c4743bc925f6e4d23717da78bad40956034594a574a427",
+      "measured_vertices": 5395,
+      "role": "evaluation"
+    },
+    "s1082_recovery": {
+      "anatomy": "s1082",
+      "cloud_sha256": "fe9c442e7062c5e1c38f261164293c029278189d3f1d7a2c2cef9f4b19a3a5b2",
+      "frozen_clusters_sha256": "7df46772219ff554bb5ebd5e48323ea35fc6d1676f1cf5746ef328fca37b2fb0",
+      "historical_reference_sha256": "914faeb43d9d9edc96107e8da345ccd47cd2bb890dfe6761d1799b33b3c6c37f",
+      "measured_vertices": 14540,
+      "role": "evaluation"
+    },
+    "s1336": {
+      "anatomy": "s1336",
+      "cloud_sha256": "e8b740cc64f64b66ff15156d7998fbab814ff84f092d057946e8667fc60e7ba0",
+      "frozen_clusters_sha256": "b3be884818bf04de8053109f9551b096bc2087c00cafdb3a20497e2d727435a7",
+      "historical_reference_sha256": "5a89f44fe7a986a8cadad0213e52c4f88d8b8e6eae35bba9d0de8edfb34e03d1",
+      "measured_vertices": 11001,
+      "role": "evaluation"
+    },
+    "s1361": {
+      "anatomy": "s1361",
+      "cloud_sha256": "44ee8e922cc1c7fd1276e08cec9dd328eba6c1a47c3d63bfcdae7b205615069a",
+      "expanded_reference_sha256": "85213a2884112564819aafe7d47dccea71dc3a5053520bfc72c8d22132a15c86",
+      "frozen_clusters_sha256": "a8d9b8cb2de0e5150d0d9f5ae9739239bf837db4a66fe31bd381f0bb53a7c431",
+      "historical_reference_sha256": "ff1c83abddcc49dd35af7ae3db03e1d60fbcbb1c964efa8ea1a6fbf36e8cf726",
+      "measured_vertices": 11420,
+      "role": "training"
+    },
+    "s1365": {
+      "anatomy": "s1365",
+      "cloud_sha256": "e56561f950d4ed10ce128092b662152b4c4f6234224ce7d502686e33741a4edb",
+      "expanded_reference_sha256": "f8a3e07243b3568c5d44c8cda236cee049845f6ed0e71277886b31d7767b280c",
+      "frozen_clusters_sha256": "fb34d422977ecfe1559f34458a37a9d8b82039a150b44ba96442789f77103bac",
+      "historical_reference_sha256": "48bd9846c46e22f3739f9f589354e3bf27ac2aff5b1a4846b68d50d3b8546513",
+      "measured_vertices": 9710,
+      "role": "calibration"
+    },
+    "s1371": {
+      "anatomy": "s1371",
+      "cloud_sha256": "7874591794dd20d9a82f7897f4338093e00d8491072b5e10f824592b834972e0",
+      "expanded_reference_sha256": "87703c8fd7ae3e05d310dd6f4585ccec324ffc97ebe2905206734cce939ea908",
+      "frozen_clusters_sha256": "0c355b87ef3ac32d570e295537ce7b22fc79496c7461e43f9cbfba3cb7b8e5b2",
+      "measured_vertices": 13389,
+      "role": "historical_validation"
+    },
+    "s1391": {
+      "anatomy": "s1391",
+      "cloud_sha256": "f26e5ce28f1a5f0fed56326ac56f615b85c682488e18b0ad996a9bcab6866e65",
+      "expanded_reference_sha256": "cfcb608b0df2e65ee80f9d13dd6015d1e11d744dca90e66a2cb97bcc82eee74e",
+      "frozen_clusters_sha256": "9fb7835b534b044db93c465d5d6f9d147c35977266b21eecfad5e2fa39c1e145",
+      "historical_reference_sha256": "e995f4ce4bc4f0e0c3bdcfb6e85d7d9a3fc0a894c462db3eecc6dfbec437869b",
+      "measured_vertices": 9053,
+      "role": "training"
+    }
+  },
+  "started_first_job_submit": "2026-12-06T15:05:36-05:00",
+  "structures": {
+    "SAP": 81,
+    "SP": 62,
+    "TP": 104
+  },
+  "v8_definition_same_SAP_pairs": 1
+}

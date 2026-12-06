@@ -1,5 +1,12 @@
 # Setup status
 
+## Phase 1 Model B V8.1
+
+The dataset now includes eight fitting anatomies and two additional measured
+historical-validation sessions. The frozen clustering comparison and the
+remaining SAP boundary supervision gap are documented in the
+[Model B V8.1 dataset report](docs/research/PHASE1_MODEL_B_V8_1_DATASET_REPORT.md).
+
 ## Phase 1 Model B V8
 
 Selective splitting recovered 13/16 individual structures on calibration and

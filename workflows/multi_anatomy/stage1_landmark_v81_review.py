@@ -107,9 +107,10 @@ def render(work, dataset, v8, output, sessions):
         if old is None:
             shifted=record["xyz"]-origin
             scene={"session_label":case,"cameras":{k:v.tolist() for k,v in cameras(
-                   np.array([[0,0,-1],[1,0,0],[0,-1,0]])).items()},"landmarks":[],"pointSources":[],
-                   "layers":{"A_fused":{"xyz":encode(shifted,"<f4"),"count":len(truth),"name":"Measured fused surface",
-                            "alpha":1.,"color":[.71,.75,.79],"size":3,"lane":encode(fused["lane"],"<u2"),
+                   np.array([[0,0,-1],[1,0,0],[0,-1,0]])).items()},"landmarks":[],"pointSources":np.column_stack([fused[k] for k in
+                   ("frame","lane","pixel_row","pixel_col")]).tolist(),
+                   "layers":{"A_fused":{"xyz":encode(np.rint(shifted*10),"<i2"),"count":len(truth),"name":"Measured fused surface",
+                            "alpha":1.,"color":[.71,.75,.79],"size":3,"lane":encode(fused["lane"],"u1"),
                             "observations":encode(fused["observations"],"<u2")}},
                    "v5":{"predictions":{},"cloud_sha256":row["cloud_sha256"]}}
         else:
