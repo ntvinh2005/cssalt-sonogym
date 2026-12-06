@@ -1,5 +1,11 @@
 # Setup status
 
+## Phase 1 Model B V8
+
+Selective splitting recovered 13/16 individual structures on calibration and
+36/43 retrospectively. SAP and SP remain below the engineering recall target.
+Counting remains deferred. [Model B V8 report](docs/research/PHASE1_MODEL_B_V8_REPORT.md).
+
 ## Phase 1 Model B V7.3
 
 Fixed-side reference subdivision recovered 657/1,244 calibration joint identities.

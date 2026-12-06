@@ -994,3 +994,24 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** Count vertices associated with a relative position whose dominant verified owner equals the vertex's verified owner. Use the full target reference denominator and the owner rule in [Duplicate and missing relative positions](#duplicate-and-missing-relative-positions).
 - **Intuition:** Measures the association independently from the absolute number assigned to that position.
 - **Source:** `workflows/multi_anatomy/stage1_landmark_v73_evaluation.py:diagnose`.
+
+### V8 anatomical part instance
+
+- **Kind:** object
+- **Definition:** An anonymous set of measured vertices of one TP, SAP or SP. The evaluator keys qualified measured references by vertebral owner, part and applicable side, pooling disconnected measurements of the same reference identity within each session.
+- **Intuition:** Represents one observed anatomical structure for later inspection and counting.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v8_evaluation.py:references`.
+
+### V8 structure recovery
+
+- **Kind:** metric
+- **Definition:** Maximize one-to-one matches between measured clusters and eligible references of the same semantic part. Require qualified purity ≥0.85 and coverage ≥0.50, or ≥0.75 for the stricter coverage diagnostic. Divide recovered instances by eligible references with at least six qualified vertices.
+- **Intuition:** Charges mixed clusters and small fragments while retaining missed semantic observations in the principal denominator.
+- **Source:** `workflows/multi_anatomy/stage1_landmark_v8_evaluation.py:matching`.
+
+### V8 clustering comparisons
+
+- **Kind:** method
+- **Definition:** In V8 only, C0 is the historical 4 mm part component, C1 adds selective splitting, C2 adds constrained fragment merging, and C3 combines them. Oracle-Split and Oracle-Merge change membership only on the evaluator side.
+- **Intuition:** Isolates the change in recovery from splitting or merging the same measured surfaces.
+- **Source:** `experiments/multi_anatomy/stage1_model_b_v8/clustering.json`.

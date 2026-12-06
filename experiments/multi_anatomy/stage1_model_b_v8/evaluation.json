@@ -1,0 +1,13 @@
+{
+  "minimum_reference_vertices": 6,
+  "minimum_qualified_purity": 0.85,
+  "coverage_thresholds": [0.50, 0.75],
+  "substantial_reference_share": 0.18,
+  "minimum_substantial_vertices": 3,
+  "engineering_recall": 0.90,
+  "preferred_qualified_purity": 0.90,
+  "semantic_model": "R2-61",
+  "fitting": ["s0010", "s0878", "s0461", "s1361", "s0058", "s1391"],
+  "calibration": ["s1365"],
+  "retrospective": ["s1336", "s1082", "s1082_recovery"]
+}

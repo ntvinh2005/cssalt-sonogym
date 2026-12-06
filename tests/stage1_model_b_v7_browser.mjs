@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [chrome,root]=process.argv.slice(2);
+const [chrome,root,prefix="anatomical_spine_map"]=process.argv.slice(2);
 const directory=mkdtempSync(join(tmpdir(),'sonogym-v7-browser-'));
 const child=spawn(chrome,[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
@@ -54,13 +54,13 @@ try {
     const location=pathToFileURL(resolve(root,name)).href;
     await cmd('Page.navigate',{url:location});
     for(let i=0;i<100;i++){
-      if(await evaluate('location.href==='+JSON.stringify(location)+' && document.readyState==="complete" && !!document.querySelector("#atlasSequence p")'))return;
+      if(await evaluate('location.href==='+JSON.stringify(location)+' && document.readyState==="complete" && !!document.querySelector("#atlasSequence")?.textContent.trim()'))return;
       await new Promise(r=>setTimeout(r,250));
     }
     throw Error('Viewer unavailable '+name+' '+errors.join('\n')+' '+stderr.slice(-1200));
   }
   await cmd('Page.enable');await cmd('Runtime.enable');
-  const actorFile='anatomical_spine_map_actor.html', offlineFile='anatomical_spine_map.html';
+  const actorFile=prefix+'_actor.html', offlineFile=prefix+'.html';
   await open(actorFile);
   const actor=await evaluate(`(()=>{
     const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
@@ -69,7 +69,8 @@ try {
     if(!gl)throw Error('WebGL context missing');
     const baseline=c.toDataURL();
     const s=JSON.parse(document.querySelector('#dataset').textContent);
-    if(Object.values(s).some(q=>q.v7.offline||q.layers.CT_ref||q.v7.regions.some(r=>r.reference)))throw Error('Evaluator data in actor export');
+    if(Object.values(s).some(q=>q.v7.offline||q.layers.CT_ref||
+      (q.v7.regions||[]).some(r=>r.reference)||Object.values(q.v7.views||{}).some(v=>v.offline||v.regions.some(r=>r.reference))))throw Error('Evaluator data in actor export');
     let n=0, selectedLabels=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
@@ -107,8 +108,22 @@ try {
         e.checked=true;e.dispatchEvent(new Event('change'));
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
       }
-      sel('colors','atlasLevelColor');
-      if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Missing level legend');
+      if(q.v7.clustering){
+        sel('atlasMethod','C3');sel('colors','atlasIdentity');
+        const full=c.toDataURL();
+        sel('colors','atlasOriginal');
+        const original=c.toDataURL();
+        if(sid==='s1365'&&full.length<100)throw Error('Missing cluster colors');
+        sel('atlasPart','0');
+        if(original===c.toDataURL())throw Error('Anatomical part filter did not affect rendering');
+        sel('atlasPart','');
+        sel('colors','atlasSplit');sel('colors','atlasMerge');sel('colors','atlasConfidence');sel('colors','atlasUnknownColor');
+        if(!document.querySelector('#atlasSequence').textContent.includes('C3'))throw Error('Comparison arm not displayed');
+        if(q.v7.views.C3.regions.some(r=>/^L[1-5]_/.test(r.identity)))throw Error('Absolute labels in anonymous actor');
+      }else{
+        sel('colors','atlasLevelColor');
+        if(!document.querySelector('#legend').textContent.includes('L5'))throw Error('Missing level legend');
+      }
       n++;
     }
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
@@ -155,11 +170,12 @@ try {
     const data=JSON.parse(document.querySelector('#dataset').textContent);
     const updated=data.s1336.v7.recovery;
     const t=[...q.options].find(o=>o.textContent.includes('L4 TP R'))||
-      (updated?[...q.options].find(o=>o.textContent.includes('TP')):null);
+      (updated||data.s1336.v7.clustering?[...q.options].find(o=>o.textContent.includes('TP')):null);
     if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
-    if(!(updated?readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
+    if(!(data.s1336.v7.clustering?readout.includes('Source components'):updated?
+      readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);
   const screenshot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   writeFileSync(join(root,'native_webgl_review.png'),Buffer.from(screenshot.data,'base64'));
@@ -169,7 +185,9 @@ try {
     const mode=()=>document.querySelector('#colors option[value="atlasErrors"]');
     if(!mode().hidden)throw Error('Evaluator colors exposed in actor mode');
     sel('viewerMode','evaluator');sel('colors','atlasErrors');sel('atlasRegion','0');
-    if(mode().hidden||!document.querySelector('#legend').textContent.includes('Abstained'))throw Error('Evaluator overlay missing');
+    const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
+    if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
+    if(isClustering&&!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices'))throw Error('Missing reference purity/coverage');
     sel('viewerMode','blind');
     if(!document.querySelector('#atlasControls').hidden||!mode().hidden)throw Error('Blinding leak');
     return true;

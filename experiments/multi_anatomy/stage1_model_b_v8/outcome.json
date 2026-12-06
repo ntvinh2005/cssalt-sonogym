@@ -1,0 +1,140 @@
+{
+  "selected": "C1",
+  "calibration_ranking": [
+    "C1",
+    "C3",
+    "C0",
+    "C2"
+  ],
+  "engineering_recall_target_met": false,
+  "clinical_validation": "NOT_ESTABLISHED",
+  "measured_vertices": 107125,
+  "right_target_reference_vertices": 285,
+  "jobs": {
+    "audit": 54448530,
+    "study": 54449386,
+    "first_review": 54449558,
+    "review": 54450673,
+    "native_webgl": 54451614
+  },
+  "receipts_sha256": {
+    "baseline_clustering.json": "1c583fe2a2962ecdc0e93e7c5deaf05f343f9bfcc0e22a031571ca2862087410",
+    "calibration.json": "b2ca56154191d38ebe0a6cca714a9846a318dbcdaf4874ebaf9867a384c0c691",
+    "predictions.json": "c23f358928e4df640dcb8a72786f5ae54ebdd057445fc5445956bbc5893cf2f7",
+    "evaluation.json": "f7a6dcf2304d6e60e15b038e5f6146f8a9319dd6dcbf6a9d863471bfbb8669ac"
+  },
+  "strict_structure_recovery": {
+    "fitting": {
+      "C0": 77,
+      "V7-consolidated": 76,
+      "Q0-observations": 80,
+      "C1": 85,
+      "C1_by_part": {
+        "TP": {
+          "reference": 42,
+          "matched_50": 42,
+          "matched_75": 41
+        },
+        "SAP": {
+          "reference": 32,
+          "matched_50": 28,
+          "matched_75": 27
+        },
+        "SP": {
+          "reference": 28,
+          "matched_50": 15,
+          "matched_75": 12
+        }
+      },
+      "C2": 76,
+      "C3": 84,
+      "Oracle-Split": 99,
+      "Oracle-Merge": 77,
+      "Oracle-Split-Merge": 99
+    },
+    "calibration": {
+      "C0": 12,
+      "V7-consolidated": 12,
+      "Q0-observations": 12,
+      "C1": 13,
+      "C1_by_part": {
+        "TP": {
+          "reference": 6,
+          "matched_50": 5,
+          "matched_75": 4
+        },
+        "SAP": {
+          "reference": 5,
+          "matched_50": 5,
+          "matched_75": 5
+        },
+        "SP": {
+          "reference": 5,
+          "matched_50": 3,
+          "matched_75": 2
+        }
+      },
+      "C2": 12,
+      "C3": 13,
+      "Oracle-Split": 15,
+      "Oracle-Merge": 12,
+      "Oracle-Split-Merge": 15
+    },
+    "retrospective": {
+      "C0": 34,
+      "V7-consolidated": 34,
+      "Q0-observations": 34,
+      "C1": 36,
+      "C1_by_part": {
+        "TP": {
+          "reference": 21,
+          "matched_50": 21,
+          "matched_75": 21
+        },
+        "SAP": {
+          "reference": 13,
+          "matched_50": 10,
+          "matched_75": 9
+        },
+        "SP": {
+          "reference": 9,
+          "matched_50": 5,
+          "matched_75": 5
+        }
+      },
+      "C2": 34,
+      "C3": 36,
+      "Oracle-Split": 42,
+      "Oracle-Merge": 34,
+      "Oracle-Split-Merge": 42
+    },
+    "all_sessions": {
+      "C0": 123,
+      "V7-consolidated": 122,
+      "Q0-observations": 126,
+      "C1": 134,
+      "C1_by_part": {
+        "TP": {
+          "reference": 69,
+          "matched_50": 68,
+          "matched_75": 66
+        },
+        "SAP": {
+          "reference": 50,
+          "matched_50": 43,
+          "matched_75": 41
+        },
+        "SP": {
+          "reference": 42,
+          "matched_50": 23,
+          "matched_75": 19
+        }
+      },
+      "C2": 122,
+      "C3": 133,
+      "Oracle-Split": 156,
+      "Oracle-Merge": 123,
+      "Oracle-Split-Merge": 156
+    }
+  }
+}
