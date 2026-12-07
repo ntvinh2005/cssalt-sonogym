@@ -103,6 +103,18 @@ try {
         document.querySelector('#resetV111Instances').click();
         sel('atlasRegion','0');
         if(shown!==c.toDataURL())throw Error('Showing all instances did not restore the selected render');
+        if(q.v7.semanticGraph){
+          if(Object.keys(q.v7.views).length!==7)throw Error('Expected all seven actor arms');
+          sel('atlasRegion','-1');
+          const edited=Object.entries(q.v7.views).find(([,v])=>v.operations?.length);
+          if(edited){
+            sel('atlasMethod',edited[0]);
+            sel('colors','atlasInstanceChanged');
+            sel('v112Operation','0');
+            if(!document.querySelector('#v112GraphEvidence').textContent.includes('affinity'))
+              throw Error('The accepted operation has no graph evidence readout');
+          }
+        }
         sel('atlasMethod',q.v7.method);
       }
       if(q.v7.views?.[q.v7.method]?.arrays.embedding){
@@ -363,7 +375,7 @@ try {
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
     const v111=document.querySelector('#toggleV111Instance');
-    const components=v111?'Overlapping B0 instances':v.graph?'Overlapping G0 instances':
+    const components=v.semanticGraph?'Overlapping initial instances':v111?'Overlapping B0 instances':v.graph?'Overlapping G0 instances':
       v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
     if(v111 && (!readout.includes(t.textContent)||!readout.includes('measured vertices')))throw Error('Missing selected instance identity or point count');
     if(!(data[session].v7.clustering?readout.includes(components):updated?
@@ -388,14 +400,16 @@ try {
   }
   const compared=await evaluate("!!document.querySelector('#v111Comparison')");
   if(compared){
+    const semanticGraph=await evaluate("Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.semanticGraph===true");
     const url=pathToFileURL(resolve(root,'comparison_actor.html')).href;
     await cmd('Page.navigate',{url});
     let framesLoaded=false;
     for(let i=0;i<60;i++){
       const {frameTree}=await cmd('Page.getFrameTree');
       const children=frameTree.childFrames?.map(x=>x.frame.url)||[];
-      if(children.some(x=>x.endsWith('_actor.html?arm=B0')) &&
-         children.some(x=>x.endsWith('_actor.html?arm=J1-D16'))){framesLoaded=true;break;}
+      const initial=semanticGraph?'J0':'B0', refined=semanticGraph?'J2':'J1-D16';
+      if(children.some(x=>x.endsWith('_actor.html?arm='+initial)) &&
+         children.some(x=>x.endsWith('_actor.html?arm='+refined))){framesLoaded=true;break;}
       await new Promise(r=>setTimeout(r,250));
     }
     if(!framesLoaded)throw Error('Comparison panes did not load their measured B0 and J1 memberships');
@@ -422,6 +436,12 @@ try {
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
     if(isClustering&&!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices'))throw Error('Missing reference purity/coverage');
+    if(initial.semanticGraph){
+      const correction=document.querySelector('#colors option[value="atlasSemanticCorrection"]');
+      if(!correction||correction.hidden)throw Error('Missing evaluator-only semantic correction outcomes');
+      sel('colors','atlasSemanticCorrection');
+      if(!document.querySelector('#legend').textContent.includes('green correct'))throw Error('Missing correction legend');
+    }
     if(initial.views?.[initial.method]?.arrays.embedding){
       const c=document.querySelector('#canvas');
       sel('atlasRegion','-1');
