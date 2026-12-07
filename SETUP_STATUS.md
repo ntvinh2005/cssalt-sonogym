@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V13
+
+V13 reproduced the four frozen V12 clustering inputs and corrected the
+per-anatomy V12 table column order. The locked R2/C1 rule reached
+3,015/48,624 correct qualified owner points and 21/239 numbered strict
+instances on the development-exposed retrospective cohort. Correct
+measured sacral support raised the latter to 148/239 in the offline
+anchor intervention. No candidate met calibration targets. The existing
+G0 reference is retained and Phase 1 remains open.
+[Model B V13 report](docs/research/PHASE1_MODEL_B_V13_REPORT.md).
+
 ## Phase 1 Model B V12
 
 Six targeted fitting acquisitions completed. J-Hard recovered 211/239

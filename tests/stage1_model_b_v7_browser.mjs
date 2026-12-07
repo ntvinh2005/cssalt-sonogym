@@ -87,6 +87,23 @@ try {
     let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0, foregroundModes=0, conservativeModes=0, graphModes=0, graphInspections=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
+      if(q.v7.levelLabeling){
+        const n=q.layers.A_fused.count;
+        if(Object.keys(q.v7.views).length!==20 ||
+           Object.values(q.v7.views).some(v=>decode(v.labeling.bins.absolute,Uint8Array).length!==n))
+          throw Error('Numbered views do not index the frozen measurements');
+        for(const mode of ['v13Level','v13Relative','v13Sacrum','v13TP','v13SAP','v13SP','v13Flags']){
+          if(!document.querySelector('#colors option[value="'+mode+'"]'))throw Error('Missing V13 layer '+mode);
+          sel('colors',mode);
+        }
+        sel('atlasMethod','R2/C3');
+        sel('atlasRegion','0');
+        if(!document.querySelector('#atlasReadout').textContent.includes('Supporting chains'))
+          throw Error('Missing vertebral assignment evidence');
+        sel('atlasRegion','-1');
+        sel('atlasMethod',q.v7.method);
+        sel('colors','v13Level');
+      }
       const hide=document.querySelector('#toggleV111Instance');
       if(hide){
         sel('atlasMethod','B0');
@@ -377,7 +394,7 @@ try {
     const readout=document.querySelector('#atlasReadout').textContent;
     const v111=document.querySelector('#toggleV111Instance');
     const components=v.semanticGraph?'Overlapping initial instances':v111?'Overlapping B0 instances':v.graph?'Overlapping G0 instances':
-      v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
+      v.levelLabeling||v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
     if(v111 && (!readout.includes(t.textContent)||!readout.includes('measured vertices')))throw Error('Missing selected instance identity or point count');
     if(!(data[session].v7.clustering?readout.includes(components):updated?
       readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
@@ -438,6 +455,13 @@ try {
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
     if(isClustering&&!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices'))throw Error('Missing reference purity/coverage');
+    if(initial.levelLabeling){
+      for(const layer of ['v13Error','v13Oracle','v13Expected']){
+        const choice=document.querySelector('#colors option[value="'+layer+'"]');
+        if(!choice||choice.hidden)throw Error('Missing evaluator vertebral layer '+layer);
+        sel('colors',layer);
+      }
+    }
     if(initial.semanticGraph){
       const correction=document.querySelector('#colors option[value="atlasSemanticCorrection"]');
       if(!correction||correction.hidden)throw Error('Missing evaluator-only semantic correction outcomes');

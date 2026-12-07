@@ -1,0 +1,57 @@
+{
+  "artifact_root": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207",
+  "reports": {
+    "source_manifest": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/source_manifest.json",
+      "sha256": "2dded23d386981a7fa810e0f08814e004446b7e2d40aa249dcae9ac2533c110e"
+    },
+    "v12_reconciled": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/v12_reconciled.json",
+      "sha256": "c755adf661f4091a1175ae4ef2c01318dea6506d47061f7eeb99a3c3fdeb7ac4"
+    },
+    "v12_part_totals": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/v12_part_totals.json",
+      "sha256": "59a81427ca30251fa34d64deceb298fcce37bdf78ea818a0556cd90371324bbe"
+    },
+    "fitting_statistics": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/fitting_statistics.json",
+      "sha256": "4424a5a72e4722e20c49d43e2111708d439096a9666cb09dcf331cdb253e6107"
+    },
+    "selection": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/selection.json",
+      "sha256": "1a6597f2ab59941f742603ef983ee30e80691f117454ef7c260ccb72df38781d"
+    },
+    "actor_freeze": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/actor_freeze.json",
+      "sha256": "db9618faf74da04a6cfa98b012c73e8f59c963a3264c10e34911fd978468a10d"
+    },
+    "retrospective": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/retrospective.json",
+      "sha256": "9acc4fdf4fec826ffbb672f1451cfb0d6e742cbb567708099bd3706f862aa0f1"
+    },
+    "robustness": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/robustness.json",
+      "sha256": "fb5494a395524254d0c3cc26daaf9f235e987b972da2cd4c552a0724bdcadfe2"
+    },
+    "evaluator_oracles": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/evaluator_oracles.json",
+      "sha256": "29829fd8ebcac9d3028e758a614e2e75c4c3da702928297b918023e131f4fbd8"
+    },
+    "review/review_manifest": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-20261207/review/review_manifest.json",
+      "sha256": "31a39778724063cbed4f02575be799dc0e6369588e42096e4a064bbdf0aba032"
+    }
+  },
+  "calibration_selected": "R2/C1",
+  "result": "DOES_NOT_MEET_ABSOLUTE_NUMBERING_TARGET",
+  "clinical_validation": "NOT_ESTABLISHED",
+  "jobs": {
+    "fitting": 54545832,
+    "baseline": 54545833,
+    "calibration": 54546044,
+    "retrospective": 54546287,
+    "robustness": 54546288,
+    "measured_exports": 54546455,
+    "final_browser_verification": 54546972
+  }
+}
