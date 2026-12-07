@@ -43,6 +43,13 @@ Use the recorded raw preparation and reference receipts to diagnose a
 failed acquisition. Retry the same case for a recoverable infrastructure
 fault. Any replacement must come from its original sealed stratum
 and have a documented source, simulator or reference incompatibility.
+For the repeated no-frame home-return failure in this campaign, run
+`hpg/jobs/stage1_landmark_v111_retry.sbatch "$project" "$data" "$out" s1388`
+after the original batch releases its slot. Exclude the original node.
+The retry checks both preflight receipts before activating the first
+available replacement in the same frozen stratum. If it succeeds,
+submit finish after the retry, successful calibration and remaining
+production have completed.
 The finish job freezes and scores fresh predictions only according to
 the sealed calibration decision, then runs WebGL verification.
 
