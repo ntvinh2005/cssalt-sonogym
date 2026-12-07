@@ -56,7 +56,7 @@ def identify(groups, xyz, p, origin, raw):
     return rows
 
 
-def export_map(out,sid,xyz,arr,clusters,arm,cloud_sha,predictions_sha):
+def export_map(out,sid,xyz,arr,clusters,arm,cloud_sha,predictions_sha,*,semantic_names=NAMES):
     d=out/"maps"/sid; d.mkdir(parents=True,exist_ok=True)
     assigned=arr["cluster"]
     ids=np.full(len(xyz),"UNRESOLVED",dtype="<U24")
@@ -64,13 +64,18 @@ def export_map(out,sid,xyz,arr,clusters,arm,cloud_sha,predictions_sha):
     for q in clusters:
         ids[np.asarray(q["vertices"],dtype=int)]=q["identity"]
     status=np.where(arr["semantic"]==3,"sacrum",np.where(assigned>=0,"clustered","unresolved"))
+    for name in ("Other", "UNKNOWN"):
+        if name in semantic_names:
+            at=arr["semantic"]==semantic_names.index(name)
+            ids[at]=name.upper()
+            status[at]=name.lower()
     index=np.arange(len(xyz))
     np.savez_compressed(d/"cluster_map.npz",xyz_mm=xyz,vertex_index=index,identity=ids,status=status,**arr)
     with (d/"cluster_map.csv").open("w",newline="") as f:
         w=csv.writer(f)
         w.writerow(("vertex_index","x_mm","y_mm","z_mm","semantic","cluster_index","identity","side","source_component","status"))
         for i,z in enumerate(xyz):
-            w.writerow((i,*[float(x) for x in z],NAMES[arr["semantic"][i]],int(assigned[i]),ids[i],int(arr["side"][i]),
+            w.writerow((i,*[float(x) for x in z],semantic_names[arr["semantic"][i]],int(assigned[i]),ids[i],int(arr["side"][i]),
                        int(arr["source_component"][i]),status[i]))
     ply=np.empty(len(xyz),dtype=PLY)
     for i,key in enumerate(("x","y","z")):
@@ -87,7 +92,7 @@ def export_map(out,sid,xyz,arr,clusters,arm,cloud_sha,predictions_sha):
                  "property char side\nend_header\n").encode())
         f.write(ply.tobytes())
     freeze(d/"anonymous_clusters.json",json_value({"session":sid,"cloud_sha256":cloud_sha,"vertices":len(xyz),
-           "source_predictions_sha256":predictions_sha,"arm":arm,"semantic_code":list(NAMES),
+           "source_predictions_sha256":predictions_sha,"arm":arm,"semantic_code":list(semantic_names),
            "side_code":{"-1":"uncertain","0":"left","1":"right","2":"midline"},
            "identity_index":{q["identity"]:q["id"] for q in clusters},"clusters":clusters,
            "unresolved_vertices":np.flatnonzero(status=="unresolved"),"sacrum_vertices":np.flatnonzero(status=="sacrum"),

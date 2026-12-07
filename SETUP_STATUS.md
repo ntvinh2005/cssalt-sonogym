@@ -1,5 +1,12 @@
 # Setup status
 
+## Phase 1 Model B V9.2
+
+Expanded Other supervision reduces measured contamination in D1-M1.
+The selected comparison loses genuine target recall and reduces held
+structure recovery, leaving the semantic and instance criteria unmet.
+[Model B V9.2 report](docs/research/PHASE1_MODEL_B_V9_2_REPORT.md).
+
 ## Phase 1 Model B V9.1
 
 Center decoding on frozen M1 embeddings improved historical-validation SP

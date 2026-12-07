@@ -25,7 +25,7 @@ def rank(p):
     return (not p["review_only"],priority,-len(p["vertices"]),p["id"])
 
 
-def plot_patch(axes, entry, ct, seg, sim, cloud, echo, images, z, grids):
+def plot_patch(axes, entry, ct, seg, sim, cloud, echo, images, z, grids, caption=None):
     at=np.asarray(entry["vertices"],int)
     xyz=cloud["xyz_mm"]
     points=nib.affines.apply_affine(np.linalg.solve(ct.affine,sim.affine),z["source_voxel"][at])
@@ -74,9 +74,11 @@ def plot_patch(axes, entry, ct, seg, sim, cloud, echo, images, z, grids):
         ax.set_title(name,fontsize=8)
     for ax in axes:
         ax.set_axis_off()
-    name=PARTS[entry["part"]]; hand={0:"L",1:"R",2:"midline"}[entry["side"]]
+    if caption is None:
+        name=PARTS[entry["part"]]; hand={0:"L",1:"R",2:"midline"}[entry["side"]]
+        caption=f"{entry['id']} · L{32-entry['owner']} {name} {hand} · {len(at)} points"
     axes[0].set_ylabel(entry["id"])
-    axes[5].text(.0,-.09,f"{entry['id']} · L{32-entry['owner']} {name} {hand} · {len(at)} points",
+    axes[5].text(.0,-.09,caption,
                  transform=axes[5].transAxes,fontsize=8,ha="left")
     return {"sample_vertices":chosen,"source_frames":np.unique(cloud["frame"][at]),
             "source_lanes":np.unique(cloud["lane"][at]),"fewer_view_points":int((tiers==1).sum()),

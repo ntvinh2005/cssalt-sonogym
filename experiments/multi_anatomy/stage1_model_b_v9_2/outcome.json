@@ -1,0 +1,265 @@
+{
+  "base_revision": "85ca99a1053331dc4f37a42358ed963b6b811fdf",
+  "dataset_sha256": "e96e3315a7abb7c5c39479c15ad6f597b97f4f7d43ecc54de2f9bb2a89038ace",
+  "selected": "S2-UNKNOWN",
+  "selected_epoch": 16,
+  "rejection": {
+    "margin": 0.08,
+    "probability": 0.55
+  },
+  "checkpoint_sha256": "af9d7bd67a560d75c9a18200d47c6c6d3b829085923d23bd24446b22eba2304c",
+  "evaluation_sha256": "014ca5fec1ba5bd16a0a919effb55f83d1c10a0150a33b699d58ff1c9c800f06",
+  "reference_quality": "source-supported provisional, sampled blinded review",
+  "new_provisional_other_fitting": 7025,
+  "total_other_fitting": 7360,
+  "calibration_target_recall_guard_met": false,
+  "measurements": 159902,
+  "sessions": 14,
+  "regression_tests": 139,
+  "native_chromium_webgl": true,
+  "strict_instances": {
+    "calibration": {
+      "S0": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          5,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "S1": {
+        "SAP": [
+          4,
+          5
+        ],
+        "SP": [
+          4,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "S2": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          4,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "S2-UNKNOWN": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          4,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      }
+    },
+    "fitting": {
+      "S0": {
+        "SAP": [
+          44,
+          47
+        ],
+        "SP": [
+          32,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      },
+      "S1": {
+        "SAP": [
+          44,
+          47
+        ],
+        "SP": [
+          36,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      },
+      "S2": {
+        "SAP": [
+          43,
+          47
+        ],
+        "SP": [
+          38,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      },
+      "S2-UNKNOWN": {
+        "SAP": [
+          43,
+          47
+        ],
+        "SP": [
+          38,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      }
+    },
+    "historical_validation": {
+      "S0": {
+        "SAP": [
+          13,
+          17
+        ],
+        "SP": [
+          7,
+          10
+        ],
+        "TP": [
+          15,
+          17
+        ]
+      },
+      "S1": {
+        "SAP": [
+          13,
+          17
+        ],
+        "SP": [
+          6,
+          10
+        ],
+        "TP": [
+          12,
+          17
+        ]
+      },
+      "S2": {
+        "SAP": [
+          11,
+          17
+        ],
+        "SP": [
+          5,
+          10
+        ],
+        "TP": [
+          13,
+          17
+        ]
+      },
+      "S2-UNKNOWN": {
+        "SAP": [
+          11,
+          17
+        ],
+        "SP": [
+          5,
+          10
+        ],
+        "TP": [
+          13,
+          17
+        ]
+      }
+    },
+    "retrospective": {
+      "S0": {
+        "SAP": [
+          12,
+          13
+        ],
+        "SP": [
+          7,
+          9
+        ],
+        "TP": [
+          19,
+          21
+        ]
+      },
+      "S1": {
+        "SAP": [
+          10,
+          13
+        ],
+        "SP": [
+          7,
+          9
+        ],
+        "TP": [
+          18,
+          21
+        ]
+      },
+      "S2": {
+        "SAP": [
+          13,
+          13
+        ],
+        "SP": [
+          6,
+          9
+        ],
+        "TP": [
+          17,
+          21
+        ]
+      },
+      "S2-UNKNOWN": {
+        "SAP": [
+          13,
+          13
+        ],
+        "SP": [
+          6,
+          9
+        ],
+        "TP": [
+          17,
+          21
+        ]
+      }
+    }
+  },
+  "clinical_validation": "NOT_ESTABLISHED",
+  "jobs": [
+    54477753,
+    54477925,
+    54478263
+  ],
+  "artifact_directory": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-2-20261206/run",
+  "review_zip": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-2-20261206/MODEL_B_V9_2_REVIEW.zip",
+  "review_zip_sha256": "cf785842d9211dbf3565bf86283be83fa5dbaf0eb8f5a769359e49b482024847",
+  "archive_entries": 149,
+  "archive_bytes": 29475343
+}

@@ -1,0 +1,19 @@
+{
+  "seed": 92,
+  "epochs": 48,
+  "checkpoint_epochs": [16, 32, 48],
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "coordinate_scale_mm": 32,
+  "feature_dropout": 0.04,
+  "other_prior_probability": 0.07,
+  "minimum_other_points": 500,
+  "minimum_other_anatomies": 4,
+  "minimum_supported_other_subtypes": 2,
+  "minimum_subtype_points": 30,
+  "minimum_subtype_anatomies": 2,
+  "calibration_max_target_recall_loss": 0.05,
+  "rejection_max_target_recall_loss": 0.03,
+  "rejection_grid": [[0.50, 0.0], [0.55, 0.08], [0.60, 0.10], [0.65, 0.12], [0.70, 0.15]],
+  "clinical_validation": "NOT_ESTABLISHED"
+}
