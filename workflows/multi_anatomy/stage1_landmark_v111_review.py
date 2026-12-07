@@ -64,6 +64,7 @@ def review(data, out):
     selected = decision["reference"]
     matrix = cameras(np.array([[0, 0, -1], [1, 0, 0], [0, -1, 0]]))
     template = viewer_template().replace("V9 measured anatomical part instances", "V11.1 measured anatomical instances")
+    template = template.replace("k+' · calibration selected'", "k+' · reference'")
     script = Path(__file__).with_name("stage1_landmark_v111_viewer.js").read_text()
     template = template.replace("window.addEventListener('resize',draw);rebuild();",
                                 script + "\nwindow.addEventListener('resize',draw);rebuild();")

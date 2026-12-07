@@ -49,9 +49,14 @@ after the original batch releases its slot. Exclude the original node.
 The retry checks both preflight receipts before activating the first
 available replacement in the same frozen stratum. A second worker
 can pass a separate fifth argument for its replacement ledger.
-After both slots finish, run `python3 merge_replacements.py "$out"`
-from the extracted review tools to verify twelve completed actor
-and reference receipts and consolidate the ledgers before finish.
+After both slots finish, run the checked-in merge tool from the
+repository root to verify twelve completed actor and reference
+receipts and consolidate the ledgers before finish.
+
+```bash
+python3 experiments/multi_anatomy/stage1_model_b_v11_1/merge_replacements.py "$out"
+```
+
 The finish job freezes and scores fresh predictions only according to
 the sealed calibration decision, then runs WebGL verification.
 
@@ -60,7 +65,7 @@ has a separate measured dataset payload. The ZIP includes exact-index
 maps for each principal arm and the sealed actor prediction arrays.
 
 ```bash
-python3 package_v111.py "$out" --checkout "$PWD"
+python3 experiments/multi_anatomy/stage1_model_b_v11_1/package_v111.py "$out" --checkout "$PWD"
 (cd "$out" && sha256sum -c MODEL_B_V11_1_REVIEW.zip.sha256)
 # After extracting the review ZIP, check each member.
 sha256sum -c SHA256SUMS
