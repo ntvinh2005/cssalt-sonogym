@@ -1,0 +1,14 @@
+{
+  "selected": "B0",
+  "visualization": false,
+  "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v11-20261207/MODEL_B_V11_REVIEW.zip",
+  "sha256": "5c680cd5f343382479a7aa78585c419ffbbf0a0159cb17892659246d9736f5f6",
+  "archive_bytes": 67540731,
+  "training_anatomies": 12,
+  "internal_test_anatomies": 4,
+  "training_points": 152938,
+  "internal_test_points": 46560,
+  "prediction_freeze_sha256": "5405b5cdd87af9a7e1db1a10bae4c6474d3161b9a8e53059117f48d3c4a45dfe",
+  "evaluation_sha256": "c52d497f75d17a70e0529be4c56183101a88a55624701a7b15774a4f2897ca75",
+  "clinical_validation": "NOT_ESTABLISHED"
+}

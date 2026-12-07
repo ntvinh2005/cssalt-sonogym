@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V11
+
+The D12-trained joint model completed G0 decoding on all four internal
+test anatomies. J1 recovered 63/69 strictly and 59/69 at 75% coverage.
+Frozen G0 recovered 60/69 and 55/69. J1 failed the merge guard on
+one SP-predicted cluster containing verified SAP points. G0 remains
+the reference. Phase 1 remains open.
+[Model B V11 report](docs/research/PHASE1_MODEL_B_V11_REPORT.md).
+
 ## Phase 1 Model B V10.1
 
 Processed 24 new TotalSegmentator anatomies. D8, D12 and D16 share
