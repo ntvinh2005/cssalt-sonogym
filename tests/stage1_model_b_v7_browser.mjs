@@ -74,6 +74,17 @@ try {
     let n=0, selectedLabels=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
+      if(q.v7.views?.[q.v7.method]?.arrays.embedding){
+        const identities=q.v7.views[q.v7.method].regions.map(r=>r.identity);
+        if(identities.some(id=>!/^(TP|SAP|SP)_[0-9]{3,}$/.test(id))||new Set(identities).size!==identities.length){
+          throw Error('Learned instance identifiers are not unique and anonymous '+sid);
+        }
+        const instances=c.toDataURL();
+        sel('colors','atlasEmbedding');
+        if(instances===c.toDataURL())throw Error('Embedding colors did not render '+sid);
+        sel('colors','atlasIdentity');
+        if(!q.v7.views[q.v7.method].regions.length)sel('atlasMethod','C0');
+      }
       const label=document.querySelector('#landmarkOverlay .lmPin');
       if(label){label.click();selectedLabels++;}
       else sel('atlasRegion','0');
@@ -118,7 +129,9 @@ try {
         sel('atlasPart','0');
         if(original===c.toDataURL())throw Error('Anatomical part filter did not affect rendering');
         sel('atlasPart','');
-        sel('colors','atlasSplit');sel('colors','atlasMerge');sel('colors','atlasConfidence');sel('colors','atlasUnknownColor');
+        for(const mode of ['atlasSplit','atlasMerge','atlasConfidence','atlasUnknownColor']){
+          if(document.querySelector('#colors option[value="'+mode+'"]'))sel('colors',mode);
+        }
         if(!document.querySelector('#atlasSequence').textContent.includes(comparisonMethod))throw Error('Comparison arm not displayed');
         if(q.v7.views[comparisonMethod].regions.some(r=>/^L[1-5]_/.test(r.identity)))throw Error('Absolute labels in anonymous actor');
       }else{
@@ -169,6 +182,11 @@ try {
     const data=JSON.parse(document.querySelector('#dataset').textContent);
     const session=data.s1336?'s1336':Object.keys(data)[0];
     a.value=session;a.dispatchEvent(new Event('change'));
+    const v=data[session].v7;
+    if(v.views?.[v.method]?.arrays.embedding&&!v.views[v.method].regions.some(r=>r.identity.startsWith('TP_'))){
+      const method=document.querySelector('#atlasMethod');
+      method.value='C0';method.dispatchEvent(new Event('change'));
+    }
     const q=document.querySelector('#atlasRegion');
     const updated=data[session].v7.recovery;
     const t=[...q.options].find(o=>o.textContent.includes('L4 TP R'))||
@@ -176,7 +194,8 @@ try {
     if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
-    if(!(data[session].v7.clustering?readout.includes('Source components'):updated?
+    const components=v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
+    if(!(data[session].v7.clustering?readout.includes(components):updated?
       readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);
   const screenshot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
@@ -186,10 +205,29 @@ try {
     const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
     const mode=()=>document.querySelector('#colors option[value="atlasErrors"]');
     if(!mode().hidden)throw Error('Evaluator colors exposed in actor mode');
-    sel('viewerMode','evaluator');sel('colors','atlasErrors');sel('atlasRegion','0');
+    sel('viewerMode','evaluator');sel('colors','atlasErrors');
+    const cases=Object.values(JSON.parse(document.querySelector('#dataset').textContent));
+    const initial=cases[0].v7;
+    if(initial.views?.[initial.method]?.arrays.embedding&&!initial.views[initial.method].regions.length)sel('atlasMethod','C0');
+    sel('atlasRegion','0');
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
     if(isClustering&&!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices'))throw Error('Missing reference purity/coverage');
+    if(initial.views?.[initial.method]?.arrays.embedding){
+      const c=document.querySelector('#canvas');
+      sel('atlasRegion','-1');
+      const errors=c.toDataURL();
+      sel('colors','atlasReference');
+      if(errors===c.toDataURL())throw Error('Reference and error layouts render identically');
+    }
+    for(const layer of ['atlasMixedInstances','atlasFragmentedInstances','atlasMissedInstances']){
+      const option=document.querySelector('#colors option[value="'+layer+'"]');
+      if(option){
+        if(option.hidden)throw Error('Missing evaluator-only V9 layer '+layer);
+        sel('colors',layer);
+        if(!document.querySelector('#legend').textContent.includes(option.textContent))throw Error('Missing legend for '+layer);
+      }
+    }
     const review=document.querySelector('#colors option[value="referenceExpanded"]');
     if(review){
       if(review.hidden)throw Error('Expanded reference layer missing in evaluator mode');

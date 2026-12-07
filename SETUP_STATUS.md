@@ -1,5 +1,12 @@
 # Setup status
 
+## Phase 1 Model B V9
+
+Direct instance supervision recovered 34/44 structures on historical
+validation. The same decoder on measured XYZ also recovered 34/44.
+The per-class gate remains unmet, with SP at 6/10.
+[Model B V9 report](docs/research/PHASE1_MODEL_B_V9_REPORT.md).
+
 ## Phase 1 Model B V8.2
 
 Two prediction-blinded readers corroborated 180 additional fitting labels.
