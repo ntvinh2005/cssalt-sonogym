@@ -1,0 +1,11 @@
+{
+  "base_commit": "6580bc8c2dd55c39d219377c67b90a0a566e5efd",
+  "primary_seed": 61,
+  "calibration_only_seeds": [113, 257],
+  "fresh_count": 12,
+  "fresh_per_source_stratum": 3,
+  "sampling_key": "cssalt-stage1-model-b-v11-1-confirmation-20261207",
+  "selection": "V11 guard counts on the four V10.1 calibration anatomies. Prefer qualifying J1-D16 if it preserves B2-D16 overall strict and high-coverage recovery.",
+  "confirmation": "Retain the V11 guard and require at least 90% strict micro recovery in each part. Open fresh references only for complete sealed actor predictions and a qualifying calibration-selected candidate.",
+  "clinical_validation": "NOT_ESTABLISHED"
+}

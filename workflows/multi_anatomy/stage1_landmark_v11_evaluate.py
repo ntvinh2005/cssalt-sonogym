@@ -40,17 +40,19 @@ def verified_frozen_predictions(out, split):
     return freeze
 
 
-def assess_gate(summary, cfg):
+def assess_gate(summary, cfg, arms=ARMS, *, compare_separate=True):
     """Evaluate the protocol guards using only the predeclared internal test."""
     parts = summary["summary"]
     results = {}
-    for arm in ARMS[1:]:
+    separate, joint = arms[-2:]
+    for arm in arms[1:]:
         fails, improved = [], []
         for key in ("strict", "coverage_75"):
             if parts["overall"][arm][key]["matched"] < parts["overall"]["B0"][key]["matched"]:
                 fails.append(f"overall:{key}:lower_than_B0")
-            if arm == "J1" and parts["overall"][arm][key]["matched"] < parts["overall"]["B2"][key]["matched"]:
-                fails.append(f"overall:{key}:lower_than_B2")
+            if (compare_separate and arm == joint
+                    and parts["overall"][arm][key]["matched"] < parts["overall"][separate][key]["matched"]):
+                fails.append(f"overall:{key}:lower_than_{separate}")
         if parts["TP"][arm]["strict"]["matched"] < parts["TP"]["B0"]["strict"]["matched"]:
             fails.append("TP:strict:lower_than_B0")
         for part in PARTS:
@@ -72,8 +74,8 @@ def assess_gate(summary, cfg):
         if not improved:
             fails.append("SAP_SP:no_demonstrated_gain")
         results[arm] = {"passed": not fails, "failures": fails, "documented_improvements": improved}
-    safe = [arm for arm in ("B2", "B1") if results[arm]["passed"]]
-    selected = "J1" if results["J1"]["passed"] else max(
+    safe = [arm for arm in reversed(arms[1:-1]) if results[arm]["passed"]]
+    selected = joint if results[joint]["passed"] else max(
         safe, key=lambda arm: (parts["overall"][arm]["strict"]["matched"], parts["overall"][arm]["coverage_75"]["matched"]),
         default="B0")
     return {"results": results, "visualization": selected != "B0", "selected": selected}

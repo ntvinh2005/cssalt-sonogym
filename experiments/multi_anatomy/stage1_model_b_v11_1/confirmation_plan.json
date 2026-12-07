@@ -1,0 +1,984 @@
+{
+  "algorithm": "V10.1 source strata with fixed SHA-256 rank",
+  "audited_rows": {
+    "s0250": {
+      "case_id": "s0250",
+      "content_screened": true,
+      "ct_sha256": "98bf3c8b0db87c1a54e47ccff396ab1ffb3edea3a42328ab3dd0a5368a593e11",
+      "l4_l5_spacing_mm": 32.519725071928875,
+      "l5_fingerprint": "aef9008ad089f084d394ee8b999ae424cc000de4c5b68e6e2c2f3d54a1a486f1",
+      "lumbar_level_mask_hashes": {
+        "L1": "392408042d7e1b8dc77c48e28d04f9128381c136a07e761d029c8758a22cce14",
+        "L2": "0ad39875a3d0645f44b266007fb35adb0433acd172e1b3d698ff8388d3f25dcf",
+        "L3": "7197924e743cd9288a8e51211766eaad5e9ee7c58412c8d995a7344364d581f3",
+        "L4": "5c73539613af8352fd9cbb9be5ba4d692e950fa55d79b868abf46c078c4ca24d",
+        "L5": "f7982643bf502f943622eb77e9a25af3edd002686c4cd89c91bbb6941af49f6b",
+        "S1": "7d4114d0bb5e96b53a16d225de1eda4f6f1d4eca2d78e958920db35b3a4a4c0d"
+      },
+      "native_lumbar_volume_ml": 339.50137500000005,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 61331,
+      "native_shape": [
+        307,
+        307,
+        301
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "50c0003898bf88fa5f090ee5b10f19d714be28c16a948b093866884afef18d37",
+      "posterior_skin_depth_proxy_mm": 31.5,
+      "reasons": [],
+      "sacrum_sha256": "a5b2cfff4748c094d8f3e3e83af1047275a33fa271f9074326109dd8c2f2d5f0",
+      "study_type": "ct neck-thorax-abdomen-pelvis"
+    },
+    "s0344": {
+      "case_id": "s0344",
+      "content_screened": true,
+      "ct_sha256": "6b70610b35be7ae4b3d19ff3ce3014bc2630eaad52a2aa65cef329a74d5a175a",
+      "l4_l5_spacing_mm": 28.393715483482282,
+      "l5_fingerprint": "08c6a0cc1aa317061ebf6c502b5dc359b2d836f63d0d1969e8735dfed8615f59",
+      "lumbar_level_mask_hashes": {
+        "L1": "53be04b8c4a6ebe0a47161879cf7debeddbd95c5b069be86d62296fed9b7ea7a",
+        "L2": "cd37bdd1728efb6629e56f83c2d3bbc83d1a7d44f5f4cdd88e92c987ace7058e",
+        "L3": "9a6da1cef1c29b2298a7f03d1e83aeca4de31fcbe744d7f67595aa36edd8563f",
+        "L4": "c3860c54c3605c9daf93d1009fcb371523d7a32581fbd79585f8e0be0eaec3d8",
+        "L5": "119d8b4a4161896fb7800ac19c08b0b6b8573d29d2e07839962040cead027ef3",
+        "S1": "010124ee35bf024d214268ddbc98be8abc66371b3b17916f880a184740f34c54"
+      },
+      "native_lumbar_volume_ml": 217.596375,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 46671,
+      "native_shape": [
+        283,
+        283,
+        384
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "3fa42856f6f9cf9d330b0b015632f9a5b50b68d7c9af79548661b603571884f7",
+      "posterior_skin_depth_proxy_mm": 37.5,
+      "reasons": [],
+      "sacrum_sha256": "dc3ce21ec4edf30d69d31340611ffe02bd71df670bdf3510ed858398df33ef27",
+      "study_type": "ct thorax-abdomen-pelvis"
+    },
+    "s0477": {
+      "case_id": "s0477",
+      "content_screened": true,
+      "ct_sha256": "f91ede7ead2a3b342a9e7733490c4910a9ea3e8c834595f049976a49deeb20b2",
+      "l4_l5_spacing_mm": 27.820438222677495,
+      "l5_fingerprint": "f0f34cc326e2d27a4664af2b6a5155c22264a37fe6e3e904d3e1b38b7d11cbc1",
+      "lumbar_level_mask_hashes": {
+        "L1": "760955a65183caed485a90c2d8c24180cc46dbf0ec32aff6141204d5a4948cd9",
+        "L2": "701f7c57d15cd8495fe318c7fb68c18305ab1d461e0ba730a8c2294ce90c0f68",
+        "L3": "9fee32354ba6d0850c8ee5695efcf3066f89db912fe0199c7025fb85b043267f",
+        "L4": "6877b764fb507942e15dcc57fab56a3eae2136065b66c97691221e34db2c9766",
+        "L5": "fed8266fcc040601c4c8d58032f23a2f92d98a0191402dae0e93750ef8db47f8",
+        "S1": "1d1e16d3c0a861de0a1cabb4d274b810e51f8fb61cb6935e487d11afd56181bd"
+      },
+      "native_lumbar_volume_ml": 242.73675,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 47256,
+      "native_shape": [
+        243,
+        243,
+        404
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "141b6284c1218badf74cd9e319b0d4f1c20fac0a1e1306265ef01a1c1396d28b",
+      "posterior_skin_depth_proxy_mm": 21.0,
+      "reasons": [],
+      "sacrum_sha256": "9586a00f2a6a3acac0f2d72153563e80473de18bc5e936c9f5c4b5ebcdbf8778",
+      "study_type": "ct neck-thorax-abdomen-pelvis"
+    },
+    "s0591": {
+      "case_id": "s0591",
+      "content_screened": true,
+      "ct_sha256": "e189b13e56507394f47ddbd2feacce0b1a6adf94557a8eea08436848124f8e72",
+      "l4_l5_spacing_mm": 25.139766195210143,
+      "l5_fingerprint": "23c22a2e7165d3f49f8ab0d5b6a1f23f47177f89efc5d6e911263c9a822bff24",
+      "lumbar_level_mask_hashes": {
+        "L1": "0f41a0c1d9bb72438ea431b5aeb4e76f9a685a957ced1bcdf74b5a53a38deb41",
+        "L2": "f13864866043269af4fe0c559e908f5e9f3e97e6d74356bb826032a89d2352e0",
+        "L3": "1d780bed51e22fc26851ad793f2d43a12a24805e31e19616b1fd04d9914c5710",
+        "L4": "25aa10795a8d8dd9d10e3a308af6647345d2ca35cfc8efe931a2adc5fd3e0b6b",
+        "L5": "358e924ef89119d93f61c32b9476c907b38bbe762ab2c3925b4eefbeb23ac250",
+        "S1": "28a036510e2a10ac5c3c6297c5b37bc5dc558ccedef4c5b9654823111e71b972"
+      },
+      "native_lumbar_volume_ml": 368.728875,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 59921,
+      "native_shape": [
+        275,
+        275,
+        531
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "9e07d45f87e19ea2d5474fd9321226c0066379c9b4c6e940b25eebfbe87ffa23",
+      "posterior_skin_depth_proxy_mm": 36.0,
+      "reasons": [],
+      "sacrum_sha256": "6aa8d7fbb1009660d2bd49003117934594cf12219e0de0e055f737c1fbbce21a",
+      "study_type": "ct polytrauma"
+    },
+    "s0727": {
+      "case_id": "s0727",
+      "content_screened": true,
+      "ct_sha256": "5c261973bbd6c7bdc1f45c53ca7c4eca53b05cb73f58a44b4922e0c3baa81d28",
+      "l4_l5_spacing_mm": 27.956948900382947,
+      "l5_fingerprint": "75a3703718c01387b0b7ddc799add8f36cc636108ed8199824206e67e5a20629",
+      "lumbar_level_mask_hashes": {
+        "L1": "9fe33da797b4706d999eabd84702bc05737420380a96cbca1d7dfbd1487548a2",
+        "L2": "cf1edf65d0f75ce63cd926df981a7d0d89eb6ad94036c3aa3f7ee2d9d016964c",
+        "L3": "7e2b7674740b84e740c8ef2250444a5c39cb9d3e4c5a167c4123e8e980035cae",
+        "L4": "bf62e021933dd7b60e48c5db263d10c5c40ed4843bb664bf20abd0fbd3bb80fa",
+        "L5": "60922a3094c7677a2dfbc43c6fdb2d487b5f8860d27ff526ffd689b942e6259f",
+        "S1": "e9f612d661ba54fdcf682ec0bcceceb39e126a8e702df2dcd7de100545c04c4a"
+      },
+      "native_lumbar_volume_ml": 284.394375,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 38926,
+      "native_shape": [
+        247,
+        247,
+        525
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "bdf549e07983c017d0e70d00c598fa1f159e189d48b15ec0da96659e6884ae03",
+      "posterior_skin_depth_proxy_mm": 18.0,
+      "reasons": [],
+      "sacrum_sha256": "09da23f816a0bd5604f7b6c5c9e8d9caabe9345286922ae0dc4b8459f6c239bf",
+      "study_type": "ct polytrauma"
+    },
+    "s0777": {
+      "case_id": "s0777",
+      "content_screened": true,
+      "ct_sha256": "339690d4da921d7eed902ff70f9000280f3e0dcd3d41027ad69599006ef093bd",
+      "l4_l5_spacing_mm": 28.469461457884762,
+      "l5_fingerprint": "f1671dc575c8e9aec8104508f4c4d5255ba4a7cddcd99579c6149d36a57b623f",
+      "lumbar_level_mask_hashes": {
+        "L1": "f2fc2c72702dc13cfd2f5913524f76e5cb3cf92b401d17d0ffb1a94318b59611",
+        "L2": "c37338b00c6a5e10a2a7342c93dccfb942992bae57e0148998d290870313eaac",
+        "L3": "b724a562d542d7a774ab25c33ddc3edf718fabb414e9f33fb4bdf00ccdbb9a13",
+        "L4": "47fa27286abd72045d8e7749994d05532c898a588737d94621827e5929208ece",
+        "L5": "c2ec3f5b0c851558af14df4a8e893a02ea0756c9c4a77f2d3909c76aa2f3def6",
+        "S1": "3c623e6c437ffb42a625fe593530197d60c41e3fa7d3aa6e35d8702cd1e22981"
+      },
+      "native_lumbar_volume_ml": 339.31575,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 47730,
+      "native_shape": [
+        305,
+        305,
+        536
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "f611c17cc70a969c76773cccb14a1a520adb58f90793467140a472a43e8d5040",
+      "posterior_skin_depth_proxy_mm": 45.0,
+      "reasons": [],
+      "sacrum_sha256": "b0c248827e7678b738d91b87dff9932dd7c55b8029bbda824f9db11f2311526c",
+      "study_type": "ct polytrauma"
+    },
+    "s0859": {
+      "case_id": "s0859",
+      "content_screened": true,
+      "ct_sha256": "bc7f224a80a90efaf6658da8e775521373bdc519b1d99004d29dbc09d896c413",
+      "l4_l5_spacing_mm": 30.307647427752585,
+      "l5_fingerprint": "9c27e55da637d7763df69016b2674395ec987cfae9f0d0f3ba0b61415bcf830c",
+      "lumbar_level_mask_hashes": {
+        "L1": "39537c268b6e6b92b047fb4946fc9800ccd9bc567db31abf6243e227bf13687b",
+        "L2": "6dc905e3371b47aba876264dbea85a67937bdb7e92b9be316aae86ff49abcd31",
+        "L3": "3f1efb660b9d2f97710921326aa0c7b8b5d2406146683b3fe6b38d6f010a1434",
+        "L4": "452daabdceb11d97de4d318f91c042e4da88860fd9e06606228223747da4c6cb",
+        "L5": "83112bc6fc2d9c07b210d55ffa742367167226d0c8a8650f00afd2f4a8cf0830",
+        "S1": "4fee1817d9137387ab5812444b34a831b890904b29f6aba5ffe20e54b24e561b"
+      },
+      "native_lumbar_volume_ml": 305.68725,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 51301,
+      "native_shape": [
+        241,
+        241,
+        450
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "f63e9e6d6e24bda69b21e6e0aaf967c625559541737968cb9c695382f1e2bfd8",
+      "posterior_skin_depth_proxy_mm": 6.0,
+      "reasons": [],
+      "sacrum_sha256": "72068e047d06c7e287380e48b7ceaf1f5dfadc65ca92ae4e10f6d44265b9afdb",
+      "study_type": "ct thorax-abdomen-pelvis"
+    },
+    "s0912": {
+      "case_id": "s0912",
+      "content_screened": true,
+      "ct_sha256": "f02cb9ccb2152628668a6644156ab2b2baf0258cfd02ede592caa2c5fb7f3447",
+      "l4_l5_spacing_mm": 33.03090763747875,
+      "l5_fingerprint": "a2d9853465efb169a498cf5a921485b77e92b8da06027aa4d07b558bd9bddd03",
+      "lumbar_level_mask_hashes": {
+        "L1": "2277011e1f78a4ffde08bd78f63807f7f853d62619c2920731e02b2afc5543e8",
+        "L2": "157b5469b7a3e6d3174972fcb84938e1c4685f67773303af79623d17017add0c",
+        "L3": "ab862f6a83c257708c1854e560836791d728aed18caf3e8f5ec46705e663940f",
+        "L4": "f513da57258d3ab04dc2b8f69547506d297e1f28d4f22cf35cad16ba8018048b",
+        "L5": "9c170ca60c5053a6e4b512764e047e6091bdee1108e33f3be0fbf0e1b1208ce3",
+        "S1": "3e7ebee774144d7dfb46c8c41f372725ff9b46f7b2b633b63c86136430ff6125"
+      },
+      "native_lumbar_volume_ml": 362.99475,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 67012,
+      "native_shape": [
+        272,
+        272,
+        451
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "0cd24149b4e669c59df13c49949a4fccadea1d1d27e31661f5b457e13469b2c9",
+      "posterior_skin_depth_proxy_mm": 18.0,
+      "reasons": [],
+      "sacrum_sha256": "a063dfec48b261980abedd09835ec31c7a8d08310750ff000118731f6e48a53e",
+      "study_type": "ct neck-thorax-abdomen-pelvis"
+    },
+    "s0950": {
+      "case_id": "s0950",
+      "content_screened": true,
+      "ct_sha256": "b1bc2de9562302e53c722d079a905d25015f075f5bd9a5be0fcdee1009015577",
+      "l4_l5_spacing_mm": 25.3285928635665,
+      "l5_fingerprint": "ac9b958223145fd3c284be44412bd54a18e5c7e0f048c6aef21863bab38fae91",
+      "lumbar_level_mask_hashes": {
+        "L1": "3b69715e864d44f614eddce79705f5f036449aea5794e57561972d3a427eac44",
+        "L2": "ebba1072cbff2bd0f21a9e4d6a874b0d7e64cbd10cbe7285a3e466190ce63ab9",
+        "L3": "2e80de31dda6e9a6246e371a2d4d20ccbc04f5ac803590c5190e4aa98306d077",
+        "L4": "4f8ec16c5c0a58ed79ddb9b7fc36f96ebc8df0629647c53d43ff1ea29e856e3c",
+        "L5": "65a2a0cd3e65613cdf5a13921c3bf953fdf4cbcf80ab21f1846edd494837e6d7",
+        "S1": "11bb1b0ee02267e1bf56a398a9666d73e74a391c250788fd11a96b7a0661a7d1"
+      },
+      "native_lumbar_volume_ml": 303.982875,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 61862,
+      "native_shape": [
+        232,
+        232,
+        399
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "87a9228f70f128e16c82051e60352a81abf2448075e2c0c193fa3cc7bc8a88e5",
+      "posterior_skin_depth_proxy_mm": 30.0,
+      "reasons": [],
+      "sacrum_sha256": "f84fcd1b631e2c78f46d210b93f7b14dcebf20caefd7548f4c3c1a2bec6b9853",
+      "study_type": "ct thorax-abdomen-pelvis"
+    },
+    "s0963": {
+      "case_id": "s0963",
+      "content_screened": true,
+      "ct_sha256": "5d4b169df7bb68108e44d2e56046fe2ab3c50df4bf90d4b892dedc2e4f037e0f",
+      "l4_l5_spacing_mm": 30.771176545002675,
+      "l5_fingerprint": "529d157bffa84fae7147a8bb237d9d1162b35398960c52bc7ee0525d4ca3dd23",
+      "lumbar_level_mask_hashes": {
+        "L1": "2628c5ba6a18d2085b1f0c1c4f0535ac8c2f499a67576439c135a944a51c3e36",
+        "L2": "4339a610efe28f13e00a0ab907bb20c023d34419963646141873ce38089b28dc",
+        "L3": "dbd5cdd6094593b3007db67f5f521c49184a507a38f620f5b05c55efad54e748",
+        "L4": "8f0bd4a8b447bbfa9c05a20aa653505396a0469a97be74640532e24a30a6c4c1",
+        "L5": "035aff1312fcbb413711bdca013f79f8f58c17ba8f0957a18cd2f0e7baa80d1e",
+        "S1": "aea72eb8e3901a8120c7e4ee2ba0f6240c6a5828ecd6522b088a8da04cd65269"
+      },
+      "native_lumbar_volume_ml": 279.244125,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 47375,
+      "native_shape": [
+        208,
+        208,
+        402
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "b78b41f352b63618847c3dd8b2535766efa18c756d08e2acf6d663dda7b5e348",
+      "posterior_skin_depth_proxy_mm": 40.5,
+      "reasons": [],
+      "sacrum_sha256": "6ab95d5e29166f1ad87b8231f19d63ba4419f6b9d150a09fc463ed50f1766b97",
+      "study_type": "ct thorax-abdomen-pelvis"
+    },
+    "s0965": {
+      "case_id": "s0965",
+      "content_screened": true,
+      "ct_sha256": "b7f651147af9ac4af4437b354bfc608d6ce5e9a8e6880713019bace058651657",
+      "l4_l5_spacing_mm": 30.278431676836632,
+      "l5_fingerprint": "3ff51aecebaba3caa44bcd122ca200998d3ab29f15b4a687e571c4b9889c94d1",
+      "lumbar_level_mask_hashes": {
+        "L1": "d12618f764d9596e5220aaa44b0f2712a7d0e7f850790af64f4695e74ed348e7",
+        "L2": "1aa8c9daf948542dd648f1b7bdadaa0750749bb049f97e97d1a818123daad8c5",
+        "L3": "e36369522c96e68eecc3ce4982f1374e921e43391ee4bdcd4af504bd8f426bef",
+        "L4": "0fbcf78a62d213cd20c85da1c2b869c9f5c27b6f7780f630591a5a936245d093",
+        "L5": "5b928780b8abb131f85cc212c70f83d6b0963482d99203067e9328e64ae515e8",
+        "S1": "504976fcfda28a22bb67b95a517cce778ece3211517cf15f47e325d40e7289d8"
+      },
+      "native_lumbar_volume_ml": 205.47000000000003,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 35651,
+      "native_shape": [
+        215,
+        215,
+        309
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "02743205710f1040c15a6f0c92bdb6e98922503fbeecf1adfb1e01fedd263ab1",
+      "posterior_skin_depth_proxy_mm": 21.0,
+      "reasons": [],
+      "sacrum_sha256": "7ec237b61696274df4587ce7368e26eab0ab958cf17be9c285d5f4b5e70c05b1",
+      "study_type": "ct thorax-abdomen-pelvis"
+    },
+    "s1086": {
+      "case_id": "s1086",
+      "content_screened": true,
+      "ct_sha256": "77b17dac577a5a0cd119024462cc1d5b51a50031ff3bc5380a601d06316dd3e8",
+      "l4_l5_spacing_mm": 33.55707554819455,
+      "l5_fingerprint": "707c068273449b377b59adccdeff1e9203b779045b347005a75a82eec02e0991",
+      "lumbar_level_mask_hashes": {
+        "L1": "3a00a677026fb621ceca6c3faab1c0da29aa2154f143aeb82320494f8d4adc65",
+        "L2": "3ba9c190367e7591794f75c341d62c0c73a9ea641911d0c29a2c8e07a0023f62",
+        "L3": "0fad24baf9bcb94564b08ff54502ac3ae043718208d109b42501ed348121614d",
+        "L4": "f90a01d169fa62f626121b325e6ed728e8ada92b3a4a288e55b48d747edbdbaa",
+        "L5": "16717f63c2ec91541b84ccf373d6efec8aa7e436753524890ec1ff6dfabcb415",
+        "S1": "9b623a62bc5cf043b032b8b130938ac79d98d991b064ed4c7e1a5cf11e635924"
+      },
+      "native_lumbar_volume_ml": 281.23875,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 50905,
+      "native_shape": [
+        271,
+        271,
+        443
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "c28272367be4995e6c46d4e1ffa73b15076c87ea4296806b793c6a6153e035db",
+      "posterior_skin_depth_proxy_mm": 43.5,
+      "reasons": [],
+      "sacrum_sha256": "7c963faa8dd20df9c3e538bb119197bd87fbe4a2770a96f7092d6dbeb4dd4300",
+      "study_type": "ct neck-thorax-abdomen-pelvis"
+    },
+    "s1124": {
+      "case_id": "s1124",
+      "content_screened": true,
+      "ct_sha256": "a43902c853c649dbac4606c8bff64fca1c00bbd5cf87821d4c25bf4b49dc4a8f",
+      "l4_l5_spacing_mm": 33.131483091188684,
+      "l5_fingerprint": "f85642256481ac01568b5ab2422cc01188b80702728632dd42536029cd0ea4f3",
+      "lumbar_level_mask_hashes": {
+        "L1": "6a7d036a37fc98f945a6832d862d4f79f70370afb2e0faec22e426ba2b0d9921",
+        "L2": "19a00dabd15466b4b5bb8ba5091ccc83b1709b095d5be130edd91b764d681795",
+        "L3": "6dc2fba1d5773a23694cc7e1366c7a0fa4eab96b5fd93ad7b014b93b97230aa5",
+        "L4": "1d7fef6fc0218a19ba14ffceae8d1ddc65a523341bb372bc45f4c22ed59abd26",
+        "L5": "4b63565a0253aadc6a0015e049abba8722edf287e254066eb2decfce19ffeaec",
+        "S1": "c66d3f1e1f7c2fdb8a9af399c78ca60d5feb9de3fafb0b4db202522647a183f4"
+      },
+      "native_lumbar_volume_ml": 332.64675,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 62710,
+      "native_shape": [
+        267,
+        267,
+        536
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "025b883174dc14a7e915a0e717a76c1407a22ed068f8cf27e3b3f828de0fc756",
+      "posterior_skin_depth_proxy_mm": 15.0,
+      "reasons": [],
+      "sacrum_sha256": "6435151e3e2ee61883b5b64e827a60f969a83d2e3e885b1342f213afc58a1618",
+      "study_type": "ct polytrauma"
+    },
+    "s1233": {
+      "case_id": "s1233",
+      "content_screened": true,
+      "ct_sha256": "5352376d8fd9c0ab582a7fca1443f28762a66b9782d59c645b976771587c0cfc",
+      "l4_l5_spacing_mm": 27.669425994007725,
+      "l5_fingerprint": "382ec5b5c7d0c4a5222bc5604506df1caa89b2d90467e5abf015cc4a8a41d5c3",
+      "lumbar_level_mask_hashes": {
+        "L1": "0b334fe58f400a9c47ddbe1584945afa00a22f8daa2e26ebfe794e79bb7878ae",
+        "L2": "1949021187b4e0c656569ae1e50898834499898ea530f959ebbfb12be9e1ad29",
+        "L3": "9da23a97c2e5e5c8bddff40337970916ec67421e617976bd9c58c474d853cbf4",
+        "L4": "c2f6c1106f8305477d06bc09efa6b9e36f2621eddb9b316f6b5f201175cbb8dd",
+        "L5": "c752e865e613844ae5860105868848d792f511083ff5aedfcfc8cbbd7641b249",
+        "S1": "cf79ce81d790b21014e735f7e4349a7272e41e1f05f3920790170379655571a0"
+      },
+      "native_lumbar_volume_ml": 256.02750000000003,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 45517,
+      "native_shape": [
+        265,
+        265,
+        401
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "3a2d174e40d222a2dc673436ca3f7a6d5686a5fad0f76d895d25adcffdb0a534",
+      "posterior_skin_depth_proxy_mm": 43.5,
+      "reasons": [],
+      "sacrum_sha256": "d18f37e0832dedd094fba83b6313a5d6f42e78d0107e5d860f3a30dda258cf08",
+      "study_type": "ct thorax-abdomen-pelvis"
+    },
+    "s1287": {
+      "case_id": "s1287",
+      "content_screened": true,
+      "ct_sha256": "01bbb37c93f9c81bc77214e3f230d394e7d8f7ab7078881a1e4dd3af9ba377d5",
+      "l4_l5_spacing_mm": 28.720766483387195,
+      "l5_fingerprint": "c19b6852097670452e9528eb2ccce2d3230f095cb4c2cc4698d35404d0d9e9b6",
+      "lumbar_level_mask_hashes": {
+        "L1": "62070cbb26d45c482ee647e54972c959070da264a33355644e03f2d66a85cd6a",
+        "L2": "c3b3e7050c9cf00964802cc7f506afc0e1ebd3c9c50a3abd944d861a29707e5c",
+        "L3": "cf4be7e56ff175232cef0647e2056ccad5bf7b9a2e2bfde67e9041df41c1b027",
+        "L4": "43fe177333176e95ae5fdd34f97bfbb92026eeffa9c4d50634659914e399f95b",
+        "L5": "60ec641d28f514f9c52e57fa1360adb29dec2fb8a4be5716df53b7472f156008",
+        "S1": "e7c85b69e164790b6071a4e8177d96ea3f32a8c813bdebf820486f09d509c446"
+      },
+      "native_lumbar_volume_ml": 317.67525,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 47764,
+      "native_shape": [
+        239,
+        239,
+        440
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "a6727c9f34155f809071d1e70a3b1f5b00614d742176c8607dde9db551a67993",
+      "posterior_skin_depth_proxy_mm": 18.0,
+      "reasons": [],
+      "sacrum_sha256": "77fdc73111d40134ae6e465a94f989b8936db00ef082a775b92c28c3da22326b",
+      "study_type": "ct neck-thorax-abdomen-pelvis"
+    },
+    "s1366": {
+      "case_id": "s1366",
+      "content_screened": true,
+      "ct_sha256": "4632d9141096aeabeff324f75802adf4b7c7a53330b5f00bd17beb2fedb5551c",
+      "l4_l5_spacing_mm": 30.242722819510206,
+      "l5_fingerprint": "312acd2e5a7468c870b445220dd1e8cd498ad980bd7febc283b09435eee7f71c",
+      "lumbar_level_mask_hashes": {
+        "L1": "f059dc9daca703a3cdb46b4c815f3396b9d3fa1bf5ace1f87b87e59eaaeef14b",
+        "L2": "12323fdf36e02d8db14b0b7e918b8cfce9a908de87255edef84f566f6dfd58ad",
+        "L3": "9910aa24b9be816237af300967736b2efb7582cf038e64446acb0196dbfa32a1",
+        "L4": "4db31337e7264a3f848feaf4f1248a0594cb39698e28ae221e8978eb61293b78",
+        "L5": "9d3c855e5787cfe3b08e0a5d3ca0c308187a0240376ea298e408e0a80e11f379",
+        "S1": "582a2ef7d9701042cc9ce3d7aaec935ab1ec530cf4bacec8c4eec27d57acc622"
+      },
+      "native_lumbar_volume_ml": 217.41075,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 47378,
+      "native_shape": [
+        333,
+        333,
+        336
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "6390d4f6789bd64f2b299f6de5f856cf32c0733fa4a7adc6b270e9aad13fc83f",
+      "posterior_skin_depth_proxy_mm": 94.5,
+      "reasons": [],
+      "sacrum_sha256": "68bae02a7577e2d32b64c58eaf382ea78df8fa96e419e2efeba65b083c6fd514",
+      "study_type": "ct polytrauma"
+    },
+    "s1372": {
+      "case_id": "s1372",
+      "content_screened": true,
+      "ct_sha256": "e0fd5282c7f1c720ec27cbd8e68eea245acd16742297bc3239800d2458b03586",
+      "l4_l5_spacing_mm": 24.139188622481655,
+      "l5_fingerprint": "741b43b6f46d619970180eb97b4d7c4f8d82b1a135ab1fe96c590ff940a62f1e",
+      "lumbar_level_mask_hashes": {
+        "L1": "5506d196c3e0f97cbbb97982f4990c5adadcf7fa107a91fde8fe8e0113935b22",
+        "L2": "be0e5a55a9f24936179b1de04fb27fb4762c2d82b9e1becfe8db0f53eac8c5e6",
+        "L3": "794cbe888e4d4b09e434a4a865de2e4ffbd086a1a0cb6b44572a845319056dd1",
+        "L4": "88b1253c02f27cc1698d598d38f1018137b4c746a811085a7b8916b830dfca9c",
+        "L5": "edd8898da8b265a535441babb25cdd05d8da8fb3baa9557b1a28824801fbebfd",
+        "S1": "8ccb38cdc4e6f16833b90f0ecc4540174865a55562d755e950842749628b94a0"
+      },
+      "native_lumbar_volume_ml": 324.7155,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 56492,
+      "native_shape": [
+        236,
+        236,
+        428
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "93af376690f2550f9dedd62a3180d658caad356fc49ef6c4ec78ce56c4865933",
+      "posterior_skin_depth_proxy_mm": 34.5,
+      "reasons": [],
+      "sacrum_sha256": "be05fab7f17f951b3eb88593f92cc065d46ba8261af775f129f63f0bfc7d209e",
+      "study_type": "ct angiography thorax-abdomen-pelvis"
+    },
+    "s1383": {
+      "case_id": "s1383",
+      "content_screened": true,
+      "ct_sha256": "45b25d6fcd4f7b6219853e66991902247614286d8d3583e6a189060404eaa9f0",
+      "l4_l5_spacing_mm": 31.7709365151606,
+      "l5_fingerprint": "cc212c02f69a2edf8ed574571fb1d91b65c08ae13f069d90ef351e3f397cdd6d",
+      "lumbar_level_mask_hashes": {
+        "L1": "514fa0fa1b967676895628b276b32cd10d4715747b3511567988f291a91d4376",
+        "L2": "38da9231a0ebcaa148df0c5f6fccdba1c14810af2919990eecdd371b77f2ac8d",
+        "L3": "77787033c12a98eb382d11fb052330cee8769a277cd009f69023769a56255946",
+        "L4": "9b751e759b4edf5feccad0c1e474dbbbf0836c200135c4c16e5f60b51b6c74c6",
+        "L5": "5c068e7da1dbf0b96228b51519ad92eaff22161cc6b03e3882cf593e0c834247",
+        "S1": "eb6f89cfa9fe5213aceaa02cf0a3bd9d5c94a2b04e3cd39c60bb62afd24975f6"
+      },
+      "native_lumbar_volume_ml": 404.325,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 67088,
+      "native_shape": [
+        274,
+        274,
+        320
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "f8b68950ee0ce0e1509dcde7ae86a8f124a19dee2a7b3923ec1f05385e4de27d",
+      "posterior_skin_depth_proxy_mm": 49.5,
+      "reasons": [],
+      "sacrum_sha256": "bec1da2ca19d31902525112c0bb46d98ef58c294db45c41615d4c4130f0c6911",
+      "study_type": "ct angiography abdomen-pelvis"
+    },
+    "s1387": {
+      "case_id": "s1387",
+      "content_screened": true,
+      "ct_sha256": "00695d745a22d9ab6588fc9eee900bb325f1cd11ee33b5ed5e96376230be77ee",
+      "l4_l5_spacing_mm": 33.507781583184425,
+      "l5_fingerprint": "df44802b6350cf42a41c20eff42c781c69a1ba32df6b2e8539c8a2cca12fe5e9",
+      "lumbar_level_mask_hashes": {
+        "L1": "e76ce3ab840409b262313a9cc965417dab33979ed25aa34466ce01f0ebfdc0f0",
+        "L2": "75bcda04f299d9088fb4e5ea8df5489dc441bba67180d66c69726710260a4208",
+        "L3": "bc47e44691bc133d6eb9c51c58faf7728fc219c5daa4587635860f27ebee6f72",
+        "L4": "01be2014f5ed9d7bce868c6c0c6aa6e4a3dc1e6aa85f1fc7d45ef2b3f65bf9df",
+        "L5": "ce5697de042312714e2c20b0ff57c2d535ce4ada034a079dc7f9ef494301e9f6",
+        "S1": "624811aed03943a00ddfcc3738c47e19c6da994f2a0f9d2594bebcf507979cbf"
+      },
+      "native_lumbar_volume_ml": 402.202125,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 67726,
+      "native_shape": [
+        281,
+        281,
+        453
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "d077e86bbdcdf22cd752614f512b564361e5d4858f75b63d3946a044f8b27e29",
+      "posterior_skin_depth_proxy_mm": 27.0,
+      "reasons": [],
+      "sacrum_sha256": "bc73b649ff6a72d24fc37afb0d317a1b4009d582a7639270bbd7a9148d60541c",
+      "study_type": "ct angiography thorax-abdomen-pelvis"
+    },
+    "s1388": {
+      "case_id": "s1388",
+      "content_screened": true,
+      "ct_sha256": "c1404097de0d436b190236d746183ba4f57458f29fb35aa077f1f49759f514da",
+      "l4_l5_spacing_mm": 29.54950941023614,
+      "l5_fingerprint": "803674f537647dead603f0c860b05a143f1eea7e5a6dc56afdb6cac51ea8d659",
+      "lumbar_level_mask_hashes": {
+        "L1": "f9d03a85ef44dd1467502c8c35830c19c8a057e616502232c5294898218a0eb8",
+        "L2": "baeb4914281e22676c8ad52554f662bda4f77cb2562545540a15ac7f54735bd4",
+        "L3": "77c52b03069406be7b81b710b87b932750b45ccb76f5054542943df051645947",
+        "L4": "14f7f8ff1936ca9760f2685d8b4b426e760c386cd47a48dc68e4c7fd5c491535",
+        "L5": "8af5f884a0688c1455b4ce87a81d918a2e421a48d8b2ecb1fc177031ffc34784",
+        "S1": "c0337c0f7e0ca9e8ff4facc3933c77c44fd987ff5e41b43ae177a3b7c93398cf"
+      },
+      "native_lumbar_volume_ml": 251.157375,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 52624,
+      "native_shape": [
+        316,
+        316,
+        525
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "e4b1a25b8cb933ce3c2fb29ca8390ee33ed59cb563cb36f69877e80fc7f314ed",
+      "posterior_skin_depth_proxy_mm": 33.0,
+      "reasons": [],
+      "sacrum_sha256": "5bb7490e205655b3231fd7acf56b56817e988cb037453b72657d05af4d9dc9c4",
+      "study_type": "ct whole body"
+    },
+    "s1395": {
+      "case_id": "s1395",
+      "content_screened": true,
+      "ct_sha256": "46f2c559991c0d15a44a954017178c026cb2a5ff40406863d35726caefcd9d2b",
+      "l4_l5_spacing_mm": 30.89445312006606,
+      "l5_fingerprint": "b25b4e5ae27adb9a6b450552c3d782aabeb56f5b34df9bbe9e77433c58548e89",
+      "lumbar_level_mask_hashes": {
+        "L1": "514d7669b53ca51a6aa77175df828bc2abdae3c3951ee9c0d4be331b99bd86bd",
+        "L2": "0df09d4a3b85a351520b108638449796fe266b2dc08f42cd3acf5fbedb8e0e20",
+        "L3": "0e12082fc67a57b21fd1feca183722f91cff09bcc3e97258607943f81cd2e754",
+        "L4": "354fff3009c2d7ab1587ea8e18429d76f9c0b63f2c35df20a5ce54a8c0bd654b",
+        "L5": "e5f83d4502ac58abfd6d2d62db9518633161cf2fb6a7534cdeb85475b9aace81",
+        "S1": "6f58303a0728999750279adc5d0a8f959b3fadd471d98df323df2f4128f49f08"
+      },
+      "native_lumbar_volume_ml": 303.91875,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 46319,
+      "native_shape": [
+        281,
+        281,
+        409
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "56f9f7d7a07a11e6569ce9bfbef6c95218fc4e2b3db128e582014f6433b6c8f1",
+      "posterior_skin_depth_proxy_mm": 64.5,
+      "reasons": [],
+      "sacrum_sha256": "2359be9d3d357de75f2a8e06c9ab6d074db9d75ffc034734c56c5103dfee986a",
+      "study_type": "ct angiography thorax-abdomen-pelvis"
+    },
+    "s1404": {
+      "case_id": "s1404",
+      "content_screened": true,
+      "ct_sha256": "625da641775349a11ebffe8002ef880dbdc21513430a7c517ecdd1aa4ab70ff5",
+      "l4_l5_spacing_mm": 32.33315398035822,
+      "l5_fingerprint": "47bd023ff7d15785a9bafc91891647fe1dc43b2b451e4d070d52fd3bb435f3ff",
+      "lumbar_level_mask_hashes": {
+        "L1": "7d3a340cf0cb34d0b6d5049812617639b78fb4c464523c8f3ea5f5dc39a37ee5",
+        "L2": "6dcd7f3f1864a658a84b438a1caedf352c1a17c720b3554f9a3bb15abfd4e7e8",
+        "L3": "26ef1087f9d24e5d73d5a3c6275893b437cb0a1882e1985fde54798e24476b26",
+        "L4": "decce0dc64f35c1354cadccd4063571b9f5414b98883c0f61e77682facb86783",
+        "L5": "6806fd07c54d617a1f8e58df99bc237a3f88dc582cf46721e239b9fd16172176",
+        "S1": "3d8268cbecef872a0669c9fc25b758f040389adaac68e794d8d0137114a67187"
+      },
+      "native_lumbar_volume_ml": 265.95675,
+      "native_orientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "native_sacrum_voxels": 46156,
+      "native_shape": [
+        236,
+        236,
+        421
+      ],
+      "native_spacing_mm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "normalized_ct_fingerprint": "e6f9f269fae2f6993edbed6b605fe39a902a871ee81613d5bb8ca50d20732184",
+      "posterior_skin_depth_proxy_mm": 22.5,
+      "reasons": [],
+      "sacrum_sha256": "ccf03977996d17177f681928e4800d2092c2db3c66911a80fa10008cfdd40e6f",
+      "study_type": "ct angiography thorax-abdomen-pelvis"
+    }
+  },
+  "calibration": [
+    "s0915",
+    "s1206",
+    "s0885",
+    "s0928"
+  ],
+  "historical_comparison": [
+    "s1267",
+    "s1373",
+    "s0726",
+    "s1403",
+    "s1029",
+    "s1400",
+    "s0970",
+    "s0763",
+    "s0762",
+    "s1379",
+    "s0720",
+    "s1405"
+  ],
+  "initial": [
+    "s0727",
+    "s0912",
+    "s1287",
+    "s0965",
+    "s1388",
+    "s1404",
+    "s0591",
+    "s1372",
+    "s0344",
+    "s1366",
+    "s1233",
+    "s0777"
+  ],
+  "limitations": "Documented or configured project IDs and exact hashes exclude known overlap. VerSe linkage and cross-dataset patient aliases are unavailable.",
+  "protocol_sha256": "87e5ff0a8d14d8ad0f0513446f03d607a5ed92592f10e70acf003e496f6042f7",
+  "provenance": {
+    "dependency_audit.json": "5d935d1d7a986005f3c4a8f6691b146a5106081f56c91f59f654986f0186ac80",
+    "partitions.json": "0976b782f9ec766b6a8435851b3ab7a61cfc2c3bbd43fec994283ef418215f5b",
+    "privileged/reference_policy.json": "e5f783afa102faa28ed64d65f2a2df71e4fb9571060ca8175986b57efa42c319",
+    "release/actor_manifest.json": "0f506733e234dbf043175795d88437f04b55ff374f4e74b9965cb8bc57694d41",
+    "screening.json": "8408f3cd453a2cc00ead9f8eeba22f2ac1166a93e118e72c76d62d32c702dea6",
+    "source.json": "2838ee223a324000913ffc652ac2b895e2f8ef27a526ea2583601fc9b942833c"
+  },
+  "reserved_ids_metadata_only": [
+    "s0004",
+    "s0006",
+    "s0012",
+    "s0024",
+    "s0028",
+    "s0029",
+    "s0030",
+    "s0034",
+    "s0038",
+    "s1348",
+    "s1358"
+  ],
+  "source": {
+    "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym-data/TotalSegmentator/v2.0.1-subset-10047263/Totalsegmentator_dataset_small_v201.zip",
+    "archive_reused": true,
+    "bytes": 3244617817,
+    "case_count": 102,
+    "citation": "Wasserthal et al., Radiology: Artificial Intelligence (2023), DOI 10.1148/ryai.230024",
+    "doi": "https://doi.org/10.5281/zenodo.10047263",
+    "downloaded_bytes_this_run": 0,
+    "filename": "Totalsegmentator_dataset_small_v201.zip",
+    "full_release": {
+      "cache_record": 10047263,
+      "full_archive": "Totalsegmentator_dataset_v201.zip",
+      "full_md5": "fe250e5718e0a3b5df4c4ea9d58a62fe",
+      "full_record": 10047292,
+      "full_subject_count": 1228,
+      "license": "CC BY 4.0",
+      "version": "2.0.1"
+    },
+    "license": "CC BY 4.0",
+    "metadata_sha256": "bc477891d8157463fa923139026c85bb301b2f69d65f41278d1e280294875ded",
+    "published_md5": "6b5524af4b15e6ba06ef2d700c0c73e0",
+    "record": "10047263",
+    "verified_md5": "6b5524af4b15e6ba06ef2d700c0c73e0",
+    "version": "2.0.1"
+  },
+  "strata": [
+    {
+      "initial": [
+        "s0727",
+        "s0912",
+        "s1287"
+      ],
+      "replacements": [
+        "s1124",
+        "s0477",
+        "s0859"
+      ],
+      "source_depth_range_mm": [
+        6.0,
+        21.0
+      ]
+    },
+    {
+      "initial": [
+        "s0965",
+        "s1388",
+        "s1404"
+      ],
+      "replacements": [
+        "s0250",
+        "s1387",
+        "s0950"
+      ],
+      "source_depth_range_mm": [
+        21.0,
+        33.0
+      ]
+    },
+    {
+      "initial": [
+        "s0591",
+        "s1372",
+        "s0344"
+      ],
+      "replacements": [
+        "s0963",
+        "s1086"
+      ],
+      "source_depth_range_mm": [
+        34.5,
+        43.5
+      ]
+    },
+    {
+      "initial": [
+        "s1366",
+        "s1233",
+        "s0777"
+      ],
+      "replacements": [
+        "s1395",
+        "s1383"
+      ],
+      "source_depth_range_mm": [
+        43.5,
+        94.5
+      ]
+    }
+  ],
+  "training": [
+    "s0010",
+    "s0878",
+    "s0461",
+    "s1361",
+    "s0058",
+    "s1391",
+    "s0014",
+    "s0015",
+    "s1374",
+    "s0703",
+    "s0812",
+    "s0513",
+    "s1364",
+    "s0519",
+    "s0358",
+    "s1123"
+  ],
+  "usable_pool": 22
+}

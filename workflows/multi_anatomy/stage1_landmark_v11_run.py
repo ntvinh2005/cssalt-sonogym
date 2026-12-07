@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from pathlib import Path
+from shutil import copyfile
 from time import perf_counter
 
 import numpy as np
@@ -113,12 +114,27 @@ def density_receipt(prediction, split):
 
 def prepare(data, out):
     establish(data, out)
+    prepare_training(data, out)
+
+
+def prepare_training(data, out, previous=None):
     split = sealed(out / "split.json")
     bundle = sources(data)
     model = initialized(split, torch.device("cpu")).eval()
     cases = {}
     cfg = read_json(V9)
+    cached_plan = sealed(previous / "training_inputs.json") if previous is not None else {"cases": {}}
     for sid in split["training"]:
+        if sid in cached_plan["cases"]:
+            card = cached_plan["cases"][sid]
+            for directory, key in (("actor/fitting", "actor_sha256"), ("privileged/training", "training_target_sha256")):
+                relative = Path(directory) / f"{sid}.npz"
+                check(previous / relative, card[key])
+                (out / relative).parent.mkdir(parents=True, exist_ok=True)
+                copyfile(previous / relative, out / relative)
+                check(out / relative, card[key])
+            cases[sid] = card
+            continue
         _, scene = actor(data, bundle, sid)
         prediction, features, proof = frozen_actor(data, bundle, scene, split, model)
         target = targets(data, bundle, scene, split)

@@ -142,14 +142,16 @@ def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1.):
     return history, gradient
 
 
-def train(out, arm, device):
+def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     torch.set_num_threads(2)
-    torch.manual_seed(read_json(PROTOCOL)["seed"])
     split = sealed(out / "split.json")
     plan = sealed(out / "training_inputs.json")
     check(PROTOCOL, split["protocol_sha256"])
     check(out / "split.json", plan["split_sha256"])
     protocol, cfg = read_json(PROTOCOL), read_json(V9)
+    if seed is not None:
+        protocol["seed"] = seed
+    torch.manual_seed(protocol["seed"])
     start = perf_counter()
     model = initialized(split, device)
     dataset = load_training(out, split, cfg, plan, device, encoder_input=arm != "B1")
@@ -186,7 +188,7 @@ def train(out, arm, device):
 
     if not all(bool(torch.isfinite(p).all()) for p in model.parameters()):
         raise ValueError("Non-finite checkpoint parameters")
-    path = out / "checkpoints" / arm / "checkpoint.pt"
+    path = (checkpoint_dir or out / "checkpoints") / arm / "checkpoint.pt"
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()}, path)
     updates = len(dataset) * protocol["epochs"]

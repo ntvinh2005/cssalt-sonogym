@@ -34,23 +34,26 @@ def training_curves(out, folder):
     plt.close(fig)
 
 
-def comparison(folder, sid, xyz, camera, truth, refs, arrays, scores):
+def comparison(folder, sid, xyz, camera, truth, refs, arrays, scores, *, arms=ARMS):
     projected = xyz @ camera[:2].T
     ref_part = np.full(len(xyz), -1, dtype=np.int8)
-    known = truth >= 0
-    ref_part[known] = np.asarray([r["part"] for r in refs])[truth[known]]
-    fig, axes = plt.subplots(3, 5, figsize=(13, 9), layout="constrained")
+    if truth is not None:
+        known = truth >= 0
+        ref_part[known] = np.asarray([r["part"] for r in refs])[truth[known]]
+    labels = (("Qualified reference",) if truth is not None else ()) + tuple(arms)
+    fig, axes = plt.subplots(3, len(labels), figsize=(13, 9), layout="constrained")
     for part, row in enumerate(axes):
-        for col, (label, ax) in enumerate(zip(("Qualified reference", *ARMS), row)):
-            selected = ref_part == part if col == 0 else arrays[label]["semantic"] == part
-            groups = truth if col == 0 else arrays[label]["cluster"]
+        for col, (label, ax) in enumerate(zip(labels, row)):
+            is_reference = label == "Qualified reference"
+            selected = ref_part == part if is_reference else arrays[label]["semantic"] == part
+            groups = truth if is_reference else arrays[label]["cluster"]
             rgb = palette(groups, np.full(len(xyz), -1, dtype=np.int8))
             ax.scatter(*projected.T, s=.55, c="#c8cfd6", linewidths=0, rasterized=True)
             ax.scatter(*projected[selected].T, s=2.4, c=rgb[selected], linewidths=0, rasterized=True)
-            if col:
+            if not is_reference and scores is not None:
                 r = scores[label]["groups"][PARTS[part]]
                 ax.set_xlabel(f"{r['matched_50']}/{r['reference']} strict · {r['matched_75']}/{r['reference']} at 75%")
-            else:
+            if col == 0:
                 ax.set_ylabel(PARTS[part])
             if part == 0:
                 ax.set_title(label)

@@ -87,6 +87,23 @@ try {
     let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0, foregroundModes=0, conservativeModes=0, graphModes=0, graphInspections=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
+      const hide=document.querySelector('#toggleV111Instance');
+      if(hide){
+        sel('atlasMethod','B0');
+        const measured=q.layers.A_fused.count;
+        if(decode(q.layers.A_fused.xyz,Int16Array).length!==3*measured ||
+           q.pointSources.length!==measured ||
+           Object.values(q.v7.views).some(method=>decode(method.arrays.current,Uint16Array).length!==measured))
+          throw Error('Measured point order differs across viewer layers');
+        sel('atlasRegion','0');
+        const picked=q.v7.views.B0.regions[0].vertices;
+        if(!picked.some(i=>v7Visible[i]))throw Error('Selected instance has no displayed measurements');
+        hide.click();
+        if(picked.some(i=>v7Visible[i]))throw Error('Selected instance did not hide');
+        document.querySelector('#resetV111Instances').click();
+        if(!picked.some(i=>v7Visible[i]))throw Error('Hidden instance did not reappear');
+        sel('atlasMethod',q.v7.method);
+      }
       if(q.v7.views?.[q.v7.method]?.arrays.embedding){
         const identities=q.v7.views[q.v7.method].regions.map(r=>r.identity);
         if(identities.some(id=>!/^(TP|SAP|SP)_[0-9]{3,}$/.test(id))||new Set(identities).size!==identities.length){
@@ -365,14 +382,36 @@ try {
     const graph=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     writeFileSync(join(root,'native_graph_review.png'),Buffer.from(graph.data,'base64'));
   }
+  const compared=await evaluate("!!document.querySelector('#v111Comparison')");
+  if(compared){
+    const url=pathToFileURL(resolve(root,'comparison_actor.html')).href;
+    await cmd('Page.navigate',{url});
+    let framesLoaded=false;
+    for(let i=0;i<60;i++){
+      const {frameTree}=await cmd('Page.getFrameTree');
+      const children=frameTree.childFrames?.map(x=>x.frame.url)||[];
+      if(children.some(x=>x.endsWith('_actor.html?arm=B0')) &&
+         children.some(x=>x.endsWith('_actor.html?arm=J1-D16'))){framesLoaded=true;break;}
+      await new Promise(r=>setTimeout(r,250));
+    }
+    if(!framesLoaded)throw Error('Comparison panes did not load their measured B0 and J1 memberships');
+  }
   await open(offlineFile);
   const evaluator=await evaluate(`(()=>{
     const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
     const mode=()=>document.querySelector('#colors option[value="atlasErrors"]');
-    if(!mode().hidden)throw Error('Evaluator colors exposed in actor mode');
-    sel('viewerMode','evaluator');sel('colors','atlasErrors');
     const cases=Object.values(JSON.parse(document.querySelector('#dataset').textContent));
     const initial=cases[0].v7;
+    if(initial.reference_embargo){
+      if(mode()||initial.offline||Object.values(initial.views).some(v=>v.offline))
+        throw Error('Sealed reference arrays were included in review');
+      sel('atlasMethod','J1-D16');
+      if(!document.querySelector('#atlasSequence').textContent.includes('J1-D16'))
+        throw Error('Fresh actor memberships unavailable');
+      return {reference_embargo:true, actor_layers_available:true};
+    }
+    if(!mode().hidden)throw Error('Evaluator colors exposed in actor mode');
+    sel('viewerMode','evaluator');sel('colors','atlasErrors');
     if((initial.graph||initial.conservativeForeground||initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
       sel('atlasMethod',initial.graph?(initial.graph.baseline_arm||'A0'):initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':(initial.baseline_arm||'C0'));
     sel('atlasRegion','0');
@@ -425,7 +464,7 @@ try {
   })()`);
   if(errors.length)throw Error(errors.join('\n'));
   const evidence={native_browser_webgl:true,actor,evaluator,rotation:true,pan:true,zoom:true,
-    loaded_through_index:Boolean(indexRoot),
+    loaded_through_index:Boolean(indexRoot), side_by_side_loaded:compared,
     html_sha256:{[actorFile]:sha256(join(root,actorFile)),[offlineFile]:sha256(join(root,offlineFile))}};
   writeFileSync(join(root,'viewer_test.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify(evidence));

@@ -14,13 +14,13 @@ from .stage1_landmark_v101_benchmark import actor_record, get_outputs, load_part
 from .stage1_multilane_review import cameras
 
 
-def index(output, rows, evaluator):
-    name = "anatomical_graph.html" if evaluator else "anatomical_graph_actor.html"
+def index(output, rows, evaluator, *, prefix="anatomical_graph", version="V10.1"):
+    name = prefix + (".html" if evaluator else "_actor.html")
     articles = "".join(
         f'<li><a href="{escape(sid)}/{name}">{escape(sid)}</a>'
         f'<span>{escape(row["role"])} · {row["vertices"]:,} vertices</span></li>'
         for sid, row in rows.items())
-    title = "V10.1 evaluator review" if evaluator else "V10.1 actor review"
+    title = version + (" evaluator review" if evaluator else " actor review")
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><style>

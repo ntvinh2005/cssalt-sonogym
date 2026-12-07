@@ -1,0 +1,45 @@
+{
+  "calibration_anatomies": [
+    "s0915",
+    "s1206",
+    "s0885",
+    "s0928"
+  ],
+  "calibration_sha256": "6f4f4f26a9d7cc3b54e43ec07df7cdce7096503855c09b0c784e688b3d60a9f4",
+  "fresh_references_opened": false,
+  "fresh_scoring_authorized": true,
+  "models_sha256": "6e05e59b05b347d6269066607c07a110c4959a489b584bda4b7e8c49e6c0ad84",
+  "policy_sha256": "87e5ff0a8d14d8ad0f0513446f03d607a5ed92592f10e70acf003e496f6042f7",
+  "results": {
+    "B2-D16": {
+      "documented_improvements": [
+        "SAP:strict:higher_than_B0",
+        "SP:fragmented:lower_than_B0",
+        "SP:merged:lower_than_B0",
+        "SP:duplicate_pure_predictions:lower_than_B0",
+        "SP:strict:higher_than_B0",
+        "SP:coverage_75:higher_than_B0"
+      ],
+      "failures": [],
+      "passed": true
+    },
+    "J1-D16": {
+      "documented_improvements": [
+        "SAP:strict:higher_than_B0",
+        "SP:fragmented:lower_than_B0",
+        "SP:merged:lower_than_B0",
+        "SP:duplicate_pure_predictions:lower_than_B0",
+        "SP:strict:higher_than_B0",
+        "SP:coverage_75:higher_than_B0"
+      ],
+      "failures": [
+        "TP:unsupported_clusters",
+        "SAP:merged:higher_than_B0"
+      ],
+      "passed": false
+    }
+  },
+  "selected": "B2-D16",
+  "source_plan_sha256": "79bc8df7ccfa81f8c845dd96a71aeaf8ec59ec734fc855461aff0b28056cf8ae",
+  "visualization": true
+}
