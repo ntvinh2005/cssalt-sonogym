@@ -71,7 +71,7 @@ try {
     const s=JSON.parse(document.querySelector('#dataset').textContent);
     if(Object.values(s).some(q=>q.v7.offline||q.layers.CT_ref||
       (q.v7.regions||[]).some(r=>r.reference)||Object.values(q.v7.views||{}).some(v=>v.offline||v.regions.some(r=>r.reference))))throw Error('Evaluator data in actor export');
-    let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0, foregroundModes=0;
+    let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0, foregroundModes=0, conservativeModes=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
       if(q.v7.views?.[q.v7.method]?.arrays.embedding){
@@ -86,7 +86,8 @@ try {
         if(!q.v7.views[q.v7.method].regions.length)sel('atlasMethod','C0');
       }
       if(q.v7.instanceCenters){
-        const required=q.v7.foregroundCorrection?['S0','S1','S2','S2-UNKNOWN']:['C1','M1','XYZ','D1-XYZ','D1-M1'];
+        const required=q.v7.conservativeForeground?['G0','S2','G1']:
+          q.v7.foregroundCorrection?['S0','S1','S2','S2-UNKNOWN']:['C1','M1','XYZ','D1-XYZ','D1-M1'];
         for(const baseline of required){
           if(!q.v7.views[baseline])throw Error('Missing center experiment comparison '+baseline+' '+sid);
         }
@@ -113,7 +114,7 @@ try {
             voteVectorModes++;
           }
         }
-        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:q.v7.foregroundCorrection?'S0':'C0');
+        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:required[0]);
       }
       if(q.v7.foregroundCorrection){
         sel('colors','atlasRaw');
@@ -137,6 +138,45 @@ try {
              part.some((code,i)=>code>=3&&current[i]))throw Error('Invalid foreground assignments '+arm+' '+sid);
         }
         sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:'S0');
+        sel('colors','atlasIdentity');
+      }
+      if(q.v7.conservativeForeground){
+        const f=q.v7.conservativeForeground;
+        const names=['atlasR2Semantic','atlasS2Other','atlasRetained','atlasRejectedOther','atlasOther','atlasUncertain'];
+        if(f.other_score_binary)names.push('atlasBinaryOther');
+        sel('atlasMethod',f.comparison);
+        sel('colors','atlasRaw');
+        const raw=c.toDataURL();
+        for(const mode of names){
+          const option=document.querySelector('#colors option[value="'+mode+'"]');
+          if(!option||option.hidden)throw Error('Missing conservative foreground layer '+mode+' '+sid);
+          sel('colors',mode);
+          if(!document.querySelector('#legend').textContent.includes(option.textContent) || raw===c.toDataURL())
+            throw Error('Conservative foreground layer did not render '+mode+' '+sid);
+          conservativeModes++;
+        }
+        if(document.querySelector('#colors option[value="atlasExpandedSemantic"]'))throw Error('Privileged semantic references exposed');
+        const count=q.layers.A_fused.count;
+        const bytes=str=>Uint8Array.from(atob(str),char=>char.charCodeAt(0));
+        const original=bytes(f.original_part), origEligible=bytes(q.v7.views.G0.arrays.eligible);
+        if(bytes(f.other_score_s2).length!==2*count || f.other_score_binary&&bytes(f.other_score_binary).length!==2*count)
+          throw Error('Other score does not align with measured points '+sid);
+        for(const [name,view] of Object.entries(q.v7.views)){
+          const shown=bytes(view.arrays.part), eligible=bytes(view.arrays.eligible), removed=bytes(view.arrays.removed);
+          const assigned=new Uint16Array(bytes(view.arrays.current).buffer);
+          if([original,origEligible,shown,eligible,removed,assigned].some(a=>a.length!==count) ||
+             shown.some((p,i)=>assigned[i]&&(!eligible[i]||p>=3)))
+            throw Error('Invalid conservative foreground map '+sid+' '+name);
+          if((name==='G1'||name==='G2')&&shown.some((p,i)=>
+             (eligible[i]&&(!origEligible[i]||p!==original[i]))||
+             (removed[i]!==Number(origEligible[i]&&!eligible[i]))||(removed[i]&&p<4)))
+            throw Error('Conservative gate altered retained classes or left rejected targets '+sid+' '+name);
+        }
+        selectAtlasVertex(0);
+        if(!document.querySelector('#atlasReadout').textContent.includes('Other probability · S2'))
+          throw Error('Point-level Other evidence unavailable '+sid);
+        sel('atlasRegion','-1');
+        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:'G0');
         sel('colors','atlasIdentity');
       }
       const label=document.querySelector('#landmarkOverlay .lmPin');
@@ -174,7 +214,7 @@ try {
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
       }
       if(q.v7.clustering){
-        const comparisonMethod=q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
+        const comparisonMethod=q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
         sel('atlasMethod',comparisonMethod);sel('colors','atlasIdentity');
         const full=c.toDataURL();
         sel('colors','atlasOriginal');
@@ -195,7 +235,7 @@ try {
       n++;
     }
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
-    return {scenes:n,selectedLabels,centerModes,acceptedCenterMarkers,unacceptedCenterMarkers,voteVectorModes,foregroundModes,
+    return {scenes:n,selectedLabels,centerModes,acceptedCenterMarkers,unacceptedCenterMarkers,voteVectorModes,foregroundModes,conservativeModes,
       pngBytes:baseline.length,width:c.width,height:c.height,
       renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
       glError:gl.getError(),webglVersion:gl.getParameter(gl.VERSION)};
@@ -238,10 +278,10 @@ try {
     const session=data.s1336?'s1336':Object.keys(data)[0];
     a.value=session;a.dispatchEvent(new Event('change'));
     const v=data[session].v7;
-    if((v.foregroundCorrection||v.views?.[v.method]?.arrays.embedding)&&
+    if((v.conservativeForeground||v.foregroundCorrection||v.views?.[v.method]?.arrays.embedding)&&
        !v.views[v.method].regions.some(r=>r.identity.startsWith('TP_'))){
       const method=document.querySelector('#atlasMethod');
-      method.value=v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
+      method.value=v.conservativeForeground?'G0':v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
     }
     const q=document.querySelector('#atlasRegion');
     const updated=data[session].v7.recovery;
@@ -264,8 +304,8 @@ try {
     sel('viewerMode','evaluator');sel('colors','atlasErrors');
     const cases=Object.values(JSON.parse(document.querySelector('#dataset').textContent));
     const initial=cases[0].v7;
-    if((initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
-      sel('atlasMethod',initial.foregroundCorrection?'S0':'C0');
+    if((initial.conservativeForeground||initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
+      sel('atlasMethod',initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':'C0');
     sel('atlasRegion','0');
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
@@ -285,8 +325,9 @@ try {
         if(!document.querySelector('#legend').textContent.includes(option.textContent))throw Error('Missing legend for '+layer);
       }
     }
-    if(initial.foregroundCorrection){
-      for(const layer of ['atlasHistoricalSemantic','atlasExpandedSemantic']){
+    if(initial.foregroundCorrection||initial.conservativeForeground){
+      const layers=initial.conservativeForeground?['atlasExpandedSemantic']:['atlasHistoricalSemantic','atlasExpandedSemantic'];
+      for(const layer of layers){
         const option=document.querySelector('#colors option[value="'+layer+'"]');
         if(!option||option.hidden)throw Error('Missing evaluator foreground reference '+layer);
         sel('colors',layer);

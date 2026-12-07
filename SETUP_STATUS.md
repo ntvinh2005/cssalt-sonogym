@@ -1,5 +1,13 @@
 # Setup status
 
+## Phase 1 Model B V9.3
+
+Conservative G1 at 0.85 met development preservation guards and kept
+calibration at 15/16 strict recovery. Historical validation fell from
+35/44 to 32/44 despite a 25.5% drop in qualified Other routed to
+clustering. G0 remains the reference pipeline. Phase 1 remains open.
+[Model B V9.3 report](docs/research/PHASE1_MODEL_B_V9_3_REPORT.md).
+
 ## Phase 1 Model B V9.2
 
 Expanded Other supervision reduces measured contamination in D1-M1.

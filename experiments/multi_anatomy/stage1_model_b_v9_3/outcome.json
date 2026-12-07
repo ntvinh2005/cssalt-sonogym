@@ -1,0 +1,121 @@
+{
+  "base_revision": "7e1569eca09da840edc60c2735eb87ff9fef06d0",
+  "selected": "G1",
+  "policies": {
+    "G1": {
+      "candidate": "G1-0.85",
+      "failures": [],
+      "minimum_other_reduction": 0.2623646784122267,
+      "pass": true,
+      "preservation_failures": [],
+      "rank": [
+        1,
+        1,
+        0,
+        0,
+        0.2623646784122267,
+        -0.030878859857482184
+      ],
+      "report_other": true,
+      "threshold": 0.85,
+      "worst_routing_recall_loss": 0.030878859857482184
+    }
+  },
+  "g2_executed": false,
+  "selection_sha256": "e6c78a4546121d0efb0b4e45089b65b73302f5bf943a3072963d557b5efe14c4",
+  "evaluation_sha256": "4dfb2aaf4155077d6d6fadd9fdb39b4011d1cdb40c3f3893c072786d12f7ea26",
+  "dataset_sha256": "e96e3315a7abb7c5c39479c15ad6f597b97f4f7d43ecc54de2f9bb2a89038ace",
+  "review_manifest_sha256": "5e48f8769461cd0b496c3ee2f01b0982e4d63c3a1b9c265aae72bf33c4560110",
+  "strict_recovery": {
+    "calibration": {
+      "G0": [
+        15,
+        16
+      ],
+      "G1": [
+        15,
+        16
+      ],
+      "Oracle": [
+        15,
+        16
+      ],
+      "S2": [
+        14,
+        16
+      ]
+    },
+    "fitting": {
+      "G0": [
+        133,
+        145
+      ],
+      "G1": [
+        137,
+        145
+      ],
+      "Oracle": [
+        136,
+        145
+      ],
+      "S2": [
+        138,
+        145
+      ]
+    },
+    "historical_validation": {
+      "G0": [
+        35,
+        44
+      ],
+      "G1": [
+        32,
+        44
+      ],
+      "Oracle": [
+        34,
+        44
+      ],
+      "S2": [
+        29,
+        44
+      ]
+    },
+    "retrospective": {
+      "G0": [
+        38,
+        43
+      ],
+      "G1": [
+        38,
+        43
+      ],
+      "Oracle": [
+        38,
+        43
+      ],
+      "S2": [
+        36,
+        43
+      ]
+    }
+  },
+  "sessions": 14,
+  "vertices": 159902,
+  "regression_tests": 155,
+  "native_chromium_webgl": true,
+  "clinical_validation": "NOT_ESTABLISHED",
+  "slurm_jobs": [
+    54485281,
+    54485476,
+    54485484,
+    54485485,
+    54485486,
+    54485875
+  ],
+  "run": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-3-20261206/run",
+  "review_zip": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-3-20261206/MODEL_B_V9_3_REVIEW.zip",
+  "review_zip_entries": 108,
+  "review_zip_bytes": 26578206,
+  "review_zip_sha256": "d285243ff2cfaba4ad9bf2d59cf2f47f38f10fe93415e11200e11389c9abec4c"
+}
