@@ -1,14 +1,15 @@
 {
-  "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v12-20261207/MODEL_B_V12_REVIEW.zip",
-  "bytes": 176973243,
-  "sha256": "3027744293e041f739faa002fd05760382f9149e182e07bc21e075d1b45a6057",
+  "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v12-20261207/with-target/MODEL_B_V12_REVIEW.zip",
+  "bytes": 262056279,
+  "sha256": "4bb20b78f7508de4f132caa54cf4c7ae0f9aeff1b9695ffeb5462b93d7e9e7a6",
   "selected": null,
-  "used_target_views": false,
-  "viewer_anatomies": 16,
-  "vertices": 210962,
+  "used_target_views": true,
+  "viewer_anatomies": 21,
+  "vertices": 228695,
   "browser_roles": [
     "calibration",
-    "retrospective"
+    "retrospective",
+    "target"
   ],
   "clinical_validation": "NOT_ESTABLISHED"
 }

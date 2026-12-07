@@ -2,14 +2,13 @@
 
 ## Phase 1 Model B V12
 
-Out-of-fold joint training, natural-error affinity, semantic correction,
-and retrospective review are complete. Natural-error affinity recovered
-216/239 strictly and 199/239 at 75% coverage versus unrefined joint's
-213/239 and 197/239. Conservative refinement reduced splitting and
-preserved 213 strict matches. No method advanced on calibration. The
-six-scene targeted pilot was staged and blocked by GPU QoS host RAM at
-the natural-error freeze. J-Hard and fresh confirmation remain
-unmeasured. Archived G0 remains the reference and Phase 1 remains open.
+Six targeted fitting acquisitions completed. J-Hard recovered 211/239
+strictly and 198/239 at 75% coverage on the exposed retrospective cohort,
+versus 213/239 and 197/239 for matched J-Control. Targeted affinity under
+the archived graph policy recovered 217/239 versus 216/239 for natural
+errors, with more unsupported clusters than unrefined J0. No method
+passed calibration and no new confirmation cohort was opened. Archived
+G0 remains the reference and Phase 1 remains open.
 [Model B V12 report](docs/research/PHASE1_MODEL_B_V12_REPORT.md).
 
 ## Phase 1 Model B V11.2

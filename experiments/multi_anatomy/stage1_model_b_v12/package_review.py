@@ -40,7 +40,7 @@ def package(out):
     if lock["selection_sha256"]!=digest(out/"selection.json"):
         raise ValueError("Retrospective prediction receipt precedes selection")
     for name in ("D16-Hard","Graph-Hard","calibration","calibration_oracles","retrospective","target_examples",
-                 "target_resource_constraint","acquisition_inventory","archived_fitting_oracles"):
+                 "target_resource_constraint","acquisition_inventory","archived_fitting_oracles","target_panel_review"):
         path=out/f"{name}.json"
         if path.is_file():
             receipt(path)
@@ -91,6 +91,21 @@ def package(out):
     for directory in ("studies","quality"):
         for p in (out/"target/privileged/fitting"/directory).glob("*.json"):
             receipt(p)
+    if (out/"target_panel_review.json").is_file():
+        panels=sealed(out/"target_panel_review.json")
+        for sid,row in panels["cases"].items():
+            path=out/"target/privileged/fitting/quality"/f"{sid}.json"
+            assert digest(path)==row["quality_manifest_sha256"]
+            panel=path.with_suffix(".png")
+            assert digest(panel)==row["panel_sha256"]
+            add(panel)
+    extension=out/"extension_receipt.json"
+    if extension.is_file():
+        supplement=receipt(extension)
+        for name,row in supplement["files"].items():
+            path=Path(row["path"])
+            assert digest(path)==row["sha256"]
+            files["extension/"+name]=path
     review=receipt(out/"review/review_manifest.json")
     primary=set(roles["roles"]["calibration"]+roles["roles"]["retrospective"])
     assert primary.issubset(review["sessions"])

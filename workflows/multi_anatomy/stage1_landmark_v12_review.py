@@ -10,6 +10,7 @@ import torch
 from run_stage1_confirmation import file_sha256, read_json
 from .stage1_landmark_v6_data import check, sealed
 from .stage1_landmark_v7_review import membership
+from .stage1_landmark_v7_study import json_value
 from .stage1_landmark_v81_data import receipt
 from .stage1_landmark_v8_review import export_map
 from .stage1_landmark_v9_review import build_view, evaluation_layers, load_geometry, save_viewer, verify_map
@@ -112,8 +113,10 @@ def review_case(out, sid, role, row, scene, ref, other, predictions, operations,
         graphs_row=graphs.get(arm)
         if graphs_row is not None:
             view.update(action_views(graphs_row["vertex_node"],operations[arm],base,pred))
-            view["operations"]=[{**op,"edges":[{**edge,"xyz":(graphs_row["node_xyz"][edge["nodes"]]-origin).tolist()}
-                                               for edge in op["edges"]]} for op in operations[arm]]
+            view["operations"]=json_value([
+                {**op,"edges":[{**edge,"xyz":(graphs_row["node_xyz"][edge["nodes"]]-origin).tolist()}
+                               for edge in op["edges"]]} for op in operations[arm]
+            ])
         ev,_=evaluation_layers(view,score["scores"][arm],ref["truth"],arrays["cluster"])
         sem=np.where(ref["semantic_target"]>=0,ref["semantic_target"],other["expanded_target"])
         change=pred["semantic"]!=base["semantic"]
@@ -126,8 +129,10 @@ def review_case(out, sid, role, row, scene, ref, other, predictions, operations,
             for identity in transition.get(name,[]):
                 changes[keys[identity]]=code
         ev["offline"]["recovery"]=encode(changes,"u1")
-        ev["offline"]["edit_quality"]=[{**op,"semantic_corrected":0,"semantic_harmed":0,"unknown":0}
-            for op in score["edits"].get(arm,{}).get("operation_quality",[])]
+        ev["offline"]["edit_quality"]=json_value([
+            {**op,"semantic_corrected":0,"semantic_harmed":0,"unknown":0}
+            for op in score["edits"].get(arm,{}).get("operation_quality",[])
+        ])
         if arm in graphs:
             for record,op in zip(ev["offline"]["edit_quality"],operations[arm]):
                 at=np.isin(graphs[arm]["vertex_node"],op["nodes"])

@@ -24,7 +24,14 @@ sbatch --dependency=afterok:"${roles%%;*}" --kill-on-invalid-dep=yes --mem=6G --
 ```
 
 Use the same target script with `extension` only when the pilot
-needs more independent qualified fitting cases. Run the calculation
+needs more independent qualified fitting cases. The executed pilot
+used the sealed trajectories and split capture from reference work.
+For staged cases, the existing `stage1_landmark_v101_case.sbatch`
+can run with `capture` using one L4 and the measured host-memory
+budget. Run `stage1_landmark_v101_reference.sbatch --panels` as a
+separate CPU step after each success. The five lower-memory cases
+used 4,480 MiB and s0812 used 4,608 MiB. Freeze the compact,
+prediction-blinded panel review before J-Hard training. Run the calculation
 stages below in the displayed order or with successful-dependency
 chains within the CPU limit. Target qualification follows completed
 acquisitions. `target` graph construction and J-Hard require qualified
