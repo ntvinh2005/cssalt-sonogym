@@ -13,7 +13,7 @@ refinement="$project/artifacts/stage1-model-b-v11-2-20261207"
 browser="$project/artifacts/stage1-model-b-v7-20261205/browser_runtime"
 out="$project/artifacts/stage1-model-b-v12-reproduction"
 mkdir -p "$out"
-roles=$(sbatch --parsable --cpus-per-task=2 --mem=4G --output="$out/roles-%j.log" \
+roles=$(sbatch --parsable --account=anest-dept --qos=anest-dept-b --cpus-per-task=2 --mem=4G --output="$out/roles-%j.log" \
   hpg/jobs/multi_anatomy_stage1_cpu.sbatch "$runtime" \
   -m workflows.multi_anatomy.stage1_landmark_v12_train roles "$data" "$previous" "$refinement" "$out")
 train=hpg/jobs/stage1_landmark_v12_train.sbatch

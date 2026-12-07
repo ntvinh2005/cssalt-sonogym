@@ -1,5 +1,17 @@
 # Setup status
 
+## Phase 1 Model B V12
+
+Out-of-fold joint training, natural-error affinity, semantic correction,
+and retrospective review are complete. Natural-error affinity recovered
+216/239 strictly and 199/239 at 75% coverage versus unrefined joint's
+213/239 and 197/239. Conservative refinement reduced splitting and
+preserved 213 strict matches. No method advanced on calibration. The
+six-scene targeted pilot was staged and blocked by GPU QoS host RAM at
+the natural-error freeze. J-Hard and fresh confirmation remain
+unmeasured. Archived G0 remains the reference and Phase 1 remains open.
+[Model B V12 report](docs/research/PHASE1_MODEL_B_V12_REPORT.md).
+
 ## Phase 1 Model B V11.2
 
 No graph arm passed calibration. On the exposed V11.1 cohort,

@@ -15,6 +15,7 @@ from .stage1_landmark_v8_review import export_map
 from .stage1_landmark_v9_review import build_view, evaluation_layers, load_geometry, save_viewer, verify_map
 from .stage1_landmark_v92_evaluate import npz
 from .stage1_landmark_v101_review import index
+from .stage1_landmark_v101_reference import render_panel
 from .stage1_landmark_v11_model import centered, geometry, initialized
 from .stage1_landmark_v11_data import V9
 from .stage1_landmark_v11_review import comparison
@@ -25,6 +26,7 @@ from .stage1_landmark_v12_data import target_scene
 from .stage1_landmark_v12_run import PARENT, arguments, locked_models, predict_all, score_case
 from .stage1_landmark_v12_train import PROTOCOL, load_joint, prediction
 from .stage1_multilane_review import cameras, encode
+from .stage1_multilane_clouds import read_cloud
 
 LABELS=("TP","SAP","SP","Sacrum","Other")
 
@@ -151,14 +153,14 @@ def review_case(out, sid, role, row, scene, ref, other, predictions, operations,
            "baseline_arm":"A0","expected_arms":list(predictions),"frames":visit["frame"],"lanes":visit["lane"]}
     public={**shared,"v7":{**atlas,"views":views}}
     private={"identity":encode(np.maximum(ref["truth"]+1,0),"<u2"),"identities":[r["identity"] for r in ref["references"]]}
-    if role=="target":
-        proof=out/"target/privileged/fitting/quality"/f"{scene['anatomy']}.json"
-        if proof.is_file():
-            evidence=sealed(proof)
-            panel=Path(evidence["panel_path"])
-            check(panel,evidence["panel_sha256"])
-            copy2(panel,folder/"source_evidence.png")
-            private["panel"]="source_evidence.png"
+    proof=(out/"target/privileged/fitting/quality"/f"{scene['anatomy']}.json" if role=="target" else
+           out/"review_evidence"/sid/"quality"/f"{sid}.json")
+    if proof.is_file():
+        evidence=sealed(proof)
+        panel=Path(evidence["panel_path"])
+        check(panel,evidence["panel_sha256"])
+        copy2(panel,folder/"source_evidence.png")
+        private["panel"]="source_evidence.png"
     evaluator={**shared,"v7":{**atlas,"views":evaluators,"offline":private}}
     pages=web_template()
     written=[save_viewer(folder,pages,{sid:public},True),save_viewer(folder,pages,{sid:evaluator}),
@@ -169,6 +171,19 @@ def review_case(out, sid, role, row, scene, ref, other, predictions, operations,
         comparison(review,sid,xyz-origin,matrix["posterior"],ref["truth"],ref["references"],maps,score["scores"],arms=arms)
     return {"role":role,"vertices":len(xyz),"arms":list(predictions),"exact_index_exports_verified":True,
             "numerical_sha256":files,"viewer_sha256":{p.name:file_sha256(p) for p in written}}
+
+
+def archived_evidence(out,root,role,sid,row,ref,other):
+    case=root/"cases"/sid
+    inventory=sealed(case/"anatomy_inventory.json")["anatomies"][sid]
+    study=root/"privileged"/("calibration" if role=="calibration" else "held")/"studies"/f"{sid}.json"
+    references=npz(Path(ref["reference_path"]))
+    path=Path(row["actor"])
+    raw,fused=(read_cloud(path/f"A_{name}.npz") for name in ("raw","fused"))
+    source=(row,Path(inventory["crop"]["native_ct"]),Path(inventory["processed_labels"]),
+            case/"privileged/ct_semantic"/f"{sid}.nii.gz",Path(row["public_acquisition"]),
+            case/"privileged/echo"/sid,None)
+    render_panel(out/"review_evidence"/sid,sid,study,references,other,raw,fused,source)
 
 
 def render(data,previous,old_graph,out):
@@ -191,6 +206,8 @@ def render(data,previous,old_graph,out):
                 predictions[arm]=npz(p)
             ref=score_targets(root,bundle,scene,split,src,prior_seal if src=="fresh" else None)
             other=score_other(root,bundle,scene,src)
+            if sid in ("s0928","s0727","s1372"):
+                archived_evidence(out,root,role,sid,row,ref,other)
             operations=sealed(dest/"operations.json")
             graphs={arm:npz(dest/f"{arm}-graph.npz") for arm in operations}
             rows[sid]=review_case(out,sid,role,row,scene,ref,other,predictions,operations,graphs,

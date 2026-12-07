@@ -40,7 +40,7 @@ def package(out):
     if lock["selection_sha256"]!=digest(out/"selection.json"):
         raise ValueError("Retrospective prediction receipt precedes selection")
     for name in ("D16-Hard","Graph-Hard","calibration","calibration_oracles","retrospective","target_examples",
-                 "target_resource_constraint","acquisition_inventory"):
+                 "target_resource_constraint","acquisition_inventory","archived_fitting_oracles"):
         path=out/f"{name}.json"
         if path.is_file():
             receipt(path)
