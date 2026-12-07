@@ -112,12 +112,12 @@ def operation_masks(actions, node):
     return mask, points, counts
 
 
-def comparison(path, case, xyz, camera, records, selected, truth, refs, errors, scores):
+def comparison(path, case, xyz, camera, records, selected, truth, refs, errors, scores, baseline_arm="A0"):
     xy = xyz @ camera[:2].T
     part_ref = np.full(len(xyz), -1, dtype=int)
     qualified = truth >= 0
     part_ref[qualified] = np.asarray([r["part"] for r in refs])[truth[qualified]]
-    before, after = records["A0"], records[selected]
+    before, after = records[baseline_arm], records[selected]
     part = before["semantic"]
     rgb_changes = np.tile([.56, .59, .63], (len(xyz), 1))
     for k, color in enumerate(OPERATION_COLORS):
@@ -126,7 +126,7 @@ def comparison(path, case, xyz, camera, records, selected, truth, refs, errors, 
     error_palette = np.asarray([[.70, .72, .75], [.21, .65, .44], [.92, .32, .28], [.95, .64, .15]])
     settings = (
         (part_ref, palette(truth, np.full(len(xyz), -1)), "Qualified instances"),
-        (part, palette(before["cluster"], part), "A0 · frozen G0"),
+        (part, palette(before["cluster"], part), f"{baseline_arm} · frozen G0"),
         (part, palette(after["cluster"], part), f"{selected} · refined"),
         (np.where(operation_points, part, -1), rgb_changes, "Accepted operations"),
         (part_ref, error_palette[errors], f"{selected} · reference errors"),
@@ -138,7 +138,7 @@ def comparison(path, case, xyz, camera, records, selected, truth, refs, errors, 
             axis.scatter(*xy.T, c=[CONTEXT], s=.5, linewidths=0, rasterized=True)
             axis.scatter(*xy[chosen].T, c=rgb[chosen], s=3., linewidths=0, rasterized=True)
             if column in (1, 2):
-                stats = scores["A0" if column == 1 else selected]["groups"][NAMES[c]]
+                stats = scores[baseline_arm if column == 1 else selected]["groups"][NAMES[c]]
                 axis.set_xlabel(f'{stats["matched_50"]}/{stats["reference"]} strict · '
                                 f'{stats["matched_75"]}/{stats["reference"]} at 75% coverage', fontsize=8)
             if c == 0:
@@ -155,7 +155,7 @@ def comparison(path, case, xyz, camera, records, selected, truth, refs, errors, 
     plt.close(fig)
 
 
-def html_files(output, actor, evaluator):
+def html_files(output, actor, evaluator, title="V10 anatomical graph refinement"):
     for scene in actor.values():
         atlas = scene["v7"]
         if ("offline" in atlas or "CT_ref" in scene.get("layers", {}) or any(
@@ -164,7 +164,7 @@ def html_files(output, actor, evaluator):
             raise ValueError("Reference evidence in the actor review payload")
     script = Path(__file__).with_name("stage1_landmark_v10_viewer.js").read_text()
     template = (viewer_template()
-                .replace("V9 measured anatomical part instances", "V10 anatomical graph refinement")
+                .replace("V9 measured anatomical part instances", title)
                 .replace("Overlapping C0 components ", "Overlapping G0 instances ")
                 .replace("q.sources.map(i=>'C'+(i+1))", "q.sources.map(i=>String(i))")
                 .replace("showUnknown||a.current[i]||k===3", "showUnknown||a.current[i]||k>=3")
@@ -193,9 +193,92 @@ def representative_cases(requested, evaluation, arm):
     }
 
 
-def render(release, run, output, cases=None):
+def render_session(output, case, row, graph, predictions, operation_logs, truth, refs, scores, selected, illustrated,
+                   graph_digest, prediction_digests, action_digests, matrix, *, baseline_arm="A0",
+                   draw_comparison=False, other=None):
     from .stage1_landmark_v10_graph import FEATURE_NAMES
 
+    fused, visits = load_geometry(row)
+    xyz = fused["xyz_mm"]
+    index = np.arange(len(xyz))
+    shifted_origin = xyz.mean(axis=0, dtype=np.float64)
+    shifted = np.rint((xyz - shifted_origin) * 10.)
+    if np.abs(shifted).max() > 32767:
+        raise ValueError("Measured coordinates exceed the display range")
+    side = np.full(len(xyz), -1, dtype=np.int8)
+    baseline = predictions[baseline_arm]
+    packed_graph = graph_payload(graph, baseline, index, shifted_origin, FEATURE_NAMES)
+    initial = baseline["membership"]
+    records, views, all_groups, affinity, masks = {}, {}, {}, {}, {}
+    for arm, data in predictions.items():
+        shown = verify_arm(data, baseline, xyz, index)
+        groups, record, view = build_view(data["membership"], shown, data["probability"], side,
+                                          xyz, shifted_origin, visits, initial)
+        all_groups[arm], records[arm], views[arm] = groups, record, view
+        actions = operation_logs.get(arm, [])
+        if arm != baseline_arm:
+            affinity[arm] = encode_score(data["edge_probability"], np.arange(len(graph["edge"])))
+        node_mask, point_mask, counts = operation_masks(actions, graph["vertex_node"])
+        masks[arm] = node_mask
+        record["operation_mask"] = point_mask
+        view["action_counts"] = counts
+        view["operation_mask"] = encode(node_mask, "u1")
+    chosen = records[selected]
+    saved = {**chosen, "source_component": initial, "decoder_eligible": baseline["decoder_eligible"],
+             "original_semantic": baseline["semantic"], "semantic_probability": baseline["probability"],
+             "source_membership": predictions[selected]["membership"],
+             "other_score_s2": baseline["other_score_s2"], "feature_names": np.asarray(FEATURE_NAMES)}
+    for key in ("vertex_node", "node_xyz", "node_part", "node_g0", "node_size",
+                "edge", "edge_local", "edge_distance", "features"):
+        saved[key] = graph[key]
+    for arm, data in predictions.items():
+        saved[f"membership_{arm}"] = data["membership"]
+        saved[f"node_operations_{arm}"] = masks[arm]
+        if arm != baseline_arm:
+            saved[f"edge_probability_{arm}"] = data["edge_probability"]
+    export_map(output, case, xyz, saved, all_groups[selected], selected, row["cloud_sha256"],
+               prediction_digests[selected], semantic_names=SEMANTIC_NAMES)
+    verify_map(output / "maps" / case, xyz, index, chosen["cluster"])
+    visits_by_vertex = membership(visits)
+    geometry = {
+        "session_label": case, "cameras": {k: v.tolist() for k, v in matrix.items()}, "landmarks": [],
+        "pointSources": np.column_stack([fused[k] for k in ("frame", "lane", "pixel_row", "pixel_col")]).tolist(),
+        "layers": {"A_fused": {"xyz": encode(shifted, "<i2"), "count": len(xyz), "alpha": 1.,
+                               "color": [.71, .75, .79], "size": 3, "name": "Measured fused surface",
+                               "lane": encode(fused["lane"], "u1"),
+                               "observations": encode(fused["observations"], "<u2")}},
+        "v5": {"predictions": {}, "cloud_sha256": row["cloud_sha256"]},
+    }
+    atlas = {
+        "clustering": True, "method": selected,
+        "graph": {**packed_graph, "illustrated": illustrated, "probability": affinity,
+                  "baseline_arm": baseline_arm, "review_arms": list(predictions)},
+        "frames": visits_by_vertex["frame"], "lanes": visits_by_vertex["lane"],
+    }
+    actor = {**geometry, "v7": {**atlas, "views": views}}
+    enriched, errors = {}, {}
+    for arm, view in views.items():
+        enriched[arm], errors[arm] = evidence_layers(view, scores[arm], truth, records[arm]["cluster"])
+    offline = {"identity": encode(np.maximum(truth + 1, 0), "<u2"),
+               "identities": [r["identity"] for r in refs]}
+    if other is not None:
+        offline["expanded_semantic"] = encode(display_semantic(other), "u1")
+    evaluator = {**geometry, "v7": {**atlas, "views": enriched, "offline": offline}}
+    if draw_comparison:
+        comparison(output / f"{case}_graph_comparison.png", case, xyz - shifted_origin, matrix["posterior"],
+                   records, illustrated, truth, refs, errors[illustrated], scores, baseline_arm)
+    audit = {
+        "vertices": len(xyz), "xyz_and_indices_verified_formats": ["NPZ", "CSV", "PLY"],
+        "cloud_sha256": row["cloud_sha256"], "graph_sha256": graph_digest,
+        "nodes": len(graph["node_part"]), "edges": len(graph["edge"]),
+        "anonymous_clusters_sha256": file_sha256(output / "maps" / case / "anonymous_clusters.json"),
+        "prediction_sha256": prediction_digests,
+        "action_sha256": action_digests,
+    }
+    return actor, evaluator, audit
+
+
+def render(release, run, output, cases=None):
     source = sealed(release / "actor_manifest.json")["sessions"]
     locked = sealed(run / "freeze.json")
     selection = sealed(run / "selection.json")
@@ -218,90 +301,22 @@ def render(release, run, output, cases=None):
     actor, evaluator, receipts = {}, {}, {}
     for case in sorted(requested):
         row, scores = source[case], evaluation["sessions"][case]["scores"]
-        fused, visits = load_geometry(row)
-        xyz = fused["xyz_mm"]
-        index = np.arange(len(xyz))
-        shifted_origin = xyz.mean(axis=0, dtype=np.float64)
-        shifted = np.rint((xyz - shifted_origin) * 10.)
-        if np.abs(shifted).max() > 32767:
-            raise ValueError("Measured coordinates exceed the display range")
-        side = np.full(len(xyz), -1, dtype=np.int8)
         path = run / "graph" / f"{case}.npz"
         check(path, locked["graphs"][case])
         with np.load(path, allow_pickle=False) as data:
             graph = dict(data)
         predictions = {arm: load_prediction(run, locked["predictions"], arm, case) for arm in ARMS}
-        baseline = predictions["A0"]
-        packed_graph = graph_payload(graph, baseline, index, shifted_origin, FEATURE_NAMES)
-        initial = baseline["membership"]
-        records, views, all_groups, affinity, masks = {}, {}, {}, {}, {}
-        for arm, data in predictions.items():
-            shown = verify_arm(data, baseline, xyz, index)
-            groups, record, view = build_view(data["membership"], shown, data["probability"], side,
-                                              xyz, shifted_origin, visits, initial)
-            all_groups[arm], records[arm], views[arm] = groups, record, view
-            actions = []
-            if arm != "A0":
-                probability = data["edge_probability"]
-                affinity[arm] = encode_score(probability, np.arange(len(graph["edge"])))
-                path = run / "actions" / arm / f"{case}.json"
-                check(path, locked["actions"][arm][case])
-                actions = sealed(path)["operations"]
-            node_mask, point_mask, counts = operation_masks(actions, graph["vertex_node"])
-            masks[arm] = node_mask
-            record["operation_mask"] = point_mask
-            view["action_counts"] = counts
-            view["operation_mask"] = encode(node_mask, "u1")
-        chosen = records[selected]
-        saved = {**chosen, "source_component": initial, "decoder_eligible": baseline["decoder_eligible"],
-                 "original_semantic": baseline["semantic"], "semantic_probability": baseline["probability"],
-                 "source_membership": predictions[selected]["membership"],
-                 "other_score_s2": baseline["other_score_s2"], "feature_names": np.asarray(FEATURE_NAMES)}
-        for key in ("vertex_node", "node_xyz", "node_part", "node_g0", "node_size",
-                    "edge", "edge_local", "edge_distance", "features"):
-            saved[key] = graph[key]
-        for arm, data in predictions.items():
-            saved[f"membership_{arm}"] = data["membership"]
-            saved[f"node_operations_{arm}"] = masks[arm]
-            if arm != "A0":
-                saved[f"edge_probability_{arm}"] = data["edge_probability"]
-        export_map(output, case, xyz, saved, all_groups[selected], selected, row["cloud_sha256"],
-                   locked["predictions"][selected][case], semantic_names=SEMANTIC_NAMES)
-        verify_map(output / "maps" / case, xyz, index, chosen["cluster"])
-        visits_by_vertex = membership(visits)
-        geometry = {
-            "session_label": case, "cameras": {k: v.tolist() for k, v in matrix.items()}, "landmarks": [],
-            "pointSources": np.column_stack([fused[k] for k in ("frame", "lane", "pixel_row", "pixel_col")]).tolist(),
-            "layers": {"A_fused": {"xyz": encode(shifted, "<i2"), "count": len(xyz), "alpha": 1.,
-                                   "color": [.71, .75, .79], "size": 3, "name": "Measured fused surface",
-                                   "lane": encode(fused["lane"], "u1"),
-                                   "observations": encode(fused["observations"], "<u2")}},
-            "v5": {"predictions": {}, "cloud_sha256": row["cloud_sha256"]},
-        }
-        atlas = {
-            "clustering": True, "method": selected,
-            "graph": {**packed_graph, "illustrated": illustrated, "probability": affinity},
-            "frames": visits_by_vertex["frame"], "lanes": visits_by_vertex["lane"],
-        }
-        actor[case] = {**geometry, "v7": {**atlas, "views": views}}
+        logs, action_digests = {}, {}
+        for arm in ARMS[1:]:
+            path = run / "actions" / arm / f"{case}.json"
+            action_digests[arm] = locked["actions"][arm][case]
+            check(path, action_digests[arm])
+            logs[arm] = sealed(path)["operations"]
         truth, refs, _ = load_reference(release, case)
-        enriched, errors = {}, {}
-        for arm, view in views.items():
-            enriched[arm], errors[arm] = evidence_layers(view, scores[arm], truth, records[arm]["cluster"])
-        offline = {"identity": encode(np.maximum(truth + 1, 0), "<u2"),
-                   "identities": [r["identity"] for r in refs]}
-        evaluator[case] = {**geometry, "v7": {**atlas, "views": enriched, "offline": offline}}
-        if case in exemplars:
-            comparison(output / f"{case}_graph_comparison.png", case, xyz - shifted_origin, matrix["posterior"],
-                       records, illustrated, truth, refs, errors[illustrated], scores)
-        receipts[case] = {
-            "vertices": len(xyz), "xyz_and_indices_verified_formats": ["NPZ", "CSV", "PLY"],
-            "cloud_sha256": row["cloud_sha256"], "graph_sha256": locked["graphs"][case],
-            "nodes": len(graph["node_part"]), "edges": len(graph["edge"]),
-            "anonymous_clusters_sha256": file_sha256(output / "maps" / case / "anonymous_clusters.json"),
-            "prediction_sha256": {arm: locked["predictions"][arm][case] for arm in ARMS},
-            "action_sha256": {arm: locked["actions"][arm][case] for arm in ARMS[1:]},
-        }
+        actor[case], evaluator[case], receipts[case] = render_session(
+            output, case, row, graph, predictions, logs, truth, refs, scores, selected, illustrated,
+            locked["graphs"][case], {arm: locked["predictions"][arm][case] for arm in ARMS},
+            action_digests, matrix, draw_comparison=case in exemplars)
         print(f"{case} {len(xyz)} measured vertices exported and verified", flush=True)
     vertices = sum(row["vertices"] for row in receipts.values())
     if requested == authorized and vertices != 159902:

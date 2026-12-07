@@ -138,11 +138,12 @@ def expand_historical(data, source, v5, v51, v6, v8, sessions):
         print(case,result["proposed_additions"],result["reasons"],round(result["seconds"],2),flush=True)
 
 
-def reconstruct_case(data, source, original, v51, case):
+def reconstruct_case(data, source, original, v51, case, *, allowed_cases=None):
     cfg = read_json(PROTOCOL)
     inventory = sealed(data/"anatomy_inventory.json")["anatomies"]
-    if case not in cfg["new_training"]+cfg["historical_validation"]:
-        raise ValueError("Anatomy is outside the new development partitions")
+    historical_roles = cfg["new_training"] + cfg["historical_validation"]
+    if case not in (historical_roles if allowed_cases is None else allowed_cases) or case not in inventory:
+        raise ValueError("Anatomy is outside the authorized acquisition partitions")
     capture = data/"acquisitions"/f"{case}_raster"
     public = capture/"public"
     frozen = source/"model_a/F7"
@@ -188,17 +189,18 @@ def reconstruct_case(data, source, original, v51, case):
                                "actor_sha256":file_sha256(dst/"actor.json"),"clusters_sha256":file_sha256(dst/"clusters.npz")})
 
 
-def new_reference(data, case, verify=False):
+def new_reference(data, case, verify=False, *, allowed_roles=("new_training", "historical_validation"),
+                  destination=None, reuse_echo=False):
     start = perf_counter()
     r = sealed(data/"anatomy_inventory.json")["anatomies"][case]
-    if r["role"] not in ("new_training","historical_validation"):
+    if r["role"] not in allowed_roles:
         raise ValueError(f"Invalid annotation partition: {case}")
     capture = data/"acquisitions"/f"{case}_raster"
     raster = read_json(data/"raster.json")
     audit = sealed(data/"prepared/boundary_audit.json")[case]
     work = data/"privileged"/"echo"/case
     r3 = data/"actor"/case/"ultrasound_only"
-    if not verify:
+    if not verify and not reuse_echo:
         ultrasound_cloud(capture/"public",r3,raster)
         echo_reference(capture,r3,work,audit,raster)
     echo_seconds = perf_counter()-start
@@ -231,7 +233,7 @@ def new_reference(data, case, verify=False):
     why = np.select([owned==26,conflict,competing,fused_ann["r2_index"]<0,
                      fused_ann["surface_distance_mm"]>V5CFG["max_surface_distance_mm"],owned==0,
                      semantic>=0,fused_ann["quality"]==3],[1,2,3,4,5,6,0,8],default=9).astype(np.uint8)
-    dst = data/"privileged/references"/f"{case}.npz"
+    dst = destination if destination is not None else data/"privileged/references"/f"{case}.npz"
     fields=dict(measured_index=np.arange(len(owned)),owner_level=owned,instance=instance,semantic=semantic,side=side,
          historical_semantic=np.full(len(owned),-1,np.int8),historical_side=np.full(len(owned),-1,np.int8),
          raw_to_fused=mapping,raw_owner=matches[0],conflict=conflict,near_other_owner=competing,unresolved_reason=why,

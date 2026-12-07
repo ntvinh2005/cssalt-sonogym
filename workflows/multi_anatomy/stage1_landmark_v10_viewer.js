@@ -1,7 +1,7 @@
 parts.push('Other','UNKNOWN');
 partColorsV8.push([.64,.61,.57],[.50,.54,.57]);
 options(atlas.atlasPart,[['','All anatomical parts'],...parts.map((label,i)=>[i,label])]);
-colors.querySelector('[value="atlasOriginal"]').textContent = 'A0 · frozen G0 instances';
+colors.querySelector('[value="atlasOriginal"]').textContent = 'Frozen G0 instances';
 colors.querySelector('[value="atlasIdentity"]').textContent = 'Instances from selected arm';
 colors.querySelector('[value="atlasEmbedding"]').remove();
 const graphLayers = {
@@ -18,10 +18,20 @@ const graphLayers = {
   atlasGraphDiscover: 'Accepted discovery operations',
 };
 for(const [key,label] of Object.entries(graphLayers))addInstanceColorOption(key,label);
+if(Object.values(data).some(q=>q.v7.offline?.expanded_semantic)){
+  offline.add('atlasExpandedSemantic');
+  addInstanceColorOption('atlasExpandedSemantic','Source-qualified anatomy · evaluator');
+}
 const operationLayers = {atlasMerge:1,atlasSplit:2,atlasGraphReassign:4,atlasGraphDiscover:8};
 const operationNames = ['merge','split','reassign','discover'];
 const graphEdgeLayers = new Set(['atlasGraphLocal','atlasGraphLong','atlasGraphSame','atlasGraphDifferent']);
 const graphMethods = {
+  B0: 'B0 · Frozen G0',
+  B1: 'B1 · Frozen V10 A2',
+  B2: 'B2 · Frozen V10 A4',
+  T8: 'T8 · Eight fitting anatomies',
+  T12: 'T12 · Twelve fitting anatomies',
+  T16: 'T16 · Sixteen fitting anatomies',
   A0: 'A0 · Frozen G0',
   A1: 'A1 · Geometric affinity',
   A2: 'A2 · Learned affinity',
@@ -68,7 +78,7 @@ chooseAtlasMethod = function(){
     loadedGraph = graph;
   }
   const arm = atlas.atlasMethod.value;
-  graphArm = arm === 'A0' ? graph.illustrated : arm;
+  graphArm = arm === (graph.baseline_arm || 'A0') ? graph.illustrated : arm;
   graphScore = decode(graph.probability[graphArm],Uint16Array);
   graphOperations = decode(currentMap.operation_mask,Uint8Array);
   inspectedNode = -1;
@@ -78,7 +88,7 @@ const graphBaseInit = initializeAtlas;
 initializeAtlas = function(){
   graphBaseInit();
   for(const option of atlas.atlasMethod.options){
-    option.textContent = graphMethods[option.value];
+    option.textContent = graphMethods[option.value] || option.value;
     if(option.value === item.v7.method)option.textContent += ' · development selection';
   }
 };
@@ -134,10 +144,15 @@ showAtlasRegion = function(vertex){
 const graphBaseAppearance = v7Appearance;
 v7Appearance = function(layer,mode){
   const displayed = decoded.part;
+  const source = evaluator() && mode === 'atlasExpandedSemantic'
+    ? item.v7.offline?.expanded_semantic : null;
+  const referencePart = source ? decode(source,Uint8Array) : null;
+  if(referencePart)decoded.part = referencePart;
   if(mode === 'atlasR2Original' || mode === 'atlasS2Other')decoded.part = graphView.semantic;
   const base = graphBaseAppearance(layer,mode);
   decoded.part = displayed;
   if(!base)return base;
+  if(referencePart)return i=>partColorsV8[referencePart[i]];
   if(mode === 'atlasR2Original'){
     return i=>partColorsV8[graphView.semantic[i]];
   }

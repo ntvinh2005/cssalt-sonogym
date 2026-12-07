@@ -149,7 +149,10 @@ def verify_package(directory, manifest=None):
     return manifest
 
 
-def convert(source, output, placement_skin=(0.02,-.255,.935)):
+def convert(source, output, placement_skin=(0.02,-.255,.935), *, progress=None):
+    def report(stage):
+        if progress is not None:
+            progress(stage)
     source, output = source.resolve(), output.resolve()
     provenance = json.loads((source/"provenance.json").read_text())
     if provenance["version"] != "2.0.1":
@@ -171,12 +174,14 @@ def convert(source, output, placement_skin=(0.02,-.255,.935)):
         pending.rename(output.with_name(output.name + f".interrupted-{time.time_ns()}"))
     pending.mkdir(parents=True)
     started = time.monotonic()
+    report("native CT loading")
     native_ct = nib.load(source/"ct.nii.gz")
     ct = canonical_grid(native_ct)
     spec = grid_spec(ct)
     hu = resample(ct, spec, 1, -1024., np.float32)
     if not np.isfinite(hu).all():
         raise ValueError("non-finite CT intensity")
+    report("posterior body extraction")
     occupancy = np.stack([body_plane(hu[:,:,z]) for z in range(hu.shape[2])], axis=2)
     if not occupancy.any():
         raise ValueError("missing body boundary")
@@ -185,7 +190,11 @@ def convert(source, output, placement_skin=(0.02,-.255,.935)):
     mapping = json.loads(MAPPING.read_text())["classes"]
     overlap, missing, bones = {}, [], {}
     present = {p.name.removesuffix(".nii.gz") for p in (source/"segmentations").glob("*.nii.gz")}
-    for number, name in sorted(mapping.items(), key=lambda kv: (acoustic[int(kv[0])] == 13, int(kv[0]))):
+    report("acoustic mask composition")
+    labels_with_priority = sorted(mapping.items(), key=lambda kv: (acoustic[int(kv[0])] == 13, int(kv[0])))
+    for index, (number, name) in enumerate(labels_with_priority, 1):
+        if index % 20 == 0:
+            report(f"acoustic mask {index}/{len(labels_with_priority)}")
         key = int(number)
         path = source/"segmentations"/f"{name}.nii.gz"
         if not path.exists():
@@ -207,12 +216,14 @@ def convert(source, output, placement_skin=(0.02,-.255,.935)):
             raise ValueError(f"required bone absent: {level}")
         if np.count_nonzero(labels[bones[level]] != index)/np.count_nonzero(bones[level]) > .01:
             raise ValueError(f"{level} mask overlap exceeded 1 percent")
+    report("processed image and contact output")
     affine = spec[1]
     nib.save(nib.Nifti1Image(np.rint(hu).clip(-32768,32767).astype(np.int16), affine), pending/"ct.nii.gz")
     nib.save(nib.Nifti1Image(labels, affine), pending/"combined_label_map.nii.gz")
     height, normals = contact_arrays(occupancy)
     torch.save(torch.from_numpy(height), pending/"body_lowest_y_array.pt")
     torch.save(torch.from_numpy(normals), pending/"body_surface_normal_array.pt")
+    report("body collision mesh")
     body_mesh = mesh(occupancy)
     meshes = {"body":mesh_report(body_mesh, occupancy, failures)}
     body_mesh.save(pending/"body.stl")
@@ -222,6 +233,7 @@ def convert(source, output, placement_skin=(0.02,-.255,.935)):
         surface = mesh(bones[level])
         meshes[level] = mesh_report(surface,bones[level],failures)
         surface.save(pending/f"vertebrae_{level}.stl")
+    report("guidance and transformed anatomy checks")
     cfg, transforms = configure(output, provenance, affine, bones, height, placement_skin)
     (pending/"guidance.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
     native_to_processed = np.linalg.solve(affine, native_ct.affine)

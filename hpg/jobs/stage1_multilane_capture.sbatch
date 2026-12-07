@@ -14,6 +14,11 @@ campaign="$1"
 packages="$2"
 stop="$3"
 shift 3
+preflight_bound="${SONOGYM_PREFLIGHT_TIMEOUT_SECONDS:-95}"
+[[ "$preflight_bound" =~ ^[1-9][0-9]{1,3}$ && "$preflight_bound" -ge 30 ]] || {
+    echo "Invalid preflight process timeout" >&2
+    exit 2
+}
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export PYTHONPATH="$PWD/source/spinal_surgery:$PWD/source/spinal_surgery/spinal_surgery/evaluation:$PWD/workflows/two_stage_navigation:$PWD"
 context="$campaign/capture-job-$SLURM_JOB_ID"
@@ -28,7 +33,7 @@ for patient in "$@"; do
         left=$((stop-$(date +%s)))
         if (( left < 95 )); then exit 0; fi
         bound=575
-        if [[ "$stage" == preflight ]]; then bound=95; fi
+        if [[ "$stage" == preflight ]]; then bound=$preflight_bound; fi
         (( bound <= left )) || bound=$left
         name="$(printf '%s_%s' "$patient" "$stage")"
         schedule="$campaign/prepared/schedule/$name"

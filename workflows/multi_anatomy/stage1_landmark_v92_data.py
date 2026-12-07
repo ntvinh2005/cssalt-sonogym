@@ -105,8 +105,10 @@ def qualify_other(common, native, verified, conflict, boundary, matching_frames)
     return expanded, subtype, tier
 
 
-def make_reference(release, out, sid):
-    row, ct_path, sim_path, seg_path, public, echo, old = source_paths(release, sid)
+def make_reference(release, out, sid, *, sources=None):
+    if sources is None:
+        sources = source_paths(release, sid)
+    row, ct_path, sim_path, seg_path, public, echo, old = sources
     ref_key = "expanded_reference" if "expanded_reference" in row else "historical_reference"
     ref_path = Path(row[ref_key])
     check(ref_path, row[ref_key + "_sha256"])

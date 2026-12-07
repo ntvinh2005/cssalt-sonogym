@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [chrome,root,prefix="anatomical_spine_map"]=process.argv.slice(2);
+const [chrome,root,prefix="anatomical_spine_map",indexRoot]=process.argv.slice(2);
 const directory=mkdtempSync(join(tmpdir(),'sonogym-v7-browser-'));
 const child=spawn(chrome,[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
@@ -52,7 +52,20 @@ try {
   };
   async function open(name){
     const location=pathToFileURL(resolve(root,name)).href;
-    await cmd('Page.navigate',{url:location});
+    if(indexRoot){
+      const index=pathToFileURL(resolve(indexRoot,name.endsWith('_actor.html')?'index_actor.html':'index.html')).href;
+      await cmd('Page.navigate',{url:index});
+      let linked=false;
+      for(let i=0;i<60;i++){
+        linked=await evaluate(`location.href===${JSON.stringify(index)}&&!!Array.from(document.links).find(a=>a.href===${JSON.stringify(location)})`);
+        if(linked)break;
+        await new Promise(r=>setTimeout(r,250));
+      }
+      if(!linked)throw Error('Missing anatomy link in index '+name);
+      await evaluate(`Array.from(document.links).find(a=>a.href===${JSON.stringify(location)}).click()`);
+    }else{
+      await cmd('Page.navigate',{url:location});
+    }
     for(let i=0;i<100;i++){
       if(await evaluate('location.href==='+JSON.stringify(location)+' && document.readyState==="complete" && !!document.querySelector("#atlasSequence")?.textContent.trim()'))return;
       await new Promise(r=>setTimeout(r,250));
@@ -181,7 +194,7 @@ try {
       }
       if(q.v7.graph){
         const g=q.v7.graph;
-        const ordered=['A0','A1','A2','A3','A4'];
+        const ordered=g.review_arms||['A0','A1','A2','A3','A4'];
         if(ordered.some(arm=>!q.v7.views[arm]))throw Error('Missing frozen graph comparison '+sid);
         const nodes=decode(g.vertex_node,Uint16Array);
         const heads=decode(g.edge,Uint16Array);
@@ -216,7 +229,7 @@ try {
             throw Error('Measured graph edge inspection failed '+sid);
           graphInspections++;
         }
-        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:'A0');
+        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:(g.baseline_arm||'A0'));
         sel('atlasRegion','-1');
         sel('colors','atlasIdentity');
       }
@@ -255,7 +268,7 @@ try {
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
       }
       if(q.v7.clustering){
-        const comparisonMethod=q.v7.graph?'A0':q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
+        const comparisonMethod=q.v7.graph?(q.v7.graph.baseline_arm||'A0'):q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
         sel('atlasMethod',comparisonMethod);sel('colors','atlasIdentity');
         const full=c.toDataURL();
         sel('colors','atlasOriginal');
@@ -322,7 +335,7 @@ try {
     if((v.graph||v.conservativeForeground||v.foregroundCorrection||v.views?.[v.method]?.arrays.embedding)&&
        !v.views[v.method].regions.some(r=>r.identity.startsWith('TP_'))){
       const method=document.querySelector('#atlasMethod');
-      method.value=v.graph?'A0':v.conservativeForeground?'G0':v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
+      method.value=v.graph?(v.graph.baseline_arm||'A0'):v.conservativeForeground?'G0':v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
     }
     const q=document.querySelector('#atlasRegion');
     const updated=data[session].v7.recovery;
@@ -361,7 +374,7 @@ try {
     const cases=Object.values(JSON.parse(document.querySelector('#dataset').textContent));
     const initial=cases[0].v7;
     if((initial.graph||initial.conservativeForeground||initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
-      sel('atlasMethod',initial.graph?'A0':initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':'C0');
+      sel('atlasMethod',initial.graph?(initial.graph.baseline_arm||'A0'):initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':'C0');
     sel('atlasRegion','0');
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
@@ -412,6 +425,7 @@ try {
   })()`);
   if(errors.length)throw Error(errors.join('\n'));
   const evidence={native_browser_webgl:true,actor,evaluator,rotation:true,pan:true,zoom:true,
+    loaded_through_index:Boolean(indexRoot),
     html_sha256:{[actorFile]:sha256(join(root,actorFile)),[offlineFile]:sha256(join(root,offlineFile))}};
   writeFileSync(join(root,'viewer_test.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log(JSON.stringify(evidence));

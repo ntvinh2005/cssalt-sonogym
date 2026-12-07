@@ -1,0 +1,15 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 1012026,
+  "training_seeds": [100, 101, 102],
+  "principal_seed": 100,
+  "maximum_class_coverage_loss": 0.03,
+  "strict_target_by_part": 0.90,
+  "calibration_policy": {
+    "reference_unit": "anatomy",
+    "preserve_strict_and_75_percent_recovery_macro_by_part_and_overall": true,
+    "require_nonincreasing_mean_SAP_SP_burden": ["fragmented", "merged", "duplicate_pure_predictions"],
+    "ranking": ["overall_macro_strict", "overall_macro_coverage_75", "fewer_SP_merges", "less_burden", "fixed_arm_order"],
+    "fallback": "B0"
+  }
+}
