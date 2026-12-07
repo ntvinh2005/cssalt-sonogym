@@ -28,10 +28,14 @@ def grid(config):
 
 def plan(home, config, masks, *, preflight):
     x_mm, z_mm = grid(config)
+    shift = np.zeros(2) if preflight else np.asarray(config.get("raster_center_mm", (0, 0)))
+    angle = config["nominal_angle_rad"] + (0 if preflight else config.get("raster_angle_delta_rad", 0))
+    reverse = bool(config.get("raster_reverse", False)) and not preflight
     rows = []
     for lane, lateral in enumerate(x_mm):
-        for z in z_mm if lane % 2 == 0 else reversed(z_mm):
-            x, y = (home + np.rint(np.array([lateral, z]) / NATIVE_MM).astype(int)).tolist()
+        forward = (lane % 2 == 0) != reverse
+        for z in z_mm if forward else reversed(z_mm):
+            x, y = (home + np.rint((np.array([lateral, z]) + shift) / NATIVE_MM).astype(int)).tolist()
             lateral_guard, surface = masks
             if preflight and (abs(lateral) > 6 or abs(z) > 6):
                 continue
@@ -41,8 +45,8 @@ def plan(home, config, masks, *, preflight):
             elif not surface(x, y):
                 reason = "STATIC_POSTERIOR_CONTACT_UNSUPPORTED"
             rows.append({"id": len(rows), "lane": lane, "lateral_mm": lateral,
-                         "longitudinal_mm": z, "direction": "CRANIAL" if lane % 2 == 0 else "CAUDAL",
-                         "target": [x, y, config["nominal_angle_rad"]], "static_skip_reason": reason})
+                         "longitudinal_mm": z, "direction": "CRANIAL" if forward else "CAUDAL",
+                         "target": [x, y, angle], "static_skip_reason": reason})
     return rows
 
 
@@ -61,8 +65,9 @@ def setup(patient, packages, historical, config, output, template, protocol_path
     assert f.shape == n.shape[:2] and n.shape[2] == 3 and f[tuple(home)] > 0
     ext = np.array([config["lateral_extent_mm"], config["longitudinal_extent_mm"]]) / NATIVE_MM
     margin = config["static_guard_margin_indices"]
-    lower = np.maximum(np.floor(home - ext).astype(int) - margin, 1)
-    upper = np.minimum(np.ceil(home + ext).astype(int) + margin, np.array(f.shape) - 2)
+    displacement = np.asarray(config.get("raster_center_mm", (0, 0))) / NATIVE_MM
+    lower = np.maximum(np.floor(home - ext + np.minimum(displacement, 0)).astype(int) - margin, 1)
+    upper = np.minimum(np.ceil(home + ext + np.maximum(displacement, 0)).astype(int) + margin, np.array(f.shape) - 2)
     if patient == "s0010":
         mechanical = np.asarray(guidance["sim"]["patient_xz_range"], dtype=float)
         lower = np.maximum(lower, np.ceil(mechanical[0, :2]).astype(int))

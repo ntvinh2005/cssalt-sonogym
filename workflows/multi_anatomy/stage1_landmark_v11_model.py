@@ -105,7 +105,7 @@ def loss_balance(model, dataset, cfg, protocol):
     return weight, rows
 
 
-def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1.):
+def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1., alternate_views=None):
     rng = np.random.default_rng(protocol["seed"])
     torch.manual_seed(protocol["seed"])
     history, gradient = [], []
@@ -113,6 +113,8 @@ def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1.):
         values = []
         for step, index in enumerate(rng.permutation(len(dataset))):
             case = dataset[index]
+            if alternate_views and epoch % 2 == 0:
+                case = alternate_views.get(case["case"], case)
             optimizer.zero_grad(set_to_none=True)
             if mode == "joint":
                 logits, embedding = model(case["geometry"], case["shape"], cfg)
@@ -155,6 +157,10 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     start = perf_counter()
     model = initialized(split, device)
     dataset = load_training(out, split, cfg, plan, device, encoder_input=arm != "B1")
+    alternatives = split.get("alternates", {})
+    alternate_views = dict(zip(alternatives, load_training(
+        out, {"training": list(alternatives.values())}, cfg, plan, device, encoder_input=True
+    )))
     sizes = {key: sum(p.numel() for p in component.parameters()) for key, component in (("R2", model.r2), ("M1", model.m1))}
     history, diagnostics, gradients = {}, [], []
     weight = protocol["instance_weight"]
@@ -167,7 +173,7 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     def run(mode, groups):
         started = perf_counter()
         opt = torch.optim.AdamW(groups, weight_decay=cfg["weight_decay"])
-        history[mode], flow = optimize(model, opt, dataset, mode, cfg, protocol, weight)
+        history[mode], flow = optimize(model, opt, dataset, mode, cfg, protocol, weight, alternate_views)
         gradients.extend(flow)
         seconds[mode] = perf_counter() - started
 
@@ -194,6 +200,7 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     updates = len(dataset) * protocol["epochs"]
     receipt(path.with_name("training.json"), {
         "arm": arm, "training": split["training"], "internal_test_loaded": False,
+        "alternate_views": alternatives, "updates_per_alternate_view": protocol["epochs"] // 2 if alternatives else 0,
         "split_sha256": file_sha256(out / "split.json"), "input_sha256": file_sha256(out / "training_inputs.json"),
         "checkpoint_sha256": file_sha256(path), "checkpoint": str(path),
         "parameters": sizes, "updates": {"R2": 0 if arm == "B1" else updates, "M1": updates},

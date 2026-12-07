@@ -104,7 +104,8 @@ try {
         sel('atlasRegion','0');
         if(shown!==c.toDataURL())throw Error('Showing all instances did not restore the selected render');
         if(q.v7.semanticGraph){
-          if(Object.keys(q.v7.views).length!==7)throw Error('Expected all seven actor arms');
+          const expected=q.v7.hardGraph?q.v7.expected_arms.length:7;
+          if(Object.keys(q.v7.views).length!==expected)throw Error('Expected all actor arms');
           sel('atlasRegion','-1');
           const edited=Object.entries(q.v7.views).find(([,v])=>v.operations?.length);
           if(edited){
@@ -401,13 +402,14 @@ try {
   const compared=await evaluate("!!document.querySelector('#v111Comparison')");
   if(compared){
     const semanticGraph=await evaluate("Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.semanticGraph===true");
+    const hardGraph=await evaluate("Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.hardGraph===true");
     const url=pathToFileURL(resolve(root,'comparison_actor.html')).href;
     await cmd('Page.navigate',{url});
     let framesLoaded=false;
     for(let i=0;i<60;i++){
       const {frameTree}=await cmd('Page.getFrameTree');
       const children=frameTree.childFrames?.map(x=>x.frame.url)||[];
-      const initial=semanticGraph?'J0':'B0', refined=semanticGraph?'J2':'J1-D16';
+      const initial=semanticGraph?'J0':'B0', refined=hardGraph?'R5':semanticGraph?'J2':'J1-D16';
       if(children.some(x=>x.endsWith('_actor.html?arm='+initial)) &&
          children.some(x=>x.endsWith('_actor.html?arm='+refined))){framesLoaded=true;break;}
       await new Promise(r=>setTimeout(r,250));

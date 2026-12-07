@@ -1,0 +1,10 @@
+{
+  "seed": 61,
+  "pilot": ["s1374", "s0703", "s0812", "s0513", "s1364", "s0519"],
+  "hard_goals": {"SAP_SP_pairs": 20, "nearby_SAP_pairs": 20, "disconnected_SAP_multiplier": 2},
+  "preservation": {"patch_points": 8, "split_child_points": 18, "split_min_disjoint_edges": 3,
+    "split_negative_probability": 0.15, "split_child_probability": 0.65,
+    "max_new_clusters": 2, "operation_cap": 12, "other_threshold": 0.98,
+    "correction_threshold": 0.9, "correction_margin": 0.50},
+  "clinical_validation": "NOT_ESTABLISHED"
+}
