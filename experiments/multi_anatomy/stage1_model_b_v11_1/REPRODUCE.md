@@ -47,9 +47,11 @@ For the repeated no-frame home-return failure in this campaign, run
 `hpg/jobs/stage1_landmark_v111_retry.sbatch "$project" "$data" "$out" s1388`
 after the original batch releases its slot. Exclude the original node.
 The retry checks both preflight receipts before activating the first
-available replacement in the same frozen stratum. If it succeeds,
-submit finish after the retry, successful calibration and remaining
-production have completed.
+available replacement in the same frozen stratum. A second worker
+can pass a separate fifth argument for its replacement ledger.
+After both slots finish, run `python3 merge_replacements.py "$out"`
+from the extracted review tools to verify twelve completed actor
+and reference receipts and consolidate the ledgers before finish.
 The finish job freezes and scores fresh predictions only according to
 the sealed calibration decision, then runs WebGL verification.
 

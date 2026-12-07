@@ -83,16 +83,21 @@ def stage(previous, output, cases=None):
             "protocol_sha256": file_sha256(PROTOCOL), "limitations": audit["limitations"]}
     output.mkdir(parents=True, exist_ok=True)
     decision = output / "confirmation_plan.json"
-    if decision.is_file() and sealed(decision) != plan:
-        raise ValueError("The fresh cohort is already frozen")
-    receipt(decision, plan)
+    def lock(path, payload):
+        if path.is_file():
+            if sealed(path) != payload:
+                raise ValueError(f"The frozen source receipt differs from the requested release: {path}")
+        else:
+            receipt(path, payload)
+
+    lock(decision, plan)
     parts = output / "partitions.json"
-    receipt(parts, {"fitting": [], "calibration": [], "held": initial + reserves,
+    lock(parts, {"fitting": [], "calibration": [], "held": initial + reserves,
                     "D8": prior["D8"], "historical": sorted(set(previous_cases) - set(prior["D8"])),
                     "reserved_metadata_only": sorted(protected), "plan_sha256": file_sha256(decision)})
     reference_policy = output / "privileged/reference_policy.json"
     reference_policy.parent.mkdir(exist_ok=True)
-    receipt(reference_policy, {**original_policy, "partitions_sha256": file_sha256(parts),
+    lock(reference_policy, {**original_policy, "partitions_sha256": file_sha256(parts),
                                "inherited_sha256": file_sha256(previous / "privileged/reference_policy.json")})
     archive_path = Path(source["archive"])
     h = md5(usedforsecurity=False)

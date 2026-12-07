@@ -11,6 +11,7 @@ project="${1:?SonoGym root}"
 prior="${2:?V10.1 release}"
 out="${3:?V11.1 output root}"
 case_id="${4:?original fresh case}"
+ledger="${5:-$out/replacements.json}"
 run=(bash hpg/jobs/multi_anatomy_stage1_cpu.sbatch "${project}-runtime")
 entry=(bash hpg/jobs/stage1_landmark_v101_case.sbatch "$project" "$out")
 first="$out/cases/$case_id/acquisitions/${case_id}_preflight/summary.json"
@@ -42,15 +43,24 @@ reason = failure(read_json(first))
 if reason is None or reason != failure(read_json(second)):
     raise ValueError("This replacement requires the same measured preflight incompatibility on two executions")
 roster = sealed(out/"confirmation_plan.json")
-band = next(row for row in roster["strata"] if case in row["initial"])
-path = out/"replacements.json"
+path = Path(sys.argv[5])
 prior = sealed(path)["substitutions"] if path.exists() else []
-replacement = next(sid for sid in band["replacements"] if sid not in {r["replacement"] for r in prior})
-prior.append({"original":case, "replacement":replacement, "failure":reason,
-              "failure_receipts":{str(p):file_sha256(p) for p in (first, second)}})
+existing = next((r for r in prior if r["replacement"] == case), None)
+original = existing["original"] if existing else case
+band = next(row for row in roster["strata"] if original in row["initial"])
+attempted = {sid for r in prior for sid in [r["replacement"], *r.get("rejected_replacements", [])]}
+replacement = next(sid for sid in band["replacements"] if sid not in attempted)
+evidence = {str(p):file_sha256(p) for p in (first, second)}
+if existing:
+    existing.setdefault("rejected_replacements", []).append(case)
+    existing.setdefault("replacement_failures", {})[case] = reason
+    existing["replacement"] = replacement
+    existing["failure_receipts"].update(evidence)
+else:
+    prior.append({"original":original, "replacement":replacement, "failure":reason, "failure_receipts":evidence})
 receipt(path, {"confirmation_plan_sha256":file_sha256(out/"confirmation_plan.json"),"substitutions":prior})
 print(replacement)
-' "$out" "$case_id" "$preserved" "$first")
+' "$out" "$case_id" "$preserved" "$first" "$ledger")
 "${run[@]}" -m workflows.multi_anatomy.stage1_landmark_v111_source "$prior" "$out" --cases "$replacement"
 start=$(date +%s)
 log="$out/batches/$replacement-${SLURM_JOB_ID}.log"
