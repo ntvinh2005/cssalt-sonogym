@@ -1,0 +1,31 @@
+{
+  "node_mm": 3.0,
+  "local_mm": 6.0,
+  "local_neighbors": 12,
+  "long_mm": [40.0, 42.0, 40.0],
+  "long_neighbors": 16,
+  "partition": {
+    "merge_gain": 0.5,
+    "split_gain": 0.5,
+    "move_gain": 0.5,
+    "veto_probability": 0.1,
+    "minimum_vertices": 6,
+    "minimum_discovered_nodes": 2,
+    "split_seed_pairs": 3,
+    "split_passes": 2,
+    "move_passes": 2
+  },
+  "training": {
+    "seed": 100,
+    "draws_per_class_and_target": 4096,
+    "hard_fraction": 0.65,
+    "l2": 0.03,
+    "g0_feature_scale": 0.33
+  },
+  "selection": {
+    "maximum_calibration_class_coverage_loss": 0.03,
+    "minimum_calibration_sap_sp_coverage_gain": 0.02,
+    "strict_per_class_target": 0.90
+  },
+  "clinical_validation": "NOT_ESTABLISHED"
+}

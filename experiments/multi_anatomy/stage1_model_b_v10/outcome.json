@@ -1,0 +1,136 @@
+{
+  "base_revision": "2c0ee00dabccfd71f3ecbe8de02cec2dc3f47ee5",
+  "selected": "A2",
+  "diagnostic_arm": "A2",
+  "selection_sha256": "f5fc2adf123331003a016370c2442b50322a1fbef36ed6028795b612d4988c66",
+  "evaluation_sha256": "50c86040fbbe41f053157be6010f6825d8ae67ade4ae6bb54b2df5844a9209d7",
+  "dataset_sha256": "e96e3315a7abb7c5c39479c15ad6f597b97f4f7d43ecc54de2f9bb2a89038ace",
+  "checkpoints": {
+    "A2": "1673e20d4bb52f81c2b6f6613b5d5d1af71e1ca4b0420c97d35aca25dbdc94c0",
+    "A3": "9a2a2b831207662ded123a72490c67167f1cea9ffce8e9a4ff8bfa78596ff722",
+    "A4": "12136580ca52877b0f79c98ec15fbe49ffb73cb9c09ed10972b112cd69eb9aa8"
+  },
+  "strict_recovery": {
+    "calibration": {
+      "A0": [
+        15,
+        16
+      ],
+      "A1": [
+        13,
+        16
+      ],
+      "A2": [
+        15,
+        16
+      ],
+      "A3": [
+        15,
+        16
+      ],
+      "A4": [
+        15,
+        16
+      ],
+      "Oracle": [
+        15,
+        16
+      ]
+    },
+    "fitting": {
+      "A0": [
+        133,
+        145
+      ],
+      "A1": [
+        131,
+        145
+      ],
+      "A2": [
+        135,
+        145
+      ],
+      "A3": [
+        134,
+        145
+      ],
+      "A4": [
+        136,
+        145
+      ],
+      "Oracle": [
+        138,
+        145
+      ]
+    },
+    "historical_validation": {
+      "A0": [
+        35,
+        44
+      ],
+      "A1": [
+        33,
+        44
+      ],
+      "A2": [
+        34,
+        44
+      ],
+      "A3": [
+        35,
+        44
+      ],
+      "A4": [
+        37,
+        44
+      ],
+      "Oracle": [
+        40,
+        44
+      ]
+    },
+    "retrospective": {
+      "A0": [
+        38,
+        43
+      ],
+      "A1": [
+        38,
+        43
+      ],
+      "A2": [
+        39,
+        43
+      ],
+      "A3": [
+        39,
+        43
+      ],
+      "A4": [
+        39,
+        43
+      ],
+      "Oracle": [
+        40,
+        43
+      ]
+    }
+  },
+  "sessions": 14,
+  "vertices": 159902,
+  "regression_tests": 175,
+  "native_chromium_webgl": true,
+  "clinical_validation": "NOT_ESTABLISHED",
+  "slurm_jobs": [
+    54492134,
+    54492300,
+    54492311,
+    54492462,
+    54492463
+  ],
+  "run": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-20261207/run",
+  "review_zip": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-20261207/MODEL_B_V10_REVIEW.zip",
+  "review_zip_entries": 283,
+  "review_zip_bytes": 114725077,
+  "review_zip_sha256": "5c763406f368c28e3c6d957504f2414acaf7f07799e0aff339322f736d4622fd"
+}

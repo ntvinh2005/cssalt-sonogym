@@ -182,7 +182,7 @@ def score_challenges(membership, pairs):
     return output
 
 
-def summary(sessions, arms):
+def summary(sessions, arms, *, check_frozen_baselines=True):
     combined = {}
     for cohort, members in COHORTS.items():
         cases = [s for s in members if s in sessions]
@@ -210,6 +210,8 @@ def summary(sessions, arms):
                     metrics[kind] = {key: sum(x[key] for x in challenge) for key in ("eligible", "scored", "correct")}
                 by_part[p] = metrics
             combined[cohort][arm] = by_part
+        if not check_frozen_baselines:
+            continue
         c0, c1, n = EXPECTED_STRICT[cohort]
         for arm, expected in (("C0", c0), ("C1", c1)):
             values = combined[cohort][arm].values()

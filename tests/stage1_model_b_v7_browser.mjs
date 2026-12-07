@@ -71,7 +71,7 @@ try {
     const s=JSON.parse(document.querySelector('#dataset').textContent);
     if(Object.values(s).some(q=>q.v7.offline||q.layers.CT_ref||
       (q.v7.regions||[]).some(r=>r.reference)||Object.values(q.v7.views||{}).some(v=>v.offline||v.regions.some(r=>r.reference))))throw Error('Evaluator data in actor export');
-    let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0, foregroundModes=0, conservativeModes=0;
+    let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0, foregroundModes=0, conservativeModes=0, graphModes=0, graphInspections=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
       if(q.v7.views?.[q.v7.method]?.arrays.embedding){
@@ -179,6 +179,47 @@ try {
         sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:'G0');
         sel('colors','atlasIdentity');
       }
+      if(q.v7.graph){
+        const g=q.v7.graph;
+        const ordered=['A0','A1','A2','A3','A4'];
+        if(ordered.some(arm=>!q.v7.views[arm]))throw Error('Missing frozen graph comparison '+sid);
+        const nodes=decode(g.vertex_node,Uint16Array);
+        const heads=decode(g.edge,Uint16Array);
+        const part=decode(g.node_part,Uint8Array);
+        if(nodes.length!==q.layers.A_fused.count||heads.length!==2*g.edges||
+           part.length!==g.nodes||heads.some(node=>node>=g.nodes))throw Error('Graph arrays misaligned '+sid);
+        for(const arm of ordered.slice(1)){
+          if(decode(g.probability[arm],Uint16Array).length!==g.edges)
+            throw Error('Graph affinity does not align with edges '+arm+' '+sid);
+        }
+        sel('atlasMethod',g.illustrated);
+        for(const layer of ['atlasR2Original','atlasS2Other','atlasGraphNodes','atlasGraphLocal','atlasGraphLong',
+                            'atlasGraphSame','atlasGraphDifferent','atlasMerge','atlasSplit','atlasGraphReassign',
+                            'atlasGraphDiscover','atlasUnknownColor']){
+          const option=document.querySelector('#colors option[value="'+layer+'"]');
+          if(!option||option.hidden)throw Error('Missing graph review mode '+layer+' '+sid);
+          sel('colors',layer);
+          if(!document.querySelector('#legend').textContent.includes(option.textContent))
+            throw Error('Graph legend missing '+layer+' '+sid);
+          if(layer==='atlasGraphLocal'&&decode(g.edge_local,Uint8Array).includes(1)&&
+             !document.querySelector('.anatomicalGraphEdge'))throw Error('Graph edges did not render '+sid);
+          graphModes++;
+        }
+        const vertex=heads.length ? nodes.indexOf(heads[0]+1) : -1;
+        if(vertex>=0){
+          sel('colors','atlasGraphLocal');
+          selectAtlasVertex(vertex);
+          const detail=document.querySelector('#atlasGraphEdgeReadout').textContent;
+          if(document.querySelector('#atlasGraphControls').hidden||!detail.includes('P(same)')||
+             !detail.includes(g.feature_names[0])||
+             !document.querySelector('#atlasDetail').textContent.includes('Graph node'))
+            throw Error('Measured graph edge inspection failed '+sid);
+          graphInspections++;
+        }
+        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:'A0');
+        sel('atlasRegion','-1');
+        sel('colors','atlasIdentity');
+      }
       const label=document.querySelector('#landmarkOverlay .lmPin');
       if(label){label.click();selectedLabels++;}
       else sel('atlasRegion','0');
@@ -214,7 +255,7 @@ try {
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
       }
       if(q.v7.clustering){
-        const comparisonMethod=q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
+        const comparisonMethod=q.v7.graph?'A0':q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
         sel('atlasMethod',comparisonMethod);sel('colors','atlasIdentity');
         const full=c.toDataURL();
         sel('colors','atlasOriginal');
@@ -235,7 +276,7 @@ try {
       n++;
     }
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
-    return {scenes:n,selectedLabels,centerModes,acceptedCenterMarkers,unacceptedCenterMarkers,voteVectorModes,foregroundModes,conservativeModes,
+    return {scenes:n,selectedLabels,centerModes,acceptedCenterMarkers,unacceptedCenterMarkers,voteVectorModes,foregroundModes,conservativeModes,graphModes,graphInspections,
       pngBytes:baseline.length,width:c.width,height:c.height,
       renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
       glError:gl.getError(),webglVersion:gl.getParameter(gl.VERSION)};
@@ -278,10 +319,10 @@ try {
     const session=data.s1336?'s1336':Object.keys(data)[0];
     a.value=session;a.dispatchEvent(new Event('change'));
     const v=data[session].v7;
-    if((v.conservativeForeground||v.foregroundCorrection||v.views?.[v.method]?.arrays.embedding)&&
+    if((v.graph||v.conservativeForeground||v.foregroundCorrection||v.views?.[v.method]?.arrays.embedding)&&
        !v.views[v.method].regions.some(r=>r.identity.startsWith('TP_'))){
       const method=document.querySelector('#atlasMethod');
-      method.value=v.conservativeForeground?'G0':v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
+      method.value=v.graph?'A0':v.conservativeForeground?'G0':v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
     }
     const q=document.querySelector('#atlasRegion');
     const updated=data[session].v7.recovery;
@@ -290,12 +331,27 @@ try {
     if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
-    const components=v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
+    const components=v.graph?'Overlapping G0 instances':v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
     if(!(data[session].v7.clustering?readout.includes(components):updated?
       readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);
   const screenshot=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   writeFileSync(join(root,'native_webgl_review.png'),Buffer.from(screenshot.data,'base64'));
+  if(actor.graphModes){
+    await evaluate(`(()=>{
+      const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
+      const session=data.s1365?'s1365':Object.keys(data)[0];
+      sel('patient',session);
+      sel('atlasMethod',data[session].v7.graph.illustrated);
+      sel('atlasPart','2');
+      sel('colors','atlasGraphSame');
+      const labels=document.querySelector('#atlasLabels');
+      labels.checked=false;
+      labels.dispatchEvent(new Event('change'));
+    })()`);
+    const graph=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    writeFileSync(join(root,'native_graph_review.png'),Buffer.from(graph.data,'base64'));
+  }
   await open(offlineFile);
   const evaluator=await evaluate(`(()=>{
     const sel=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
@@ -304,8 +360,8 @@ try {
     sel('viewerMode','evaluator');sel('colors','atlasErrors');
     const cases=Object.values(JSON.parse(document.querySelector('#dataset').textContent));
     const initial=cases[0].v7;
-    if((initial.conservativeForeground||initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
-      sel('atlasMethod',initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':'C0');
+    if((initial.graph||initial.conservativeForeground||initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
+      sel('atlasMethod',initial.graph?'A0':initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':'C0');
     sel('atlasRegion','0');
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');

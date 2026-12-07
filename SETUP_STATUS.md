@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V10
+
+Supervised graph refinement selected A2 on development and preserved
+15/16 strict calibration recovery while reducing duplicates. Held
+strict recovery was 34/44 and 39/43, compared with G0 at 35/44 and
+38/43. G0 remains the reference. Hard mining reached 37/44 on
+historical validation but failed the calibration merge guard.
+[Model B V10 report](docs/research/PHASE1_MODEL_B_V10_REPORT.md).
+
 ## Phase 1 Model B V9.3
 
 Conservative G1 at 0.85 met development preservation guards and kept
