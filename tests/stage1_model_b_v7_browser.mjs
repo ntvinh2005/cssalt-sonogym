@@ -96,12 +96,13 @@ try {
            Object.values(q.v7.views).some(method=>decode(method.arrays.current,Uint16Array).length!==measured))
           throw Error('Measured point order differs across viewer layers');
         sel('atlasRegion','0');
-        const picked=q.v7.views.B0.regions[0].vertices;
-        if(!picked.some(i=>v7Visible[i]))throw Error('Selected instance has no displayed measurements');
+        if(!q.v7.views.B0.regions[0].vertices.length)throw Error('Selected instance has no measurements');
+        const shown=c.toDataURL();
         hide.click();
-        if(picked.some(i=>v7Visible[i]))throw Error('Selected instance did not hide');
+        if(shown===c.toDataURL())throw Error('Hiding the selected instance did not change the render');
         document.querySelector('#resetV111Instances').click();
-        if(!picked.some(i=>v7Visible[i]))throw Error('Hidden instance did not reappear');
+        sel('atlasRegion','0');
+        if(shown!==c.toDataURL())throw Error('Showing all instances did not restore the selected render');
         sel('atlasMethod',q.v7.method);
       }
       if(q.v7.views?.[q.v7.method]?.arrays.embedding){
@@ -361,7 +362,10 @@ try {
     if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
-    const components=v.graph?'Overlapping G0 instances':v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
+    const v111=document.querySelector('#toggleV111Instance');
+    const components=v111?'Overlapping B0 instances':v.graph?'Overlapping G0 instances':
+      v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
+    if(v111 && (!readout.includes(t.textContent)||!readout.includes('measured vertices')))throw Error('Missing selected instance identity or point count');
     if(!(data[session].v7.clustering?readout.includes(components):updated?
       readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);

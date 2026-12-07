@@ -139,6 +139,7 @@ def package(root, checkout):
             add(path)
     for glob in ("*.log", "batches/*.tsv", "batches/replacement-*.json", "batches/replacement-*.sha256",
                  "regression.txt", "slurm_accounting.psv", "verify_replay.py", "resume_replay.sh",
+                 "resume_browser.sh",
                  "REPRODUCE.md", "package_v111.py", "merge_replacements.py"):
         for path in root.glob(glob):
             add(path)
@@ -146,6 +147,7 @@ def package(root, checkout):
     protocol = checkout / "experiments/multi_anatomy/stage1_model_b_v11_1/protocol.json"
     files["protocol.json"] = protocol
     files["tests/test_stage1_landmark_v111.py"] = checkout / "tests/test_stage1_landmark_v111.py"
+    files["tests/stage1_model_b_v7_browser.mjs"] = checkout / "tests/stage1_model_b_v7_browser.mjs"
     hashes = {name: digest(path) for name, path in files.items()}
     archive = root / "MODEL_B_V11_1_REVIEW.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=3) as zip_file:

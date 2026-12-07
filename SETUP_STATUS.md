@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V11.1
+
+D16 separate and joint training completed. B2-D16 passed calibration
+and recovered 206/239 structures strictly and 189/239 at 75% coverage
+on twelve fresh anatomies. Frozen G0 recovered 196/239 and 179/239.
+B2-D16 fell below the 90% strict target for SAP and SP. J1-D16 failed
+calibration and its fresh outcomes remain comparative evidence.
+Frozen G0 remains the reference. The paired strict intervals include
+zero. Phase 1 remains open.
+[Model B V11.1 report](docs/research/PHASE1_MODEL_B_V11_1_REPORT.md).
+
 ## Phase 1 Model B V11
 
 The D12-trained joint model completed G0 decoding on all four internal
