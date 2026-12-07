@@ -1,0 +1,15 @@
+{
+  "base_revision": "78bf6c59e1805ad5d56993322aa96107ac30583f",
+  "status": "completed",
+  "selected": "T16",
+  "source_compatible": 46,
+  "actor_manifest_sha256": "0f506733e234dbf043175795d88437f04b55ff374f4e74b9965cb8bc57694d41",
+  "actor_release": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/release/actor_manifest.json",
+  "release_session_count": 38,
+  "browser_pages_verified": 3,
+  "archive_sha256": "ed1251cb3bf17971824e75cd408ea66dcc4cf8486c1101d208ae6f7ee54026e2",
+  "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/MODEL_B_V10_1_REVIEW.zip",
+  "archive_bytes": 212325610,
+  "archive_entries": 602,
+  "clinical_validation": "NOT_ESTABLISHED"
+}

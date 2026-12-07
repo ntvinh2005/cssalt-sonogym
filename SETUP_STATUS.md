@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V10.1
+
+Processed 24 new TotalSegmentator anatomies. D8, D12 and D16 share
+four new calibration and twelve new held anatomies for comparison.
+Calibration selected T16. On the held cohort, T16 and G0 each recovered
+221/241 structures and 191/241 at 75% coverage. T12 recovered 224/241.
+The paired anatomy intervals include zero and G0 remains the reference.
+[Model B V10.1 report](docs/research/PHASE1_MODEL_B_V10_1_REPORT.md).
+
 ## Phase 1 Model B V10
 
 Supervised graph refinement selected A2 on development and preserved
