@@ -50,6 +50,13 @@ def package(root, checkout):
     verdict = receipt("confirmation.json")
     actor_release = receipt("fresh_actor_manifest.json")
     fresh_freeze = receipt("benchmark/freeze.json")
+    if (root / "replay_preservation.json").exists():
+        replay = receipt("replay_preservation.json")
+        for name, row in replay.items():
+            before = root / "pre-replay" / f"{name}.json"
+            assert digest(before) == row["before_sha256"]
+            assert digest(root / f"{name}.json") == row["after_sha256"]
+            receipt(str(before.relative_to(root)))
     assert fresh_freeze["selection_sha256"] == digest(root / "selection.json")
     assert actor_release["prediction_sha256"] == digest(root / "benchmark/freeze.json")
     assert selection["selected"] == verdict["selected_on_calibration"]
@@ -131,7 +138,7 @@ def package(root, checkout):
         if path.is_file():
             add(path)
     for glob in ("*.log", "batches/*.tsv", "batches/replacement-*.json", "batches/replacement-*.sha256",
-                 "regression.txt", "slurm_accounting.psv",
+                 "regression.txt", "slurm_accounting.psv", "verify_replay.py", "resume_replay.sh",
                  "REPRODUCE.md", "package_v111.py", "merge_replacements.py"):
         for path in root.glob(glob):
             add(path)

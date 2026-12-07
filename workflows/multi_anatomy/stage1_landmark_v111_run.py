@@ -86,12 +86,25 @@ def load_models(out, split, arms):
     return initialized(split, torch.device("cpu")).eval(), models
 
 
+def verify_fresh_routing(scene, replay, threshold):
+    archived = scene["probability"]
+    np.testing.assert_allclose(replay, archived, atol=3e-5, rtol=2e-4)
+    semantic = np.asarray(scene["semantic"])
+    np.testing.assert_array_equal(archived.argmax(1), semantic)
+    changed = replay.argmax(1) != semantic
+    if np.any(changed):
+        if np.any(np.maximum(replay[changed].max(1), archived[changed].max(1)) >= threshold):
+            raise ValueError("Frozen R2 replay changed a class within the G0 confidence range")
+        print("R2 replay", scene["case"], "near-tie class changes below G0 confidence", int(changed.sum()),
+              "maximum confidence", float(np.maximum(replay[changed].max(1), archived[changed].max(1)).max()),
+              flush=True)
+
+
 def measured_baseline(scene, split, model, measured, xyz):
     with torch.inference_mode():
         features = model.r2.features(*measured)
         probability = model.r2.out(features).softmax(-1).numpy()
-        np.testing.assert_allclose(probability, scene["probability"], atol=3e-5, rtol=2e-4)
-        np.testing.assert_array_equal(probability.argmax(1), scene["semantic"])
+        verify_fresh_routing(scene, probability, split["decoder"]["semantic_min_probability"])
         embedding = model.m1(xyz, features, torch.from_numpy(scene["probability"])).numpy()
     return decoded(scene, split, scene["probability"], embedding)
 

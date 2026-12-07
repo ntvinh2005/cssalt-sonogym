@@ -1,7 +1,11 @@
 """Regressions for fresh-cohort isolation and anatomical merge accounting."""
+from contextlib import redirect_stdout
+from io import StringIO
 import unittest
 
-from workflows.multi_anatomy.stage1_landmark_v111_run import merge_types, score_cases
+import numpy as np
+
+from workflows.multi_anatomy.stage1_landmark_v111_run import merge_types, score_cases, verify_fresh_routing
 from workflows.multi_anatomy.stage1_landmark_v111_source import choose
 
 
@@ -25,6 +29,15 @@ class V111Regression(unittest.TestCase):
     def test_no_reference_read_for_baseline_fallback(self):
         with self.assertRaises(PermissionError):
             score_cases(None, None, {}, "fresh", None, selection={"fresh_scoring_authorized": False})
+
+    def test_fresh_r2_near_tie_cannot_change_archived_routing(self):
+        archived = np.array([[0.4, 0.40001, 0.1, 0.09999]])
+        replay = archived[:, [1, 0, 2, 3]]
+        scene = {"case": "test", "probability": archived, "semantic": np.array([1])}
+        with redirect_stdout(StringIO()):
+            verify_fresh_routing(scene, replay, 0.6)
+        with self.assertRaises(ValueError):
+            verify_fresh_routing(scene, replay, 0.4)
 
     def test_cross_semantic_merge_differs_from_same_part_merge(self):
         refs = [{"identity": "S1", "part": 2}, {"identity": "S2", "part": 2}, {"identity": "A1", "part": 1}]
