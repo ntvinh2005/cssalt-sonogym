@@ -1,0 +1,18 @@
+{
+  "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v11-2-20261207/MODEL_B_V11_2_REVIEW.zip",
+  "bytes": 231507535,
+  "sha256": "771e263a6df4446cc460c042dc12256b3c97f64a25b134479b2585b8e2adff3b",
+  "verified_entries": 1271,
+  "reviewed_anatomies": 28,
+  "verified_browser_cohorts": [
+    "calibration",
+    "fresh",
+    "historical"
+  ],
+  "calibration_selected": null,
+  "retrospective_roles": [
+    "historical",
+    "fresh"
+  ],
+  "clinical_validation": "NOT_ESTABLISHED"
+}
