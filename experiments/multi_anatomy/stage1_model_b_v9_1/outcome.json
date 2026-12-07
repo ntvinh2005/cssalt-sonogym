@@ -1,0 +1,375 @@
+{
+  "base_revision": "82e9ac0826d34bf2bb4508eed11ad30da93ff72e",
+  "selected": "D1-M1",
+  "bandwidth_factors": {
+    "D1-M1": 1.0,
+    "D1-XYZ": 1.0
+  },
+  "d2_trained": false,
+  "d2_decision_sha256": "6ba6d2ebef0570244052f4c9145b12fdc175ebbc016af0f1f0cdf092e5a17959",
+  "dataset_sha256": "e96e3315a7abb7c5c39479c15ad6f597b97f4f7d43ecc54de2f9bb2a89038ace",
+  "selection_sha256": "488652ef8495f754e1ee1108b0b7b90ab53d233f2a52c56d7f36dd8a566e09c2",
+  "actor_predictions_sha256": "1460c09183556ebd61b9938c20ee14e61261560a61bf33b070b4ea2cb129c28a",
+  "evaluation_sha256": "4ae23b0134e552cd1420ea615102a414a52eefd53699221f82837d96db16a3b8",
+  "observed_strict": {
+    "calibration": {
+      "C0": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          2,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "C1": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          3,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "D1-M1": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          5,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "D1-XYZ": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          2,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      },
+      "M1": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          4,
+          5
+        ],
+        "TP": [
+          4,
+          6
+        ]
+      },
+      "XYZ": {
+        "SAP": [
+          5,
+          5
+        ],
+        "SP": [
+          4,
+          5
+        ],
+        "TP": [
+          5,
+          6
+        ]
+      }
+    },
+    "fitting": {
+      "C0": {
+        "SAP": [
+          32,
+          47
+        ],
+        "SP": [
+          21,
+          38
+        ],
+        "TP": [
+          55,
+          60
+        ]
+      },
+      "C1": {
+        "SAP": [
+          40,
+          47
+        ],
+        "SP": [
+          23,
+          38
+        ],
+        "TP": [
+          55,
+          60
+        ]
+      },
+      "D1-M1": {
+        "SAP": [
+          44,
+          47
+        ],
+        "SP": [
+          32,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      },
+      "D1-XYZ": {
+        "SAP": [
+          44,
+          47
+        ],
+        "SP": [
+          25,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      },
+      "M1": {
+        "SAP": [
+          44,
+          47
+        ],
+        "SP": [
+          35,
+          38
+        ],
+        "TP": [
+          56,
+          60
+        ]
+      },
+      "XYZ": {
+        "SAP": [
+          44,
+          47
+        ],
+        "SP": [
+          28,
+          38
+        ],
+        "TP": [
+          57,
+          60
+        ]
+      }
+    },
+    "historical_validation": {
+      "C0": {
+        "SAP": [
+          11,
+          17
+        ],
+        "SP": [
+          2,
+          10
+        ],
+        "TP": [
+          15,
+          17
+        ]
+      },
+      "C1": {
+        "SAP": [
+          11,
+          17
+        ],
+        "SP": [
+          3,
+          10
+        ],
+        "TP": [
+          15,
+          17
+        ]
+      },
+      "D1-M1": {
+        "SAP": [
+          13,
+          17
+        ],
+        "SP": [
+          7,
+          10
+        ],
+        "TP": [
+          15,
+          17
+        ]
+      },
+      "D1-XYZ": {
+        "SAP": [
+          13,
+          17
+        ],
+        "SP": [
+          1,
+          10
+        ],
+        "TP": [
+          15,
+          17
+        ]
+      },
+      "M1": {
+        "SAP": [
+          14,
+          17
+        ],
+        "SP": [
+          6,
+          10
+        ],
+        "TP": [
+          14,
+          17
+        ]
+      },
+      "XYZ": {
+        "SAP": [
+          14,
+          17
+        ],
+        "SP": [
+          5,
+          10
+        ],
+        "TP": [
+          15,
+          17
+        ]
+      }
+    },
+    "retrospective": {
+      "C0": {
+        "SAP": [
+          9,
+          13
+        ],
+        "SP": [
+          4,
+          9
+        ],
+        "TP": [
+          21,
+          21
+        ]
+      },
+      "C1": {
+        "SAP": [
+          10,
+          13
+        ],
+        "SP": [
+          5,
+          9
+        ],
+        "TP": [
+          21,
+          21
+        ]
+      },
+      "D1-M1": {
+        "SAP": [
+          12,
+          13
+        ],
+        "SP": [
+          7,
+          9
+        ],
+        "TP": [
+          19,
+          21
+        ]
+      },
+      "D1-XYZ": {
+        "SAP": [
+          12,
+          13
+        ],
+        "SP": [
+          8,
+          9
+        ],
+        "TP": [
+          21,
+          21
+        ]
+      },
+      "M1": {
+        "SAP": [
+          12,
+          13
+        ],
+        "SP": [
+          7,
+          9
+        ],
+        "TP": [
+          19,
+          21
+        ]
+      },
+      "XYZ": {
+        "SAP": [
+          11,
+          13
+        ],
+        "SP": [
+          7,
+          9
+        ],
+        "TP": [
+          21,
+          21
+        ]
+      }
+    }
+  },
+  "engineering_gate": "NOT_MET",
+  "clinical_validation": "NOT_ESTABLISHED",
+  "measured_vertices": 159902,
+  "sessions": 14,
+  "native_chromium_webgl": true,
+  "passed_regressions": 124,
+  "abspath": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-1-20261206/run",
+  "archive": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-1-20261206/MODEL_B_V9_1_REVIEW.zip",
+  "archive_sha256": "792ab4b447b6b3504f1a50691f2f4e9bfcfd4684b7396929043ace6dc0d64d88",
+  "archive_entries": 119,
+  "archive_bytes": 28171111,
+  "jobs": [
+    54474027,
+    54474077
+  ]
+}

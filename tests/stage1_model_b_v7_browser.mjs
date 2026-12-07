@@ -71,7 +71,7 @@ try {
     const s=JSON.parse(document.querySelector('#dataset').textContent);
     if(Object.values(s).some(q=>q.v7.offline||q.layers.CT_ref||
       (q.v7.regions||[]).some(r=>r.reference)||Object.values(q.v7.views||{}).some(v=>v.offline||v.regions.some(r=>r.reference))))throw Error('Evaluator data in actor export');
-    let n=0, selectedLabels=0;
+    let n=0, selectedLabels=0, centerModes=0, acceptedCenterMarkers=0, unacceptedCenterMarkers=0, voteVectorModes=0;
     for(const [sid,q] of Object.entries(s)){
       sel('patient',sid);sel('colors','atlasIdentity');
       if(q.v7.views?.[q.v7.method]?.arrays.embedding){
@@ -84,6 +84,35 @@ try {
         if(instances===c.toDataURL())throw Error('Embedding colors did not render '+sid);
         sel('colors','atlasIdentity');
         if(!q.v7.views[q.v7.method].regions.length)sel('atlasMethod','C0');
+      }
+      if(q.v7.instanceCenters){
+        for(const baseline of ['C1','M1','XYZ','D1-XYZ','D1-M1']){
+          if(!q.v7.views[baseline])throw Error('Missing center experiment comparison '+baseline+' '+sid);
+        }
+        for(const [arm, v] of Object.entries(q.v7.views)){
+          if(!v.centers)continue;
+          sel('atlasMethod',arm);
+          if(document.querySelector('#atlasCenterControls').hidden)throw Error('Hidden center controls '+sid);
+          const accepted=v.centers.filter(p=>p.accepted).length;
+          const unaccepted=v.centers.length-accepted;
+          if(document.querySelectorAll('.instanceAcceptedCenter').length!==accepted ||
+             document.querySelectorAll('.instanceCandidateCenter').length!==unaccepted){
+            throw Error('Center markers do not match sealed view '+arm+' '+sid);
+          }
+          centerModes++;
+          acceptedCenterMarkers+=accepted;
+          unacceptedCenterMarkers+=unaccepted;
+          if(v.votes?.length){
+            const votes=document.querySelector('#atlasVotes');
+            votes.checked=true;votes.dispatchEvent(new Event('change'));
+            if(document.querySelectorAll('.instanceVoteVector').length!==v.votes.length){
+              throw Error('Vote vectors do not match sealed view '+arm+' '+sid);
+            }
+            votes.checked=false;votes.dispatchEvent(new Event('change'));
+            voteVectorModes++;
+          }
+        }
+        sel('atlasMethod',q.v7.views[q.v7.method].regions.length?q.v7.method:'C0');
       }
       const label=document.querySelector('#landmarkOverlay .lmPin');
       if(label){label.click();selectedLabels++;}
@@ -141,7 +170,8 @@ try {
       n++;
     }
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
-    return {scenes:n,selectedLabels,pngBytes:baseline.length,width:c.width,height:c.height,
+    return {scenes:n,selectedLabels,centerModes,acceptedCenterMarkers,unacceptedCenterMarkers,voteVectorModes,
+      pngBytes:baseline.length,width:c.width,height:c.height,
       renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
       glError:gl.getError(),webglVersion:gl.getParameter(gl.VERSION)};
   })()`);
@@ -194,7 +224,7 @@ try {
     if(!t)throw Error('s1336 TP proposal was absent from the annotated map');
     q.value=t.value; q.dispatchEvent(new Event('change'));
     const readout=document.querySelector('#atlasReadout').textContent;
-    const components=v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
+    const components=v.instanceCenters||v.views?.[v.method]?.arrays.embedding?'Overlapping C0 components':'Source components';
     if(!(data[session].v7.clustering?readout.includes(components):updated?
       readout.includes('Relative position'):readout.includes('L4_TP_R')))throw Error('Missing anatomical readout');
   })()`);
@@ -220,7 +250,7 @@ try {
       sel('colors','atlasReference');
       if(errors===c.toDataURL())throw Error('Reference and error layouts render identically');
     }
-    for(const layer of ['atlasMixedInstances','atlasFragmentedInstances','atlasMissedInstances']){
+    for(const layer of ['atlasMixedInstances','atlasFragmentedInstances','atlasMissedInstances','atlasDuplicateInstances']){
       const option=document.querySelector('#colors option[value="'+layer+'"]');
       if(option){
         if(option.hidden)throw Error('Missing evaluator-only V9 layer '+layer);

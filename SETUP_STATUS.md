@@ -1,5 +1,12 @@
 # Setup status
 
+## Phase 1 Model B V9.1
+
+Center decoding on frozen M1 embeddings improved historical-validation SP
+coverage and reduced fragmentation. The calibration SP coverage guard
+remains unmet, and the SP center-target stability audit deferred learned
+voting. [Model B V9.1 report](docs/research/PHASE1_MODEL_B_V9_1_REPORT.md).
+
 ## Phase 1 Model B V9
 
 Direct instance supervision recovered 34/44 structures on historical

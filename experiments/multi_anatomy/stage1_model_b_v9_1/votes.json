@@ -1,0 +1,9 @@
+{
+  "seed": 91,
+  "epochs": 60,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "huber_beta_mm": 3.0,
+  "center_jitter_mm": 2.0,
+  "feature_dropout": 0.05
+}
