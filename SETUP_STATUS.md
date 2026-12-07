@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V11.2
+
+No graph arm passed calibration. On the exposed V11.1 cohort,
+the two graph arms initialized with J1-D16 each recovered 216/239
+strictly and 199/239 at 75% coverage, versus 213/239 and 197/239
+for unrefined J1-D16. Allowing semantic edits added no measured
+recovery. SAP cross-semantic merges and SP pure duplicates increased.
+Frozen G0 remains the reference. Phase 1 remains open.
+[Model B V11.2 report](docs/research/PHASE1_MODEL_B_V11_2_REPORT.md).
+
 ## Phase 1 Model B V11.1
 
 D16 separate and joint training completed. B2-D16 passed calibration
