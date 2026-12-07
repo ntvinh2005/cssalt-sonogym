@@ -68,7 +68,7 @@ def radius_neighbors(xyz, radii):
 
 
 class RadiusGeometry(GeometryEncoder):
-    def forward(self, xyz, tables, distances):
+    def features(self, xyz, tables, distances):
         features=[]
         for radius, layer, neighbors, d in zip(self.radii,(self.near,self.middle,self.far),tables,distances):
             delta=xyz[neighbors]-xyz[:,None]
@@ -79,7 +79,10 @@ class RadiusGeometry(GeometryEncoder):
             h=layer(local).masked_fill(~torch.isfinite(d)[...,None],-torch.inf).amax(1)
             features.append(h)
         x=self.join(torch.cat(features,dim=-1))
-        return self.out(self.context(torch.cat((x,x.mean(0).expand_as(x),x.amax(0).expand_as(x)),dim=-1)))
+        return self.context(torch.cat((x,x.mean(0).expand_as(x),x.amax(0).expand_as(x)),dim=-1))
+
+    def forward(self, xyz, tables, distances):
+        return self.out(self.features(xyz, tables, distances))
 
 
 def batch_inputs(arm,xyz,cfg,v5cfg,device):

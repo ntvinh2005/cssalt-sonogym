@@ -1,0 +1,18 @@
+{
+  "base_commit": "5ee727147bc75f966ebf7175a2006d1ae4dd0bb0",
+  "training": ["s0010", "s0878", "s0461", "s1361", "s0058", "s1391", "s0014", "s0015", "s1374", "s0703", "s0812", "s0513"],
+  "internal_test": ["s1364", "s0519", "s0358", "s1123"],
+  "expected_measured": 199498,
+  "expected_complete_instances": 18328,
+  "expected_lumbar_owners": 68141,
+  "seed": 61,
+  "epochs": 36,
+  "semantic_learning_rate": 0.0003,
+  "instance_learning_rate": 0.0005,
+  "instance_weight": 1.0,
+  "unit_weight_gradient_ratio_range": [0.25, 4.0],
+  "unsupported_relative_slack": 0.2,
+  "unsupported_absolute_slack": 5,
+  "strict_target_by_class": 0.9,
+  "clinical_validation": "NOT_ESTABLISHED"
+}

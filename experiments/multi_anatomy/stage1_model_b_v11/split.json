@@ -1,0 +1,238 @@
+{
+  "actor_manifest_sha256": "0f506733e234dbf043175795d88437f04b55ff374f4e74b9965cb8bc57694d41",
+  "cases": {
+    "s0010": {
+      "cloud_sha256": "9b4d499d9b4a54e5d0cb2c28dd4791026335f912657503a0d9e3bbae2e8a0d11",
+      "complete_instances": 1393,
+      "lumbar_owners": 4224,
+      "measured": 12141,
+      "reference_sha256": "08fd8c3e300cd07ec78fa4e52a13c84d2c86935c3a028379c4da7bc52afb0a9e"
+    },
+    "s0014": {
+      "cloud_sha256": "00a9be385fdc78de8dcacedea8c3c8bffe97c22bdd845406e345def1b5fb6c1a",
+      "complete_instances": 750,
+      "lumbar_owners": 2876,
+      "measured": 11605,
+      "reference_sha256": "5771773b2b0f13146872d56219eb055d5fc90791522a653e3aaf82dab5f51828"
+    },
+    "s0015": {
+      "cloud_sha256": "48f94767311dc607839cf14b05328a24d373c6ee3551362d31f27e479b2505a1",
+      "complete_instances": 1658,
+      "lumbar_owners": 6605,
+      "measured": 14606,
+      "reference_sha256": "06b4a5d8b3f225994978b02a70e87306770c89b1b7f7da3fe8ae3cfc9ea854b9"
+    },
+    "s0058": {
+      "cloud_sha256": "4f92078f214fa32b47a7606c408ad9fa72fdbf608c4adb1e38f01ffd8339d265",
+      "complete_instances": 908,
+      "lumbar_owners": 2395,
+      "measured": 7665,
+      "reference_sha256": "b6f20831768dd3f60a095e2d959b5217c65bf82c853fa59168c57567990a771c"
+    },
+    "s0358": {
+      "cloud_sha256": "865337e7a45b2aa4970f4bb1c4d0f92696c45f08b94bd8982ce4ed183bf415f6",
+      "complete_instances": 633,
+      "lumbar_owners": 2778,
+      "measured": 8813,
+      "reference_sha256": "c245bab3bc3f49356adb46d243a3cabeb0f2bcf245c81fc44196cf52b1df264b"
+    },
+    "s0461": {
+      "cloud_sha256": "ff8d53b22cfeed71a41ce1f4e3f405c9a46a36f3b1636456020d8eb6de5bb8b1",
+      "complete_instances": 1013,
+      "lumbar_owners": 4207,
+      "measured": 12198,
+      "reference_sha256": "ec90ec61169e7fbb7447f3bcdd96e62e9c4fe438f516d4a27b776da65fcf5687"
+    },
+    "s0513": {
+      "cloud_sha256": "6a79ffdd904881678dfe714147772487892db0c143fe5795a734dae917968b2d",
+      "complete_instances": 164,
+      "lumbar_owners": 1821,
+      "measured": 16384,
+      "reference_sha256": "abfffcffb641010b2ba808cc94c6f6a6887d9644c47ede3c599e1ecbac937441"
+    },
+    "s0519": {
+      "cloud_sha256": "bcf100ad1705e24e82660e3095a8f3056a43289e3c1042aedd899a216cf49dd3",
+      "complete_instances": 1236,
+      "lumbar_owners": 5304,
+      "measured": 12123,
+      "reference_sha256": "8745a3aaca3cc2333c1a0cb0dfab18117f6019ae283f00a3f261a3bf3803f8ae"
+    },
+    "s0703": {
+      "cloud_sha256": "fc1e4af9da58954b5ac6a830b52fb71b65766ac0e53d90383ebfd1c226b90608",
+      "complete_instances": 1575,
+      "lumbar_owners": 4967,
+      "measured": 13502,
+      "reference_sha256": "d85e538acb999148295ab6f095cc4e4c8ac7711b66d7a733d185f4fc9420ac38"
+    },
+    "s0812": {
+      "cloud_sha256": "86b5512c9fd816e37b82b5cb4067d83e8f8c20961d26bddbfed42b1fb95f5fcb",
+      "complete_instances": 1660,
+      "lumbar_owners": 5254,
+      "measured": 16813,
+      "reference_sha256": "40bdae66bd72e5647c3eb0301dc83e21ba7d00c342f71d98c40cba68dc24ddce"
+    },
+    "s0878": {
+      "cloud_sha256": "d840b274df0917283de145c7ff8b3c6d61b9d34cb2b2ecb5ba5fb7adadfacddd",
+      "complete_instances": 1208,
+      "lumbar_owners": 4450,
+      "measured": 14002,
+      "reference_sha256": "e3ba849acdba0089afe3aefdbdf03a7b6438fea51088cbacba4ad72fe1758593"
+    },
+    "s1123": {
+      "cloud_sha256": "e29d096d4b6cc34d8f88f7b8721cacf258cefc7a744d5cabcd89aeceaa092176",
+      "complete_instances": 1125,
+      "lumbar_owners": 4414,
+      "measured": 12677,
+      "reference_sha256": "66de54f7044acc861640354402055ffbde5738a62e6c878b5ad3f5082c80f59d"
+    },
+    "s1361": {
+      "cloud_sha256": "44ee8e922cc1c7fd1276e08cec9dd328eba6c1a47c3d63bfcdae7b205615069a",
+      "complete_instances": 1612,
+      "lumbar_owners": 4439,
+      "measured": 11420,
+      "reference_sha256": "25380982b1b23cbddd2bdb6a7ae9f0a31f21c2714b6d7c049a3eac919c08e465"
+    },
+    "s1364": {
+      "cloud_sha256": "f6c750f0a8ab3c326e2b7f78ad1709b69ecfc5d879c164f77354bbc3db2d142e",
+      "complete_instances": 1231,
+      "lumbar_owners": 5852,
+      "measured": 12947,
+      "reference_sha256": "768121e7a3a2cf966e01f0138a2b99b3f4ba224a20f3f3850727454c0bf7217b"
+    },
+    "s1374": {
+      "cloud_sha256": "d10bb696736ee14232922f0c4ce5918b2f1bfcd52bcd1cbc30abf788e9cd2a70",
+      "complete_instances": 1277,
+      "lumbar_owners": 5354,
+      "measured": 13549,
+      "reference_sha256": "b0103e1cc93138140cedcacc2331f7be65b28714c022d871e4f9020f5280a623"
+    },
+    "s1391": {
+      "cloud_sha256": "f26e5ce28f1a5f0fed56326ac56f615b85c682488e18b0ad996a9bcab6866e65",
+      "complete_instances": 885,
+      "lumbar_owners": 3201,
+      "measured": 9053,
+      "reference_sha256": "793bb332e89506ddf38f0b7c5b78775fe69297c121f2360a97deedaaf42afa04"
+    }
+  },
+  "decoder": {
+    "ascent_radius": 0.7,
+    "assignment_margin": 0.08,
+    "assignment_max": 2.2,
+    "bandwidth_factors": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "bandwidth_mm": [
+      [
+        12,
+        16,
+        12
+      ],
+      [
+        12,
+        11,
+        13
+      ],
+      [
+        11,
+        10,
+        17
+      ]
+    ],
+    "clinical_validation": "NOT_ESTABLISHED",
+    "d2_minimum_anatomies_each_part": 4,
+    "d2_minimum_stable_fraction_each_part": 0.5,
+    "density_kernel_sigma": 0.5,
+    "density_radius": 1.25,
+    "duplicate_radius": 0.75,
+    "duplicate_saddle_fraction": 0.75,
+    "m1_units_to_mm": 24,
+    "measured_pooling_mm": 2.5,
+    "minimum_measured_cluster": 6,
+    "refinement_steps": 2,
+    "selection_calibration_weight": 0.55,
+    "selection_terms": {
+      "at_75": 0.8,
+      "duplicate": -0.1,
+      "fragmented": -0.3,
+      "largest_coverage": 0.2,
+      "merged": -0.25,
+      "strict": 1.0,
+      "unassigned": -0.04
+    },
+    "semantic_min_probability": 0.6,
+    "shape_max": 1.45,
+    "shape_min": 0.72,
+    "sp_worsening_coverage_points": 0.05,
+    "sp_worsening_fragment_duplicate_count": 1,
+    "strict_target_by_class": 0.9
+  },
+  "decoder_factor": 1.0,
+  "decoder_sha256": "6dab89b3e9685d5690bdbac8ba0cbeb91452bc37139f452e3f3522b6d88c94fa",
+  "dependency_audit_sha256": "5d935d1d7a986005f3c4a8f6691b146a5106081f56c91f59f654986f0186ac80",
+  "fitting_manifest_sha256": "4991f43594425aae41e7da1179f1a16994f16c839b114384454ddb1c34b1131f",
+  "initialization": {
+    "M1": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v9-20261206/run/checkpoints/M1/epoch-060.pt",
+      "sha256": "1b57231feef5e0accbf294a59970b544fe9c037ed97ae34f96263456031c2a18"
+    },
+    "R2": {
+      "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v5-1-20261204/models/R2-61/checkpoint.pt",
+      "sha256": "0864801b6e65bb255ec118797d7772cec25b2a5d1e2d7510cf6b1f9405d56386"
+    }
+  },
+  "initialization_roles": {
+    "M1_checkpoint_selection": [
+      "s1365"
+    ],
+    "M1_fitting": [
+      "s0010",
+      "s0878",
+      "s0461",
+      "s1361",
+      "s0058",
+      "s1391",
+      "s0014",
+      "s0015"
+    ],
+    "R2_checkpoint_selection": [
+      "s1365"
+    ],
+    "R2_fitting": [
+      "s0010",
+      "s0058",
+      "s0461",
+      "s0878",
+      "s1361",
+      "s1391"
+    ]
+  },
+  "internal_test": [
+    "s1364",
+    "s0519",
+    "s0358",
+    "s1123"
+  ],
+  "partition_sha256": "0976b782f9ec766b6a8435851b3ab7a61cfc2c3bbd43fec994283ef418215f5b",
+  "protocol_sha256": "9921f58112aeea88ddba899bd4f548c57b688841a7b40e1728b4603935bbcb2a",
+  "totals": {
+    "complete_instances": 18328,
+    "lumbar_owners": 68141,
+    "measured": 199498
+  },
+  "training": [
+    "s0010",
+    "s0878",
+    "s0461",
+    "s1361",
+    "s0058",
+    "s1391",
+    "s0014",
+    "s0015",
+    "s1374",
+    "s0703",
+    "s0812",
+    "s0513"
+  ]
+}

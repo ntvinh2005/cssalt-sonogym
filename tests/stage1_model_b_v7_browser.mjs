@@ -96,7 +96,7 @@ try {
         sel('colors','atlasEmbedding');
         if(instances===c.toDataURL())throw Error('Embedding colors did not render '+sid);
         sel('colors','atlasIdentity');
-        if(!q.v7.views[q.v7.method].regions.length)sel('atlasMethod','C0');
+        if(!q.v7.views[q.v7.method].regions.length)sel('atlasMethod',q.v7.baseline_arm||'C0');
       }
       if(q.v7.instanceCenters){
         const required=q.v7.conservativeForeground?['G0','S2','G1']:
@@ -268,7 +268,7 @@ try {
         if(!document.querySelector('#atlasSequence').textContent.includes('observed positions'))throw Error('Sequence evidence missing');
       }
       if(q.v7.clustering){
-        const comparisonMethod=q.v7.graph?(q.v7.graph.baseline_arm||'A0'):q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.views.C3?'C3':'C0';
+        const comparisonMethod=q.v7.graph?(q.v7.graph.baseline_arm||'A0'):q.v7.conservativeForeground?'G0':q.v7.foregroundCorrection?'S0':q.v7.baseline_arm||(q.v7.views.C3?'C3':'C0');
         sel('atlasMethod',comparisonMethod);sel('colors','atlasIdentity');
         const full=c.toDataURL();
         sel('colors','atlasOriginal');
@@ -335,7 +335,7 @@ try {
     if((v.graph||v.conservativeForeground||v.foregroundCorrection||v.views?.[v.method]?.arrays.embedding)&&
        !v.views[v.method].regions.some(r=>r.identity.startsWith('TP_'))){
       const method=document.querySelector('#atlasMethod');
-      method.value=v.graph?(v.graph.baseline_arm||'A0'):v.conservativeForeground?'G0':v.foregroundCorrection?'S0':'C0';method.dispatchEvent(new Event('change'));
+      method.value=v.graph?(v.graph.baseline_arm||'A0'):v.conservativeForeground?'G0':v.foregroundCorrection?'S0':(v.baseline_arm||'C0');method.dispatchEvent(new Event('change'));
     }
     const q=document.querySelector('#atlasRegion');
     const updated=data[session].v7.recovery;
@@ -374,7 +374,7 @@ try {
     const cases=Object.values(JSON.parse(document.querySelector('#dataset').textContent));
     const initial=cases[0].v7;
     if((initial.graph||initial.conservativeForeground||initial.foregroundCorrection||initial.views?.[initial.method]?.arrays.embedding)&&!initial.views[initial.method].regions.length)
-      sel('atlasMethod',initial.graph?(initial.graph.baseline_arm||'A0'):initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':'C0');
+      sel('atlasMethod',initial.graph?(initial.graph.baseline_arm||'A0'):initial.conservativeForeground?'G0':initial.foregroundCorrection?'S0':(initial.baseline_arm||'C0'));
     sel('atlasRegion','0');
     const isClustering=Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0].v7.clustering;
     if(mode().hidden||!document.querySelector('#legend').textContent.includes(isClustering?'amber unresolved':'Abstained'))throw Error('Evaluator overlay missing');
