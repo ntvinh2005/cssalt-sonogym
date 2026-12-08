@@ -20,6 +20,19 @@ FEATURES = ("ordinal","same_level","coverage","observations","spacing","absolute
             "internal_missing","absolute_start_alternatives")
 
 
+def pool_features(pool):
+    first_groups = []
+    starts = {}
+    for h in pool:
+        first = max(h["labels"].values())
+        members = [cid for cid, level in h["labels"].items() if level == first]
+        first_groups.append(members)
+        for cid in members:
+            starts.setdefault(cid, set()).add(first)
+    return [{**h, "features": features(h, (len(set().union(*(starts[i] for i in members))) - 1) / 4)}
+            for h, members in zip(pool, first_groups, strict=True)]
+
+
 def path_variants(groups, slots, span, band):
     """Enumerate bounded matches, omissions, fragment joins and local slot changes."""
     groups, slots = tuple(groups), tuple(slots)
@@ -167,12 +180,18 @@ class Numbering:
         return anchor_only(rows,self.anchor,self.prior,self.original,"C1",.3)
 
     @lru_cache(maxsize=128)
-    def candidates(self, mode):
+    def alignment(self, mode, pair_score=None):
         local=mode=="local"
         compatibility="3d" if mode=="3d" else "longitudinal"
         options=repair_tracks(self.rows,self.tracks,self.cfg,self.protocol) if local else self.tracks
         modified={**self.cfg,"ordinal_track_hypotheses":12} if local else self.cfg
-        alignments=align_tracks(self.rows,options,self.prior,modified,self.priors,compatibility=compatibility)
+        return align_tracks(self.rows,options,self.prior,modified,self.priors,
+                            compatibility=compatibility,pair_score=pair_score)
+
+    @lru_cache(maxsize=128)
+    def candidates(self, mode):
+        local=mode=="local"
+        alignments=self.alignment(mode)
         raw=absolute_hypotheses(alignments,self.anchor,self.prior,self.priors,self.cfg)
         if local:
             baseline,_=self.candidates("longitudinal")
@@ -189,25 +208,20 @@ class Numbering:
         raw=[*raw, *(archived_hypothesis(name,r) for name,r in
               (("fold-local consensus",self.f0()),("fold-local anchor",self.anchor_map())))]
         pool=ranked_pool(raw,self.by_id,self.tracks,self.anchor,self.prior,self.cfg,self.priors,self.extent)
-        # Alternatives count competing identities at the same first measured location.
-        for h in pool:
-            first=max(h["labels"].values())
-            first_ids={i for i,l in h["labels"].items() if l==first}
-            starts={max(other["labels"].values()) for other in pool if first_ids & {
-                i for i,l in other["labels"].items() if l==max(other["labels"].values())}}
-            h["features"]=features(h,(len(starts)-1)/4)
-        return pool
+        return pool_features(pool)
 
-    def apply(self,pool,alignments,margin,policy,best=False):
+    def apply(self,pool,alignments,margin,policy,best=False,*,anchor=None,anchors=None):
+        anchor=self.anchor if anchor is None else anchor
+        anchors=self.anchors if anchors is None else anchors
         if policy=="selective":
             # Keep assignments on a supported sequence. Tighten only new propagated labels.
-            base=probability_free_maps(self.rows,pool,self.tracks,alignments,self.anchor,self.anchors,
+            base=probability_free_maps(self.rows,pool,self.tracks,alignments,anchor,anchors,
                 self.prior,self.cfg,self.extent,margin=margin,propagation=None,best=best,details=False)
             tighter={**self.cfg,"propagation_min_group_support":.48,"propagation_max_gap_fraction":.31}
         else:
             base=None
             tighter=self.cfg
-        output=probability_free_maps(self.rows,pool,self.tracks,alignments,self.anchor,self.anchors,
+        output=probability_free_maps(self.rows,pool,self.tracks,alignments,anchor,anchors,
             self.prior,tighter,self.extent,margin=margin,propagation="cautious" if policy=="selective" else policy,
             best=best,details=False)
         if base is not None:
@@ -231,5 +245,5 @@ class Numbering:
                           (None if method=="T0" else "cautious") if policy is None else policy,best)
 
     def clear(self):
-        for method in (self.pair,self.candidates,self.verification_pool,self.f0,self.anchor_map):
+        for method in (self.pair,self.alignment,self.candidates,self.verification_pool,self.f0,self.anchor_map):
             method.cache_clear()

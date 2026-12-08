@@ -142,7 +142,7 @@ def _options(track, limit):
 
 
 def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudinal",
-                 vote="weighted", families=(0, 1, 2), single=False):
+                 vote="weighted", families=(0, 1, 2), single=False, pair_score=None):
     """Align each retained ordinal path by an integer offset within the five slots."""
     if compatibility not in {"longitudinal", "extent", "3d", "none"}:
         raise ValueError(f"Unknown ordinal compatibility mode {compatibility!r}")
@@ -166,6 +166,8 @@ def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudina
 
     @lru_cache(maxsize=None)
     def pair(a, b):
+        if pair_score is not None:
+            return tanh(pair_score(a, b))
         if compatibility == "none":
             return 0.
         first, second = by_id[a], by_id[b]

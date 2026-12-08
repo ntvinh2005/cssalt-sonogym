@@ -1,5 +1,18 @@
 # Setup status
 
+## Phase 1 Model B V14.1
+
+Measured multi-candidate Sacrum anchoring improves J-Long/S2 from
+29,985/34,023 to 30,353/34,023 on D28 with zero lost correct labels.
+The increase comes from s1123. Learned relations improve held pair
+classification and leave D28 numbering unchanged. A1 still exceeds
+the 1% damage guard against the retained R2/G0 method. R2/H0 remains
+the scientific reference and Phase 1 remains open.
+Caudal-first single-region selection loses 2,184 previously correct
+D28 labels. Combining support and caudal position improves edge
+error and leaves final D28 numbering unchanged.
+[Model B V14.1 report](docs/research/PHASE1_MODEL_B_V14_1_REPORT.md).
+
 ## Phase 1 Model B V13.9
 
 J-Long and J-Mixed both completed 666 matched updates. On D28,

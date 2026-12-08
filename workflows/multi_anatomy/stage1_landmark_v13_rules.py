@@ -41,6 +41,36 @@ def sacral_support(x, probability, cfg, *, naive=False, omit=None):
             "profiles_agreeing": len(good)}
 
 
+def sacral_regions(x, probability, visits, cfg):
+    """Group repeated observations of a measured support region across thresholds."""
+    v7, v71 = read_json(V7), read_json(V71)
+    groups = []
+    tolerance = cfg["anchor_maximum_interval_mm"]
+    for threshold in cfg["anchor_probabilities"]:
+        settings = {**v7, "sacrum_minimum_probability": threshold}
+        for region in robust_anchor(x, probability, v71, settings, regions=True):
+            region["threshold"] = threshold
+            region["lanes"] = [] if visits is None else np.unique(
+                visits["lane"][np.isin(visits["map"], region["vertices"])]).tolist()
+            def agrees(group):
+                return all(abs(other["s"] - region["s"]) <= tolerance and
+                           np.intersect1d(other["vertices"], region["vertices"]).size
+                           for other in group)
+            match = next((group for group in groups if agrees(group)), None)
+            if match is None:
+                groups.append([region])
+            elif all(other["threshold"] != threshold for other in match):
+                match.append(region)
+    output = []
+    for group in groups:
+        representative = min(group, key=lambda r: abs(r["threshold"] - .75))
+        interval = [min(r["s"] for r in group), max(r["s"] for r in group)]
+        output.append({**representative, "interval": interval, "profiles_agreeing": len(group),
+                       "thresholds": [r["threshold"] for r in group],
+                       "valid": len(group) >= cfg["anchor_minimum_stable_profiles"]})
+    return sorted(output, key=lambda r: (-r["profiles_agreeing"], -len(r["lanes"]), -len(r["vertices"]), r["s"]))
+
+
 def descriptors(x, semantic, probability, membership, visits, anchor, cfg):
     result = []
     across = anchor.get("lateral")

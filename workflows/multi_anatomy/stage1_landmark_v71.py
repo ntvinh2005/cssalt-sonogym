@@ -11,7 +11,7 @@ from .stage1_landmark_v7 import (
 )
 
 
-def robust_anchor(x, p, cfg, v7):
+def robust_anchor(x, p, cfg, v7, *, regions=False):
     idx=np.flatnonzero((p[:,3]>=v7["sacrum_minimum_probability"])&(p.argmax(1)==3))
     step,window=cfg["anchor_bin_mm"],cfg["anchor_window_mm"]
     options=[]
@@ -39,18 +39,24 @@ def robust_anchor(x, p, cfg, v7):
                 continue
             mass=float(np.minimum(a[run,1],count).sum()*np.median(a[run,3]))
             options.append((mass,span,core,ids,profile))
-    if not options:
+    if not options and not regions:
         return {"vertices":np.empty(0,int),"valid":False,"reason":"insufficient broad continuous sacral support",
                 "excluded":idx.tolist(),"profiles":[]}
-    _,(lo,hi),core,ids,profile=max(options,key=lambda q:q[0])
-    edge=float(np.quantile(x[core,0],.95))
-    band=core[x[core,0]>=edge-v7["sacrum_edge_band_mm"]]
-    y,z=np.median(x[band,1:],axis=0)
-    return {"vertices":core,"valid":True,"reason":"cranial edge of broad measured sacral support",
-            "s":edge,"lateral":float(y),"anchor_xyz":[edge,float(y),float(z)],
-            "edge_vertices":len(band),"confidence":float(p[core,3].mean()),
-            "support_interval_mm":[lo,hi],"profiles":profile,
-            "excluded":np.setdiff1d(idx,core).tolist(),"component_vertices":len(ids)}
+
+    def describe(option):
+        _,(lo,hi),core,ids,profile=option
+        edge=float(np.quantile(x[core,0],.95))
+        band=core[x[core,0]>=edge-v7["sacrum_edge_band_mm"]]
+        y,z=np.median(x[band,1:],axis=0)
+        return {"vertices":core,"valid":True,"reason":"cranial edge of broad measured sacral support",
+                "s":edge,"lateral":float(y),"anchor_xyz":[edge,float(y),float(z)],
+                "edge_vertices":len(band),"confidence":float(p[core,3].mean()),
+                "support_interval_mm":[lo,hi],"profiles":profile,
+                "excluded":np.setdiff1d(idx,core).tolist(),"component_vertices":len(ids)}
+
+    if regions:
+        return [describe(q) for q in sorted(options,key=lambda q:-q[0])]
+    return describe(max(options,key=lambda q:q[0]))
 
 
 def consensus_anchor(a,b,cfg):
