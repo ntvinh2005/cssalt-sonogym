@@ -247,7 +247,8 @@ def probability_free_maps(rows,ranked,independent,alignments,anchor,anchors,prio
     observations={r["id"]:r for r in rows}
     top=ranked[0] if ranked else None
     near=[h for h in ranked if top["score"]-h["score"]<=margin]
-    mapped=[propagate(h,observations,prior,cfg,evidence,propagation=="cautious") if propagation else h["labels"]
+    mapped=[h["completed"] if propagation=="cautious" and "completed" in h else
+            propagate(h,observations,prior,cfg,evidence,propagation=="cautious") if propagation else h["labels"]
             for h in near]
     positions=display_positions(top,observations) if top else (alignments[0]["positions"] if alignments else [])
     relative={i:p["slot"]+1 for p in positions for i in p["members"]}

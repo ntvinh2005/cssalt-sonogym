@@ -66,7 +66,7 @@ def differences(high_pool, low_pool=None, cap=64):
     return (left[i]-right[j])*np.sign(a[i]-b[j])[:, None]
 
 
-def fit(records, penalty, fraction):
+def fit(records, penalty, fraction, *, feature_names=FEATURES):
     """Balance parent anatomies, then normalize natural and synthetic scene contributions."""
     values, weights, parents = [], [], {}
     for sid, groups in sorted(records.items()):
@@ -92,7 +92,7 @@ def fit(records, penalty, fraction):
     scale = np.maximum(np.sqrt(np.average(x*x, axis=0, weights=w)), .08)
     coef,trace = fit_logistic(np.concatenate((x,-x))/scale, np.repeat([1.,0.],len(x)),
                              np.tile(w*.5,2), penalty=penalty)
-    return {"features": FEATURES, "coefficients": (coef[:-1]/scale).tolist(), "scale": scale.tolist(),
+    return {"features": feature_names, "coefficients": (coef[:-1]/scale).tolist(), "scale": scale.tolist(),
             "penalty": penalty, "synthetic_fraction": fraction, "objective": trace, "parents": parents}
 
 

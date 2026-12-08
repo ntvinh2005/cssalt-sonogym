@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V14.2
+
+Propagation-aware ranking and local contradiction features preserve
+the exact V14.1 A1 map on D28 and both historical cohorts after
+conservative inner validation. Before the no-change decision, the
+propagated top-1 changes by +20 correct D28 points with B1 and −413
+with B2. Retain V14.1 A1 as the experimental reference, R2/G0 as the
+official retained method, and R2/H0 as the scientific reference.
+[Model B V14.2 report](docs/research/PHASE1_MODEL_B_V14_2_REPORT.md).
+
 ## Phase 1 Model B V14.1
 
 Measured multi-candidate Sacrum anchoring improves J-Long/S2 from

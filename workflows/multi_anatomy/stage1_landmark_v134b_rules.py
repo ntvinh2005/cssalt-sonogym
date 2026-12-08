@@ -101,7 +101,7 @@ def features(h, starts):
 
 
 def deterministic(vector):
-    order, same, coverage, observations, spacing, anchor, caudal, missing, _ = vector
+    order, same, coverage, observations, spacing, anchor, caudal, missing, _, *_ = vector
     return .26*order+.18*same+.15*(.5*coverage+.5*observations)+.13*spacing+.28*anchor-.10*caudal-.04*missing
 
 
