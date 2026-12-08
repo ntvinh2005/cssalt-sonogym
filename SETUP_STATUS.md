@@ -1,5 +1,17 @@
 # Setup status
 
+## Phase 1 Model B V13.6
+
+The R2 global assignment generator raises the measured D28 raw candidate
+maximum from 30,063 to 30,127 points while frozen-head G2 reduces final
+accuracy from 28,358 to 24,445 correct. Grouped confidence preserves
+G0. G4 was not authorized by the predefined measured gate. On exposed
+retrospective anatomy the pool can represent the complete clean s1233
+L3 group and three of four s1372 L3 clusters. Retain V13.5-A G0 as the
+experimental method and R2/H0 as the scientific reference. Phase 1
+remains open.
+[Model B V13.6 report](docs/research/PHASE1_MODEL_B_V13_6_REPORT.md).
+
 ## Phase 1 Model B V13.5-A
 
 On measured D28, the selected R2/S5-K50 reaches 28,358/34,023

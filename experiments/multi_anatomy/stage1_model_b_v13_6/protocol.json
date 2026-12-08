@@ -1,0 +1,19 @@
+{
+  "base": "0ff0aaefa65a2974f1846beebcf56c0d02d4f23e",
+  "representation": "R2",
+  "width": 180,
+  "partitions": 24,
+  "support_order": 0.70,
+  "order_gap_fraction": 0.55,
+  "pair_window_slots": 2.7,
+  "anchor_residual_limit": 5.5,
+  "relative_minimum_occupied": 2,
+  "confidence_margin_fractions": [0.0, 0.25, 0.75, 1.5],
+  "override_margin_fractions": [0.0, 1.0, 3.0, 6.0],
+  "ranker_penalties": [0.05, 0.5],
+  "retrain_minimum_pool_gain": 0.01,
+  "retrain_minimum_regret": 0.02,
+  "guard_correct_damage": 0.01,
+  "bootstrap": {"seed": 6134, "draws": 10000},
+  "selection": "G0 remains the chosen benchmark unless an alternative improves point-micro and anatomy-macro, preserves strict and 75% recovery, adds no severe cases, blank cases or systematic shifts, and damages at most 1% of G0's correct points. Preserve the same guard against archived T1 as a separately reported comparison. On passing alternatives select by V13.4-B engineering-then-accuracy ordering. G4 requires the preregistered D28 raw-pool gain and regret; no additional synthetic variants."
+}
