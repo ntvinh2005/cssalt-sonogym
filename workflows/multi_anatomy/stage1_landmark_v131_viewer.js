@@ -122,7 +122,7 @@ v7Appearance = function(layer, mode) {
     ? decode(currentMap.offline?.oracle_levels?.[oracleMenu.value], Uint8Array) : [];
   for (let i=0; i<a.absolute.length; i++) {
     const v = decoded.part[i] === 3 ? 6 : a.absolute[i];
-    if ((level.value && Number(level.value)!==v) || (hideFlags.checked && a.flags[i]) ||
+    if ((level.value && Number(level.value)!==v) || (hideFlags.checked && (a.flags[i]&3)) ||
         (hideUnknown.checked && v===0)) v7Visible[i]=0;
   }
   return i => {
@@ -137,7 +137,7 @@ v7Appearance = function(layer, mode) {
     if (mode==='v131SAP') return a.family[i]&2 ? palette[relative||2] : grayV8;
     if (mode==='v131SP') return a.family[i]&4 ? palette[relative||3] : grayV8;
     if (mode==='v131Primary') return primary != null && a.family[i]&(1<<primary) ? palette[relative||1] : grayV8;
-    if (mode==='v131Flags') return a.flags[i]===1 ? [1,.71,.27] : a.flags[i] ? [.94,.38,.35] : grayV8;
+    if (mode==='v131Flags') return (a.flags[i]&3)===1 ? [1,.71,.27] : (a.flags[i]&3) ? [.94,.38,.35] : grayV8;
     if (mode==='v131Unresolved') return absolute ? grayV8 : [.94,.72,.27];
     if (mode==='v131Expected' && evaluator()) return palette[expected[i]] ?? grayV8;
     if (mode==='v131Error' && evaluator()) return [grayV8,[.32,.78,.55],[.94,.38,.35],[.94,.72,.27]][numberingErrors[i]];

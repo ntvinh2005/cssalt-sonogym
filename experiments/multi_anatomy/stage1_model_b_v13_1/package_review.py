@@ -33,7 +33,8 @@ def sealed(path):
     return json.loads(path.read_text())
 
 
-def package(out):
+def package(out, version="13_1", *, dependencies=()):
+    multitrack = version == "13_2"
     review = out/"review"
     review_manifest = sealed(review/"review_manifest.json")
     lock = sealed(out/"actor_freeze.json")
@@ -51,9 +52,15 @@ def package(out):
         path = review/mode/name
         check(path, review_manifest[f"{mode}_index_sha256"])
         add(path)
-    plot = review/"accuracy_coverage.png"
-    check(plot, review_manifest["accuracy_coverage_sha256"])
-    add(plot)
+    if not multitrack or "accuracy_coverage_sha256" in review_manifest:
+        plot = review/"accuracy_coverage.png"
+        check(plot, review_manifest["accuracy_coverage_sha256"])
+        add(plot)
+    if multitrack:
+        for role in ("fitting", "calibration", "retrospective"):
+            observability = sealed(out/f"observability_{role}.json")
+            if observability["role"] != role:
+                raise ValueError(f"Unexpected observability receipt for {role}")
     regex = re.compile(r'<script id="dataset" type="application/json">(.*?)</script>', re.S)
     roles = {}
     for sid, row in review_manifest["sessions"].items():
@@ -63,7 +70,7 @@ def package(out):
         sealed(actor)
         add(actor)
         add(actor.with_suffix(".sha256"))
-        if not row["exact_index_exports_verified"] or len(row["maps_sha256"]) < 48:
+        if not row["exact_index_exports_verified"] or len(row["maps_sha256"]) < (84 if multitrack else 48):
             raise ValueError(f"Unverified exact-index exports on {sid}")
         for name, stamp in row["maps_sha256"].items():
             path = review/name
@@ -84,6 +91,8 @@ def package(out):
                     raise ValueError(f"Privileged evidence in the actor page: {sid}")
             elif "identity" not in view["offline"] or any("offline" not in q for q in view["views"].values()):
                 raise ValueError(f"Missing evaluator evidence: {sid}")
+            if multitrack and not actor_page and set(view["offline"]["observability"]) != set(map(str, range(1,6))):
+                raise ValueError(f"Incomplete evaluator observability on {sid}")
             add(path)
     if roles != {"calibration": 4, "retrospective": 12}:
         raise ValueError("The review cohort differs from the registered cohort")
@@ -98,6 +107,8 @@ def package(out):
             result = entry[mode]
             if not all(result[k] for k in ("rotation", "pan", "zoom", "loaded_through_index", "webgl")):
                 raise ValueError(f"Incomplete Chromium checks for {mode}: {path}")
+            if multitrack and not result.get("multitrack_controls"):
+                raise ValueError(f"Missing multi-track Chromium interactions: {path}")
             name = next(k for k in row["view_sha256"] if k.startswith(mode+"/"))
             check(review/name, result["html_sha256"])
             screenshot = review/result["screenshot"]
@@ -116,19 +127,23 @@ def package(out):
                 add(seal)
     add(review/"review_manifest.json")
     add(review/"review_manifest.sha256")
-    config = Path(__file__).resolve().parent
-    project = config.parents[2]
+    previous = Path(__file__).resolve().parent
+    project = previous.parents[2]
+    config = previous.with_name(f"stage1_model_b_v{version}")
+    suffix = "v" + version.replace("_", "")
+    for name in dependencies:
+        files[name] = project/name
     for path in config.iterdir():
         if path.is_file() and path.suffix in (".py", ".md", ".json"):
             files[path.name] = path
-    files["REPORT.md"] = project/"docs/research/PHASE1_MODEL_B_V13_1_REPORT.md"
-    for globs in (("tests", "*v131*"), ("workflows/multi_anatomy", "stage1_landmark_v131_*"),
-                  ("hpg/jobs", "stage1_landmark_v131_*")):
+    files["REPORT.md"] = project/f"docs/research/PHASE1_MODEL_B_V{version}_REPORT.md"
+    for globs in (("tests", f"*{suffix}*"), ("workflows/multi_anatomy", f"stage1_landmark_{suffix}_*"),
+                  ("hpg/jobs", f"stage1_landmark_{suffix}_*")):
         for path in (project/globs[0]).glob(globs[1]):
             if path.is_file():
                 files[str(path.relative_to(project))] = path
     hashes = {name: digest(path) for name, path in sorted(files.items())}
-    target = out/"MODEL_B_V13_1_REVIEW.zip"
+    target = out/f"MODEL_B_V{version}_REVIEW.zip"
     pending = target.with_suffix(".pending.zip")
     with ZipFile(pending, "w", ZIP_DEFLATED, compresslevel=3) as archive:
         for name, path in sorted(files.items()):

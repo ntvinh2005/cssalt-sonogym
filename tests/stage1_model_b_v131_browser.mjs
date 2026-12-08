@@ -6,7 +6,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
-const [chrome, root, sid] = process.argv.slice(2);
+const [chrome, root, sid, revision] = process.argv.slice(2);
+const multitrack = revision === 'V13.2';
 const manifest = JSON.parse(readFileSync(join(root,'review_manifest.json')));
 const row = manifest.sessions[sid];
 const profile = mkdtempSync(join(tmpdir(),'sonogym-v131-browser-'));
@@ -102,10 +103,31 @@ try {
         if (document.querySelector('#v131Hypothesis').textContent.includes('NaN'))
           throw Error('An alternative numbering hypothesis has no displayable score or cost');
       }
-      sel('v131ClusterArm','R2');sel('v131NumberingArm','B3');sel('v131Family','SAP');
-      if (document.querySelector('#atlasMethod').value!=='R2/B3/SAP') throw Error('Methods did not switch');
+      sel('v131ClusterArm','R2');sel('v131NumberingArm', ${multitrack} ? 'B4' : 'B3');
+      sel('v131Family', ${multitrack} ? 'best' : 'SAP');
+      const method = ${multitrack} ? 'R2/B4/best' : 'R2/B3/SAP';
+      if (document.querySelector('#atlasMethod').value!==method) throw Error('Methods did not switch');
+      if (${multitrack}) {
+        const selected = view.views[method].labeling;
+        const labels = decode(selected.bins.absolute,Uint8Array), flags = decode(selected.bins.flags,Uint8Array);
+        if (labels.some((level,i)=>Boolean(level)!==Boolean(flags[i]&16)))
+          throw Error('Best-estimate flags do not align with measured vertex labels');
+        const c = selected.consensus, trackNames = ['TP-A','TP-B','SAP-A','SAP-B','SP'];
+        if (Object.keys(c.tracks).sort().join()!==trackNames.sort().join() ||
+            !Array.isArray(c.forward) || !Array.isArray(c.backward) || c.latent.some(p=>p.vertices?.length))
+          throw Error('The review did not expose independent associations without latent geometry');
+        for (const key of ['tracks','consensus','forward','backward']) {
+          sel('v132Association',key);
+          if (!document.querySelector('[data-association="v132"]')) throw Error('Missing association overlay '+key);
+        }
+        const position = document.querySelector('#v132Position');
+        if (position.options.length>1) sel('v132Position','0');
+        if (!document.querySelector('#v132Evidence').textContent.includes('missing hypotheses'))
+          throw Error('Missing consensus position inspection');
+      }
       for (const color of ['atlasRaw','atlasPartColor','atlasIdentity','v131Level','v131Relative','v131TP',
-          'v131SAP','v131SP','v131Primary','v131SacrumOriginal','v131SacrumImproved','v131Flags','v131Unresolved']) {
+          'v131SAP','v131SP','v131Primary','v131SacrumOriginal','v131SacrumImproved','v131Flags','v131Unresolved',
+          ...(${multitrack}?['v132Confidence','v132Support','v132Propagated','v132Outside','v132Tracks']:[])]) {
         const opt = document.querySelector('#colors option[value="'+color+'"]');
         if (!opt || opt.hidden) throw Error('Missing measured layer '+color);
         sel('colors',color);
@@ -123,6 +145,8 @@ try {
         sel('viewerMode','evaluator');
         if (hasEvaluator.hidden || !view.offline?.identity || !view.views[document.querySelector('#atlasMethod').value].offline?.oracle_levels?.A)
           throw Error('Missing evaluator reference layers');
+        if (${multitrack} && Object.keys(view.offline.observability).sort().join()!=='1,2,3,4,5')
+          throw Error('Missing evaluator-only per-level observation audit');
         for (const color of ['v131Error','v131Expected','v131Oracle']) sel('colors',color);
         sel('atlasRegion','0');
         if (!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices')) throw Error('Missing evaluator cluster evidence');
@@ -133,7 +157,7 @@ try {
       const gl = canvas.getContext('webgl');
       if (!gl || gl.getError()!==0) throw Error('Measured WebGL render failed');
       const debug = gl.getExtension('WEBGL_debug_renderer_info');
-      return {n,xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
+      return {n,multitrack_controls:${multitrack},xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
               width:canvas.width,height:canvas.height,webgl:gl.getParameter(gl.VERSION),
               renderer:gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER)};
     })()`);

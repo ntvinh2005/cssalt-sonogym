@@ -25,8 +25,8 @@ FAMILIES = ("TP", "SAP", "TP-SAP", "TP-SAP-SP")
 ROLE_CASES = {"calibration": 4, "retrospective": 12}
 
 
-def template():
-    html = viewer_template().replace("V9 measured anatomical part instances", "V13.1 measured vertebral labels")
+def template(version="V13.1", extension=""):
+    html = viewer_template().replace("V9 measured anatomical part instances", f"{version} measured vertebral labels")
     html = html.replace("const parts=['TP','SAP','SP','Sacrum'];", "const parts=['TP','SAP','SP','Sacrum','Other'];")
     html = html.replace("[.68,.40,.89]]", "[.68,.40,.89],[.58,.61,.64]]")
     html = html.replace("Anonymous anatomical clusters", "Original anatomical instances")
@@ -37,7 +37,7 @@ def template():
     needle = "window.addEventListener('resize',draw);rebuild();"
     if html.count(needle) != 1:
         raise ValueError("The viewer initialization contract has changed")
-    return html.replace(needle, script + "\n" + needle)
+    return html.replace(needle, script + "\n" + extension + needle)
 
 
 def anchor_metadata(anchor, origin):
@@ -52,7 +52,6 @@ def anchor_metadata(anchor, origin):
         points = [anchor_marker(s, anchor, origin) if s is not None else None for s in values]
     return {"valid": anchor.get("valid", False), "edge": edge, "interval": interval,
             "reason": anchor.get("reason"), "markers": points,
-            "uncertainty_mm": anchor.get("uncertainty_mm"),
             "uncertainty_mm": anchor.get("uncertainty_mm"),
             "source": anchor.get("source", anchor.get("name", anchor.get("kind")))}
 
@@ -117,19 +116,21 @@ def choose_view(available, selected):
     return key
 
 
-def methods_for(actor):
+def methods_for(actor, required=None):
     methods = actor["rules"]
-    required = {*RULES, *(f"B3/{family}" for family in FAMILIES)}
+    if required is None:
+        required = {*RULES, *(f"B3/{family}" for family in FAMILIES)}
     if not required <= methods.keys():
-        raise ValueError("The measured review requires B0–B3 and all four B3 evidence variants")
+        raise ValueError(f"Measured review methods are absent: {sorted(required - methods.keys())}")
     return methods
 
 
-def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selected):
+def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selected, *,
+                required=None, export_rules=RULES, metadata_fn=metadata, map_fn=None):
     views, exports, proxy = {}, {}, {}
     for arm in ARMS:
         pred = actors[arm]
-        methods = methods_for(predicted[arm])
+        methods = methods_for(predicted[arm], required)
         rows, arrays, view = build_view(pred["membership"], pred["semantic"], pred["probability"],
                                         np.full(len(xyz), -1, np.int8), xyz, origin, visits, pred["membership"])
         locations = {r["instance_id"]: r["anchor_view_mm"] for r in view["regions"]}
@@ -137,7 +138,7 @@ def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selec
         original_anchor = methods["B0"]["anchor"]
         improved_anchor = methods["B1"]["anchor"]
         for rule, value in methods.items():
-            labels = maps(pred, value)
+            labels = maps(pred, value) if map_fn is None else map_fn(pred, value, rule)
             evidence = {q["id"]: q for q in value["clusters"]}
             if set(locations) != set(evidence):
                 raise ValueError(f"Numbering changed the original membership in {sid}/{arm}/{rule}")
@@ -148,10 +149,10 @@ def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selec
                 regions.append({**region, "levelLabel": level, "numbering": q})
             view_key = f"{arm}/{rule}"
             views[view_key] = {**view, "regions": regions,
-                               "labeling": metadata(pred, value, original_anchor, improved_anchor,
+                               "labeling": metadata_fn(pred, value, original_anchor, improved_anchor,
                                                     origin, locations, labels)}
             folder = out/"review/maps"/sid/arm/rule
-            if rule in RULES or view_key == selected:
+            if rule in export_rules or view_key == selected:
                 for name, digest in numerical(folder, xyz, indices, pred, *labels).items():
                     exports[str((folder/name).relative_to(out/"review"))] = digest
     return views, exports, proxy
@@ -185,7 +186,8 @@ def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
     return evaluated
 
 
-def render_case(out, role, item, selected, actor_hash, oracle_data, page):
+def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
+                actor_builder=actor_views, offline_context=None, version="V13.1"):
     sid, row, scene, actors, args = item
     path = out/"actor"/f"{sid}.json"
     check(path, actor_hash)
@@ -210,7 +212,7 @@ def render_case(out, role, item, selected, actor_hash, oracle_data, page):
     picked = choose_view({f"{arm}/{rule}" for arm in ARMS for rule in predicted[arm]["rules"]}, selected)
     layout = {"clustering": True, "levelLabeling": True, "method": picked, "baseline_arm": "A0/B0",
               "frames": all_visits["frame"], "lanes": all_visits["lane"]}
-    views, exports, proxy = actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, picked)
+    views, exports, proxy = actor_builder(out, sid, predicted, xyz, indices, actors, visits, origin, picked)
     for mode in ("actor", "evaluator"):
         (out/"review"/mode/sid).mkdir(parents=True, exist_ok=True)
     avatar = save_viewer(out/"review/actor"/sid, page, {sid: json_value({**shared, "v7": {**layout, "views": views}})}, True)
@@ -218,9 +220,11 @@ def render_case(out, role, item, selected, actor_hash, oracle_data, page):
     evaluated = evaluator_views(predicted, actors, views, proxy, ref, oracle_data)
     offline = {"identity": encode(np.maximum(ref["truth"]+1, 0), "<u2"),
                "owner": encode(np.where(ref["sacrum"], 6, ref["owner"]), "u1")}
+    if offline_context is not None:
+        offline.update(offline_context)
     example = save_viewer(out/"review/evaluator"/sid, page,
                           {sid: json_value({**shared, "v7": {**layout, "views": evaluated, "offline": offline}})})
-    print("Verified V13.1 measured review", role, sid, len(xyz), flush=True)
+    print(f"Verified {version} measured review", role, sid, len(xyz), flush=True)
     return {"role": role, "vertices": len(xyz), "methods": list(views), "selected": picked,
             "exact_index_exports_verified": True,
             "xyz_sha256": sha256(xyz_encoded.tobytes()).hexdigest(),
