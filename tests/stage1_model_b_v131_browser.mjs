@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
 const [chrome, root, sid, revision] = process.argv.slice(2);
-const anatomyAssociation = revision === 'V13.3';
+const ordinal = revision === 'V13.4-A';
+const anatomyAssociation = ordinal || revision === 'V13.3';
 const multitrack = anatomyAssociation || revision === 'V13.2';
 const manifest = JSON.parse(readFileSync(join(root,'review_manifest.json')));
 const row = manifest.sessions[sid];
@@ -61,7 +62,7 @@ try {
     return result.result.value;
   }
   async function until(expression) {
-    for (let n=0;n<70;n++) {
+    for (let n=0;n<(ordinal ? 200 : 70);n++) {
       if (await evaluate(expression)) return;
       await wait(150);
     }
@@ -154,6 +155,25 @@ try {
             throw Error('The sealed calibrated candidate could not be selected');
         }
       }
+      if (${ordinal}) {
+        sel('v131NumberingArm','B5');sel('v131Family','best');
+        const method = document.querySelector('#atlasMethod').value;
+        if (method !== 'R2/B5/best') throw Error('Could not switch to ordinal best-estimate map');
+        const current = view.views[method].labeling;
+        const labels = decode(current.bins.absolute,Uint8Array), flags = decode(current.bins.flags,Uint8Array);
+        if (labels.some((level,i)=>Boolean(level)!==Boolean(flags[i]&16)))
+          throw Error('Ordinal best-estimate flags differ from measured labels');
+        if (Object.keys(current.ordinal).length!==5) throw Error('Missing ordinal trace');
+        const track = Object.entries(current.ordinal).find(([,t])=>t.forward.length>0)?.[0];
+        if (!track) throw Error('No independent track hypothesis exposed');
+        sel('v134aTrack',track);sel('v134aDirection','forward');
+        const sequence = document.querySelector('#v134aSequence');
+        sel('v134aSequence',sequence.options.length>1?'1':'0');
+        if (!document.querySelector('#v134aEvidence').textContent.includes('Missing ordinal slots') ||
+            !document.querySelector('[data-association="v134a"]'))
+          throw Error('Could not inspect an independent ordinal hypothesis');
+        sel('v134aTrack','');
+      }
       for (const color of ['atlasRaw','atlasPartColor','atlasIdentity','v131Level','v131Relative','v131TP',
           'v131SAP','v131SP','v131Primary','v131SacrumOriginal','v131SacrumImproved','v131Flags','v131Unresolved',
           ...(${multitrack}?['v132Confidence','v132Support','v132Propagated','v132Outside','v132Tracks']:[])]) {
@@ -172,8 +192,21 @@ try {
       if (!${actor}) {
         if (!hasEvaluator?.hidden) throw Error('Evaluator overlay visible before evaluator mode');
         sel('viewerMode','evaluator');
-        if (hasEvaluator.hidden || !view.offline?.identity || !view.views[document.querySelector('#atlasMethod').value].offline?.oracle_levels?.A)
+        const overlays = view.views[document.querySelector('#atlasMethod').value].offline?.oracle_levels;
+        if (hasEvaluator.hidden || !view.offline?.identity || !overlays?.[${ordinal}?'Perfect':'A'])
           throw Error('Missing evaluator reference layers');
+        if (${ordinal}) {
+          if (!overlays.Pool) throw Error('Missing whole-case candidate-pool Oracle');
+          for (const mask of Object.values(view.offline.oracle_conditioned)) {
+            const truth = decode(mask.qualified_mask,Uint8Array), best = decode(mask.correct_mask,Uint8Array);
+            if (best.length!==n || truth.length!==n || best.some((k,i)=>k && !truth[i]) ||
+                best.reduce((s,k)=>s+k,0)!==mask.correct || truth.reduce((s,k)=>s+k,0)!==mask.qualified)
+              throw Error('Oracle mask failed exact-index or denominator check');
+          }
+          sel('v131Oracle','Pool');sel('colors','v134aOracleMask');
+          if (document.querySelector('#colors option[value="v134aOracleMask"]').hidden)
+            throw Error('Missing evaluator-only Oracle mask overlay');
+        }
         if (${multitrack} && Object.keys(view.offline.observability).sort().join()!=='1,2,3,4,5')
           throw Error('Missing evaluator-only per-level observation audit');
         for (const color of ['v131Error','v131Expected','v131Oracle']) sel('colors',color);
@@ -186,7 +219,7 @@ try {
       const gl = canvas.getContext('webgl');
       if (!gl || gl.getError()!==0) throw Error('Measured WebGL render failed');
       const debug = gl.getExtension('WEBGL_debug_renderer_info');
-      return {n,multitrack_controls:${multitrack},association_controls:${anatomyAssociation},xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
+      return {n,multitrack_controls:${multitrack},association_controls:${anatomyAssociation},ordinal_controls:${ordinal},xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
               width:canvas.width,height:canvas.height,webgl:gl.getParameter(gl.VERSION),
               renderer:gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER)};
     })()`);
@@ -235,25 +268,27 @@ try {
     reviews[mode] = {...audit,rotation:true,pan:true,zoom:true,loaded_through_index:true,html_sha256:checksum(html),
                      screenshot:name,screenshot_sha256:checksum(screenshot)};
   }
-  if (anatomyAssociation && row.comparison_path) {
-    const page = pathToFileURL(resolve(root,row.comparison_path)).href;
-    const index = pathToFileURL(resolve(root,'evaluator','index.html')).href;
-    const actorIndex = pathToFileURL(resolve(root,'actor','index_actor.html')).href;
-    await command('Page.navigate',{url:actorIndex});
-    await until('location.href==='+JSON.stringify(actorIndex)+'&&document.links.length>0');
+  async function comparison(path,mode,expectedPanels) {
+    const page = pathToFileURL(resolve(root,path)).href;
+    const actor = mode==='actor';
+    const index = pathToFileURL(resolve(root,mode,actor?'index_actor.html':'index.html')).href;
+    const other = pathToFileURL(resolve(root,actor?'evaluator':'actor',actor?'index.html':'index_actor.html')).href;
+    await command('Page.navigate',{url:other});
+    await until('location.href==='+JSON.stringify(other)+'&&document.links.length>0');
     assert.equal(await evaluate('Array.from(document.links).some(a=>a.href==='+JSON.stringify(page)+')'),false);
     await command('Page.navigate',{url:index});
     const link = 'Array.from(document.links).find(a=>a.href==='+JSON.stringify(page)+')';
     await until('location.href==='+JSON.stringify(index)+'&&!!'+link);
     await evaluate(link+'.click()');
-    await until('location.href==='+JSON.stringify(page)+'&&document.documentElement?.dataset.measuredWebgl==="6"');
+    await until('location.href==='+JSON.stringify(page)+'&&document.documentElement?.dataset.measuredWebgl==='+JSON.stringify(String(expectedPanels)));
     const audit = await evaluate(`(() => {
       const q = JSON.parse(document.querySelector('#comparison-data').textContent);
       const canvases = Array.from(document.querySelectorAll('#comparison canvas'));
       const contexts = canvases.map(c=>c.getContext('webgl'));
-      if (contexts.length!==6 || contexts.some(g=>!g || g.getError()!==0) ||
-          document.querySelectorAll('.matrices table').length!==2)
-        throw Error('Incomplete six-way comparison or confusion tables');
+      const tables = document.querySelectorAll('.matrices table').length;
+      if (contexts.length!==${expectedPanels} || contexts.some(g=>!g || g.getError()!==0) ||
+          (${actor} ? tables!==0 : tables<2))
+        throw Error('Incomplete comparison or confusion tables');
       return {xyz:q.xyz,index:q.vertexIndex,count:q.count,panels:canvases.length};
     })()`);
     assert.equal(checksum(Buffer.from(audit.xyz,'base64')),row.xyz_sha256);
@@ -270,15 +305,19 @@ try {
     await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+32,y:y+15,button:'left',buttons:1});
     await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:x+32,y:y+15,button:'left',clickCount:1});
     const after = await measure();
-    assert.ok(after.every((value,i)=>value!==before[i]),'The six measured views did not rotate together');
+    assert.ok(after.every((value,i)=>value!==before[i]),'The measured views did not rotate together');
     const image = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     const screenshot = Buffer.from(image.data,'base64');
-    const name = 'evaluator/'+sid+'/native_association_comparison.png';
+    const name = mode+'/'+sid+'/native_association_comparison.png';
     writeFileSync(join(root,name),screenshot);
-    reviews.comparison = {webgl:true,synchronized_rotation:true,loaded_through_index:true,
-        panels:audit.panels,html_sha256:checksum(readFileSync(join(root,row.comparison_path))),
+    return {webgl:true,synchronized_rotation:true,loaded_through_index:true,
+        panels:audit.panels,html_sha256:checksum(readFileSync(join(root,path))),
         screenshot:name,screenshot_sha256:checksum(screenshot)};
   }
+  if (anatomyAssociation && row.comparison_path)
+    reviews.comparison = await comparison(row.comparison_path,'evaluator',6);
+  if (ordinal && row.actor_comparison_path)
+    reviews.actor_comparison = await comparison(row.actor_comparison_path,'actor',4);
   assert.deepEqual(errors,[]);
   const evidence = {native_browser_webgl:true,anatomy:sid,role:row.role,exact_viewer_index_and_xyz:true,...reviews};
   writeFileSync(join(root,'browser_'+sid+'.json'),JSON.stringify(evidence,null,2)+'\n');

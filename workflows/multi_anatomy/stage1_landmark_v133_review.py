@@ -93,21 +93,24 @@ def case_comparison(out, sid, diagnostic, shared, views, offline):
         {"title": "V13.2 Oracle Relative", "labels": oracle["V132_Relative"]},
         {"title": "Qualified reference levels", "labels": offline["owner"]},
     ]
+    matrices = diagnostic["confusion"]
+    return write_comparison(out, sid, shared, panels, role="evaluator",
+        description=" ".join(filter(None, (diagnostic["mechanism"], diagnostic.get("uncertainty")))),
+        tables=matrix_html("Qualified target points", matrices["target_points"]) +
+               matrix_html("Matched frozen instances", matrices["matched_instances"]))
+
+
+def write_comparison(out, sid, shared, panels, *, role, description, tables="",
+                     heading="Association comparison"):
     measured = shared["layers"]["A_fused"]
     data = {"xyz": measured["xyz"], "origin": measured["origin"], "count": measured["count"],
             "vertexIndex": shared["vertexIndex"], "panels": panels}
     block = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
-    matrices = diagnostic["confusion"]
-    tables = matrix_html("Qualified target points", matrices["target_points"])
-    tables += matrix_html("Matched frozen instances", matrices["matched_instances"])
-    relative = f"evaluator/{sid}/association_comparison.html"
+    relative = f"{role}/{sid}/association_comparison.html"
     path = out/"review"/relative
-    description = escape(diagnostic["mechanism"])
-    if diagnostic.get("uncertainty"):
-        description += " " + escape(diagnostic["uncertainty"])
     path.write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(sid)} association comparison</title>
+<title>{escape(sid)} {escape(heading)}</title>
 <style>
 :root{{color-scheme:dark;font-family:system-ui;background:#101820;color:#dce6ee}}
 body{{margin:1.35rem auto;max-width:95rem;padding:0 1rem}}
@@ -123,9 +126,10 @@ th,td{{padding:.28rem .52rem;text-align:right;border:1px solid #435768;min-width
 td small{{display:block;font-size:.75rem;color:#bacbd8}} td.correct{{background:#20463c}}
 @media(max-width:760px){{#comparison{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 </style>
-<header><h1>{escape(sid)} · Association comparison</h1><a href="../index.html">Evaluator index</a>
-<a href="{PREFIX}.html">Inspect an edge</a><button id="reset" type="button">Reset view</button></header>
-<p>{description}</p><div class="legend" id="legend" aria-label="Level colors"></div>
+<header><h1>{escape(sid)} · {escape(heading)}</h1>
+<a href="../{"index_actor.html" if role == "actor" else "index.html"}">Anatomy index</a>
+<a href="{PREFIX}{"" if role == "evaluator" else "_actor"}.html">Inspect an edge</a><button id="reset" type="button">Reset view</button></header>
+<p>{escape(description)}</p><div class="legend" id="legend" aria-label="Level colors"></div>
 <div id="comparison"></div>
 <p>Drag to rotate all views. Alt-drag pans. Scroll to zoom.</p>
 <div class="matrices">{tables}</div>

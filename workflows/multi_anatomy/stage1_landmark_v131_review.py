@@ -127,7 +127,7 @@ def methods_for(actor, required=None):
 
 def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selected, *,
                 required=None, export_rules=RULES, metadata_fn=metadata, map_fn=None,
-                anchor_fn=None):
+                anchor_fn=None, shown=None):
     views, exports, proxy = {}, {}, {}
     for arm in ARMS:
         pred = actors[arm]
@@ -141,6 +141,8 @@ def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selec
         else:
             original_anchor, improved_anchor = anchor_fn(methods)
         for rule, value in methods.items():
+            if shown is not None and rule not in shown and f"{arm}/{rule}" != selected:
+                continue
             labels = maps(pred, value) if map_fn is None else map_fn(pred, value, rule)
             evidence = {q["id"]: q for q in value["clusters"]}
             if set(locations) != set(evidence):
@@ -178,6 +180,8 @@ def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
         reference_edge = reference
         for rule, value in predicted[arm]["rules"].items():
             key = f"{arm}/{rule}"
+            if key not in views:
+                continue
             absolute = maps(pred, value)[0]
             ev, _ = evaluation_layers(views[key], base, ref["truth"], proxy[arm])
             ev["offline"]["level_error"] = encode(np.where(ref["lumbar"], np.where(absolute == 0, 3,
@@ -191,7 +195,8 @@ def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
 
 
 def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
-                actor_builder=actor_views, offline_context=None, version="V13.1", comparison_builder=None):
+                actor_builder=actor_views, offline_context=None, version="V13.1", comparison_builder=None,
+                actor_comparison_builder=None):
     sid, row, scene, actors, args = item
     path = out/"actor"/f"{sid}.json"
     check(path, actor_hash)
@@ -230,7 +235,8 @@ def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
                           {sid: json_value({**shared, "v7": {**layout, "views": evaluated, "offline": offline}})})
     print(f"Verified {version} measured review", role, sid, len(xyz), flush=True)
     comparison = comparison_builder(shared, evaluated, offline) if comparison_builder else {}
-    return {**comparison,"role": role, "vertices": len(xyz), "methods": list(views), "selected": picked,
+    actor_comparison = actor_comparison_builder(shared, views) if actor_comparison_builder else {}
+    return {**comparison, **actor_comparison, "role": role, "vertices": len(xyz), "methods": list(views), "selected": picked,
             "exact_index_exports_verified": True,
             "xyz_sha256": sha256(xyz_encoded.tobytes()).hexdigest(),
             "vertex_index_sha256": sha256(indices_encoded.tobytes()).hexdigest(),

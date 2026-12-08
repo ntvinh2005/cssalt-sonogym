@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V13.4-A
+
+Track-first numbering was evaluated on D16, four calibration anatomies
+and twelve development-exposed retrospective anatomies. Calibration
+retained R2/B0. Ordinal alignment reduced the severe-case count on R2
+from two to zero, with lower anatomy-macro accuracy. The combined B5
+rule failed to preserve baseline accuracy and completely abstained on
+s0344 despite a strong candidate in its pool. Phase 1 remains open.
+V13.4-B requires separate approval.
+[Model B V13.4-A report](docs/research/PHASE1_MODEL_B_V13_4A_REPORT.md).
+
 ## Phase 1 Model B V13
 
 V13 reproduced the four frozen V12 clustering inputs and corrected the
