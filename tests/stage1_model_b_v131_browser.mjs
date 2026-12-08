@@ -7,9 +7,11 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
 const [chrome, root, sid, revision] = process.argv.slice(2);
-const multitrack = revision === 'V13.2';
+const anatomyAssociation = revision === 'V13.3';
+const multitrack = anatomyAssociation || revision === 'V13.2';
 const manifest = JSON.parse(readFileSync(join(root,'review_manifest.json')));
 const row = manifest.sessions[sid];
+const calibrated = anatomyAssociation ? manifest.selection.candidate_method : null;
 const profile = mkdtempSync(join(tmpdir(),'sonogym-v131-browser-'));
 const child = spawn(chrome, [
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
@@ -103,9 +105,10 @@ try {
         if (document.querySelector('#v131Hypothesis').textContent.includes('NaN'))
           throw Error('An alternative numbering hypothesis has no displayable score or cost');
       }
-      sel('v131ClusterArm','R2');sel('v131NumberingArm', ${multitrack} ? 'B4' : 'B3');
-      sel('v131Family', ${multitrack} ? 'best' : 'SAP');
-      const method = ${multitrack} ? 'R2/B4/best' : 'R2/B3/SAP';
+      const rule = ${anatomyAssociation} ? 'C4' : ${multitrack} ? 'B4' : 'B3';
+      const variant = ${multitrack} ? 'best' : 'SAP';
+      sel('v131ClusterArm','R2');sel('v131NumberingArm',rule);sel('v131Family',variant);
+      const method = 'R2/'+rule+'/'+variant;
       if (document.querySelector('#atlasMethod').value!==method) throw Error('Methods did not switch');
       if (${multitrack}) {
         const selected = view.views[method].labeling;
@@ -124,6 +127,32 @@ try {
         if (position.options.length>1) sel('v132Position','0');
         if (!document.querySelector('#v132Evidence').textContent.includes('missing hypotheses'))
           throw Error('Missing consensus position inspection');
+      }
+      if (${anatomyAssociation}) {
+        const box = view.views[method].labeling.association;
+        if (!box.edges.length || !Array.isArray(box.groups) || box.edges.some(e=>e.vertices.length!==2))
+          throw Error('The measured case is missing an inspectable association trace');
+        for (const mode of ['accepted','rejected','groups','baseline']) {
+          sel('v133Association',mode);
+          if (!document.querySelector('[data-association="v133"]')) throw Error('Missing 3D overlay '+mode);
+        }
+        sel('v133Edge','0');
+        if (!document.querySelector('#v133Evidence').textContent.includes('Expected adjacent-level displacement'))
+          throw Error('Missing 3D association evidence');
+        if (box.groups.length) {
+          sel('v133Group','0');
+          if (!document.querySelector('#v133Evidence').textContent.includes('Clusters'))
+            throw Error('Missing candidate group inspection');
+        }
+        sel('v133Edge','');sel('v133Group','');sel('v133Association','');
+        const candidate = ${JSON.stringify(calibrated)};
+        if (candidate?.endsWith('/calibrated')) {
+          sel('v131NumberingArm',candidate.split('/')[0]);
+          sel('v131Family','calibrated');
+          if (document.querySelector('#atlasMethod').value!=='R2/'+candidate ||
+              !document.querySelector('#v131Family').selectedOptions[0]?.textContent.includes('Calibrated margin'))
+            throw Error('The sealed calibrated candidate could not be selected');
+        }
       }
       for (const color of ['atlasRaw','atlasPartColor','atlasIdentity','v131Level','v131Relative','v131TP',
           'v131SAP','v131SP','v131Primary','v131SacrumOriginal','v131SacrumImproved','v131Flags','v131Unresolved',
@@ -157,7 +186,7 @@ try {
       const gl = canvas.getContext('webgl');
       if (!gl || gl.getError()!==0) throw Error('Measured WebGL render failed');
       const debug = gl.getExtension('WEBGL_debug_renderer_info');
-      return {n,multitrack_controls:${multitrack},xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
+      return {n,multitrack_controls:${multitrack},association_controls:${anatomyAssociation},xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
               width:canvas.width,height:canvas.height,webgl:gl.getParameter(gl.VERSION),
               renderer:gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER)};
     })()`);
@@ -205,6 +234,50 @@ try {
     writeFileSync(join(root,name),screenshot);
     reviews[mode] = {...audit,rotation:true,pan:true,zoom:true,loaded_through_index:true,html_sha256:checksum(html),
                      screenshot:name,screenshot_sha256:checksum(screenshot)};
+  }
+  if (anatomyAssociation && row.comparison_path) {
+    const page = pathToFileURL(resolve(root,row.comparison_path)).href;
+    const index = pathToFileURL(resolve(root,'evaluator','index.html')).href;
+    const actorIndex = pathToFileURL(resolve(root,'actor','index_actor.html')).href;
+    await command('Page.navigate',{url:actorIndex});
+    await until('location.href==='+JSON.stringify(actorIndex)+'&&document.links.length>0');
+    assert.equal(await evaluate('Array.from(document.links).some(a=>a.href==='+JSON.stringify(page)+')'),false);
+    await command('Page.navigate',{url:index});
+    const link = 'Array.from(document.links).find(a=>a.href==='+JSON.stringify(page)+')';
+    await until('location.href==='+JSON.stringify(index)+'&&!!'+link);
+    await evaluate(link+'.click()');
+    await until('location.href==='+JSON.stringify(page)+'&&document.documentElement?.dataset.measuredWebgl==="6"');
+    const audit = await evaluate(`(() => {
+      const q = JSON.parse(document.querySelector('#comparison-data').textContent);
+      const canvases = Array.from(document.querySelectorAll('#comparison canvas'));
+      const contexts = canvases.map(c=>c.getContext('webgl'));
+      if (contexts.length!==6 || contexts.some(g=>!g || g.getError()!==0) ||
+          document.querySelectorAll('.matrices table').length!==2)
+        throw Error('Incomplete six-way comparison or confusion tables');
+      return {xyz:q.xyz,index:q.vertexIndex,count:q.count,panels:canvases.length};
+    })()`);
+    assert.equal(checksum(Buffer.from(audit.xyz,'base64')),row.xyz_sha256);
+    assert.equal(checksum(Buffer.from(audit.index,'base64')),row.vertex_index_sha256);
+    assert.equal(audit.count,row.vertices);
+    const measure = () => evaluate('Array.from(document.querySelectorAll("#comparison canvas"),c=>c.toDataURL())');
+    const before = await measure();
+    const position = await evaluate(`(() => {
+      const r=document.querySelector('#comparison canvas').getBoundingClientRect();
+      return [Math.round(r.x+r.width*.45),Math.round(r.y+r.height*.45)];
+    })()`);
+    const [x,y] = position;
+    await command('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',buttons:1,clickCount:1});
+    await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+32,y:y+15,button:'left',buttons:1});
+    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:x+32,y:y+15,button:'left',clickCount:1});
+    const after = await measure();
+    assert.ok(after.every((value,i)=>value!==before[i]),'The six measured views did not rotate together');
+    const image = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    const screenshot = Buffer.from(image.data,'base64');
+    const name = 'evaluator/'+sid+'/native_association_comparison.png';
+    writeFileSync(join(root,name),screenshot);
+    reviews.comparison = {webgl:true,synchronized_rotation:true,loaded_through_index:true,
+        panels:audit.panels,html_sha256:checksum(readFileSync(join(root,row.comparison_path))),
+        screenshot:name,screenshot_sha256:checksum(screenshot)};
   }
   assert.deepEqual(errors,[]);
   const evidence = {native_browser_webgl:true,anatomy:sid,role:row.role,exact_viewer_index_and_xyz:true,...reviews};

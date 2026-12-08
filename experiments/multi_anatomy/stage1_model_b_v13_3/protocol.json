@@ -1,0 +1,23 @@
+{
+  "base_commit": "02e6ab0562b53d84ecbb6cd326247590dc8ab2d8",
+  "association_radius_fraction": 0.60,
+  "pair_score_floor": -0.35,
+  "group_beam": 5,
+  "partners_per_track": 2,
+  "pair_reward": 0.14,
+  "continuity_reward": 0.15,
+  "minimum_single_reliability": 0.66,
+  "minimum_group_reliability": 0.50,
+  "absolute_beam": 10,
+  "absolute_paths": 80,
+  "anchor_penalty_multiple": 1.42,
+  "omitted_support_penalty": 0.65,
+  "minimum_family_start_samples": 6,
+  "propagation_compatibility_floor": 0,
+  "margin_grid": [0.25, 0.55],
+  "minimum_calibration_correct_gain": 0.01,
+  "minimum_calibration_worst_gain": 0.05,
+  "max_calibration_correct_damage": 0.04,
+  "bootstrap": {"seed": 6133, "draws": 10000},
+  "cohort_exposure": "DEVELOPMENT_EXPOSED"
+}

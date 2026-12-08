@@ -265,19 +265,20 @@ def relative_paths(rows, prior, cfg, method, family, vote, constraint, independe
 
 
 def solve(rows, anchor, prior, cfg, method, *, family=(0,1,2), vote="weighted", constraint=True,
-          margin=None, best_estimate=False, start=None, oracle_positions=None, independent=None, cached=None):
+          margin=None, best_estimate=False, start=None, oracle_positions=None, independent=None, cached=None,
+          rank_paths=absolute_paths, associate=associations):
     """Return one level layer and retain different absolute assignments as hypotheses."""
     margin = cfg["default_margin"] if margin is None else margin
     independent = independent if independent is not None else tracks(rows,prior,cfg)
     nodes,forward,backward = cached if cached is not None else relative_paths(
         rows,prior,cfg,method,family,vote,constraint,independent,oracle_positions)
     limit = method!="B1" and constraint
-    hypotheses = absolute_paths(forward,backward,nodes,anchor,prior,cfg,limit,start,method in ("B3","B4"))
+    hypotheses = rank_paths(forward,backward,nodes,anchor,prior,cfg,limit,start,method in ("B3","B4"))
     plausible = [h for h in hypotheses if hypotheses[0]["score"]-h["score"]<=margin]
     top = hypotheses[0] if hypotheses else None
     relative_path = (top["score"],top["positions"],top["slots"]) if top else forward[0] if forward else None
     positions = position_view(nodes,relative_path)
-    mapping, reasons = associations(rows,plausible,nodes,prior,cfg,method=="B4")
+    mapping, reasons = associate(rows,plausible,nodes,prior,cfg,method=="B4")
     main = {cid: p["slot"] for p in positions for cid in p["members"]}
     duplicates = [r for p in positions for r in p["suppression"]]
     lookup = {r["id"]:r["kept"] for r in duplicates}

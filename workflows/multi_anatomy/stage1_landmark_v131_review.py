@@ -126,7 +126,8 @@ def methods_for(actor, required=None):
 
 
 def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selected, *,
-                required=None, export_rules=RULES, metadata_fn=metadata, map_fn=None):
+                required=None, export_rules=RULES, metadata_fn=metadata, map_fn=None,
+                anchor_fn=None):
     views, exports, proxy = {}, {}, {}
     for arm in ARMS:
         pred = actors[arm]
@@ -135,8 +136,10 @@ def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selec
                                         np.full(len(xyz), -1, np.int8), xyz, origin, visits, pred["membership"])
         locations = {r["instance_id"]: r["anchor_view_mm"] for r in view["regions"]}
         proxy[arm] = arrays["cluster"]
-        original_anchor = methods["B0"]["anchor"]
-        improved_anchor = methods["B1"]["anchor"]
+        if anchor_fn is None:
+            original_anchor, improved_anchor = (methods[key]["anchor"] for key in ("B0", "B1"))
+        else:
+            original_anchor, improved_anchor = anchor_fn(methods)
         for rule, value in methods.items():
             labels = maps(pred, value) if map_fn is None else map_fn(pred, value, rule)
             evidence = {q["id"]: q for q in value["clusters"]}
@@ -160,18 +163,19 @@ def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selec
 
 def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
     evaluated = {}
+    reference = next((r["A"]["numbering"]["anchor"].get("s") for r in oracle_data.values() if "A" in r), None)
     for arm in ARMS:
         pred = actors[arm]
         base = score_prediction(pred["membership"], pred["semantic"], ref["truth"], ref["references"])
         oracle_arrays = {}
-        for name, details in oracle_data[arm].items():
+        for name, details in oracle_data.get(arm, {}).items():
             numbering = details.get("numbering")
             if numbering is None:
                 continue
             use_reference_membership = details.get("reference_membership", name in {"C", "AC", "AC_start"})
             cloud = {**pred, "membership": np.where(ref["truth"] >= 0, ref["truth"], -1)} if use_reference_membership else pred
             oracle_arrays[name] = encode(maps(cloud, numbering)[0], "u1")
-        reference_edge = oracle_data[arm]["A"]["numbering"]["anchor"].get("s")
+        reference_edge = reference
         for rule, value in predicted[arm]["rules"].items():
             key = f"{arm}/{rule}"
             absolute = maps(pred, value)[0]
@@ -187,7 +191,7 @@ def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
 
 
 def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
-                actor_builder=actor_views, offline_context=None, version="V13.1"):
+                actor_builder=actor_views, offline_context=None, version="V13.1", comparison_builder=None):
     sid, row, scene, actors, args = item
     path = out/"actor"/f"{sid}.json"
     check(path, actor_hash)
@@ -225,7 +229,8 @@ def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
     example = save_viewer(out/"review/evaluator"/sid, page,
                           {sid: json_value({**shared, "v7": {**layout, "views": evaluated, "offline": offline}})})
     print(f"Verified {version} measured review", role, sid, len(xyz), flush=True)
-    return {"role": role, "vertices": len(xyz), "methods": list(views), "selected": picked,
+    comparison = comparison_builder(shared, evaluated, offline) if comparison_builder else {}
+    return {**comparison,"role": role, "vertices": len(xyz), "methods": list(views), "selected": picked,
             "exact_index_exports_verified": True,
             "xyz_sha256": sha256(xyz_encoded.tobytes()).hexdigest(),
             "vertex_index_sha256": sha256(indices_encoded.tobytes()).hexdigest(),

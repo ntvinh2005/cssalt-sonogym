@@ -34,7 +34,8 @@ def sealed(path):
 
 
 def package(out, version="13_1", *, dependencies=()):
-    multitrack = version == "13_2"
+    association = version == "13_3"
+    multitrack = association or version == "13_2"
     review = out/"review"
     review_manifest = sealed(review/"review_manifest.json")
     lock = sealed(out/"actor_freeze.json")
@@ -61,6 +62,12 @@ def package(out, version="13_1", *, dependencies=()):
             observability = sealed(out/f"observability_{role}.json")
             if observability["role"] != role:
                 raise ValueError(f"Unexpected observability receipt for {role}")
+    comparisons = set()
+    if association:
+        diagnostic = sealed(out/"failure_cases.json")
+        comparisons = set(diagnostic["failed_cases"])
+        if comparisons != set(review_manifest["comparison_cases"]):
+            raise ValueError("Failure review cases differ from the sealed diagnostic cases")
     regex = re.compile(r'<script id="dataset" type="application/json">(.*?)</script>', re.S)
     roles = {}
     for sid, row in review_manifest["sessions"].items():
@@ -94,9 +101,16 @@ def package(out, version="13_1", *, dependencies=()):
             if multitrack and not actor_page and set(view["offline"]["observability"]) != set(map(str, range(1,6))):
                 raise ValueError(f"Incomplete evaluator observability on {sid}")
             add(path)
+        if sid in comparisons:
+            comparison = review/row["comparison_path"]
+            if not row["comparison_path"].startswith(f"evaluator/{sid}/"):
+                raise ValueError(f"Failure-case comparison leaves the evaluator package: {sid}")
+            check(comparison, row["comparison_sha256"])
+            add(comparison)
     if roles != {"calibration": 4, "retrospective": 12}:
         raise ValueError("The review cohort differs from the registered cohort")
     browsers = set()
+    reviewed_cases, reviewed_comparisons = set(), set()
     for path in review.glob("browser_*.json"):
         entry = json.loads(path.read_text())
         row = review_manifest["sessions"][entry["anatomy"]]
@@ -109,13 +123,29 @@ def package(out, version="13_1", *, dependencies=()):
                 raise ValueError(f"Incomplete Chromium checks for {mode}: {path}")
             if multitrack and not result.get("multitrack_controls"):
                 raise ValueError(f"Missing multi-track Chromium interactions: {path}")
+            if association and not result.get("association_controls"):
+                raise ValueError(f"Missing 3D association Chromium interactions: {path}")
             name = next(k for k in row["view_sha256"] if k.startswith(mode+"/"))
             check(review/name, result["html_sha256"])
             screenshot = review/result["screenshot"]
             check(screenshot, result["screenshot_sha256"])
             add(screenshot)
+        sid = entry["anatomy"]
+        if sid in comparisons:
+            verified = entry.get("comparison", {})
+            if (verified.get("panels") != 6 or not all(verified.get(k) for k in
+                    ("webgl", "synchronized_rotation", "loaded_through_index"))):
+                raise ValueError(f"Missing native WebGL comparison evidence: {sid}")
+            check(review/row["comparison_path"], verified["html_sha256"])
+            screenshot = review/verified["screenshot"]
+            check(screenshot, verified["screenshot_sha256"])
+            add(screenshot)
+            reviewed_comparisons.add(sid)
         browsers.add(entry["role"])
+        reviewed_cases.add(sid)
         add(path)
+    if association and (reviewed_comparisons != comparisons or diagnostic["control"] not in reviewed_cases):
+        raise ValueError("Native Chromium checks must include all failure comparisons and the sealed control")
     if browsers != set(roles):
         raise ValueError("Native Chromium verification is required in both review cohorts")
     for pattern in ("*.json", "*.csv", "*.md", "*.log", "*.txt", "*.psv"):

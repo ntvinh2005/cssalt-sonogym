@@ -38,7 +38,7 @@ def numerical_layers(pred, result, rule):
     for cluster in result["clusters"]:
         status = FLAG_PROPAGATED if cluster.get("propagated") else 0
         status |= FLAG_OUTSIDE if cluster.get("outside_scope") else 0
-        if rule == "B4/best" and cluster["level"]:
+        if rule.endswith("/best") and cluster["level"]:
             status |= FLAG_BEST_ESTIMATE_MAP
             if cluster.get("uncertain"):
                 status |= FLAG_UNCERTAIN_ASSIGNMENT
