@@ -86,7 +86,7 @@ class ArchiveBank:
         return subset(self.raw,take),take,poses
 
 
-def reconstruct(raw,model,split,setup,method,threshold):
+def reconstruct(raw,model,split,setup,method,threshold, *, trace=None):
     cloud=fuse(raw,VOXEL)
     scene={"xyz":cloud["xyz_mm"],"vertex_index":np.arange(len(cloud["xyz_mm"]))}
     pred=prediction(scene,split,model,torch.device("cpu"))
@@ -117,6 +117,11 @@ def reconstruct(raw,model,split,setup,method,threshold):
             result["numbering"]=n.apply([h],[],0.,policy,anchor=corrected[h["anchor_index"]],
                                         anchors=[*n.anchors,*corrected[1:]])
             result["selected_raw"]=h["labels"]
+    if trace is not None:
+        trace.update(raw_anchor=initial, regions=regions, selected_raw=result["selected_raw"],
+                     relative_alignments=alignments,
+                     selected_anchor=result.get("selected_anchor", 0) if method == "C0"
+                     else next((i for i, a in enumerate(corrected) if a == result["numbering"]["anchor"]), 0))
     return cloud,pred,membership,n,result["numbering"],full_pool,evidence,corrected
 
 

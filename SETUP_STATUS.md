@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V14.5
+
+The frozen replay reproduced five archived cases exactly and verified
+seven full-scan maps. The stability audit attributes the s0703 collapse
+to selection of a shifted absolute hypothesis, confirms a separate
+Sacrum region-switching failure on s1123, and finds stable, incorrect
+numbering on s1391. Investigate incremental map consistency before
+another adaptive replay campaign. Retain V14.1 A1, R2/G0 and R2/H0 in
+their existing roles.
+[Model B V14.5 report](docs/research/PHASE1_MODEL_B_V14_5_REPORT.md).
+
 ## Phase 1 Model B V14.3–V14.4
 
 Common-support first-group and multi-group verification preserve all
