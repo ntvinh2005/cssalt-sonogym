@@ -127,9 +127,9 @@ def methods_for(actor, required=None):
 
 def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selected, *,
                 required=None, export_rules=RULES, metadata_fn=metadata, map_fn=None,
-                anchor_fn=None, shown=None):
+                anchor_fn=None, shown=None, arms=ARMS):
     views, exports, proxy = {}, {}, {}
-    for arm in ARMS:
+    for arm in arms:
         pred = actors[arm]
         methods = methods_for(predicted[arm], required)
         rows, arrays, view = build_view(pred["membership"], pred["semantic"], pred["probability"],
@@ -163,10 +163,10 @@ def actor_views(out, sid, predicted, xyz, indices, actors, visits, origin, selec
     return views, exports, proxy
 
 
-def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
+def evaluator_views(predicted, actors, views, proxy, ref, oracle_data, *, arms=ARMS):
     evaluated = {}
     reference = next((r["A"]["numbering"]["anchor"].get("s") for r in oracle_data.values() if "A" in r), None)
-    for arm in ARMS:
+    for arm in arms:
         pred = actors[arm]
         base = score_prediction(pred["membership"], pred["semantic"], ref["truth"], ref["references"])
         oracle_arrays = {}
@@ -196,7 +196,7 @@ def evaluator_views(predicted, actors, views, proxy, ref, oracle_data):
 
 def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
                 actor_builder=actor_views, offline_context=None, version="V13.1", comparison_builder=None,
-                actor_comparison_builder=None):
+                actor_comparison_builder=None, arms=ARMS, baseline_arm="A0/B0"):
     sid, row, scene, actors, args = item
     path = out/"actor"/f"{sid}.json"
     check(path, actor_hash)
@@ -218,15 +218,15 @@ def render_case(out, role, item, selected, actor_hash, oracle_data, page, *,
                          "name": "Measured fused surface", "lane": encode(fused["lane"], "u1"),
                          "observations": encode(fused["observations"], "<u2")}},
               "v5": {"predictions": {}, "cloud_sha256": row["cloud_sha256"]}}
-    picked = choose_view({f"{arm}/{rule}" for arm in ARMS for rule in predicted[arm]["rules"]}, selected)
-    layout = {"clustering": True, "levelLabeling": True, "method": picked, "baseline_arm": "A0/B0",
+    picked = choose_view({f"{arm}/{rule}" for arm in arms for rule in predicted[arm]["rules"]}, selected)
+    layout = {"clustering": True, "levelLabeling": True, "method": picked, "baseline_arm": baseline_arm,
               "frames": all_visits["frame"], "lanes": all_visits["lane"]}
     views, exports, proxy = actor_builder(out, sid, predicted, xyz, indices, actors, visits, origin, picked)
     for mode in ("actor", "evaluator"):
         (out/"review"/mode/sid).mkdir(parents=True, exist_ok=True)
     avatar = save_viewer(out/"review/actor"/sid, page, {sid: json_value({**shared, "v7": {**layout, "views": views}})}, True)
     ref = reference_data(args)
-    evaluated = evaluator_views(predicted, actors, views, proxy, ref, oracle_data)
+    evaluated = evaluator_views(predicted, actors, views, proxy, ref, oracle_data, arms=arms)
     offline = {"identity": encode(np.maximum(ref["truth"]+1, 0), "<u2"),
                "owner": encode(np.where(ref["sacrum"], 6, ref["owner"]), "u1")}
     if offline_context is not None:

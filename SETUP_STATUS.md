@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V13.8
+
+Exact R2 graph transfer to JH improves clustering from 510/526 to
+514/526 strict on D28 and from 211/239 to 217/239 retrospectively.
+Sacrum support is preserved. Fold-local S2 numbering reaches
+27,540/34,023 versus 28,358/34,023 for R2/G0 and fails preservation.
+Retain R2/G0 as the experimental method and R2/H0 as the scientific
+reference. Phase 1 remains open.
+[Model B V13.8 report](docs/research/PHASE1_MODEL_B_V13_8_REPORT.md).
+
 ## Phase 1 Model B V13.7
 
 On measured D28, the R2 two-interval Local Repair Oracle reaches
