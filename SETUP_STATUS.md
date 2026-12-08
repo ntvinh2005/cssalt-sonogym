@@ -1,5 +1,17 @@
 # Setup status
 
+## Phase 1 Model B V14.3–V14.4
+
+Common-support first-group and multi-group verification preserve all
+V14.1 A1 maps. A1 retains 30,353/34,023 D28 correct points. On five
+archive replay anatomies, uncertainty-directed requests at a matched
+128 attempts yield 9,278 fewer correct initially observed returns than
+ordinary raster continuation. The offline gate fails and the live
+pilot stays gated off. Retain R2/G0 officially and R2/H0 as the
+scientific reference.
+[V14.3 report](docs/research/PHASE1_MODEL_B_V14_3_REPORT.md) ·
+[V14.4 report](docs/research/PHASE1_MODEL_B_V14_4_REPORT.md).
+
 ## Phase 1 Model B V14.2
 
 Propagation-aware ranking and local contradiction features preserve
