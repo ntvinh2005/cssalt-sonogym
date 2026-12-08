@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V13.4-B
+
+D28 admits twelve additional measured anatomies through four frozen
+numbering folds. The development-selected JH/T3 reaches 70.1% outside
+the fitting folds and 56.3% on development-exposed retrospective anatomy.
+R2/H0 remains the reference. The selected rule does not justify a fresh
+confirmation run. Phase 1 remains open.
+[Model B V13.4-B report](docs/research/PHASE1_MODEL_B_V13_4B_REPORT.md).
+
 ## Phase 1 Model B V13.4-A
 
 Track-first numbering was evaluated on D16, four calibration anatomies

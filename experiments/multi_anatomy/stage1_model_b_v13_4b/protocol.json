@@ -1,0 +1,16 @@
+{
+  "base": "7ec9bbbb83489453f49e616c5be8c83ca8974dfb",
+  "fold_seed": 1342,
+  "folds": 4,
+  "inner_folds": 3,
+  "ranker_penalties": [0.05, 0.5],
+  "confidence_margins": [0.0125, 0.025, 0.05],
+  "propagation_policies": ["cautious", "ordinary", "selective"],
+  "local_alignment_band": 2,
+  "local_alignment_paths_per_track": 4,
+  "bootstrap": {"seed": 6134, "draws": 10000},
+  "targets": {"overall": 0.8, "assigned": 0.9, "L5": 0.8, "shift": 0.1},
+  "selection": "Require no more severe cases or complete abstentions than matched T1, at most one percentage point of damage relative to T1 correct points, no loss in strict and high-coverage recovery, and no increase in shifts. Rank eligible results by all engineering targets, anatomy-macro and point-micro accuracy, worst and median accuracy, Oracle-conditioned accuracy, assigned accuracy, coverage and structures. Keep the best qualifying development candidate for locked comparison. Keep historical H0 as the scientific reference until independent confirmation.",
+  "historical": "Development exposed. H0 is an archived comparator, with D16 fitting exposure where available. Historical references do not enter any selection.",
+  "representations": ["A0", "J0", "JH", "R2"]
+}
