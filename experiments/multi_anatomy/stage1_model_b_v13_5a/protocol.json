@@ -1,0 +1,15 @@
+{
+  "base": "ecd38461ddf57f0edd5a98e1d5b2ab94ba0ea252",
+  "seed": 135051,
+  "budgets": [10, 50],
+  "penalties": [0.05, 0.5],
+  "synthetic_weights": [0.25, 0.50],
+  "prior_synthetic_weight": 0.20,
+  "raw_margin_fractions": [0.0, 0.25, 0.75, 1.5],
+  "propagation": ["cautious", "selective"],
+  "representations": ["JH", "R2"],
+  "robustness_settings": ["S0", "S2", "S1-K50", "S5-K50", "S6-K50"],
+  "stress": ["track", "internal_level", "caudal", "anchor", "duplicate", "adjacent", "combined"],
+  "bootstrap": {"seed": 6134, "draws": 10000},
+  "selection": "Apply the V13.4-B T1 preservation guard to conservative maps. Among eligible maps select on the unchanged V13.4-B engineering and ordering criteria with JH preferred in exact ties. If none qualify, freeze the highest-ranked development method for diagnostic replay only. R2/H0 remains the scientific reference."
+}
