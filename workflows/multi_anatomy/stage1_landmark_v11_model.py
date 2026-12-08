@@ -105,16 +105,24 @@ def loss_balance(model, dataset, cfg, protocol):
     return weight, rows
 
 
-def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1., alternate_views=None):
+def epoch_cases(dataset, order, epoch, alternate_views, schedule):
+    for i in order:
+        original = dataset[i]
+        alternate = alternate_views.get(original["case"]) if alternate_views and epoch % 2 == 0 else None
+        yield original, alternate if alternate is not None and schedule == "substitute" else original, False
+        if alternate is not None and schedule != "substitute":
+            yield original, alternate if schedule == "append" else original, True
+
+
+def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1., alternate_views=None,
+             *, schedule="substitute", step_log=None):
     rng = np.random.default_rng(protocol["seed"])
     torch.manual_seed(protocol["seed"])
     history, gradient = [], []
     for epoch in range(1, protocol["epochs"] + 1):
         values = []
-        for step, index in enumerate(rng.permutation(len(dataset))):
-            case = dataset[index]
-            if alternate_views and epoch % 2 == 0:
-                case = alternate_views.get(case["case"], case)
+        order = rng.permutation(len(dataset))
+        for step, (parent, case, extra) in enumerate(epoch_cases(dataset, order, epoch, alternate_views, schedule)):
             optimizer.zero_grad(set_to_none=True)
             if mode == "joint":
                 logits, embedding = model(case["geometry"], case["shape"], cfg)
@@ -138,13 +146,25 @@ def optimize(model, optimizer, dataset, mode, cfg, protocol, weight=1., alternat
             values.append([float(loss.detach()), float(semantic.detach()) if semantic is not None else 0.0,
                            float(instance.detach()) if instance is not None else 0.0,
                            *(components.detach().tolist() if components is not None else [0.0] * 4)])
+            if step_log is not None:
+                norms = {}
+                for name, group in zip(("R2", "M1"), optimizer.param_groups, strict=True):
+                    norms[name] = float(torch.stack([p.grad.detach().square().sum() for p in group["params"]
+                                                     if p.grad is not None]).sum().sqrt())
+                step_log.append({"epoch":epoch,"step":step,"parent":parent["case"],"view":case["case"],
+                                 "extra":extra,"points":len(case["shape"]),
+                                 "semantic_points":int((case["semantic"]>=0).sum()),
+                                 "sampled_instance_points":sum(int(keep[row[0]].sum()) for row in case["pairs"]),
+                                 "loss":values[-1],"gradient_norms":norms})
         history.append(np.mean(values, axis=0).tolist())
         if epoch == 1 or epoch % 6 == 0:
             print(mode, epoch, history[-1], flush=True)
     return history, gradient
 
 
-def train(out, arm, device, *, seed=None, checkpoint_dir=None):
+def train(out, arm, device, *, seed=None, checkpoint_dir=None, schedule="substitute", expected_weight=None):
+    if schedule not in ("substitute", "append", "replay") or (schedule != "substitute" and arm != "J1"):
+        raise ValueError("Additional observations require joint training")
     torch.set_num_threads(2)
     split = sealed(out / "split.json")
     plan = sealed(out / "training_inputs.json")
@@ -158,9 +178,13 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     model = initialized(split, device)
     dataset = load_training(out, split, cfg, plan, device, encoder_input=arm != "B1")
     alternatives = split.get("alternates", {})
-    alternate_views = dict(zip(alternatives, load_training(
-        out, {"training": list(alternatives.values())}, cfg, plan, device, encoder_input=True
-    )))
+    if schedule == "replay":
+        alternate_views = {c["case"]:c for c in dataset if c["case"] in alternatives}
+    else:
+        alternate_views = dict(zip(alternatives, load_training(
+            out, {"training": list(alternatives.values())}, cfg, plan, device, encoder_input=True
+        )))
+    step_log = [] if schedule != "substitute" else None
     sizes = {key: sum(p.numel() for p in component.parameters()) for key, component in (("R2", model.r2), ("M1", model.m1))}
     history, diagnostics, gradients = {}, [], []
     weight = protocol["instance_weight"]
@@ -173,7 +197,8 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     def run(mode, groups):
         started = perf_counter()
         opt = torch.optim.AdamW(groups, weight_decay=cfg["weight_decay"])
-        history[mode], flow = optimize(model, opt, dataset, mode, cfg, protocol, weight, alternate_views)
+        history[mode], flow = optimize(model, opt, dataset, mode, cfg, protocol, weight, alternate_views,
+                                       schedule=schedule, step_log=step_log)
         gradients.extend(flow)
         seconds[mode] = perf_counter() - started
 
@@ -181,6 +206,8 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
     instance_group = {"params": model.m1.parameters(), "lr": instance_lr}
     if arm == "J1":
         weight, diagnostics = loss_balance(model, dataset, cfg, protocol)
+        if expected_weight is not None and weight != expected_weight:
+            raise ValueError(f"Archived common instance weight differed from replay: {weight}")
         run("joint", [semantic_group, instance_group])
     else:
         if arm == "B2":
@@ -196,8 +223,29 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
         raise ValueError("Non-finite checkpoint parameters")
     path = (checkpoint_dir or out / "checkpoints") / arm / "checkpoint.pt"
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()}, path)
     updates = len(dataset) * protocol["epochs"]
+    schedule_info = {}
+    if step_log is not None:
+        baseline_updates = updates
+        additional_updates = len(alternatives) * (protocol["epochs"] // 2)
+        updates += additional_updates
+        if len(step_log) != updates or sum(r["extra"] for r in step_log) != additional_updates:
+            raise ValueError("The paired update schedule changed")
+        if any(r["view"] != (alternatives[r["parent"]] if schedule == "append" and r["extra"] else r["parent"])
+               for r in step_log):
+            raise ValueError("An observation escaped its matched update slot")
+        receipt(path.with_name("updates.json"), {"schedule":schedule,"updates":step_log})
+        schedule_info = {"schedule":schedule,"original_slots":baseline_updates,
+                         "additional_slots":additional_updates,
+                         "update_manifest_sha256":file_sha256(path.with_name("updates.json")),
+                         "forward_point_exposures":sum(r["points"] for r in step_log),
+                         "qualified_semantic_exposures":sum(r["semantic_points"] for r in step_log),
+                         "sampled_instance_exposures":sum(r["sampled_instance_points"] for r in step_log),
+                         "peak_cuda_reserved_bytes": torch.cuda.max_memory_reserved(device) if device.type=="cuda" else None}
+    checkpoint = path if step_log is None else path.with_suffix(".pending.pt")
+    torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()}, checkpoint)
+    if checkpoint != path:
+        checkpoint.replace(path)
     receipt(path.with_name("training.json"), {
         "arm": arm, "training": split["training"], "internal_test_loaded": False,
         "alternate_views": alternatives, "updates_per_alternate_view": protocol["epochs"] // 2 if alternatives else 0,
@@ -209,5 +257,5 @@ def train(out, arm, device, *, seed=None, checkpoint_dir=None):
         "peak_cuda_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None,
         "seed": protocol["seed"], "epochs": protocol["epochs"], "instance_weight": weight, "gradient_at_initialization": diagnostics,
         "sampled_gradient_flow": gradients, "loss_columns": ["total", "semantic", "instance", "pull", "push", "reg", "hard"],
-        "history": history,
+        "history": history, **schedule_info,
     })

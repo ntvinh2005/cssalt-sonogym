@@ -45,27 +45,27 @@ def head_choice(root,index,arm="JH",method=METHOD):
     return setup["heads"][arm][method][selected["key"]], selected["confidence"]
 
 
-def measured(out,sid):
+def measured(out,sid,representation=ARM):
     folder=out/"graph"/sid
     a=sealed(folder/"actor.json")
     check(folder/"descriptors.json",a["descriptors_sha256"])
-    return sealed(folder/"descriptors.json")[ARM]
+    return sealed(folder/"descriptors.json")[representation]
 
 
-def training_records(out,archive,ids):
+def training_records(out,archive,ids,representation=ARM):
     source=read_cache(archive,ids,with_reference=True)
     records={}
     for sid,(_,ref) in source.items():
         local=sealed(out/"graph"/sid/"evaluation.json")["fitting"]
-        records[sid]=({ARM:measured(out,sid)},{**ref,**local})
+        records[sid]=({representation:measured(out,sid,representation)},{**ref,**local})
     return records
 
 
-def priors(records):
-    return per_arm(records,ARM,overview(records),config()[0])
+def priors(records,representation=ARM):
+    return per_arm(records,representation,overview(records),config()[0])
 
 
-def cached_pools(folder, ids, out, fitted):
+def cached_pools(folder, ids, out, fitted, representation=ARM):
     path=folder/"pools.json"
     if path.with_suffix(".sha256").exists():
         data=sealed(path)
@@ -74,15 +74,15 @@ def cached_pools(folder, ids, out, fitted):
         return data["pools"]
     pools={}
     for sid in ids:
-        n,pool=scene_pool(measured(out,sid),fitted,config())
+        n,pool=scene_pool(measured(out,sid,representation),fitted,config())
         pools[sid]=pool
         n.clear()
     receipt(path,{"prior":fitted,"pools":pools})
     return sealed(path)["pools"]
 
 
-def fitting_head(records,pools,penalty):
-    prefs={sid:{"real":[differences(with_utilities(pools[sid],r,ARM),cap=96)]}
+def fitting_head(records,pools,penalty,representation=ARM):
+    prefs={sid:{"real":[differences(with_utilities(pools[sid],r,representation),cap=96)]}
            for sid,(_,r) in records.items()}
     return fit(prefs,penalty,0.)
 
@@ -105,7 +105,7 @@ def direct_heads(root,index):
     return head,min(votes,key=lambda v:(-votes[v],v))
 
 
-def predominant_policy(root,out,index):
+def predominant_policy(root,out,index,representation=ARM):
     if index is None:
         choices=[sealed(out/f"fold-{i}/S2/configuration.json")["policy"] for i in range(4)]
         votes=Counter(tuple(x) for x in choices)
@@ -118,15 +118,15 @@ def predominant_policy(root,out,index):
     totals={p:[] for p in POLICIES}
     for j,split in enumerate(splits):
         fit_ids,valid=split["fit"],split["validation"]
-        records=training_records(out,archive,fit_ids)
-        prior=priors(records)
+        records=training_records(out,archive,fit_ids,representation)
+        prior=priors(records,representation)
         folder=out/f"fold-{index}/inner-{j}"
-        pool=cached_pools(folder,fit_ids+valid,out,prior)
-        head=fitting_head(records,pool,penalty)
+        pool=cached_pools(folder,fit_ids+valid,out,prior,representation)
+        head=fitting_head(records,pool,penalty,representation)
         margin=scale_for([pool[s] for s in fit_ids],head)
         predictions={}
         for sid in valid:
-            n=Numbering(measured(out,sid),prior,*config())
+            n=Numbering(measured(out,sid,representation),prior,*config())
             ranking=raw_order(pool[sid],head)
             predictions[sid]=[label_map(n.apply(ranking,[],fraction*margin,kind))
                               for fraction,kind in POLICIES]
@@ -134,7 +134,7 @@ def predominant_policy(root,out,index):
         receipt(folder/"actor.json",{"predictions":predictions,"fit":fit_ids,"validation":valid,
                                      "head":head,"margin":margin})
         for sid,preds in sealed(folder/"actor.json")["predictions"].items():
-            counts=sealed(out/"graph"/sid/"evaluation.json")["fitting"]["counts"][ARM]
+            counts=sealed(out/"graph"/sid/"evaluation.json")["fitting"]["counts"][representation]
             q=read_cache(archive,[sid],with_reference=True)[sid][1]["qualified_targets"]
             for policy,pred in zip(POLICIES,preds,strict=True):
                 c,a=scores_from_counts(pred,counts)
@@ -146,7 +146,7 @@ def predominant_policy(root,out,index):
     return chosen,[{"policy":p,"outcomes":totals[p]} for p in POLICIES]
 
 
-def generate(root,out,role,index,method):
+def generate(root,out,role,index,method, *, representation=ARM):
     archive,fit_ids,valid,folder,previous=scope(root,out,role,index)
     if set(fit_ids)&set(valid):
         raise ValueError("Anatomy leakage")
@@ -154,33 +154,33 @@ def generate(root,out,role,index,method):
     folder=folder/method
     if (folder/"evaluation.sha256").exists():
         return
-    if method=="S2":
+    if method=="S2" and representation==ARM:
         gate=sealed(out/"transfer_decision.json")
         if not gate["refit"]:
             raise PermissionError("The transfer decision did not justify a local measured-only refit")
         prior=sealed(base_folder/"transfer/configuration.json")["prior"] if role=="D28" else priors(
-               training_records(out,archive,fit_ids))
-        records=training_records(out,archive,fit_ids)
+               training_records(out,archive,fit_ids,representation))
+        records=training_records(out,archive,fit_ids,representation)
     else:
-        records=training_records(out,archive,fit_ids)
-        prior=priors(records)
-    pool=cached_pools(base_folder,fit_ids+valid,out,prior)
+        records=training_records(out,archive,fit_ids,representation)
+        prior=priors(records,representation)
+    pool=cached_pools(base_folder,fit_ids+valid,out,prior,representation)
     if method=="S2":
         penalty=float(head_choice(root,index,"JH","S2")[0]["penalty"]) if index is not None else Counter(
                       float(head_choice(root,i,"JH","S2")[0]["penalty"]) for i in range(4)).most_common(1)[0][0]
-        head=fitting_head(records,pool,penalty)
-        policy,trials=predominant_policy(root,out,index)
+        head=fitting_head(records,pool,penalty,representation)
+        policy,trials=predominant_policy(root,out,index,representation)
     else:
         head,conf=direct_heads(root,index)
         frac,kind=conf.split("/")
         policy,trials=(float(frac),kind),[]
     unit=scale_for([pool[s] for s in fit_ids],head)
-    receipt(folder/"configuration.json",{"method":method,"fit":fit_ids,"validation":valid,"prior":prior,
+    receipt(folder/"configuration.json",{"method":method,"representation":representation,"fit":fit_ids,"validation":valid,"prior":prior,
                                             "head":head,"policy":policy,"inner_trials":trials,"margin_unit":unit,
                                             "source":previous})
     hashes={}
     for sid in valid:
-        n=Numbering(measured(out,sid),prior,*config())
+        n=Numbering(measured(out,sid,representation),prior,*config())
         ranking=raw_order(pool[sid],head)
         _,alignments=n.candidates("local")
         prediction=n.apply(ranking,alignments,float(policy[0])*unit,policy[1])
@@ -212,7 +212,7 @@ def generate(root,out,role,index,method):
         original=archived_actor(old_folder,sid)
         transitions={}
         arrays={"vertex_index":oracle.indices,"target":oracle.target,"owner":np.where(oracle.target,ref["owner"],0),
-                ARM:new,"membership":cloud["membership"]}
+                representation:new,"membership":cloud["membership"]}
         for a in ("JH","R2"):
             old=maps(clouds[a],original[a]["rules"]["E0"])[0]
             before=oracle.target&(old==ref["owner"])

@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V13.9
+
+J-Long and J-Mixed both completed 666 matched updates. On D28,
+J-Mixed-R2 recovers 518/526 strict anatomical structures, while
+J-Long-R2 recovers 516/526 and numbers 30,095/34,023 points correctly
+with S2. J-Mixed-R2 numbers 26,130/34,023. All four new configurations
+exceed the 1% damage budget against R2/G0. Retain R2/G0 as the
+experimental method and R2/H0 as the scientific reference. Phase 1
+remains open.
+[Model B V13.9 report](docs/research/PHASE1_MODEL_B_V13_9_REPORT.md).
+
 ## Phase 1 Model B V13.8
 
 Exact R2 graph transfer to JH improves clustering from 510/526 to
