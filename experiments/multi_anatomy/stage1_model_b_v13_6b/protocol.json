@@ -1,0 +1,16 @@
+{
+  "base": "58f47a101e2a26d475e142ae8f1995c57fdf1d1b",
+  "authorization": "Separate V13.6-B research-owner authorization for R2 and JH. The sealed V13.6 G4 gate is historical and remains false.",
+  "arms": ["R2", "JH"],
+  "penalties": [0.05, 0.5],
+  "synthetic_weights": [0.25, 0.5],
+  "synthetic_categories": ["geometry", "adjacent", "caudal", "combined"],
+  "pair_utility_threshold": 0.015,
+  "ordinary_pairs_per_source_stratum": 24,
+  "hard_pairs_per_source_stratum": 24,
+  "confidence_margins": [0, 0.25, 0.75, 1.5],
+  "override_margins": [0, 1, 3, 6],
+  "guard_correct_damage": 0.01,
+  "bootstrap": {"seed": 6134, "draws": 10000},
+  "selection": "Measure E3 and E4 without a confidence filter and with the same cautious propagation as E1. Use grouped inner raw accuracy to choose penalty and synthetic weight. Compare separately calibrated E3 and E4 overrides on inner validation; E4 must improve inner macro accuracy in at least two of three splits and preserve the damage guard to be chosen over E3. On D28 require positive overall and macro change, no increase in severe, blank or shifted cases, unchanged strict and high-coverage recovery, and no more than 1% correct-label damage against representation-matched E0. Prefer measured-only if the paired micro improvement from synthetic supervision over measured is not strictly positive at the 95% lower bound. Prefer candidates that meet the existing engineering gates. If none qualify retain R2/E0 as experimental reference and seal the strongest qualifying diagnostic ordering separately. R2/H0 remains the scientific reference."
+}

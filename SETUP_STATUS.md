@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V13.6-B
+
+On measured D28 the expanded-pool rankers reduce JH raw ranking regret
+from 8,880 to 5,549 points with measured-only training. R2 E2 consistent
+features raise final correctness from 24,445 to 25,306 points. The
+retrained methods fall below their representation-matched E0 accuracy
+or fail preservation, and no new method advances. Retain frozen R2/E0
+as the experimental method and R2/H0 as the scientific reference.
+Phase 1 remains open.
+[Model B V13.6-B report](docs/research/PHASE1_MODEL_B_V13_6B_REPORT.md).
+
 ## Phase 1 Model B V13.6
 
 The R2 global assignment generator raises the measured D28 raw candidate
