@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V13.7
+
+On measured D28, the R2 two-interval Local Repair Oracle reaches
+28,890/34,023 correct at the 1% damage cap, versus 30,261/34,023 for
+the matched whole-map Oracle. JH also misses the training gate.
+R2 deterministic local edits add 50 correct points net and leave
+the systematic-shift rate above target. Retain R2/G0 as the
+experimental method and R2/H0 as the scientific reference. Phase 1
+remains open.
+[Model B V13.7 report](docs/research/PHASE1_MODEL_B_V13_7_REPORT.md).
+
 ## Phase 1 Model B V13.6-B
 
 On measured D28 the expanded-pool rankers reduce JH raw ranking regret

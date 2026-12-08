@@ -1,0 +1,16 @@
+{
+  "base": "997b352a78b8179913d573e9d52bb23e9f64d253",
+  "representations": ["R2", "JH"],
+  "maximum_primary_interval": 2,
+  "maximum_extension_interval": 3,
+  "minimum_interval_gain": 0.005,
+  "minimum_improved_anatomies": 2,
+  "maximum_damage": 0.01,
+  "minimum_spacing_ratio": 0.25,
+  "maximum_spacing_ratio": 2.3,
+  "fragment_separation_ratio": 0.90,
+  "shift_agreement_fraction": 0.75,
+  "bootstrap": {"draws": 10000, "seed": 6137},
+  "train": {"ridge": [0.05, 0.50], "net": [0.0, 0.015, 0.04], "damage": [0.01, 0.03, 0.08], "boundary": [0.4, 0.65]},
+  "selection": "The training gate is evaluated separately by representation on original D28 holdouts using emitted G0 and matched cautiously propagated whole candidates. An unrestricted or 1%-damage gain of at least 0.005 and at least two anatomies improved over the matched whole Oracle permits measured-only local training. Width 3 is reported separately. Evaluate two non-overlapping width-1/2 repairs only if at least two D28 anatomies benefit from a single repair. The actor uses single repairs. Keep G0 unless a measured actor arm improves both micro and macro accuracy under the archived preservation and engineering criteria. Historical outcomes never participate in these choices."
+}
