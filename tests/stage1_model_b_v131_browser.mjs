@@ -1,0 +1,196 @@
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+
+const [chrome, root, sid] = process.argv.slice(2);
+const manifest = JSON.parse(readFileSync(join(root,'review_manifest.json')));
+const row = manifest.sessions[sid];
+const profile = mkdtempSync(join(tmpdir(),'sonogym-v131-browser-'));
+const child = spawn(chrome, [
+  '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
+  '--disable-dev-shm-usage','--disable-background-networking','--no-first-run',
+  '--remote-debugging-port=0','--window-size=1480,1000','--user-data-dir='+profile,'about:blank'
+], {stdio:['ignore','ignore','pipe']});
+const exited = new Promise(resolve => child.once('exit',resolve));
+const checksum = value => createHash('sha256').update(value).digest('hex');
+const wait = delay => new Promise(done => setTimeout(done,delay));
+let stderr = '', socket;
+try {
+  const server = await new Promise((done,fail) => {
+    const timeout = setTimeout(() => fail(Error(stderr || 'Chromium startup timeout')), 25000);
+    child.once('error', fail);
+    child.once('exit', () => fail(Error(stderr || 'Chromium exited')));
+    child.stderr.on('data', data => {
+      stderr += data.toString();
+      const match = /DevTools listening on ws:\/\/(127\.0\.0\.1:[0-9]+)/.exec(stderr);
+      if (match) { clearTimeout(timeout); done(match[1]); }
+    });
+  });
+  const pages = await (await fetch('http://'+server+'/json/list')).json();
+  socket = new WebSocket(pages.find(t => t.type === 'page').webSocketDebuggerUrl);
+  await new Promise((done,fail) => {
+    socket.addEventListener('open', done, {once:true});
+    socket.addEventListener('error', fail, {once:true});
+  });
+  const replies = new Map(), errors = [];
+  socket.addEventListener('message', message => {
+    const event = JSON.parse(message.data);
+    if (event.id) {
+      replies.get(event.id)?.(event);
+      replies.delete(event.id);
+    }
+    if (event.method === 'Runtime.exceptionThrown') errors.push(event.params.exceptionDetails);
+  });
+  let id = 0;
+  function command(method, params={}) {
+    return new Promise((done,fail) => {
+      replies.set(++id, answer => answer.error ? fail(Error(JSON.stringify(answer.error))) : done(answer.result));
+      socket.send(JSON.stringify({id,method,params}));
+    });
+  }
+  async function evaluate(expression) {
+    const result = await command('Runtime.evaluate', {expression,returnByValue:true});
+    if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+    return result.result.value;
+  }
+  async function until(expression) {
+    for (let n=0;n<70;n++) {
+      if (await evaluate(expression)) return;
+      await wait(150);
+    }
+    throw Error('Viewer check timed out '+expression+' '+JSON.stringify(errors)+' '+stderr.slice(-1000));
+  }
+
+  await command('Page.enable');
+  await command('Runtime.enable');
+  const reviews = {};
+  for (const mode of ['actor','evaluator']) {
+    const actor = mode === 'actor';
+    const index = pathToFileURL(resolve(root,mode,actor?'index_actor.html':'index.html')).href;
+    const page = mode+'/'+sid+'/anatomical_part_instances'+(actor?'_actor':'')+'.html';
+    const path = pathToFileURL(resolve(root,page)).href;
+    const html = readFileSync(join(root,page),'utf8');
+    assert.equal(checksum(html),row.view_sha256[page]);
+    await command('Page.navigate',{url:index});
+    const link = 'Array.from(document.links).find(a=>a.href==='+JSON.stringify(path)+')';
+    await until('location.href==='+JSON.stringify(index)+'&&!!'+link);
+    await evaluate(link+'.click()');
+    await until('location.href==='+JSON.stringify(path)+'&&!!document.querySelector("#atlasSequence")?.textContent.trim()');
+
+    const audit = await evaluate(`(() => {
+      const sel = (id,v) => {const e = document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'));};
+      const q = Object.values(JSON.parse(document.querySelector('#dataset').textContent))[0];
+      const view = q.v7, n = q.layers.A_fused.count;
+      let isolated = !view.offline && !q.layers.CT_ref && Object.values(view.views).every(
+        v => !v.offline && v.regions.every(r => !r.reference));
+      if (isolated!==${actor}) throw Error('Actor and evaluator payloads have incorrect isolation');
+      if (decode(q.vertexIndex,Int32Array).length!==n || decode(q.layers.A_fused.xyz,Float32Array).length!==3*n ||
+          q.pointSources.length!==n) throw Error('Measured arrays have different lengths');
+      for (const [key,v] of Object.entries(view.views)) {
+        const original = decode(v.arrays.original,Uint16Array), current = decode(v.arrays.current,Uint16Array);
+        if (original.length!==n || current.length!==n || Object.values(v.labeling.bins).some(s=>decode(s,Uint8Array).length!==n))
+          throw Error('Numbered layers differ from the original measured ordering');
+        for (const region of v.regions) {
+          if (region.vertices.some(i=>current[i]!==region.id+1 || original[i]!==region.instance_id+1))
+            throw Error('A numbering layer changed original instance membership');
+        }
+        sel('atlasMethod',key);
+        if (document.querySelector('#v131Hypothesis').textContent.includes('NaN'))
+          throw Error('An alternative numbering hypothesis has no displayable score or cost');
+      }
+      sel('v131ClusterArm','R2');sel('v131NumberingArm','B3');sel('v131Family','SAP');
+      if (document.querySelector('#atlasMethod').value!=='R2/B3/SAP') throw Error('Methods did not switch');
+      for (const color of ['atlasRaw','atlasPartColor','atlasIdentity','v131Level','v131Relative','v131TP',
+          'v131SAP','v131SP','v131Primary','v131SacrumOriginal','v131SacrumImproved','v131Flags','v131Unresolved']) {
+        const opt = document.querySelector('#colors option[value="'+color+'"]');
+        if (!opt || opt.hidden) throw Error('Missing measured layer '+color);
+        sel('colors',color);
+      }
+      sel('v131Anchor','original');
+      sel('atlasPart','0');sel('v131LevelFilter','6');
+      sel('atlasPart','');sel('v131LevelFilter','');
+      sel('atlasRegion','0');
+      if (!document.querySelector('#atlasReadout').textContent.includes('Supporting chains')) throw Error('Missing cluster evidence');
+      sel('atlasRegion','-1');sel('atlasMethod',view.method);
+      const hasEvaluator = document.querySelector('#colors option[value="v131Oracle"]');
+      if (${actor} && hasEvaluator) throw Error('Evaluator controls exposed on actor page');
+      if (!${actor}) {
+        if (!hasEvaluator?.hidden) throw Error('Evaluator overlay visible before evaluator mode');
+        sel('viewerMode','evaluator');
+        if (hasEvaluator.hidden || !view.offline?.identity || !view.views[document.querySelector('#atlasMethod').value].offline?.oracle_levels?.A)
+          throw Error('Missing evaluator reference layers');
+        for (const color of ['v131Error','v131Expected','v131Oracle']) sel('colors',color);
+        sel('atlasRegion','0');
+        if (!document.querySelector('#atlasReadout').textContent.includes('Qualified vertices')) throw Error('Missing evaluator cluster evidence');
+        sel('atlasRegion','-1');
+      }
+      sel('colors','atlasIdentity');
+      const canvas = document.querySelector('#canvas');
+      const gl = canvas.getContext('webgl');
+      if (!gl || gl.getError()!==0) throw Error('Measured WebGL render failed');
+      const debug = gl.getExtension('WEBGL_debug_renderer_info');
+      return {n,xyz:q.layers.A_fused.xyz,index:q.vertexIndex,methods:Object.keys(view.views),selected:view.method,
+              width:canvas.width,height:canvas.height,webgl:gl.getParameter(gl.VERSION),
+              renderer:gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER)};
+    })()`);
+    assert.equal(audit.n,row.vertices);
+    assert.deepEqual(audit.methods,row.methods);
+    assert.equal(audit.selected,row.selected);
+    assert.equal(checksum(Buffer.from(audit.xyz,'base64')),row.xyz_sha256);
+    assert.equal(checksum(Buffer.from(audit.index,'base64')),row.vertex_index_sha256);
+    delete audit.xyz;
+    delete audit.index;
+
+    const canvasPoint = await evaluate(`(() => {
+      const c=document.querySelector('#canvas'), b=c.getBoundingClientRect();
+      for (const u of [.7,.25,.5]) for (const v of [.26,.42,.62]) {
+        const x=Math.round(b.left+b.width*u), y=Math.round(b.top+b.height*v);
+        if(document.elementFromPoint(x,y)===c) return [x,y];
+      }
+      throw Error('Could not interact with the measured canvas');
+    })()`);
+    const capture = () => evaluate(`(() => {
+      const c=document.querySelector('#canvas');
+      document.getElementById('colors').dispatchEvent(new Event('change'));
+      return c.toDataURL();
+    })()`);
+    const mouse = (type,x,y,options={}) => command('Input.dispatchMouseEvent',{type,x,y,...options});
+    async function drag(modifiers) {
+      const [x,y] = canvasPoint;
+      await mouse('mouseMoved',x,y,{modifiers});
+      await mouse('mousePressed',x,y,{button:'left',buttons:1,clickCount:1,modifiers});
+      await mouse('mouseMoved',x+61,y+33,{button:'left',buttons:1,modifiers});
+      await mouse('mouseReleased',x+61,y+33,{button:'left',clickCount:1,modifiers});
+    }
+    const before = await capture();
+    await drag(0);
+    const rotated = await capture();
+    assert.notEqual(before,rotated,'Rotation did not change the measured render');
+    await drag(8);
+    const panned = await capture();
+    assert.notEqual(rotated,panned,'Pan did not change the measured render');
+    await mouse('mouseWheel',...canvasPoint,{deltaX:0,deltaY:-95});
+    assert.notEqual(panned,await capture(),'Zoom did not change the measured render');
+    const image = await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    const screenshot = Buffer.from(image.data,'base64');
+    const name = mode+'/'+sid+'/native_webgl_review.png';
+    writeFileSync(join(root,name),screenshot);
+    reviews[mode] = {...audit,rotation:true,pan:true,zoom:true,loaded_through_index:true,html_sha256:checksum(html),
+                     screenshot:name,screenshot_sha256:checksum(screenshot)};
+  }
+  assert.deepEqual(errors,[]);
+  const evidence = {native_browser_webgl:true,anatomy:sid,role:row.role,exact_viewer_index_and_xyz:true,...reviews};
+  writeFileSync(join(root,'browser_'+sid+'.json'),JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence));
+} finally {
+  socket?.close();
+  if (child.exitCode===null) {
+    child.kill();
+    await exited;
+  }
+  rmSync(profile,{force:true,recursive:true});
+}

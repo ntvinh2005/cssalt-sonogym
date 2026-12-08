@@ -1,0 +1,153 @@
+"""Verify and package the frozen V13.1 numerical and browser review."""
+
+import argparse
+import json
+import re
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return sha256_stream(stream)
+
+
+def sha256_stream(stream):
+    value = sha256()
+    for block in iter(lambda: stream.read(4 << 20), b""):
+        value.update(block)
+    return value.hexdigest()
+
+
+def check(path, expected):
+    if digest(path) != expected:
+        raise ValueError(f"Changed artifact: {path}")
+
+
+def sealed(path):
+    stamp, name = path.with_suffix(".sha256").read_text().split()
+    if name != path.name:
+        raise ValueError(f"Invalid receipt: {path}")
+    check(path, stamp)
+    return json.loads(path.read_text())
+
+
+def package(out):
+    review = out/"review"
+    review_manifest = sealed(review/"review_manifest.json")
+    lock = sealed(out/"actor_freeze.json")
+    selection = sealed(out/"selection.json")
+    check(out/"selection.json", lock["selection_sha256"])
+    check(out/"actor_freeze.json", review_manifest["actor_freeze_sha256"])
+    if selection != review_manifest["selection"]:
+        raise ValueError("Review and experiment selections differ")
+    files = {}
+
+    def add(path):
+        files[str(path.relative_to(out))] = path
+
+    for mode, name in (("actor", "index_actor.html"), ("evaluator", "index.html")):
+        path = review/mode/name
+        check(path, review_manifest[f"{mode}_index_sha256"])
+        add(path)
+    plot = review/"accuracy_coverage.png"
+    check(plot, review_manifest["accuracy_coverage_sha256"])
+    add(plot)
+    regex = re.compile(r'<script id="dataset" type="application/json">(.*?)</script>', re.S)
+    roles = {}
+    for sid, row in review_manifest["sessions"].items():
+        roles[row["role"]] = roles.get(row["role"], 0)+1
+        actor = out/"actor"/f"{sid}.json"
+        check(actor, lock["actors"][sid])
+        sealed(actor)
+        add(actor)
+        add(actor.with_suffix(".sha256"))
+        if not row["exact_index_exports_verified"] or len(row["maps_sha256"]) < 48:
+            raise ValueError(f"Unverified exact-index exports on {sid}")
+        for name, stamp in row["maps_sha256"].items():
+            path = review/name
+            check(path, stamp)
+            add(path)
+        for name, stamp in row["view_sha256"].items():
+            path = review/name
+            check(path, stamp)
+            viewer = json.loads(regex.search(path.read_text())[1])[sid]
+            view = viewer["v7"]
+            if set(view["views"]) != set(row["methods"]):
+                raise ValueError(f"Missing viewer methods on {sid}")
+            upstream = viewer.get("layers", {})
+            actor_page = name.startswith("actor/")
+            if actor_page:
+                if ("offline" in view or "CT_ref" in upstream or any("offline" in q or any(
+                        "reference" in r for r in q["regions"]) for q in view["views"].values())):
+                    raise ValueError(f"Privileged evidence in the actor page: {sid}")
+            elif "identity" not in view["offline"] or any("offline" not in q for q in view["views"].values()):
+                raise ValueError(f"Missing evaluator evidence: {sid}")
+            add(path)
+    if roles != {"calibration": 4, "retrospective": 12}:
+        raise ValueError("The review cohort differs from the registered cohort")
+    browsers = set()
+    for path in review.glob("browser_*.json"):
+        entry = json.loads(path.read_text())
+        row = review_manifest["sessions"][entry["anatomy"]]
+        if (not entry["native_browser_webgl"] or not entry["exact_viewer_index_and_xyz"]
+                or entry["role"] != row["role"]):
+            raise ValueError(f"Invalid Chromium review receipt: {path}")
+        for mode in ("actor", "evaluator"):
+            result = entry[mode]
+            if not all(result[k] for k in ("rotation", "pan", "zoom", "loaded_through_index", "webgl")):
+                raise ValueError(f"Incomplete Chromium checks for {mode}: {path}")
+            name = next(k for k in row["view_sha256"] if k.startswith(mode+"/"))
+            check(review/name, result["html_sha256"])
+            screenshot = review/result["screenshot"]
+            check(screenshot, result["screenshot_sha256"])
+            add(screenshot)
+        browsers.add(entry["role"])
+        add(path)
+    if browsers != set(roles):
+        raise ValueError("Native Chromium verification is required in both review cohorts")
+    for pattern in ("*.json", "*.csv", "*.md", "*.log", "*.txt", "*.psv"):
+        for path in out.glob(pattern):
+            add(path)
+            seal = path.with_suffix(".sha256")
+            if path.suffix == ".json" and seal.exists():
+                sealed(path)
+                add(seal)
+    add(review/"review_manifest.json")
+    add(review/"review_manifest.sha256")
+    config = Path(__file__).resolve().parent
+    project = config.parents[2]
+    for path in config.iterdir():
+        if path.is_file() and path.suffix in (".py", ".md", ".json"):
+            files[path.name] = path
+    files["REPORT.md"] = project/"docs/research/PHASE1_MODEL_B_V13_1_REPORT.md"
+    for globs in (("tests", "*v131*"), ("workflows/multi_anatomy", "stage1_landmark_v131_*"),
+                  ("hpg/jobs", "stage1_landmark_v131_*")):
+        for path in (project/globs[0]).glob(globs[1]):
+            if path.is_file():
+                files[str(path.relative_to(project))] = path
+    hashes = {name: digest(path) for name, path in sorted(files.items())}
+    target = out/"MODEL_B_V13_1_REVIEW.zip"
+    pending = target.with_suffix(".pending.zip")
+    with ZipFile(pending, "w", ZIP_DEFLATED, compresslevel=3) as archive:
+        for name, path in sorted(files.items()):
+            archive.write(path, name)
+        archive.writestr("SHA256SUMS", "".join(f"{stamp}  {name}\n" for name, stamp in hashes.items()))
+    with ZipFile(pending) as archive:
+        for name, stamp in hashes.items():
+            with archive.open(name) as stream:
+                if sha256_stream(stream) != stamp:
+                    raise ValueError(f"ZIP member changed: {name}")
+    pending.replace(target)
+    stamp = digest(target)
+    target.with_suffix(".zip.sha256").write_text(f"{stamp}  {target.name}\n")
+    print(json.dumps({"archive": str(target), "bytes": target.stat().st_size, "sha256": stamp,
+                      "review_sessions": sum(roles.values()), "browser_cohorts": sorted(browsers),
+                      "vertices": sum(row["vertices"] for row in review_manifest["sessions"].values())}))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", type=Path)
+    package(parser.parse_args().out)

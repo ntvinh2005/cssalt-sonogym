@@ -1,0 +1,14 @@
+{
+  "base": "9140ab3da1f2814c2fc4853cb39475bae5d4daf0",
+  "anchor_policies": ["S1", "shape"],
+  "margins": [0.30, 0.65, 1.15],
+  "families": ["TP", "SAP", "TP-SAP", "TP-SAP-SP"],
+  "max_independent_hypotheses": 8,
+  "max_reported_hypotheses": 10,
+  "spacing_scales": [0.86, 0.93, 1.0, 1.07, 1.14],
+  "min_points": 10,
+  "bootstrap": {"seed": 6131, "draws": 10000},
+  "broad_mask_targets": {"assigned_accuracy": 0.90, "overall_accuracy": 0.80, "L5": 0.80, "global_shift": 0.10},
+  "part_mask_targets": {"assigned_accuracy": 0.90, "overall_accuracy": 0.80},
+  "clinical_validation": "NOT_ESTABLISHED"
+}
