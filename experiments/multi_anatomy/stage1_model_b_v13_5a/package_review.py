@@ -20,8 +20,8 @@ def package(out):
     for mode,name in (("actor","index_actor.html"),("evaluator","index.html")):
         check(out/"review"/mode/name,manifest["indexes"][mode])
     files={}
-    for pattern in ("*.json","*.sha256","*.txt","*.csv","*.psv","fold-*/*.log","fold-*.log","baseline-*.log",
-                    "locked-*.log","review-*.log","fold-*/**/*","locked/**/*","review/**/*"):
+    for pattern in ("*.json","*.sha256","*.txt","*.csv","*.png","*.psv","fold-*/*.log","fold-*.log","baseline-*.log",
+                    "locked-*.log","review-*.log","extreme-*.log","tables-*.log","fold-*/**/*","locked/**/*","review/**/*"):
         for path in out.glob(pattern):
             if path.is_file() and not path.name.startswith("MODEL_B_V13_5A_REVIEW"):
                 files[path.relative_to(out).as_posix()]=path

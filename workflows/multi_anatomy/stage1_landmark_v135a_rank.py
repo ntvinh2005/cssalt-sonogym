@@ -8,7 +8,7 @@ from scipy.special import expit
 
 from .stage1_landmark_v93_binary import fit_logistic
 from .stage1_landmark_v134a_rules import key_of, propagate, ranked_pool
-from .stage1_landmark_v134b_rules import FEATURES, features
+from .stage1_landmark_v134b_rules import FEATURES, features, reorder
 from .stage1_landmark_v134b_run import scores_from_counts
 
 
@@ -46,7 +46,7 @@ def altered(numberer, pool):
     for h in expanded:
         first = max(h["labels"].values())
         ids = {k for k,v in h["labels"].items() if v == first}
-        starts = {max(other["labels"].values()) for other in [*pool, *expanded]
+        starts = {max(other["labels"].values()) for other in [*pool, h]
                   if ids & {int(k) for k,v in other["labels"].items() if v == max(other["labels"].values())}}
         result.append({**h, "features": features(h, (len(starts)-1)/4)})
     return result
@@ -99,6 +99,7 @@ def fit(records, penalty, fraction):
 def raw_order(pool, head):
     if not pool:
         return []
+    pool = reorder(pool)
     logits = np.array([h["features"] for h in pool])@np.asarray(head["coefficients"])
     return sorted([{**h, "score": float(z), "labels": {int(k):v for k,v in h["labels"].items()}}
                    for h,z in zip(pool, logits, strict=True)], key=lambda h:(-h["score"],key_of(h)))

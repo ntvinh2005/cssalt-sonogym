@@ -57,7 +57,7 @@ def verify(source, folder, items):
             choices=archive["choices"][arm]
             head=archive["heads"][arm][choices["learned"]] if "learned" in choices else None
             trace={}
-            if head:
+            if head and current["verifier_ranking"]["statistical"]:
                 pool_sorted=current["verifier_ranking"]["statistical"]
                 matrix=np.asarray([r["features"] for r in pool_sorted])
                 logits=matrix@np.asarray(head["coefficients"])

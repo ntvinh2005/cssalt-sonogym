@@ -134,7 +134,7 @@ def report(out,report_path,companion_path):
            tablo(("Input","Perturbation","Rule","Correct / retained","Assigned / retained","L5","Shift",
                   "Blank","Relative pairs","Change vs parent"),stress_rows(stress)),""]
     report_path.write_text("\n".join(lines))
-    sections=["# Model B V13.5-A per-anatomy results","",
+    sections=[f"# Model B V13.5-A per-anatomy results for {arm}","",
               "Measured qualification and Oracle denominators are fixed within each representation. "
               "Historical results carry development exposure.",""]
     metrics=[]
@@ -148,13 +148,21 @@ def report(out,report_path,companion_path):
                     row=[name,sid,rep,rule,t["correct"],t["assigned"],t["qualified"],o["correct_in_oracle"],
                          o["oracle_correct"],v["numbered_50"],v["numbered_75"],v["eligible_instances"]]
                     metrics.append(row)
-                    if rep==arm and rule in {"H0","T4","S0",method,method+" best"}:
-                        q=max(d["pool_best"] for d in r["domain_analysis"].values())
-                        rows.append((sid,rep,rule,fraction(t["correct"],t["qualified"]),fraction(t["assigned"],t["qualified"]),
-                                     fraction(o["correct_in_oracle"],o["oracle_correct"]),
-                                     f'{v["numbered_50"]}/{v["numbered_75"]}/{v["eligible_instances"]}',q))
-        sections.extend([f"## {name}","",tablo(("Anatomy","Input","Rule","Correct","Assigned","Oracle-conditioned",
-                                              "Strict / 75% / eligible","Best raw candidate"),rows),""])
+            picked=representations[arm]
+            scores=picked["scores"]
+            selected=scores[method]
+            targets=selected["domains"]["target_semantic"]
+            oracle=selected["oracle_conditioned"]
+            baseline=scores["H0"]["domains"]["target_semantic"]["correct"]
+            manual=scores["T4"]["domains"]["target_semantic"]["correct"]
+            raw=max(d["pool_best"] for d in picked["domain_analysis"].values())
+            rows.append((sid, targets["qualified"], baseline, manual, targets["correct"], targets["assigned"],
+                         fraction(oracle["correct_in_oracle"],oracle["oracle_correct"]),
+                         f'{selected["numbered_50"]}/{selected["numbered_75"]}/{selected["eligible_instances"]}',raw))
+        sections.extend([f"## {name}","",
+                         tablo(("Anatomy","Qualified","H0 correct","T4 correct",f"{method} correct",
+                                f"{method} assigned","Oracle-conditioned","Strict / 75% / eligible",
+                                "Best raw candidate"),rows),""])
     companion_path.write_text("\n".join(sections))
     with (out/"metrics_per_anatomy.csv").open("w",newline="") as stream:
         writer=csv.writer(stream)

@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V13.5-A
+
+On measured D28, the selected R2/S5-K50 reaches 28,358/34,023
+correct compared with 28,140/34,023 for the ranker-specific
+unaugmented control. It passes the preservation guard and records
+3/27 systematic shifts. The frozen retrospective comparison reaches
+11,633/14,083 correct, with 9/12 correct L5 starts and 0/12 systematic
+shifts. R2/H0 remains the scientific reference. Phase 1 remains open.
+[Model B V13.5-A report](docs/research/PHASE1_MODEL_B_V13_5A_REPORT.md).
+
 ## Phase 1 Model B V13.4-B
 
 D28 admits twelve additional measured anatomies through four frozen

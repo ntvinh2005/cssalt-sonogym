@@ -1,11 +1,43 @@
 """Summarize frozen preservation and historical failure mechanisms."""
 
 import argparse
+from collections import Counter
 from pathlib import Path
 
-from workflows.multi_anatomy.stage1_landmark_v6_data import sealed
+from run_stage1_confirmation import file_sha256
+from workflows.multi_anatomy.stage1_landmark_v6_data import check, sealed
 from workflows.multi_anatomy.stage1_landmark_v81_data import receipt
-from workflows.multi_anatomy.stage1_landmark_v134a_evaluate import paired_targets
+from workflows.multi_anatomy.stage1_landmark_v13_data import reference_data
+from workflows.multi_anatomy.stage1_landmark_v131_run import cluster_score
+from workflows.multi_anatomy.stage1_landmark_v134a_evaluate import paired_targets, preservation
+from workflows.multi_anatomy.stage1_landmark_v134b_data import historical as historical_cases
+
+
+def historical_preservation(out, selection, results):
+    folder=out/"locked/retrospective"
+    freeze=sealed(folder/"actor_freeze.json")
+    check(folder/"configuration.json",freeze["configuration_sha256"])
+    configuration=sealed(folder/"configuration.json")
+    arm, rule=selection["arm"],selection["method"]
+    if arm!="R2":
+        return
+    source=Path(configuration["archive"])
+    totals=Counter()
+    cases={}
+    for item in historical_cases(source.parent,source,"retrospective"):
+        sid=item[0]
+        path=folder/"actor"/f"{sid}.json"
+        check(path,freeze["actors"][sid])
+        models=sealed(path)[arm]["rules"]
+        reference=reference_data(item[-1])
+        cloud=item[3][arm]
+        scores=results[sid][arm]["scores"]
+        result=preservation(cloud,models["H0"],models[rule],reference,cluster_score(cloud,reference),
+                            before_score=scores["H0"],after_score=scores[rule])
+        cases[sid]=result
+        totals.update({k:v for k,v in result.items() if isinstance(v,int)})
+    receipt(out/"retrospective_h0_preservation.json",{"cases":cases,"totals":totals,
+            "actor_sha256":file_sha256(folder/"actor_freeze.json")})
 
 
 def diagnostic(out):
@@ -13,6 +45,7 @@ def diagnostic(out):
     pick=study["selection"]
     historical=sealed(out/"historical.json")["retrospective"]["cases"]
     calibration=sealed(out/"historical.json")["calibration"]
+    historical_preservation(out,pick,historical)
     case_rows={}
     for sid in ("s0344","s1372","s1233","s1395","s1404"):
         row=historical[sid][pick["arm"]]

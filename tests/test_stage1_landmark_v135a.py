@@ -63,7 +63,7 @@ class SyntheticTests(unittest.TestCase):
             self.assertEqual(row["real"]["weight"],.75)
 
     def test_linear_score_avoids_sigmoid_saturation(self):
-        pool=[{"features":[value]*9,"labels":{0:label}} for value,label in ((1.,5),(.99,4))]
+        pool=[{"features":[value]*9,"labels":{0:label},"source":"fixture","score":0.} for value,label in ((1.,5),(.99,4))]
         rank=raw_order(pool,{"coefficients":[20.]*9})
         trace=scale_diagnostics(rank)
         self.assertEqual(rank[0]["labels"][0],5)

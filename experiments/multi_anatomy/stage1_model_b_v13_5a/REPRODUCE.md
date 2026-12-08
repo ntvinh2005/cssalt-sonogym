@@ -23,6 +23,8 @@ baseline=$(sbatch "${common[@]}" --dependency="afterany:$folds" --mem=4G --time=
 sbatch "${common[@]}" --dependency="afterok:$historical:$baseline" --mem=6G --time=00:20:00 \
   --output="$out/review-%j.log" "$runner" "$runtime" \
   -m experiments.multi_anatomy.stage1_model_b_v13_5a.review "$root" "$source" "$out"
+sbatch --dependency="afterok:$historical:$baseline" --output="$out/tables-%j.log"   hpg/jobs/stage1_landmark_v135a_report.sbatch "$runtime" "$out"
+sbatch "${common[@]}" --dependency="afterok:$folds" --mem=5G --time=00:15:00   --output="$out/extreme-%j.log" "$runner" "$runtime"   -m experiments.multi_anatomy.stage1_model_b_v13_5a.extreme_anchor "$source" "$out"
 ```
 
 Run the following after the historical and baseline jobs succeed. Append the generated result tables to the scientific report, then package after the viewer job and regression tests finish.
@@ -30,6 +32,8 @@ Run the following after the historical and baseline jobs succeed. Append the gen
 ```bash
 bash "$runner" "$runtime" -m experiments.multi_anatomy.stage1_model_b_v13_5a.summarize "$out" \
   "$out/result_tables.md" docs/research/PHASE1_MODEL_B_V13_5A_PER_ANATOMY.md
+bash "$runner" "$runtime" -m experiments.multi_anatomy.stage1_model_b_v13_5a.diagnostics "$out"
+bash "$runner" "$runtime" -m experiments.multi_anatomy.stage1_model_b_v13_5a.scaling_plot "$out"
 bash "$runner" "$runtime" -m unittest discover -s tests -p 'test_stage1_landmark*.py' > "$out/regression.txt" 2>&1
 sbatch "${common[@]}" --mem=6G --time=00:20:00 --output="$out/package-%j.log" "$runner" "$runtime" \
   -m experiments.multi_anatomy.stage1_model_b_v13_5a.package_review "$out"

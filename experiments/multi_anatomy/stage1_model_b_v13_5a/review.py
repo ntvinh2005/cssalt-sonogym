@@ -24,7 +24,7 @@ def publish(root,source,out):
     result={}
     page=review_page().replace("V13.4-B","V13.5-A")
     selected=selection["method"]
-    show={"H0","T1","T4","T4 statistical","T5","S0","S2",selected,selected+" best"}
+    show={"H0","T1","T4","T4 statistical","T5","S0","S2","S1-K50","S5-K50","S6-K50",selected,selected+" best"}
     builder=partial(actor_views,required={"H0","T1","T4"},export_rules={"H0",selected},shown=show,
                     metadata_fn=ordinal_metadata,map_fn=layers,anchor_fn=anchor_views)
     (out/"actor").mkdir(exist_ok=True)

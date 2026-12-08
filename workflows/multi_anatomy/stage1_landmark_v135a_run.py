@@ -16,7 +16,8 @@ from .stage1_landmark_v133_evaluate import association_context
 from .stage1_landmark_v134a_evaluate import export_mask, paired_targets, perfect_mask, preservation, score, summary
 from .stage1_landmark_v134b_data import development, fold_members, historical
 from .stage1_landmark_v134b_priors import geometry, read_cache
-from .stage1_landmark_v134b_rules import Numbering, reorder
+from .stage1_landmark_v134a_rules import ranked_pool
+from .stage1_landmark_v134b_rules import Numbering, features, reorder
 from .stage1_landmark_v134b_run import (
     candidate_summary, config, eligible, group_evidence, label_map, scores_from_counts, selection_score,
 )
@@ -112,81 +113,106 @@ def scene_pool(measured, stats, cfgs, synthetic=False):
         ord_cfg={**ord_cfg,"ordinal_alignment_beam":5,"ordinal_alignment_hypotheses":5,
                  "ordinal_track_beam_per_span":2,"ordinal_track_hypotheses":4}
     numberer=Numbering(measured,stats,old,original,ord_cfg,protocol)
-    return numberer, numberer.verification_pool()
+    if not synthetic:
+        return numberer, numberer.verification_pool()
+    # Use the existing track-first proposals with smaller search settings on synthetic scenes.
+    raw, _ = numberer.candidates("longitudinal")
+    pool = ranked_pool(raw, numberer.by_id, numberer.tracks, numberer.anchor, numberer.prior,
+                       numberer.cfg, numberer.priors, numberer.extent)
+    for h in pool:
+        first=max(h["labels"].values())
+        ids={i for i,l in h["labels"].items() if l==first}
+        starts={max(other["labels"].values()) for other in pool if ids & {
+            i for i,l in other["labels"].items() if l==max(other["labels"].values())}}
+        h["features"]=features(h,(len(starts)-1)/4)
+    return numberer,pool
 
 
 def split_trials(source, folder, train, valid, arm, split, stats, cfg, cfgs, train_pools, validation_pools,
                  *, compute_trials=True, requested=None):
     if set(train)&set(valid):
         raise ValueError("A held parent was requested for training")
-    fit_data=read_cache(source,train,with_reference=True)
-    held=read_cache(source,valid)
-    variants_by_parent,bounds=variants(fit_data,arm,split,cfg)
+    payload=folder/"train.json"
     rule_specs=specs(arm,cfg)
     if requested:
         rule_specs={k:v for k,v in rule_specs.items() if k in requested}
-    needed_budgets=sorted({k for k,aug,_,_ in rule_specs.values() if aug})
-    prior={0:stats}
-    prior_audit={}
-    for k in needed_budgets:
-        prior[k],prior_audit[k]=fit_augmented(stats,
-            [v for vs in variants_by_parent.values() for v in vs if v[-1]["index"]<k],arm,cfgs[0],
-            cfg["prior_synthetic_weight"])
-    fits={}
-    plain={}
-    budget_max=max(rule[0] for rule in rule_specs.values())
-    saved_aug={k:{} for k in needed_budgets}
-    for sid,(actor,ref) in fit_data.items():
-        n=Numbering(actor[arm],stats,*cfgs)
-        natural=train_pools[sid] if train_pools is not None else n.verification_pool()
-        utility=with_utilities(natural,ref,arm)
-        wrong=with_utilities(altered(n,reorder(natural)),ref,arm) if any(v[3] for v in rule_specs.values()) else []
-        origin=differences(utility,cap=96)
-        n.clear()
-        observation=[]
-        synthetic_modes={}
-        for sample in variants_by_parent[sid]:
-            measured,sref,meta=sample
-            j=meta["index"]
-            if j>=budget_max or not any(v[2] for v in rule_specs.values()):
-                continue
-            n, p=scene_pool(measured,stats,cfgs,synthetic=True)
-            u=with_utilities(p,sref,arm)
-            c=with_utilities(altered(n,reorder(p)),sref,arm) if any(v[3] for v in rule_specs.values()) else []
-            observation.append((j,differences(u),differences(u,c)))
-            n.clear()
-        plain[sid]=(origin,utility,wrong,observation)
+    if payload.with_suffix(".sha256").exists():
+        cached=sealed(payload)
+        if cached["parent_fit"]!=train or cached["parent_validation"]!=valid or cached["scope"]!=split or cached["settings"]!=cfg:
+            raise ValueError("The saved training receipt differs from the current experiment")
+        prior={int(k):v for k,v in cached["priors"].items()}
+        fits=cached["heads"]
+    else:
+        fit_data=read_cache(source,train,with_reference=True)
+        variants_by_parent,bounds=variants(fit_data,arm,split,cfg)
+        needed_budgets=sorted({k for k,aug,_,_ in rule_specs.values() if aug})
+        prior={0:stats}
+        prior_audit={}
         for k in needed_budgets:
-            if not any(v==(k,True,True,True) for v in rule_specs.values()):
-                continue
-            n,p=scene_pool(actor[arm],prior[k],cfgs)
-            u=with_utilities(p,ref,arm)
-            c=with_utilities(altered(n,reorder(p)),ref,arm)
+            prior[k],prior_audit[k]=fit_augmented(stats,
+                [v for vs in variants_by_parent.values() for v in vs if v[-1]["index"]<k],arm,cfgs[0],
+                cfg["prior_synthetic_weight"])
+        fits={}
+        plain={}
+        budget_max=max(rule[0] for rule in rule_specs.values())
+        saved_aug={k:{} for k in needed_budgets}
+        for sid,(actor,ref) in fit_data.items():
+            n=Numbering(actor[arm],stats,*cfgs)
+            natural=train_pools[sid] if train_pools is not None else n.verification_pool()
+            utility=with_utilities(natural,ref,arm)
+            wrong=with_utilities(altered(n,reorder(natural)),ref,arm) if any(v[3] for v in rule_specs.values()) else []
+            origin=differences(utility,cap=96)
             n.clear()
-            # S6 changes the anatomical distributions used for the measured candidate examples.
-            # It shares the synthetic descriptor examples with S5.
-            saved_aug[k][sid]=(differences(u,cap=96),u,c,observation)
-    for method,(k,aug,obs,hard) in rule_specs.items():
-        if method in ("S0",) or method.startswith("S1-"):
-            continue
-        training=saved_aug[k] if aug else plain
-        vals=(0.,) if method=="S2" else cfg["synthetic_weights"]
-        groups={}
-        for sid,(original,u,c,observations) in training.items():
-            row={"real":[original]}
-            if obs:
-                row["observations"]=[a for j,a,b in observations if j<k]
-            if hard:
-                row["hard"]=[differences(u,c[:k]),*[b for j,a,b in observations if obs and j<k]]
-            groups[sid]=row
-        fits[method]={}
-        options=product(cfg["penalties"],vals) if requested is None else [requested[method]["training"]]
-        for pen,weight in options:
-            head=fit(groups,pen,weight)
-            head["margin_unit"]=scale_for([r[1] for r in training.values()],head)
-            fits[method][f"{pen}/{weight}"]=head
+            observation=[]
+            synthetic_modes={}
+            for sample in variants_by_parent[sid]:
+                measured,sref,meta=sample
+                j=meta["index"]
+                if j>=budget_max or not any(v[2] for v in rule_specs.values()):
+                    continue
+                n, p=scene_pool(measured,stats,cfgs,synthetic=True)
+                u=with_utilities(p,sref,arm)
+                c=with_utilities(altered(n,reorder(p)),sref,arm) if any(v[3] for v in rule_specs.values()) else []
+                observation.append((j,differences(u),differences(u,c)))
+                n.clear()
+            plain[sid]=(origin,utility,wrong,observation)
+            for k in needed_budgets:
+                if not any(v==(k,True,True,True) for v in rule_specs.values()):
+                    continue
+                n,p=scene_pool(actor[arm],prior[k],cfgs)
+                u=with_utilities(p,ref,arm)
+                c=with_utilities(altered(n,reorder(p)),ref,arm)
+                n.clear()
+                # S6 changes the anatomical distributions used for the measured candidate examples.
+                # It shares the synthetic descriptor examples with S5.
+                saved_aug[k][sid]=(differences(u,cap=96),u,c,observation)
+        for method,(k,aug,obs,hard) in rule_specs.items():
+            if method in ("S0",) or method.startswith("S1-"):
+                continue
+            training=saved_aug[k] if aug else plain
+            vals=(0.,) if method=="S2" else cfg["synthetic_weights"]
+            groups={}
+            for sid,(original,u,c,observations) in training.items():
+                row={"real":[original]}
+                if obs:
+                    row["observations"]=[a for j,a,b in observations if j<k]
+                if hard:
+                    row["hard"]=[differences(u,c[:k]),*[b for j,a,b in observations if obs and j<k]]
+                groups[sid]=row
+            fits[method]={}
+            options=product(cfg["penalties"],vals) if requested is None else [requested[method]["training"]]
+            for pen,weight in options:
+                head=fit(groups,pen,weight)
+                head["margin_unit"]=scale_for([r[1] for r in training.values()],head)
+                fits[method][f"{pen}/{weight}"]=head
+        print("Fit ranking inputs",split,arm,len(train),flush=True)
+        meta=[v[-1] for rows in variants_by_parent.values() for v in rows]
+        receipt(payload,{"parent_fit":train,"parent_validation":valid,"scope":split,
+            "bounds":bounds,"variants":meta,"rejected_by_plausibility":len(train)*max(cfg["budgets"])-len(meta),
+            "settings":cfg,"priors":prior,"priors_audit":prior_audit,"heads":fits})
     outputs={}
     if compute_trials:
+        held=read_cache(source,valid)
         for sid, actor in held.items():
             outputs[sid]={}
             for k in {x[0] if x[1] else 0 for x in rule_specs.values()}:
@@ -203,11 +229,6 @@ def split_trials(source, folder, train, valid, arm, split, stats, cfg, cfgs, tra
                         outputs[sid][method][key]={"raw":ranked[0]["labels"] if ranked else {},
                                                    "predictions":scores}
                 n.clear()
-    payload=folder/"train.json"
-    meta=[v[-1] for rows in variants_by_parent.values() for v in rows]
-    receipt(payload,{"parent_fit":train,"parent_validation":valid,"scope":split,
-        "bounds":bounds,"variants":meta,"rejected_by_plausibility":len(train)*max(cfg["budgets"])-len(meta),
-        "settings":cfg,"priors":prior,"priors_audit":prior_audit,"heads":fits})
     if compute_trials:
         receipt(folder/"inner_actor.json",outputs)
     return prior,fits,outputs
@@ -274,9 +295,10 @@ def actor_case(measured, arm, priors, heads, choices, archive, cfg, cfgs):
     return {"rules":rules,"domains":domains,"descriptors":descriptor}
 
 
-def exact_score(folder, items, config_value, cfgs):
+def exact_score(folder, items, cfgs):
     freeze=sealed(folder/"actor_freeze.json")
     check(folder/"configuration.json",freeze["configuration_sha256"])
+    config_value=sealed(folder/"configuration.json")
     results={}
     for item,ref in items:
         sid=item[0]
@@ -295,7 +317,7 @@ def exact_score(folder, items, config_value, cfgs):
             reference=cluster_score(cloud,ref)
             domain_scores={}
             methods=data["rules"]
-            fitref=read_cache(config_value["archive"],[sid],with_reference=True)[sid][1] if "fold" in config_value else None
+            fitref=read_cache(Path(config_value["archive"]),[sid],with_reference=True)[sid][1] if "fold" in config_value else None
             scores={name:score(cloud,row,ref,reference,edge,oracle) for name,row in methods.items()}
             preserve={name:preservation(cloud,methods["T1"],row,ref,reference,before_score=scores["T1"],after_score=scores[name])
                       for name,row in methods.items() if name!="T1"}
@@ -323,7 +345,7 @@ def exact_score(folder, items, config_value, cfgs):
                     "ranking":rank}
                 if fitref is not None:
                     from .stage1_landmark_v134b_priors import read_cache as cache
-                    m=cache(config_value["archive"],[sid])[sid][arm]
+                    m=cache(Path(config_value["archive"]),[sid])[sid][arm]
                     domain_scores[k]["relation_discrimination"]=discriminate(m,fitref,arm,prior,cfgs[0])
             case[arm]={"scores":scores,"preservation":preserve,"domain_analysis":domain_scores,"exact_mask":stamp}
         results[sid]=case
@@ -458,7 +480,7 @@ def fold_run(root, source, out, index):
         receipt(path,actor)
         actors[sid]=file_sha256(path)
     receipt(core/"actor_freeze.json",{"actors":actors,"configuration_sha256":file_sha256(core/"configuration.json")})
-    exact_score(core,development(root,source,fold["validation"],references=True),configuration,cfgs)
+    exact_score(core,development(root,source,fold["validation"],references=True),cfgs)
     measured=read_cache(source,fold["validation"],with_reference=True)
     perturbations={}
     for sid,(actor,ref) in measured.items():
@@ -563,7 +585,7 @@ def historical_run(root, source, out):
             actors[sid]=file_sha256(path)
         receipt(core/"configuration.json",locked)
         receipt(core/"actor_freeze.json",{"actors":actors,"configuration_sha256":file_sha256(core/"configuration.json")})
-        cases=exact_score(core,((i,None) for i in roster),locked,cfgs)
+        cases=exact_score(core,((i,None) for i in roster),cfgs)
         reference=sealed(source/"locked"/role/"evaluation.json")["cases"]
         chosen={sid:c[arm]["scores"][method] for sid,c in cases.items()}
         fixed={sid:c["R2"]["scores"]["H0"] for sid,c in reference.items()}
