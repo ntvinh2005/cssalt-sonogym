@@ -1,0 +1,17 @@
+{
+  "scope": "Provisional inspection of selected archived simulator views and same-lane neighbors. Remaining anatomies have geometric inventory only. This is not an independent anatomical review.",
+  "cases": {
+    "s0703": {"frame":739,"status":"visually plausible","evidence":"Long bright descending sacral/S1 band ends in a small trough beside a rounded L5 echo. The relation persists across nearby stations."},
+    "s1029": {"frame":459,"status":"outside transition","evidence":"Nearest recorded plane remains outside the posterior region. A prominent sacral surface and shadow are present."},
+    "s1123": {"frame":295,"status":"ambiguous","evidence":"Very weak separate deep boundaries at the lower edge of the image. Superficial bright band dominates the clean image. Overlay and Model A report plausible local support without a clear landmark appearance."},
+    "s1233": {"frame":546,"status":"visually plausible","evidence":"Long hyperechoic band and smaller elevated edge are discernible. Their gap is less apparent in the nearby frames, and an ordinary lumbar space is also visible."},
+    "s1267": {"frame":460,"status":"visually plausible","evidence":"S1 and laminar echoes are separately visible. The next lumbar gap has a similar step-off in the same frame."},
+    "s1372": {"frame":483,"status":"visually plausible","evidence":"Extended sacral band ends beside an identifiable shorter laminar arc. Similar neighboring echoes continue beyond the field."},
+    "s1373": {"frame":330,"status":"visually plausible","evidence":"S1 descends into an echogenic trough adjoining a raised L5 echo. The shape persists but need not contain a dark gap."},
+    "s1391": {"frame":420,"status":"visually plausible","evidence":"Long descending sacral/S1 echo and a separate shorter laminar arc align with the reference and persist on nearby frames."}
+  },
+  "contrasts": {
+    "s1391/401": "Hard negative with distinct repeated lumbar arcs and no visible S1 ray at the proposed lumbar gaps.",
+    "s1391/353": "Geometrically eligible at the edge of the frame. Lumbar arcs remain visible while the S1-side transition evidence is insufficient."
+  }
+}

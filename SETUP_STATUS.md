@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V15.0
+
+Archived B-mode has paired echo evidence near the posterior L5–S1
+reference region in 43 of 44 exposed anatomies. The region favors
+the correct s1391 hypothesis, but conservative verification retains
+all A1 maps. Cranial perturbations of 10 and 15 mm each introduce a
+catastrophic shift on s0344. Defer detector development and retain
+the existing configurations.
+[V15.0 report](docs/research/PHASE1_MODEL_B_V15_0_REPORT.md).
+
 ## Phase 1 Model B V14.5
 
 The frozen replay reproduced five archived cases exactly and verified
