@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V15.1
+
+Removing only the omitted-support gate recovers s1391 as a diagnostic.
+At the nominal center, 5 mm uncertainty preserves the 884-point D28
+gain with zero A1 damage. Larger longitudinal bias still causes a
+catastrophic shift under a narrow assumed uncertainty region. Retain
+the existing configurations and defer detector training.
+[V15.1 report](docs/research/PHASE1_MODEL_B_V15_1_REPORT.md).
+
 ## Phase 1 Model B V15.0
 
 Archived B-mode has paired echo evidence near the posterior L5–S1
