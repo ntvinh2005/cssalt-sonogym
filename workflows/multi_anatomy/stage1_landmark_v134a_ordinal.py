@@ -58,7 +58,7 @@ def _track_path(groups, slots, score, by_id, direction, cadence, scale, penalty)
             "rejected": sorted(by_id.keys() - used), "direction": direction}
 
 
-def _track_search(rows, cadence, scale, max_slots, cfg, direction):
+def _track_search(rows, cadence, scale, max_slots, cfg, direction, before_cap=None):
     """Bound alternatives by consumed slots and retained positions at each observation."""
     if not rows:
         return []
@@ -92,6 +92,9 @@ def _track_search(rows, cadence, scale, max_slots, cfg, direction):
         states = [s for seq in incoming.values() for s in sorted(seq, reverse=True)[:width]]
 
     ordered = sorted((s for s in states if s[1]), reverse=True)
+    if before_cap is not None:
+        before_cap.extend(_track_path(groups, slots, score, by_id, direction, cadence, scale, penalty)
+                          for score, groups, slots in ordered)
     # Preserve the leading alternatives and reserve several alternatives with distinct spans.
     diverse = {}
     for item in ordered:
@@ -142,7 +145,8 @@ def _options(track, limit):
 
 
 def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudinal",
-                 vote="weighted", families=(0, 1, 2), single=False, pair_score=None):
+                 vote="weighted", families=(0, 1, 2), single=False, pair_score=None,
+                 absolute_score=None, audit=None, before_output=None):
     """Align each retained ordinal path by an integer offset within the five slots."""
     if compatibility not in {"longitudinal", "extent", "3d", "none"}:
         raise ValueError(f"Unknown ordinal compatibility mode {compatibility!r}")
@@ -192,18 +196,26 @@ def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudina
         return center, reward, votes, soft
 
     # A state is a tuple of (track, offset, hypothesis-index) choices.
-    beam = [(0., (), ())]
+    beam = [(0., (), (), None, 0.)]
     used_options = {}
     for name in active:
         used_options[name] = options[name]
         next_states = {}
-        for previous_score, assignments, slots in beam:
+        for previous_score, assignments, slots, first_level, previous_geometry in beam:
             for h, hypothesis in enumerate(options[name]):
                 additions = [(p["slot"], p["representative"]) for p in hypothesis["positions"]]
                 for offset in range(-max_slots+1, max_slots) if slots else (0,):
+                    if audit is not None:
+                        audit["considered"] += 1
                     minimum = min(slots[0][0], offset) if slots else 0
                     maximum = max(slots[-1][0], offset+additions[-1][0]) if slots else additions[-1][0]
                     if maximum-minimum >= max_slots:
+                        if audit is not None:
+                            audit["span"] += 1
+                        continue
+                    if first_level is not None and not (maximum < first_level <= max_slots+minimum):
+                        if audit is not None:
+                            audit["absolute_range"] += 1
                         continue
                     merged = dict(slots)
                     for slot, cid in additions:
@@ -212,6 +224,8 @@ def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudina
                     normalized = tuple((i-minimum, members) for i,members in sorted(merged.items()))
                     positions = [(slot, *group(members)[:2]) for slot, members in normalized]
                     if any(k[1] >= j[1] for k, j in zip(positions, positions[1:])):
+                        if audit is not None:
+                            audit["order"] += 1
                         continue
                     path = tuple((t, d-minimum, q) for t,d,q in assignments) + ((name,offset-minimum,h),)
                     reward = sum(v[2] for v in positions)
@@ -219,23 +233,43 @@ def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudina
                         reward -= .45 * _gap_cost(b[1]-a[1], b[0]-a[0], spacing, .29*spacing, .30)
                     # Track scores distinguish local ordinal variants without overpowering consensus.
                     reward += .34 * sum(used_options[t][q]["score"] for t,_,q in path)
-                    state = (reward, path, normalized)
-                    if normalized not in next_states or reward > next_states[normalized][0]:
-                        next_states[normalized] = state
-            # Omit an unreliable or inconsistent track as a bounded alternate alignment.
+                    starts = ((None,) if absolute_score is None else
+                              range(maximum+1,max_slots+1) if first_level is None else
+                              (first_level-minimum,))
+                    for start in starts:
+                        key = (start, normalized)
+                        bonus = 0. if start != 5 else absolute_score(normalized[0][1])
+                        state = (reward+bonus, path, normalized, start, reward)
+                        if audit is not None:
+                            audit["expanded"] += 1
+                            audit["duplicate_state"] += int(key in next_states)
+                        if key not in next_states or state[0] > next_states[key][0]:
+                            next_states[key] = state
+            # Omitting a track keeps the same measured score and absolute interpretation.
             if slots:
-                candidate = (previous_score, assignments, slots)
-                if slots not in next_states or candidate[0]>next_states[slots][0]:
-                    next_states[slots] = candidate
-        ranked = sorted(next_states.values(), key=lambda x: (-x[0], x[2], x[1]))
+                candidate = (previous_score, assignments, slots, first_level, previous_geometry)
+                key = (first_level,slots)
+                if key not in next_states or candidate[0]>next_states[key][0]:
+                    next_states[key] = candidate
+        ranked = sorted(next_states.values(), key=lambda x: (-x[0], x[2], x[1], x[3] or 0))
         shapes = {}
         for state in ranked:
-            shape = tuple(slot for slot, _ in state[2])
+            shape = (state[3], tuple(slot for slot, _ in state[2]))
             shapes.setdefault(shape, state)
+        if audit is not None:
+            audit["visited_unique"] += len(ranked)
+            audit["beam_pruned"] += max(0,len(ranked)-search_width)
         diverse = list(dict.fromkeys((*ranked[:max(1, search_width//2)], *shapes.values(), *ranked)))
-        beam = sorted(diverse[:search_width], key=lambda x: (-x[0], x[2], x[1]))
+        beam = sorted(diverse[:search_width], key=lambda x: (-x[0], x[2], x[1], x[3] or 0))
+    if before_output is not None:
+        for _,selections,slots,_,_ in ranked:
+            positions = defaultdict(list)
+            for name,offset,i in selections:
+                for p in options[name][i]["positions"]:
+                    positions[p["slot"]+offset].extend(p["members"])
+            before_output.append({"positions":[{"slot":slot,"members":positions[slot]} for slot,_ in slots]})
     results = []
-    for score, selections, slots in beam[:output_width]:
+    for score, selections, slots, start, geometry in beam[:output_width]:
         chosen = [(name,d,options[name][h]) for name,d,h in selections]
         representatives = {}
         by_slot = {}
@@ -260,6 +294,7 @@ def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudina
                 "duplicate_ids": [r["id"] for r in fragments], "suppression": fragments,
                 "lanes": sorted({lane for c in members for lane in by_id[c].get("lanes", ())})})
         results.append({"positions": output, "score": score,
+                        **({"first_level":start,"geometry_score":geometry} if start is not None else {}),
                         "tracks_used": [name for name, _, _ in chosen],
                         "track_choices": {name: {"offset": offset,
                                                   "positions": p["positions"],

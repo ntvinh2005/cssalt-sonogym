@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model B V15.3
+
+Ideal L5–S1 guidance added 119 completed candidate-ceiling points over
+matched search on D28, all on s1405. The improvement failed the frozen
+advancement criterion and did not change the emitted map. The wider
+no-landmark search recovered most of the available gain. V14.1 A1 remains
+the research configuration, with R2/G0 official and R2/H0 the scientific
+reference.
+[Model B V15.3 report](docs/research/PHASE1_MODEL_B_V15_3_REPORT.md).
+
 ## Phase 1 Model C V15.2
 
 The archived B-mode detector pilot recovered s1391 under diagnostic U3.

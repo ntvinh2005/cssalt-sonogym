@@ -1,0 +1,15 @@
+{
+  "base": "9de38e252b76a6aeb8cec7ef4f938d756c73c330",
+  "additional_candidate_cap": 24,
+  "absolute_alignment_beam": 24,
+  "absolute_alignment_output": 24,
+  "max_landmark_bonus": 1.0,
+  "longitudinal_radius_mm": 2,
+  "verification_radii_mm": [0, 2, 5],
+  "sensitivity_cranial_mm": [-5, -2, 2, 5],
+  "sensitivity_lateral_mm": -22,
+  "minimum_development_ceiling_gain_fraction": 0.005,
+  "minimum_improved_development_anatomies": 2,
+  "damage_limit": 0.01,
+  "diagnostic_anatomies": ["s1123", "s1372", "s1405", "s1233", "s0727", "s1395", "s1391"]
+}
