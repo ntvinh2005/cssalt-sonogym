@@ -1,5 +1,15 @@
 # Setup status
 
+## Phase 1 Model C V15.2
+
+The archived B-mode detector pilot recovered s1391 under diagnostic U3.
+Both arms gained 884 correct points while preserving every correct A1
+label on the seven held anatomies. The original support gate blocked
+the replacement. The five-frame arm offered no advantage over the
+single-frame arm. A1 stays the research configuration, R2/G0 stays
+the official method, and R2/H0 stays the scientific reference.
+[Model C V15.2 report](docs/research/PHASE1_MODEL_B_V15_2_REPORT.md).
+
 ## Phase 1 Model B V15.1
 
 Removing only the omitted-support gate recovers s1391 as a diagnostic.

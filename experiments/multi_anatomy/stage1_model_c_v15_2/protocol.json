@@ -1,0 +1,21 @@
+{
+  "base": "8f39a94408698266e0194d6fac5787aad3f6ee9a",
+  "fold": 1,
+  "calibration": ["s0058", "s0519", "s1123", "s1373"],
+  "seed": 1520,
+  "steps": 1000,
+  "batch": 42,
+  "learning_rate": 0.001,
+  "heatmap_weight": 0.25,
+  "heatmap_sigma_mm": 1.5,
+  "frame_gap_s": 1.0,
+  "classification_thresholds": [0.35, 0.5, 0.65, 0.8, 0.9],
+  "margin_distance_mm": [3, 22],
+  "minimum_peak_mass": 0.10,
+  "annotation_pair_spread_mm": 4,
+  "negative_clearance_mm": 3,
+  "aggregation": {"minimum_detections": 5, "minimum_lanes": 2, "axial_depth_radius_mm": 12, "lateral_radius_mm": 35, "competing_support_fraction": 0.75},
+  "gate": {"minimum_training_anatomies": 8, "minimum_training_centers": 100, "minimum_calibration_anatomies": 2},
+  "radii_mm": [0, 2, 5],
+  "rationale": "Matched complete center windows, identical per-anatomy sampled batches, and one fixed checkpoint test the contribution of sweep context. Use paired first-ray and measured echo checks, physical heatmap widths, and supervision masks before fitting. Lateral lane balancing reduces repeated observations and a separated mode makes the landmark unavailable. Use only fitting-derived anatomical extent. Four calibration anatomies justify empirical residual reporting and fixed diagnostic radii, not a calibrated uncertainty probability. Falsification and stopping criteria follow the research-owner pilot."
+}
