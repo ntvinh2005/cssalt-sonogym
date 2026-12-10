@@ -1,0 +1,15 @@
+{
+  "base": "3312c64ea98e7e45c0c369ea34fabdb659ead2e7",
+  "radius_mm": 2,
+  "lateral_band_scale_fraction": 0.5,
+  "comparison_epsilon": 1e-10,
+  "minimum_utility_difference": 0.01,
+  "material_preference_gain": 0.01,
+  "minimum_improved_anatomies": 2,
+  "minimum_generation_gain": 171,
+  "preservation_damage_limit": 0.01,
+  "longitudinal_displacement_mm": 2,
+  "lateral_displacement_mm": 5,
+  "spurious_displacement_mm": 18,
+  "cases": ["s1405", "s1123", "s1372", "s1233", "s1391", "s0344", "s0912"]
+}

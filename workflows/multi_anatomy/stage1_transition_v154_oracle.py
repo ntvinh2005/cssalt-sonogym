@@ -148,7 +148,7 @@ def match_ordered(values):
     return previous[-1]
 
 
-def scorer(numberer,bundles,profiles,maximum,radius):
+def scorer(numberer,bundles,profiles,maximum,radius,*,matrix_only=False):
     # Each cluster is evaluated against a local endpoint from the observed slice
     # closest in the measured lateral coordinate. Its family remains explicit.
     terms={}
@@ -185,14 +185,14 @@ def scorer(numberer,bundles,profiles,maximum,radius):
                           if levels[0] and levels[1] else 0.)
         return tuple(values)
 
+    def matrix(slots):
+        return [pair_cost(right,left) for (a,left),(b,right) in zip(slots,slots[1:]) if b-a==1]
+
     @lru_cache(maxsize=None)
     def score(slots):
-        if not bundles:
-            return 0.
-        scores=[pair_cost(right,left) for (a,left),(b,right) in zip(slots,slots[1:]) if b-a==1]
-        return maximum*match_ordered(scores)/len(bundles)
+        return maximum*match_ordered(matrix(slots))/len(bundles) if bundles else 0.
 
-    return score
+    return matrix if matrix_only else score
 
 
 def grouping_choice(n,pool,current,additions,evidence):

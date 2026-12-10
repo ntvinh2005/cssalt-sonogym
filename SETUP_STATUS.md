@@ -1,5 +1,14 @@
 # Setup status
 
+## Phase 1 Model B V15.5
+
+The fixed-inventory audit reproduced the V15.4 ceilings and the exact V15.2 C1/U3
+recovery of s1391. Identity-correct grouping lowered D28 pairwise preference
+accuracy in both scenarios. Bounded anonymous matching was invariant to
+duplicate, split and compatible merge interventions, but its acquisition-compatible
+top maps lost 1,346 correct points relative to the original transition scorer.
+The generation gate failed. See the [V15.5 report](docs/research/PHASE1_MODEL_B_V15_5_REPORT.md).
+
 ## Phase 1 Model B V15.4
 
 Ordinary lumbar transition annotations cover all 44 exposed anatomies.
