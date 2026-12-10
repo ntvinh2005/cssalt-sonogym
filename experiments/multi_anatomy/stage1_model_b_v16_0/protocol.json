@@ -1,0 +1,19 @@
+{
+  "base": "c7bed95e4031a06670e1a8ac6ecdab1916723b88",
+  "nearest_neighbors": 4,
+  "edge_radius_spacing": 2.5,
+  "oracle_minimum_d28_points": 171,
+  "minimum_improved_anatomies": 2,
+  "cap_relative": 24,
+  "solve_seconds_per_arm": 30,
+  "ordering_cost": 0.5,
+  "unresolved_cost": 3.0,
+  "probability_floor": 0.001,
+  "anchor_margin": 0.5,
+  "c1_radius_mm": 5.0,
+  "pair_regularization": 0.05,
+  "bootstrap_seed": 61,
+  "bootstrap_replicates": 2000,
+  "maximum_damage_fraction": 0.01,
+  "catastrophic_accuracy": 0.1
+}
