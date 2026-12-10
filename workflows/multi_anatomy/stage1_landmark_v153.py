@@ -91,12 +91,12 @@ def relative_alignments(n):
     return {"local":n.alignment("local"),"longitudinal":n.alignment("longitudinal")}
 
 
-def extended_alignments(n,settings,bonus,trace):
+def extended_alignments(n,settings,bonus,trace,transition_score=None):
     cfg = {**n.cfg,"ordinal_alignment_beam":settings["absolute_alignment_beam"],
            "ordinal_alignment_hypotheses":settings["absolute_alignment_output"]}
     tracks = repair_tracks(n.rows,n.tracks,n.cfg,n.protocol)
     return {branch:align_tracks(n.rows,options,n.prior,branch_cfg,n.priors,
-                                absolute_score=lambda members:bonus(members)[0],audit=trace)
+                                absolute_score=lambda members:bonus(members)[0],audit=trace,transition_score=transition_score)
             for branch,options,branch_cfg in (
                 ("local",tracks,{**cfg,"ordinal_track_hypotheses":12}),
                 ("longitudinal",n.tracks,cfg))}
@@ -159,12 +159,12 @@ def rank_and_complete(n,pool,new,anchors,setup):
     return rescored,alternative_feature
 
 
-def generate_arm(n,pool,base,anchors,setup,settings,offsets,method,region,relative):
+def generate_arm(n,pool,base,anchors,setup,settings,offsets,method,region,relative,*,transition_score=None):
     start = perf_counter()
     audit = Counter()
     bonus = landmark_bonus(n,offsets,region if not method.endswith("-control") else None,
                           settings["longitudinal_radius_mm"],settings["max_landmark_bonus"])
-    states = relative if method.startswith("G1") else extended_alignments(n,settings,bonus,audit)
+    states = relative if method.startswith("G1") else extended_alignments(n,settings,bonus,audit,transition_score)
     new = proposals(n,pool,states,anchors,bonus,settings["additional_candidate_cap"],audit)
     ranked,feature_changes = rank_and_complete(n,pool,new,anchors,setup)
     original_keys = {key_of(h) for h in pool}

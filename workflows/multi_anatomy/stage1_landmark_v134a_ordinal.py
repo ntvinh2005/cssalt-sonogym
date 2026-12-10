@@ -146,7 +146,7 @@ def _options(track, limit):
 
 def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudinal",
                  vote="weighted", families=(0, 1, 2), single=False, pair_score=None,
-                 absolute_score=None, audit=None, before_output=None):
+                 absolute_score=None, audit=None, before_output=None, transition_score=None):
     """Align each retained ordinal path by an integer offset within the five slots."""
     if compatibility not in {"longitudinal", "extent", "3d", "none"}:
         raise ValueError(f"Unknown ordinal compatibility mode {compatibility!r}")
@@ -233,6 +233,8 @@ def align_tracks(rows, tracks, prior, cfg, priors, *, compatibility="longitudina
                         reward -= .45 * _gap_cost(b[1]-a[1], b[0]-a[0], spacing, .29*spacing, .30)
                     # Track scores distinguish local ordinal variants without overpowering consensus.
                     reward += .34 * sum(used_options[t][q]["score"] for t,_,q in path)
+                    if transition_score is not None:
+                        reward += transition_score(normalized)
                     starts = ((None,) if absolute_score is None else
                               range(maximum+1,max_slots+1) if first_level is None else
                               (first_level-minimum,))

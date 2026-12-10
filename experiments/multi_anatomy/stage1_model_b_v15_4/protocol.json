@@ -1,0 +1,19 @@
+{
+  "base": "e759545f6572bc0ee9951a597d87dd6d3f923162",
+  "geometry_mm": {"plane": 0.75, "echo": 3, "margin": 6, "ambiguity": 4, "negative_clearance": 3},
+  "association_scale_mm": [10, 42, 12],
+  "fit_scale_floor_mm": [4, 5, 4],
+  "minimum_fit_anatomies_per_family_side": 6,
+  "ordinary_bonus_cap": 1.0,
+  "generation_radius_mm": 2,
+  "minimum_fitting_anatomies": 8,
+  "minimum_ordinary_frames_per_anatomy": 10,
+  "minimum_types": 2,
+  "minimum_anatomies_per_type": 4,
+  "minimum_gain": 171,
+  "minimum_improved": 2,
+  "max_damage_fraction": 0.01,
+  "diagnostic_folds": ["fold-2", "fold-3"],
+  "review_cases": ["s0010", "s0513", "s1267", "s1405"],
+  "sensitivity": ["cranial +2 mm", "cranial -2 mm", "cranial +5 mm", "cranial -5 mm", "lateral -22 mm", "drop alternate", "duplicate", "ambiguous", "spurious"]
+}

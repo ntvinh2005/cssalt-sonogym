@@ -1,5 +1,16 @@
 # Setup status
 
+## Phase 1 Model B V15.4
+
+Ordinary lumbar transition annotations cover all 44 exposed anatomies.
+Against L5–S1-only generation, anonymous ordinary transitions changed the
+D28 completed ceiling by −93 points with ideal geometry and +4 points
+with acquisition-compatible observations. Neither change improved the
+emitted map. The expanded Model C training gate failed. Retain A1 as the
+research configuration, R2/G0 as the official method and R2/H0 as the
+scientific reference.
+[Model B V15.4 report](docs/research/PHASE1_MODEL_B_V15_4_REPORT.md).
+
 ## Phase 1 Model B V15.3
 
 Ideal L5–S1 guidance added 119 completed candidate-ceiling points over

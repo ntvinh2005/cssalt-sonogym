@@ -255,7 +255,7 @@ def evaluate(root,out,stage,mode):
             for name,index in result["choices"].items():
                 value,level = (original,old_labels) if index is None else scored(reconstruct(candidates[index]))
                 choices[name] = {**value,"candidate_index":index}
-                if name.endswith("/5") and index is not None:
+                if (name.endswith("/5") or name=="grouping") and index is not None:
                     actual_layers[prefix+"_"+name.replace("/","_")] = level
             value,levels = (original,old_labels) if result["s2"] is None else scored(result["s2"])
             choices["S2"] = {**value,"changed":result["s2"] is not None}
