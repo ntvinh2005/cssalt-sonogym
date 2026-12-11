@@ -7,6 +7,7 @@ import numpy as np
 
 from .stage1_landmark_v6_data import sealed
 from .stage1_landmark_v131_evaluate import paired_interval
+from .stage1_landmark_v92_evaluate import npz
 from .stage1_model_a_v2_review import table
 from .stage1_model_a_v3 import ARMS, FOLDS, configuration
 from .stage1_model_a_v3_review import V2
@@ -154,9 +155,47 @@ def learning_curves(out):
     table(review/"learning_curves.csv",curves)
 
 
+def additive_audit(out,data):
+    rows=[]
+    for sid,case in data.items():
+        if "E4" not in case["e2e"]:
+            continue
+        b=out/"pipeline"/"E0"/sid
+        a=out/"pipeline"/"E4"/sid
+        old=sealed(b/"actor.json")
+        new=sealed(a/"actor.json")
+        p=npz(b/"prediction.npz")
+        q=npz(a/"prediction.npz")
+        n=len(p["xyz_mm"])
+        np.testing.assert_array_equal(p["xyz_mm"],q["xyz_mm"][:n])
+        delta=np.linalg.norm(p["embedding"]-q["embedding"][:n],axis=1)
+        before=old["numbering"]["anchor"]
+        after=new["numbering"]["anchor"]
+        base=case["e2e"]["E0"]["fixed"]
+        changed=case["e2e"]["E4"]["fixed"]
+        rows.append({"anatomy":sid,"cohort":case["cohort"],"preserved_original_vertices":n,
+                     "new_vertices":len(q["xyz_mm"])-n,
+                     "original_vertices_with_semantic_changes":int((p["semantic"]!=q["semantic"][:n]).sum()),
+                     "original_vertices_with_level_changes":int((p["level"]!=q["level"][:n]).sum()),
+                     "embedding_l2_median":float(np.median(delta)),
+                     "original_clusters":int(len(np.unique(p["membership"][p["membership"]>=0]))),
+                     "additive_clusters":int(len(np.unique(q["membership"][q["membership"]>=0]))),
+                     "original_edge_count":len(old["edges"]),"additive_edge_count":len(new["edges"]),
+                     "original_anchor_valid":before["valid"],"additive_anchor_valid":after["valid"],
+                     "anchor_displacement_mm":float(np.linalg.norm(np.asarray(before["anchor_xyz"])-
+                         np.asarray(after["anchor_xyz"]))) if before["valid"] and after["valid"] else None,
+                     "original_candidates":len(old["inventory"]),"additive_candidates":len(new["inventory"]),
+                     "fixed_lumbar_delta":changed["lumbar_correct"]-base["lumbar_correct"],
+                     "fixed_lumbar_shared_damage":changed["lumbar_shared_damaged"]})
+    if rows:
+        table(REPORT.with_name("PHASE1_MODEL_A_V3_ADDITIVE_SHARED_POINT_AUDIT.csv"),rows)
+    return rows
+
+
 def report(root,out):
     data,rec,results=analyze(root,out)
     learning_curves(out)
+    changed=additive_audit(out,data)
     final=sealed(out/"final_plan.json")
     pct=lambda x:f"{100*x:.2f}%"
     lines=["# Phase 1 Model A V3","## Decision",
@@ -259,8 +298,17 @@ def report(root,out):
         table(out/"review"/"rejected_graph_candidates.csv",rejected)
         lines += ["## Frozen graph admission on new geometry",
                   f'The original V16.4 inventory assertion stopped an initial actor shard. During the resumed run, {len(rejected)} '
-                  'hypotheses were recorded and excluded by the exact existing graph admission predicates before assembly. '
+                  'rejected candidate records were created and excluded by the exact existing graph admission predicates before assembly. '
                   'Ranking, thresholds and the original A1 fallback were unchanged. Previously sealed actor outputs were reused.']
+    if changed:
+        most=min(changed,key=lambda r:r["fixed_lumbar_delta"])
+        lines += ["## How additive geometry affects the frozen Model B",
+                  f'Original coordinates and index order were verified for {len(changed)} additive maps. '
+                  f'The largest fixed lumbar decline was {most["anatomy"]} ({most["fixed_lumbar_delta"]:+,} bins). '
+                  f'That run added {most["new_vertices"]} points and changed semantic predictions at '
+                  f'{most["original_vertices_with_semantic_changes"]} original points. '
+                  f'The global pipeline also changed {most["original_vertices_with_level_changes"]} original point levels. '
+                  'The additive audit records embedding distance, cluster and graph counts, anchor displacement and candidate counts for each case.']
     budgets=sealed(out/"d28_budget_diagnostic.json")
     lines += ["## Optimization controls on matched D28 anatomy folds",
               "All entries use the same 0.53 column threshold. V2 selected checkpoints are drawn from the six-epoch campaign. V3 at 6 and 18 epochs uses the same full-frame training recipe, so the change between those rows isolates training duration within V3.",
