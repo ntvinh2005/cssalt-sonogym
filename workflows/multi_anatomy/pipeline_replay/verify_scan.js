@@ -53,7 +53,7 @@ async function wait(expression) {
   throw new Error("Viewer timeout: "+expression);
 }
 
-const [before, replay, evidence] = process.argv.slice(3);
+const [before, replay, evidence, ...requiredVariants] = process.argv.slice(3);
 const after = replay.endsWith(".json") ? (() => {
   const {node,port,token}=JSON.parse(fs.readFileSync(replay,"utf8"));
   return "http://"+node+":"+port+"/"+token+"/index.html?view=calibrated-v9";
@@ -234,13 +234,21 @@ async function main() {
     await wait("state.data.id==='s1379' && !state.loading");
     const frame=await read("state.frame");
     const variants=await read('Array.from($("reconstruction").options).map(x=>x.value)');
-    assert(variants.includes("E0") && variants.includes("V2") && variants.includes("E1"));
+    assert(["E0","V2","E1",...requiredVariants].every(variant=>variants.includes(variant)));
     for (const variant of variants) {
       await read(`$("reconstruction").value="${variant}"; $("reconstruction").dispatchEvent(new Event("change")); true`);
       await wait(`state.data.variant==="${variant}" && !scanRaster.hidden && !state.loading`);
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods.P2.values.length===state.data.vertex.length'),true);
+      if (requiredVariants.includes(variant)) {
+        await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
+        assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
+        assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
+        assert.equal(await read('Array.from(document.querySelectorAll(".cluster-tag:not([hidden])")).every(tag=>/^(TP|SAP|SP) · L[1-5]$/.test(tag.textContent))'),true);
+        await shot(`s1379-${variant}-graph-labels`);
+        await read('setStage(0); true');
+      }
       await read("flipReference(); true");
       await wait("state.reference!==null");
       assert.equal(await read("state.reference.length===state.data.vertex.length"),true);

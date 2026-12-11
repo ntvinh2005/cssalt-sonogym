@@ -46,7 +46,7 @@ def measurement(pred,raw,mapping):
     return x,visits,{"anchor":anchor,"rows":descriptors(x,pred["semantic"],p,pred["membership"],visits,anchor,config()[1])}
 
 
-def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalty,*,record_rejections=False):
+def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalty,*,record_rejections=False,rank_examples=False):
     x,visits,measured=measurement(pred,raw,mapping)
     n=Numbering(measured,setup["prior"],*config())
     pool=n.verification_pool()
@@ -102,6 +102,8 @@ def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalt
     case={"candidates":cs,"ranked_raw":order,"original_assigned":int((maps(pred,revised["numbering"])[0]>0).sum())}
     decisions=decide_case(n,case,card,{"numbering":revised["numbering"],"selected":0 if selected else None},
                           anchors,setup,solver_plan["anchor_margin"])
+    if rank_examples:
+        decisions["rank_examples"]=[{k:h[k] for k in ("features","completed")} for h in order]
     n.clear()
     return card,decisions
 

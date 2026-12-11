@@ -1,0 +1,17 @@
+{
+  "base": "1ef1df2e486066d0fbf23551c363484d539d4706",
+  "seed": 170017,
+  "passes": [12, 24, 36, 72, 108],
+  "extension_delta": 0.005,
+  "encoder_lr": 0.0003,
+  "instance_lr": 0.0005,
+  "weight_decay": 0.0001,
+  "instance_weight": 4.0,
+  "validation_score": "Equal average of anatomy macro semantic F1 and strict instance recovery on V3 geometry",
+  "added_view_schedule": "One full scene per anatomy per pass. Mixed alternates D0 and D1, with a fixed case-specific parity.",
+  "preservation": 0.99,
+  "catastrophic": 0.20,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 61,
+  "adaptation": "Use inner omitted B predictions for outer-held adaptation. Use 28 outer-OOF predictions for historical fit. Archive B downstream-only control uses historical holdouts and D28 cases omitted from its archived training."
+}
