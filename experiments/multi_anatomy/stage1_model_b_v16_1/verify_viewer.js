@@ -77,6 +77,22 @@ async function main() {
     document.getElementById('graph').value='E2'; document.getElementById('oracle').value='groups'; paint(); })()`);
   assert.match(await read("document.getElementById('details').textContent"),/Center displacement/);
   assert.equal(await read("document.getElementById('cloud').width > 0"),true);
+  if (await read("Boolean(actor.v162)")) {
+    await wait("document.getElementById('v162-edge')?.options.length > 1");
+    assert.equal(await read("actor.v162.levels['V162-R4'].length === actor.vertex.length"),true);
+    assert.equal(await read("evaluation.v162.gained.length === actor.vertex.length"),true);
+    await read(`(() => {
+      document.getElementById('v162-map').value='relative';
+      document.getElementById('v162-edges').value='forest';
+      document.getElementById('v162-edge').value='0';
+      document.getElementById('v162-oracle').value='damage';
+      document.getElementById('v162-sacrum').click();
+      paint();
+    })()`);
+    assert.match(await read("document.getElementById('v162-edge-detail').textContent"),/Learned offset/);
+    assert.match(await read("document.getElementById('v162-node').textContent"),/R4 level/);
+    console.log("PASS V16.2 edge, slot, Sacrum and preservation overlays");
+  }
   const shot = await command("Page.captureScreenshot",{format:"png"});
   fs.writeFileSync(process.argv[4],Buffer.from(shot.data,"base64"));
   await read("selectCase('s1391'); true");

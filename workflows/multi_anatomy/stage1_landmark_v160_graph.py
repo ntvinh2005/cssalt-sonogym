@@ -156,7 +156,7 @@ def optimize(penalties, matrices, seconds):
     """Use integral node labels and continuous edge marginals with exact local coupling."""
     started = perf_counter()
     if not penalties:
-        return {}, {"status": 0, "certified": True, "value": 0., "bound": 0., "gap": 0., "seconds": 0.}
+        return {}, {"status": 0, "certified": True, "value": 0., "bound": 0., "gap": 0., "seconds": 0., "incumbent": True}
     ids = sorted(penalties)
     at = {i: 6*k for k, i in enumerate(ids)}
     width = 6*len(ids)
@@ -195,7 +195,11 @@ def optimize(penalties, matrices, seconds):
     result = milp(value, integrality=integer, bounds=Bounds(0., 1.),
                   constraints=LinearConstraint(constraints, lower, upper),
                   options={"time_limit": seconds, "mip_rel_gap": 0., "threads": 1})
-    solution = {i: 0 for i in ids} if result.x is None else {
+    if result.x is None:
+        bound = getattr(result, "mip_dual_bound", None)
+        return {}, {"status": int(result.status), "certified": False, "value": None,
+                    "bound": bound, "gap": None, "seconds": perf_counter()-started, "incumbent": False}
+    solution = {
         i: int(np.argmax(result.x[at[i]:at[i]+6])) for i in ids}
     labels = {i: slot for i, slot in solution.items() if slot != UNRESOLVED}
     cost = float(energy(labels, penalties, matrices))
