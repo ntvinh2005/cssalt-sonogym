@@ -97,7 +97,7 @@ def preservation(level,before,reference,qualified):
     return {"preserved":int((a&b).sum()),"damaged":int((a&~b).sum()),"gained":int((~a&b).sum())}
 
 
-def evaluate(root,out,stage):
+def evaluate(root,out,stage, *, control=ARMS[0], final_arm=ARMS[4], case_hook=None):
     category="development" if stage in FIT_STAGES else "historical"
     locks=sealed(out/f"{category}_predictions.json")
     folder=out/"actor"/stage
@@ -113,7 +113,7 @@ def evaluate(root,out,stage):
         loaded=load_actor(root,sid,state)
         n=loaded[0]
         actor,ref,mask,record=score_case(root,sid,state,loaded,args)
-        control, old=record(None)
+        _, old=record(None)
         official=npz(path/"S2/evaluator"/f"{sid}.npz")["R2"]
         owners=qualified_owners(actor,n.rows,ref)
         hist=point_counts(actor,ref,mask)
@@ -125,7 +125,7 @@ def evaluate(root,out,stage):
             raise ValueError("Frozen union outcome differs from reproduction")
         edge=sealed(base/"graph"/sid/"evaluation.json")["fitting"]["reference_edge"]
         structure=cluster_score(actor,ref)
-        before=labels_of(card["arms"][ARMS[0]]["numbering"])
+        before=labels_of(card["arms"][control]["numbering"])
         arms, relative={},{}
         arrays={"vertex_index":mask.indices,"membership":mask.membership,"qualified":mask.target,
                 "reference_owner":ref["owner"],"R2_G0":official}
@@ -148,11 +148,11 @@ def evaluate(root,out,stage):
             if "relative" in product:
                 groups=product["relative"][0] if product["relative"] else ()
                 relative[arm]=grouping(groups,card["edges"],owners,before,hist,n)
-        np.testing.assert_array_equal(arrays[ARMS[0]],old,err_msg=f"{sid}: exact A1 changed")
-        if card["arms"][ARMS[4]]["disposition"]!="accepted graph candidate":
-            np.testing.assert_array_equal(arrays[ARMS[4]],old,err_msg=f"{sid}: exact fallback changed")
-        arrays["gained"] = mask.target & (arrays[ARMS[4]]==ref["owner"]) & (old!=ref["owner"])
-        arrays["damaged"] = mask.target & (arrays[ARMS[4]]!=ref["owner"]) & (old==ref["owner"])
+        np.testing.assert_array_equal(arrays[control],old,err_msg=f"{sid}: exact A1 changed")
+        if card["arms"][final_arm]["disposition"]!="accepted graph candidate":
+            np.testing.assert_array_equal(arrays[final_arm],old,err_msg=f"{sid}: exact fallback changed")
+        arrays["gained"] = mask.target & (arrays[final_arm]==ref["owner"]) & (old!=ref["owner"])
+        arrays["damaged"] = mask.target & (arrays[final_arm]!=ref["owner"]) & (old==ref["owner"])
         pointfile=out/"evaluated_maps"/f"{sid}.npz"
         digest=emit(pointfile,**arrays)
         relation=relation_score(card,owners,n)
@@ -162,17 +162,19 @@ def evaluate(root,out,stage):
                      "perfect_relation_sacrum":oracle["sacrum"]["correct"],"perfect_relation_ideal":oracle["ideal"]["correct"],
                      "arms":arms,"relative":relative,"relations":relation,"solver":card["solver"],"map_sha256":digest,
                      "actor_sha256":freeze["anatomies"][sid]}
+        if case_hook is not None:
+            case_hook(sid, card, report[sid], arrays, owners, hist, n)
         n.clear()
         print("Evaluated",stage,sid,[r["score"]["domains"]["target_semantic"]["correct"] for r in arms.values()],flush=True)
     receipt(out/"evaluation"/f"{stage}.json",report)
 
 
-def arm_summary(cases, arm):
+def arm_summary(cases, arm, *, control=ARMS[0]):
     entries = {s:r["arms"][arm] for s,r in cases.items()}
     measure = summary({s:r["score"] for s,r in entries.items()})
     target = measure["domains"]["target_semantic"]
     correct = lambda r:r["score"]["domains"]["target_semantic"]["correct"]
-    old = {s:correct(r["arms"][ARMS[0]]) for s,r in cases.items()}
+    old = {s:correct(r["arms"][control]) for s,r in cases.items()}
     improved=[s for s,r in entries.items() if correct(r)>old[s]]
     severe=[s for s,r in entries.items() if correct(r)<.2*cases[s]["qualified"]<=old[s]]
     trans={label:{k:sum(r["damage"][label][k] for r in entries.values())

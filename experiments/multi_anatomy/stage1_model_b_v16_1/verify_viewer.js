@@ -93,6 +93,27 @@ async function main() {
     assert.match(await read("document.getElementById('v162-node').textContent"),/R4 level/);
     console.log("PASS V16.2 edge, slot, Sacrum and preservation overlays");
   }
+  if (await read("Boolean(actor.v163)")) {
+    assert.equal(await read("actor.v163.maps['V163-H4'].length === actor.vertex.length"),true);
+    assert.equal(await read("evaluation.v163.damaged.length === actor.vertex.length"),true);
+    await read(`(() => {
+      document.getElementById('v163-map').value='V163-H2';
+      document.getElementById('v163-map').dispatchEvent(new Event('change'));
+      document.getElementById('v163-relative').value='V163-H2';
+      document.getElementById('v163-relative').dispatchEvent(new Event('change'));
+      document.getElementById('v163-component').value='1';
+      document.getElementById('v163-groups').click();
+      document.getElementById('v163-edges').value='inversions';
+      document.getElementById('v163-oracle').value='ideal';
+      document.getElementById('v163-sacrum').click();
+      paint();
+    })()`);
+    assert.match(await read("document.getElementById('v163-component-detail').textContent"),/Legal starts/);
+    assert.match(await read("document.getElementById('v163-solver').textContent"),/H4 uses/);
+    assert.match(await read("document.getElementById('v163-edge-status').textContent"),/components/);
+    await read("document.getElementById('v163-edges').value='status'; paint(); true");
+    console.log("PASS V16.3 numbering comparisons, component and edge inspection, violations and evaluator overlays");
+  }
   const shot = await command("Page.captureScreenshot",{format:"png"});
   fs.writeFileSync(process.argv[4],Buffer.from(shot.data,"base64"));
   await read("selectCase('s1391'); true");

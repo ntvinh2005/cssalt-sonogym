@@ -1,0 +1,19 @@
+{
+  "base": "7683b49854121c2edb623e67488263220ad29aa5",
+  "solve_seconds": 30,
+  "cap_relative": 24,
+  "ordering_spacing": 0.65,
+  "h3_validation_split": 0,
+  "h3_min_blocked_cases": 2,
+  "h3_case_blocked_support": 0.2,
+  "h3_edge_penalty_nats": 1.5,
+  "h3_min_blocked_reduction": 0.05,
+  "h3_max_assignment_loss": 0.05,
+  "h3_min_retained_edges": 0.7,
+  "min_net": 171,
+  "min_improved": 2,
+  "min_retention": 0.99,
+  "max_damage": 303,
+  "bootstrap_seed": 61,
+  "bootstrap_replicates": 2000
+}

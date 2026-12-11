@@ -55,12 +55,14 @@ def forest(rows, edges, p, spacing, threshold):
     return integrate_offsets(selected), [reasons[e] for e in edges]
 
 
-def global_decode(rows, edges, p, spacing, plan, independent):
+def global_decode(rows, edges, p, spacing, plan, independent, *, record_principal=False):
     penalties, matrices = costs(rows,edges,p,spacing,plan)
     # HiGHS accepts threads through SciPy's forwarding option.
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="Unrecognized options detected.*", category=RuntimeWarning)
         labels, info = optimize(penalties,matrices,plan["solve_seconds_per_arm"])
+    if record_principal:
+        info["principal_slots"] = labels
     if info["incumbent"] and labels:
         raw = alternatives(labels,penalties,matrices,plan["cap_relative"])
         relative = [tuple(group for group in configuration if len(group)>1) for configuration in raw]
