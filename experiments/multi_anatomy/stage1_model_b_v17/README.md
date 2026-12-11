@@ -50,6 +50,8 @@ existing robust correction with at least three eligible anatomy residuals.
 The signed model reuses the archived regularization, temperature, extra-pair
 mass, and confidence threshold. The existing S2 objective uses the original
 penalty or its fixed 0.05 fallback and measures score scale on fitting cases.
+Each S2 fitting candidate pool uses new geometric and signed parameters
+calibrated with the candidate anatomy omitted.
 Fewer than three independent fitting anatomy sources with usable pairs or
 preferences retains the corresponding frozen model. All clustering settings,
 H3 availability, measured admissibility and P2 policy stay fixed. D28

@@ -43,41 +43,8 @@ def candidate_preferences(rows,pred,ref):
                                for i,l in h["completed"].items())/max(1,len(owner))} for h in rows]
 
 
-def fit(root,out,stage,control=False):
-    plan=sealed(out/"plan.json")
-    fold=plan["splits"][stage]
-    final=stage=="final"
-    variant="E5-control" if control else "E5"
-    if control and not final:
-        raise ValueError("The archived Model B comparator overlaps D28 held dependencies")
-    settings=out/"adaptation"/variant/f"{stage}.json"
-    old_stage="calibration" if final else stage
-    setup,relation,graph,solver,h3,penalty=context(root,old_stage)
-    if settings.with_suffix(".sha256").exists():
-        return sealed(settings)
-    best="E1" if control else sealed(out/"fitting"/f"{stage}.json")["selected"]
-    ids=fold["inner"] if not final else [
-        sid for sid in fold["fit"] if not control or sid not in plan["archived_jlong"]["training"]
-    ]
-    inputs,records,witness={},{},{}
+def adapt_parameters(records,setup,relation,graph,solver):
     old,original,*_=config()
-    for sid in ids:
-        source_stage=fold_for(plan,sid) if final else stage
-        check_fitting_source(plan,stage,sid,source_stage,best)
-        pred,cloud,ckpt=input_actor(root,out,source_stage,best,sid)
-        target_stage=source_stage if not final else "final"
-        ref=qualification(root,out,target_stage,sid,"D1",plan)
-        np.testing.assert_array_equal(pred["vertex_index"],ref["vertex_index"])
-        raw,_,mapping=measured(cloud)
-        xyz,_,public=measurement(pred,raw,mapping)
-        ref={**ref,"references":reference_rows(ref,pred["xyz_mm"])}
-        records[sid]=({"J-Long":public},{"centers":central_geometry(xyz,ref),
-             "reference_edge":qualified_anchor(xyz,ref,original),
-             "owners":{"J-Long":qualified_owners(pred,public["rows"],ref)}})
-        inputs[sid]=(pred,raw,mapping,ref)
-        witness[sid]={"upstream_fold":source_stage,"model_b":ckpt,
-                      "cloud":file_sha256(cloud/"actor.json"),
-                      "qualification":file_sha256(out/"targets"/target_stage/"D1"/f"{sid}.json")}
     frozen=setup["prior"]
     stats={**frozen}
     changes={}
@@ -98,7 +65,7 @@ def fit(root,out,stage,control=False):
     else:
         changes["anchor"]="Kept frozen Sacrum correction because fewer than three fitting residuals qualified"
     scenes=fitting_scenes(records,stats,old,graph,solver,extra=True)
-    regularization,temperature=relation["parameters"][LEARNED]
+    regularization=relation["parameters"][LEARNED][0]
     extra=relation["models"][LEARNED]["extra_pair_weight"]
     support=sum(len(row[3]) for row in scenes.values())
     if support and sum(bool(len(row[3])) for row in scenes.values())>=3:
@@ -109,9 +76,51 @@ def fit(root,out,stage,control=False):
         changes["relation"]="Kept frozen signed classifier because fewer than three fitting cases supplied qualified pairs"
     relation={**relation,"models":{**relation["models"],LEARNED:fit_model}}
     setup={**setup,"prior":stats}
+    return setup,relation,changes,support,bias
+
+
+def fit(root,out,stage,control=False):
+    plan=sealed(out/"plan.json")
+    fold=plan["splits"][stage]
+    final=stage=="final"
+    variant="E5-control" if control else "E5"
+    if control and not final:
+        raise ValueError("The archived Model B comparator overlaps D28 held dependencies")
+    settings=out/"adaptation"/variant/f"{stage}.json"
+    old_stage="calibration" if final else stage
+    setup,relation,graph,solver,h3,penalty=context(root,old_stage)
+    if settings.with_suffix(".sha256").exists():
+        return sealed(settings)
+    best="E1" if control else sealed(out/"fitting"/f"{stage}.json")["selected"]
+    ids=fold["inner"] if not final else [
+        sid for sid in fold["fit"] if not control or sid not in plan["archived_jlong"]["training"]
+    ]
+    inputs,records,witness={},{},{}
+    _,original,*_=config()
+    for sid in ids:
+        source_stage=fold_for(plan,sid) if final else stage
+        check_fitting_source(plan,stage,sid,source_stage,best)
+        pred,cloud,ckpt=input_actor(root,out,source_stage,best,sid)
+        target_stage=source_stage if not final else "final"
+        ref=qualification(root,out,target_stage,sid,"D1",plan)
+        np.testing.assert_array_equal(pred["vertex_index"],ref["vertex_index"])
+        raw,_,mapping=measured(cloud)
+        xyz,_,public=measurement(pred,raw,mapping)
+        ref={**ref,"references":reference_rows(ref,pred["xyz_mm"])}
+        records[sid]=({"J-Long":public},{"centers":central_geometry(xyz,ref),
+             "reference_edge":qualified_anchor(xyz,ref,original),
+             "owners":{"J-Long":qualified_owners(pred,public["rows"],ref)}})
+        inputs[sid]=(pred,raw,mapping,ref)
+        witness[sid]={"upstream_fold":source_stage,"model_b":ckpt,
+                      "cloud":file_sha256(cloud/"actor.json"),
+                      "qualification":file_sha256(out/"targets"/target_stage/"D1"/f"{sid}.json")}
+    original_setup,original_relation=setup,relation
+    setup,relation,changes,support,bias=adapt_parameters(records,setup,relation,graph,solver)
     pools={}
     for sid,(pred,raw,mapping,ref) in inputs.items():
-        _,decision=numbering(pred,raw,mapping,setup,relation,graph,solver,h3,penalty,
+        omitted={s:record for s,record in records.items() if s!=sid}
+        lo_setup,lo_relation,*_=adapt_parameters(omitted,original_setup,original_relation,graph,solver)
+        _,decision=numbering(pred,raw,mapping,lo_setup,lo_relation,graph,solver,h3,penalty,
                             record_rejections=True,rank_examples=True)
         pools[sid]=candidate_preferences(decision["rank_examples"],pred,ref)
         print("Fitting candidate preferences",stage,variant,sid,len(pools[sid]),flush=True)
@@ -119,14 +128,15 @@ def fit(root,out,stage,control=False):
     if sum(bool(len(row["real"][0])) for row in pairwise.values())>=3:
         ranker=fit_ranker(pairwise,setup["head"].get("penalty",.05),0.)
         setup={**setup,"head":ranker,"margin_unit":scale_for(list(pools.values()),ranker)}
-        changes["rank"]="Refitted existing S2 pairwise model and score scale on fitting-only candidates"
+        changes["rank"]="Refitted existing S2 on candidates generated with leave-one-anatomy-out adapted parameters"
     else:
         changes["rank"]="Kept S2 because fewer than three fitting anatomies supplied distinct candidate preferences"
     # Only deployable fitted parameters are read when numbering held cases.
     receipt(settings,{"setup":setup,"relation":relation,"selected":best,
                       "fit_sources":witness,"held":fold["held"],"changes":changes,
                       "qualified_relation_pairs":support,"ranking_pairs":{s:len(q["real"][0]) for s,q in pairwise.items()},
-                      "anchor_fitting_count":bias["anatomies"],"old_temperature":temperature})
+                      "anchor_fitting_count":bias["anatomies"],"rank_upstream":"leave-one-fitting-anatomy-out new parameters",
+                      "old_temperature":original_relation["parameters"][LEARNED][1]})
     return sealed(settings)
 
 
