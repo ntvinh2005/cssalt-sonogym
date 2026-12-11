@@ -1,0 +1,258 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "sonogym-scan-viewer-"));
+const chrome = spawn(process.argv[2], ["--headless", "--no-sandbox", "--disable-dev-shm-usage",
+  "--disable-background-networking", "--allow-file-access-from-files", "--window-size=1320,860", "--remote-debugging-pipe", "--user-data-dir="+profile],
+  {stdio:["ignore","ignore","ignore","pipe","pipe"]});
+const pending = new Map();
+const errors = [];
+const loaded = [];
+let buffer = "", number = 0, sessionId;
+
+chrome.stdio[4].on("data", chunk => {
+  buffer += chunk.toString("utf8");
+  let end;
+  while ((end=buffer.indexOf("\x00")) >= 0) {
+    const result = JSON.parse(buffer.slice(0,end));
+    buffer = buffer.slice(end+1);
+    if (result.method === "Runtime.exceptionThrown") errors.push(result.params.exceptionDetails);
+    if (result.method === "Network.requestWillBeSent") loaded.push(result.params.request.url);
+    if (!pending.has(result.id)) continue;
+    const {resolve,reject} = pending.get(result.id);
+    pending.delete(result.id);
+    result.error ? reject(new Error(JSON.stringify(result.error))) : resolve(result.result);
+  }
+});
+function command(method, params={}, useSession=true) {
+  const id = ++number;
+  const message = {id,method,params,...(sessionId && useSession ? {sessionId} : {})};
+  return new Promise((resolve,reject) => {
+    pending.set(id,{resolve,reject});
+    chrome.stdio[3].write(JSON.stringify(message)+"\x00");
+  });
+}
+
+async function read(expression) {
+  const r = await command("Runtime.evaluate",{expression,returnByValue:true});
+  if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails));
+  return r.result.value;
+}
+
+async function wait(expression) {
+  for (let k=0; k<80; k++) {
+    if (await read(expression)) return;
+    await new Promise(resolve => setTimeout(resolve, 150));
+  }
+  throw new Error("Viewer timeout: "+expression);
+}
+
+const [before, replay, evidence] = process.argv.slice(3);
+const after = replay.endsWith(".json") ? (() => {
+  const {node,port,token}=JSON.parse(fs.readFileSync(replay,"utf8"));
+  return "http://"+node+":"+port+"/"+token+"/index.html?view=calibrated-v9";
+})() : replay;
+const sample = {s0513:.50, s0703:.32, s1372:.76, s1233:.48, s0344:.61};
+const position = (desktop) => command("Emulation.setDeviceMetricsOverride",desktop ?
+  {width:1440, height:1040, deviceScaleFactor:1, mobile:false} :
+  {width:390, height:844, deviceScaleFactor:2, mobile:false});
+
+async function open(viewer, id, ratio) {
+  const url = (viewer.startsWith("http") ? viewer : pathToFileURL(path.resolve(viewer,"index.html")).href)+"#"+id;
+  await command("Page.navigate",{url});
+  await wait(`document.querySelector('#case-id')?.textContent==='${id}' && Boolean(document.querySelector('#ultrasound')?.dataset.frame)`);
+  assert.equal(await read("document.querySelectorAll('.case-row').length"),44);
+  const wanted = await read(`Math.floor(state.data.frames.length*${ratio})`);
+  await read(`setStage(0); seek(${wanted}); true`);
+  await wait(`Number(document.querySelector('#ultrasound')?.dataset.frame)===${wanted}`);
+  return wanted;
+}
+
+const live = () => read(`(() => {
+  const canvas=$("ultrasound"), depth=$("depth-ruler"), c=canvas.getBoundingClientRect(), r=depth.getBoundingClientRect();
+  const frame=state.data.frames[state.frame];
+  return {case:state.data.id, frame:state.frame, sequence:frame.sequence, station:frame.station, lane:frame.lane,
+    time:frame.time, dpr:devicePixelRatio, canvasWidth:c.width, canvasHeight:c.height, top:c.top,
+    rulerTop:r.top, rulerHeight:r.height, bufferWidth:canvas.width, bufferHeight:canvas.height,
+    fit:getComputedStyle(canvas).objectFit, imageBottom:c.bottom,
+    expectedFrame:canvas.dataset.frame, cloud:$("cloud").dataset.pointCount,
+    ticks:[...depth.querySelectorAll(".tick")].map(t=>{
+      const a=t.getBoundingClientRect(); return [Number(t.dataset.depthMm),a.top+a.height/2];
+    })};
+})()`);
+
+function closeTo(got,want,tolerance=.12) {
+  assert(Math.abs(got-want)<=tolerance, `${got} not within ${tolerance} of ${want}`);
+}
+
+async function shot(name) {
+  const result = await command("Page.captureScreenshot",{format:"png"});
+  fs.writeFileSync(path.join(evidence,name+".png"),Buffer.from(result.data,"base64"));
+}
+
+async function change(id, checked, ready) {
+  await read(`if ($("${id}").checked!==${checked}) $("${id}").click(); true`);
+  if (ready) await wait(ready);
+}
+
+function validateTicks(view) {
+  closeTo(view.canvasHeight,view.rulerHeight);
+  closeTo(view.top,view.rulerTop);
+  closeTo(view.canvasWidth/view.canvasHeight,.75,.001);
+  assert.equal(view.bufferHeight,200);
+  for (const [mm,y] of view.ticks) closeTo(y,view.top+view.canvasHeight*((mm-3)/.5+.5)/200);
+  assert.deepEqual(view.ticks.map(([mm])=>mm),[10,20,30,40,50,60,70,80,90,100,3,102.5]);
+}
+
+async function nativePixels(frame) {
+  const result = await command("Runtime.evaluate",{awaitPromise:true,returnByValue:true,expression:
+    `(async () => {
+      const data=state.data, frame=${frame};
+      const image=await loadScan(Math.floor(frame/data.perSheet));
+      const at=frame%data.perSheet, w=scanCalibration.width,h=scanCalibration.height;
+      const raw=document.createElement("canvas"); raw.width=w; raw.height=h;
+      raw.getContext("2d").drawImage(image,(at%data.columns)*w,Math.floor(at/data.columns)*h,w,h,0,0,w,h);
+      const r=raw.getContext("2d").getImageData(0,0,w,h).data;
+      const shown=scanRaster.getContext("2d").getImageData(0,0,w,h).data;
+      return {same:r.every((x,i)=>shown[i]===x), grayscale:r.every((x,i)=>i%4===3 || x===r[i-i%4]),
+              dark:Array.from(r.filter((x,i)=>i%4===0 && x<=5)).length/(w*h)};
+    })()`});
+  if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+  assert(result.result.value.same && result.result.value.grayscale);
+  return result.result.value.dark;
+}
+
+async function synthetic() {
+  const matched=await read(`(() => {
+    const {width,height}=scanCalibration;
+    const grid=document.createElement("canvas"); grid.width=width; grid.height=height;
+    const ctx=grid.getContext("2d"); ctx.fillStyle="#161616"; ctx.fillRect(0,0,width,height);
+    const columns=[45,75,105], rows=[0,100,199];
+    ctx.fillStyle="#fff";
+    for (let i=0;i<rows.length;i++) ctx.fillRect(columns[i]-2,rows[i],5,1);
+    const results=[];
+    for (const trapezoid of [false,true]) {
+      drawScanRaster(grid,0,0,trapezoid);
+      drawScanOverlay(columns,rows,0,rows.length,trapezoid,true);
+      const r=scanRaster.getBoundingClientRect(), o=scanOverlay.getBoundingClientRect();
+      const stroke=scanOverlay.getContext("2d"), image=scanRaster.getContext("2d");
+      const n=scanRaster.width;
+      results.push(rows.every((y,i)=>{
+        const span=trapezoid ? n*(.68+.32*y/199) : n;
+        const x=Math.floor((n-span)/2+(columns[i]+.5)*span/width);
+        return image.getImageData(x,y,1,1).data[0]>220 && stroke.getImageData(x,y,1,1).data[3]>20;
+      }) && r.y===o.y && r.height===o.height && r.width===o.width && r.x===o.x);
+    }
+    scanRaster.hidden=true; drawUltrasound();
+    return results;
+  })()`);
+  assert.deepEqual(matched,[true,true]);
+}
+
+async function main() {
+  fs.mkdirSync(evidence,{recursive:true});
+  const {targetId} = await command("Target.createTarget",{url:"about:blank"},false);
+  ({sessionId} = await command("Target.attachToTarget",{targetId,flatten:true},false));
+  await command("Page.enable");
+  await command("Runtime.enable");
+  await command("Network.enable");
+  await position(true);
+  await open(before,"s0513",sample.s0513);
+  const previous = await live();
+  const contentHeight = previous.canvasWidth/(previous.bufferWidth/previous.bufferHeight);
+  closeTo(contentHeight/previous.canvasHeight,.5,.001);
+  assert.equal(previous.fit,"contain");
+  await shot("before-s0513-trapezoid");
+  await change("trapezoid",false,'$("ultrasound").dataset.shape==="original"');
+  await shot("before-s0513-native");
+  await change("overlay",true);
+  await shot("before-s0513-native-overlay");
+
+  const rows=[];
+  for (const [id,ratio] of Object.entries(sample)) {
+    const frame=await open(after,id,ratio);
+    const warped=await live();
+    validateTicks(warped);
+    assert.equal(warped.bufferWidth,300);
+    await change("trapezoid",false,'$("ultrasound").dataset.shape==="original"');
+    const raw=await live();
+    validateTicks(raw);
+    assert.equal(raw.bufferWidth,150);
+    closeTo(raw.top,warped.top);
+    closeTo(raw.canvasHeight,warped.canvasHeight);
+    const dark=await nativePixels(frame);
+    const original=await read('scanRaster.toDataURL()');
+    await shot(`after-${id}-native`);
+    await change("overlay",true);
+    assert.equal(await read('scanRaster.toDataURL()'),original);
+    assert.equal(await read("state.frame"),frame);
+    assert.equal(await read('$("cloud").dataset.pointCount'),raw.cloud);
+    await shot(`after-${id}-native-overlay`);
+    await change("trapezoid",true,'$("ultrasound").dataset.shape==="trapezoid"');
+    assert.equal(await read("state.frame"),frame);
+    if (id==="s0513") await shot("after-s0513-trapezoid-overlay");
+    await change("overlay",false);
+    await shot(`after-${id}-trapezoid`);
+    const beforeDepth=await read("scanRaster.toDataURL()");
+    await change("show-depth",false);
+    assert.equal(await read("scanRuler.hidden"),true);
+    assert.equal(await read("scanRaster.toDataURL()"),beforeDepth);
+    await change("show-depth",true);
+    rows.push({raw,warped,darkFractionAtMost5:dark});
+    if (id==="s0513") {
+      assert(warped.canvasHeight>1.9*contentHeight);
+      await synthetic();
+    }
+  }
+  await position(false);
+  await wait("devicePixelRatio===2");
+  await open(after,"s0513",sample.s0513);
+  const mobile=await live();
+  validateTicks(mobile);
+  await read('$("ultrasound").closest(".image-panel").scrollIntoView(); true');
+  await shot("after-s0513-mobile-dpr2");
+  assert.equal(await read("document.querySelector('.scan-raster').getBoundingClientRect().right < innerWidth"),true);
+  await synthetic();
+  await read('$("play").click(); true');
+  await wait("Number(scanRaster.dataset.frame)>"+mobile.frame);
+  await read('$("play").click(); true');
+  await wait("Number(scanRaster.dataset.frame)===state.frame");
+  const paused=await live();
+  await read("seek(0); true");
+  await wait("Number(scanRaster.dataset.frame)===0");
+  assert.notEqual(paused.frame,await read("state.frame"));
+  await read("loadCase('s0703'); true");
+  await wait('scanRaster.dataset.case==="s0703" && Number(scanRaster.dataset.frame)===state.frame');
+  assert.equal(errors.length,0,JSON.stringify(errors));
+  fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused},null,2)+"\n");
+  console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
+    +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
+}
+
+const timer=setTimeout(() => {
+  console.error("Browser smoke test timed out");
+  chrome.kill();
+  process.exit(1);
+}, 75000);
+main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
+  clearTimeout(timer);
+  await Promise.race([command("Browser.close",{},false).catch(() => {}),
+                      new Promise(resolve => setTimeout(resolve, 1000))]);
+  chrome.stdio[3].destroy();
+  chrome.stdio[4].destroy();
+  chrome.unref();
+  // Chrome can still flush its temporary profile after acknowledging Browser.close.
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  try {
+    fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});
+  } catch (error) {
+    console.warn("Temporary browser profile cleanup deferred:", error.code);
+  }
+});

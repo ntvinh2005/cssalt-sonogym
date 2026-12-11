@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SonoGym · Pipeline replay</title>
+  <link rel="stylesheet" href="viewer.css?v=9">
+  <script defer src="index-data.js?v=2"></script>
+  <script defer src="fusion.js"></script>
+  <script defer src="scan-calibration.js?v=1"></script>
+  <script defer src="scan-display.js?v=1"></script>
+  <script defer src="viewer.js?v=9"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">S</span><div><strong>SonoGym</strong><span>Pipeline replay</span></div></div>
+    <div id="total" class="archive"></div>
+  </header>
+  <main class="layout">
+    <aside aria-label="Select a case">
+      <div class="catalog-top"><h2>Anatomy cases</h2><span id="case-count"></span></div>
+      <input type="search" id="search" aria-label="Search cases" placeholder="Search by case ID…">
+      <div class="filter" id="filter" aria-label="Cohort filters"></div>
+      <div class="case-list" id="case-list"></div>
+    </aside>
+    <section class="main" aria-label="Replay viewer">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="case-heading">
+        <div><p id="cohort"></p><h1 id="case-id">Loading…</h1></div>
+        <div class="controls">
+          <label for="method">Method</label>
+          <select id="method"></select>
+        </div>
+      </div>
+      <div class="stages" id="stages" aria-label="Pipeline stages"></div>
+      <div class="view-grid">
+        <section class="panel cloud-panel">
+          <div class="panel-top"><h2 id="cloud-title">3D points</h2><div class="actions"><label class="toggle" id="level-toggle" hidden><input id="show-levels" type="checkbox" checked> Cluster labels</label><button id="reference" title="Show the reference comparison">Reference</button><button id="reset" title="Reset camera view">Reset view</button></div></div>
+          <div class="canvas-wrap">
+            <canvas id="cloud" aria-label="3D point cloud. Drag to rotate and scroll to zoom."></canvas>
+            <div id="cluster-tags" aria-label="Labels for numbered clusters"></div>
+            <div id="model-tag" class="model-tag"></div>
+            <span class="mouse-help">Drag to rotate · Scroll to zoom</span>
+          </div>
+          <div class="legend" id="legend"></div>
+          <details id="cluster-assignments" hidden>
+            <summary id="cluster-summary">Cluster assignments</summary>
+            <div id="cluster-list" aria-label="Predicted level by cluster"></div>
+          </details>
+        </section>
+        <section class="panel image-panel">
+          <div class="panel-top"><div class="scan-heading"><h2>B-mode ultrasound</h2><span id="scan-range"></span></div><label class="toggle"><input id="overlay" type="checkbox"> Model A points</label></div>
+          <div class="image-wrap">
+            <div class="sonogram">
+              <div class="scan-raster">
+                <canvas id="ultrasound" aria-label="B-mode image at the current frame"></canvas>
+                <canvas id="scan-overlay" aria-hidden="true"></canvas>
+              </div>
+              <div class="depth-ruler" id="depth-ruler" aria-label="Depth in centimeters from calibrated contact">
+                <span class="depth-unit">cm</span>
+              </div>
+            </div>
+          </div>
+          <div class="frame-info"><span id="frame-id"></span><span id="frame-time"></span></div>
+          <div class="frame-info secondary scan-options"><span id="frame-lane"></span><label class="toggle" title="Trapezoid preview — display only. Expands the recorded rows horizontally."><input id="trapezoid" type="checkbox" checked> Trapezoid preview</label><label class="toggle"><input id="show-depth" type="checkbox" checked> Depth scale</label></div>
+        </section>
+      </div>
+      <div class="transport panel" aria-label="Playback controls">
+        <div class="transport-buttons">
+          <button id="play" class="primary">▶ Play full replay</button>
+          <button id="back" aria-label="Previous frame">‹</button>
+          <button id="forward" aria-label="Next frame">›</button>
+          <label class="speed-label" for="speed">Speed</label>
+          <select id="speed" aria-label="Playback speed in frames per second"><option value="8">8 fps</option><option selected value="20">20 fps</option><option value="45">45 fps</option><option value="90">90 fps</option></select>
+          <span id="progress"></span>
+        </div>
+        <input id="timeline" type="range" min="0" max="0" value="0" aria-label="Scan frame">
+        <div class="lanes" id="lanes" title="Scan lanes in acquisition order"></div>
+      </div>
+      <div class="stats" id="stats" aria-label="Vertebral numbering results"></div>
+      <p class="stage-note" id="stage-note"></p>
+      <footer><div><a href="START_HERE.md">Guide and data sources</a> · <a id="usd-link" download>Case USD file</a></div><span>Development simulator data · Clinical validation not established</span></footer>
+    </section>
+  </main>
+</body>
+</html>

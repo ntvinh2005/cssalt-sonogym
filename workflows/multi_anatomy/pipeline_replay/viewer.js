@@ -1,0 +1,567 @@
+"use strict";
+
+const $ = id => document.getElementById(id);
+const catalog = window.SONO_INDEX;
+const fmt = new Intl.NumberFormat("en-US");
+const levels = ["#54677b","#60dad0","#7fa8ff","#ba92ec","#ffbf69","#ff816a"];
+const partNames = ["TP","SAP","SP","Sacrum","Other"];
+const fullPartNames = ["Transverse process","Superior articular process","Spinous process","Sacrum","Other"];
+const semantics = ["#59c7b9","#82a8e3","#e49279","#f1c579","#485970"];
+const groups = ["#5ddeba","#7ba7ff","#feb766","#ad8ae7","#e98793","#89d572","#76d6e5","#dd9bc8","#d1d871","#fd9973","#b2a2f0","#a0b9d5"];
+const cohorts = {D28:"D28",calibration:"Calibration",retrospective:"Retrospective"};
+const names = ["Scan","Reconstruct","Cluster","Number"];
+const stageTitles = ["Scan points in 3D","Fused point cloud","Anatomical clusters","Vertebral numbering"];
+const notes = [
+  "B-mode shows the current frame. The 3D view shows the recorded probe path, image plane, and Model A points.",
+  "Each 1.5 mm voxel retains one representative measured point from the frames played so far.",
+  "Colors show the clusters from the complete scan. The sacrum and unclustered points have separate colors.",
+  "Each cluster label shows its anatomical structure and predicted lumbar level. Open Cluster assignments to inspect every cluster, including unassigned clusters."
+];
+const state = {data:null, stage:3, frame:0, method:"A1", group:"all", camera:{yaw:-.30, pitch:.19, zoom:1}, reference:null, selectedCluster:null,
+               playing:false, stageEnd:0, animation:0, load:0, lastTime:0, buffers:new Map()};
+
+const number = n => fmt.format(n);
+const percent = (n,d) => d ? (100*n/d).toLocaleString("en-US",{maximumFractionDigits:1})+"%" : "—";
+const button = (label, click) => Object.assign(document.createElement("button"),{textContent:label,onclick:click});
+const typed = (data, Class) => new Class(Uint8Array.from(atob(data), c => c.charCodeAt(0)).buffer);
+const message = content => { $("notice").textContent=content; $("notice").hidden=!content; };
+
+function fileScript(file, key) {
+  return new Promise((resolve,reject) => {
+    const script=document.createElement("script");
+    script.src=file;
+    script.onload=()=>{const value=window[key]; delete window[key]; script.remove(); resolve(value);};
+    script.onerror=()=>{script.remove(); reject(new Error(file));};
+    document.head.append(script);
+  });
+}
+
+function catalogList() {
+  const term=$("search").value.toLowerCase().trim();
+  const rows=catalog.cases.filter(v=>(state.group==="all"||v.cohort===state.group)&&v.id.includes(term));
+  $("case-count").textContent=number(rows.length);
+  $("case-list").replaceChildren(...rows.map(row=>{
+    const b=button(row.id,()=>loadCase(row.id));
+    b.className="case-row";
+    b.setAttribute("aria-current",row.id===state.data?.id);
+    const method=row.methods.A1;
+    const t=document.createElement("small");
+    t.textContent=percent(method.correct,method.qualified);
+    t.title="J-Long + V14.1 A1";
+    b.append(t);
+    return b;
+  }));
+  for(const b of $("filter").children) b.setAttribute("aria-pressed",b.dataset.cohort===state.group);
+}
+
+async function loadCase(id) {
+  if (state.loading || state.data?.id===id) return;
+  stop();
+  state.loading=true;
+  const sequence=++state.load;
+  message("Loading case "+id+"…");
+  try {
+    const data=await fileScript("cases/"+id+"/case.js","SONO_CASE");
+    if(data.id!==id) throw new Error("Unexpected case ID");
+    Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
+                        rawXYZ:typed(data.rawXYZ,Float32Array),rawRow:typed(data.rawRow,Uint16Array),
+                        rawCol:typed(data.rawCol,Uint16Array),rawScore:typed(data.rawScore,Float32Array),
+                        rawVoxel:typed(data.rawVoxel,Uint32Array)});
+    for(const item of Object.values(data.representations)){
+      item.membership=typed(item.membership,Int32Array);
+      item.semantic=typed(item.semantic,Uint8Array);
+      item.clusters=new Set(item.membership).size - Number(item.membership.includes(-1));
+    }
+    for(const item of Object.values(data.methods)){
+      item.values=typed(item.values,Uint8Array);
+      const representation=data.representations[item.representation];
+      item.clusters=clusterAssignments(data.xyz,item.values,representation.membership,representation.semantic);
+    }
+    data.fusion = new SonoFusion(data.rawXYZ,data.rawVoxel,data.rawScore,data.pointCount);
+    data.middle=[0,0,0];
+    const lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity];
+    for(let i=0;i<data.xyz.length;i++){
+      const j=i%3;
+      lo[j]=Math.min(lo[j],data.xyz[i]);
+      hi[j]=Math.max(hi[j],data.xyz[i]);
+    }
+    data.middle=lo.map((v,j)=>(v+hi[j])/2);
+    data.span=Math.max(...hi.map((v,j)=>v-lo[j]));
+    if(sequence!==state.load) return;
+    state.data=data;
+    state.frame=data.frames.length-1;
+    state.stage=3;
+    state.reference=null;
+    state.buffers=new Map();
+    state.method="A1";
+    state.selectedCluster=null;
+    $("method").replaceChildren(...Object.keys(catalog.methods).filter(k=>data.methods[k]).map(k=>{
+      return Object.assign(document.createElement("option"),{value:k,textContent:catalog.methods[k][0]});
+    }));
+    $("timeline").max=state.frame;
+    $("case-id").textContent=id;
+    $("usd-link").href="isaac-sim/"+id+".usd";
+    $("cohort").textContent=cohorts[data.cohort]+" · "+number(data.frames.length)+" frames · "+data.lanes.length+" scan lanes";
+    $("lanes").replaceChildren(...data.lanes.map(l=>{
+      const i=document.createElement("i");
+      i.style.flexGrow=l.through-l.from+1;
+      i.title="Lane "+l.lane;
+      return i;
+    }));
+    window.history.replaceState(null,"","#"+id);
+    catalogList();
+    reset();
+    message("");
+    update(true);
+  } catch(error) {
+    message("Unable to load case "+id+". If you opened the offline viewer, extract the entire ZIP first.");
+    console.error(error);
+  } finally {
+    state.loading=false;
+  }
+}
+
+function setStage(stage, automatic=false) {
+  if(!state.data) return;
+  if(!automatic) stop();
+  state.stage=stage;
+  if(stage>=2) state.frame=state.data.frames.length-1;
+  if(stage===0 && state.frame===state.data.frames.length-1 && !automatic) state.frame=0;
+  update(true);
+}
+
+function seek(frame) {
+  if(!state.data) return;
+  stop();
+  state.frame=Math.max(0,Math.min(state.data.frames.length-1,frame));
+  if(state.stage>=2&&state.frame<state.data.frames.length-1) state.stage=1;
+  update(true);
+}
+
+function flipReference() {
+  if(!state.data) return;
+  if(state.reference){
+    state.reference=null;
+    update(true);
+    return;
+  }
+  const id=state.data.id;
+  $("reference").disabled=true;
+  fileScript("cases/"+id+"/evaluation.js","SONO_EVALUATION").then(ref=>{
+    if(state.data.id!==id) return;
+    if(ref.id!==id) throw new Error("Unexpected reference case ID");
+    state.reference=typed(ref.owner,Uint8Array);
+    setStage(3);
+  }).catch(e=>{message("Unable to load the reference comparison."); console.error(e);})
+    .finally(()=>{$("reference").disabled=false;});
+}
+
+function loadScan(sheet) {
+  const {data,buffers}=state;
+  if(buffers.has(sheet)) return buffers.get(sheet);
+  const img=new Image();
+  const task=new Promise((resolve,reject)=>{
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error("Missing B-mode sheet "+sheet));
+  });
+  task.catch(()=>{});
+  img.src="cases/"+data.id+"/scan-"+sheet+".webp";
+  buffers.set(sheet,task);
+  return task;
+}
+
+function drawUltrasound() {
+  const {data,frame}=state;
+  const sheet=Math.floor(frame/data.perSheet);
+  const place=frame%data.perSheet;
+  const trapezoid=$("trapezoid").checked;
+  const shape=trapezoid ? "trapezoid" : "original";
+  if(scanRaster.dataset.case!==data.id || Number(scanRaster.dataset.frame)!==frame) {
+    scanRaster.hidden=scanOverlay.hidden=true;
+  }
+  loadScan(sheet).then(img=>{
+    if(state.data!==data || state.frame!==frame || $("trapezoid").checked!==trapezoid) return;
+    if(scanRaster.hidden || scanRaster.dataset.shape!==shape) {
+      drawScanRaster(img,place%data.columns,Math.floor(place/data.columns),trapezoid);
+      scanRaster.dataset.case=data.id;
+      scanRaster.dataset.shape=shape;
+      scanRaster.dataset.frame=frame;
+      scanRaster.hidden=scanOverlay.hidden=false;
+    }
+    const current=data.frames[frame];
+    drawScanOverlay(data.rawCol,data.rawRow,current.start,current.end,trapezoid,$("overlay").checked);
+    if(sheet+1<Math.ceil(data.frames.length/data.perSheet)) loadScan(sheet+1);
+  }).catch(err=>{
+    if(state.data===data && state.frame===frame) message("Unable to load the B-mode image for this frame.");
+    console.error(err);
+  });
+}
+
+function colorFor(i,repr,method) {
+  if(state.stage===2){
+    if(repr.semantic[i]===3) return semantics[3];
+    const member=repr.membership[i];
+    return member<0 ? semantics[4] : groups[member%groups.length];
+  }
+  if(state.reference){
+    const actual=state.reference[i];
+    return actual===0 ? "#405065" : method.values[i]===actual ? "#5ddeac" : method.values[i]===0 ? "#d6c070" : "#ff7384";
+  }
+  if(repr.semantic[i]===3) return semantics[3];
+  return levels[method.values[i]];
+}
+
+function clusterAssignments(xyz, assignments, membership, semantic) {
+  const clusters=new Map();
+  for(let i=0;i<membership.length;i++){
+    const id=membership[i];
+    if(id<0) continue;
+    if(!clusters.has(id)) clusters.set(id,{id,part:semantic[i],level:assignments[i],sum:[0,0,0],count:0});
+    const cluster=clusters.get(id), point=3*i;
+    if(cluster.level!==assignments[i]) cluster.level=null;
+    if(cluster.part!==semantic[i]) cluster.part=null;
+    for(let axis=0;axis<3;axis++) cluster.sum[axis]+=xyz[point+axis];
+    cluster.count++;
+  }
+  for(const cluster of clusters.values()){
+    cluster.center=cluster.sum.map(v=>v/cluster.count);
+    cluster.distance=Infinity;
+  }
+  for(let i=0;i<membership.length;i++){
+    const cluster=clusters.get(membership[i]);
+    if(!cluster) continue;
+    const point=3*i;
+    const distance=cluster.center.reduce((n,v,axis)=>n+(v-xyz[point+axis])**2,0);
+    if(distance<cluster.distance){
+      cluster.distance=distance;
+      cluster.point=xyz.slice(point,point+3);
+    }
+  }
+  return [...clusters.values()].sort((a,b)=>a.id-b.id);
+}
+
+const clusterLevel=cluster=>cluster.level===null ? "Mixed" : cluster.level===0 ? "Unassigned" : "L"+cluster.level;
+const clusterColor=cluster=>levels[cluster.level]??levels[0];
+let controlsMethod=null;
+const clusterTags=new Map();
+const clusterRows=new Map();
+
+function selectCluster(id) {
+  state.selectedCluster=state.selectedCluster===id ? null : id;
+  for(const [key,row] of clusterRows) row.setAttribute("aria-pressed",key===state.selectedCluster);
+  drawCloud();
+}
+
+function updateClusterControls(method) {
+  $("cluster-assignments").hidden=state.stage!==3;
+  if(controlsMethod===method) return;
+  controlsMethod=method;
+  clusterTags.clear();
+  clusterRows.clear();
+  $("cluster-tags").replaceChildren();
+  $("cluster-list").replaceChildren();
+  const numbered=method.clusters.filter(cluster=>cluster.level>0).length;
+  $("cluster-summary").textContent="Cluster assignments · "+numbered+" of "+method.clusters.length+" numbered";
+  for(const cluster of method.clusters){
+    const part=partNames[cluster.part]??"Mixed parts";
+    const text=part+" · "+clusterLevel(cluster);
+    const detail=(fullPartNames[cluster.part]??part)+" · Cluster C"+cluster.id+" · "+number(cluster.count)+" measured points";
+    const row=button(text,()=>selectCluster(cluster.id));
+    row.className="cluster-row";
+    row.dataset.cluster=cluster.id;
+    row.dataset.part=part;
+    row.title=detail;
+    row.dataset.level=clusterLevel(cluster);
+    row.style.setProperty("--cluster-color",clusterColor(cluster));
+    row.setAttribute("aria-pressed","false");
+    const count=document.createElement("small");
+    count.textContent="C"+cluster.id+" · "+number(cluster.count)+" pts";
+    row.append(count);
+    $("cluster-list").append(row);
+    clusterRows.set(cluster.id,row);
+    const tag=button(text,()=>selectCluster(cluster.id));
+    tag.className="cluster-tag";
+    tag.dataset.cluster=cluster.id;
+    tag.dataset.part=part;
+    tag.dataset.level=clusterLevel(cluster);
+    tag.title=detail;
+    tag.style.setProperty("--cluster-color",clusterColor(cluster));
+    tag.hidden=true;
+    $("cluster-tags").append(tag);
+    clusterTags.set(cluster.id,tag);
+  }
+}
+
+function drawClusterLabels(ctx,project,method,box) {
+  for(const tag of clusterTags.values()) tag.hidden=true;
+  if(state.stage!==3||controlsMethod!==method||!$("show-levels").checked) return;
+  const projected=method.clusters
+    .filter(cluster=>cluster.level>0||cluster.id===state.selectedCluster)
+    .map(cluster=>({...cluster,screen:project(...cluster.point)}))
+    .filter(({screen:[x,y]})=>x>=0&&y>=0&&x<=box.width&&y<=box.height)
+    .sort((a,b)=>Number(b.id===state.selectedCluster)-Number(a.id===state.selectedCluster)||b.count-a.count);
+  const width=92, inset=8, top=37, bottom=box.height-32, gap=23;
+  const outer=[inset,box.width-inset-width];
+  const columns=box.width>=700 ? [...outer,inset+width+6,box.width-inset-(width*2+6)] : outer;
+  const slots=[];
+  for(const x of columns) for(let y=top;y<=bottom;y+=gap) slots.push({x,y});
+  const placed=[];
+  for(const cluster of projected){
+    if(!slots.length) break;
+    const [px,py]=cluster.screen;
+    const distance=({x,y})=>Math.abs(y-py)+.40*Math.abs(x+width/2-px);
+    let slot=0;
+    for(let i=1;i<slots.length;i++) if(distance(slots[i])<distance(slots[slot])) slot=i;
+    placed.push({cluster,...slots.splice(slot,1)[0]});
+  }
+  placed.sort((a,b)=>Number(a.cluster.id===state.selectedCluster)-Number(b.cluster.id===state.selectedCluster));
+  for(const {cluster,x,y} of placed){
+    const [px,py]=cluster.screen, selected=cluster.id===state.selectedCluster;
+    const farSide=x+width/2<px;
+    ctx.globalAlpha=selected ? 1 : .65;
+    ctx.strokeStyle=clusterColor(cluster);
+    ctx.lineWidth=selected ? 2 : .85;
+    ctx.beginPath();
+    ctx.moveTo(px,py);
+    ctx.lineTo(farSide ? x+width : x,y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(px,py,selected ? 3.8 : 2.1,0,Math.PI*2);
+    ctx.fillStyle=clusterColor(cluster);
+    ctx.fill();
+    const tag=clusterTags.get(cluster.id);
+    tag.style.left=x+"px";
+    tag.style.top=y+"px";
+    tag.setAttribute("aria-pressed",selected);
+    tag.hidden=false;
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawCloud() {
+  if(!state.data) return;
+  const {data,frame,stage,camera}=state;
+  const canvas=$("cloud"), box=canvas.getBoundingClientRect();
+  if(!box.width||!box.height) return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const width=Math.round(box.width*dpr),height=Math.round(box.height*dpr);
+  if(canvas.width!==width||canvas.height!==height) {canvas.width=width;canvas.height=height;}
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,box.width,box.height);
+  const [x0,y0,z0]=data.middle;
+  const ca=Math.cos(camera.yaw),sa=Math.sin(camera.yaw),cb=Math.cos(camera.pitch),sb=Math.sin(camera.pitch);
+  const scale=camera.zoom*Math.min(box.width*.87,box.height*.86)/data.span;
+  const project=(x,y,z)=>{
+    const dx=y-y0,dy=x0-x,dz=z-z0;
+    const a=ca*dx-sa*dz,b=sa*dx+ca*dz;
+    return [box.width*.5+a*scale,box.height*.50-(cb*dy-sb*b)*scale,sb*dy+cb*b];
+  };
+  const visual=new Map();
+  const add=(xyz,idx,color)=>{
+    const i=3*idx;
+    const pt=project(xyz[i],xyz[i+1],xyz[i+2]);
+    if(pt[0]<0||pt[0]>box.width||pt[1]<0||pt[1]>box.height) return;
+    if(!visual.has(color)) visual.set(color,[]);
+    visual.get(color).push(pt);
+  };
+  const method=data.methods[state.method], repr=data.representations[method.representation];
+  const current=data.frames[frame];
+  let visible=0;
+  if(stage<=1){
+    if(stage===1 && frame===data.frames.length-1){
+      visible=data.pointCount;
+      for(let i=0;i<visible;i++) add(data.xyz,i,"#76bacc");
+    } else {
+      const picked=data.fusion.seek(current.end);
+      for(const i of picked) if(i>=0){visible++;add(data.rawXYZ,i,stage===0?"#4e8593":"#83bfd0");}
+    }
+  } else {
+    visible=data.pointCount;
+    const showSelected=stage===3&&state.selectedCluster!==null;
+    for(let i=0;i<visible;i++){
+      const color=showSelected&&repr.membership[i]!==state.selectedCluster ? "#344654" : colorFor(i,repr,method);
+      add(data.xyz,i,color);
+    }
+  }
+  for(const [color,pixels] of visual){
+    ctx.beginPath();
+    ctx.fillStyle=color;
+    for(const [x,y,depth] of pixels){
+      const size=depth>0 ? 2.2 : 1.5;
+      ctx.rect(x,y,size,size);
+    }
+    ctx.fill();
+  }
+  if(stage===0){
+    ctx.strokeStyle="#5fb4c7aa";
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    for(let k=0;k<=frame;k++){
+      const point=project(...data.frames[k].contact);
+      if(k===0||data.frames[k-1].lane!==data.frames[k].lane) ctx.moveTo(point[0],point[1]);
+      else ctx.lineTo(point[0],point[1]);
+    }
+    ctx.stroke();
+    const plane=current.plane.map(p=>project(...p));
+    ctx.beginPath();
+    plane.forEach(([x,y],i)=>i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y));
+    ctx.closePath();
+    ctx.fillStyle="#68e9d617";
+    ctx.strokeStyle="#6ae1cbaa";
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle="#a6ffe7";
+    for(let i=current.start;i<current.end;i++){
+      const j=3*i,[x,y]=project(data.rawXYZ[j],data.rawXYZ[j+1],data.rawXYZ[j+2]);
+      ctx.fillRect(x,y,3,3);
+    }
+    const [px,py]=project(...current.contact);
+    ctx.fillStyle="#e0fff5"; ctx.beginPath();ctx.arc(px,py,4,0,Math.PI*2);ctx.fill();
+  }
+  if(stage===3&&!state.reference&&method.anchor?.length===3){
+    const [x,y]=project(...method.anchor);
+    ctx.beginPath();ctx.strokeStyle="#fff6b1";ctx.lineWidth=1.4;ctx.arc(x,y,5,0,Math.PI*2);ctx.stroke();
+  }
+  drawClusterLabels(ctx,project,method,box);
+  ctx.font="11px Segoe UI, sans-serif";
+  ctx.fillStyle="#a8bbc8";
+  const x=13,y=box.height-14;
+  ctx.fillRect(x,y-7,Math.min(100,20*scale),1);
+  ctx.fillText("20 mm",x,y+7);
+  $("model-tag").textContent=number(visible)+" 3D points"+(stage===2?" · "+number(repr.clusters)+" clusters":"");
+  canvas.dataset.pointCount=visible;
+}
+
+function setLegend() {
+  let list;
+  if(state.stage===0) list=[["#83efd2","Image plane and current-frame points"],["#4e8593","Previously observed points"]];
+  else if(state.stage===1) list=[["#83bfd0","Representative point per 1.5 mm voxel"]];
+  else if(state.stage===2) list=[["#7ba7ff","Anatomical clusters"],[semantics[3],"Sacrum"],[semantics[4],"Unclustered"]];
+  else if(state.reference) list=[["#5ddeac","Correct"],["#ff7384","Wrong level"],["#d6c070","Unassigned"],["#405065","Outside evaluation domain"]];
+  else list=[...levels.slice(1).map((c,i)=>[c,"L"+(i+1)]),[levels[0],"Unassigned"],[semantics[3],"Sacrum"]];
+  $("legend").replaceChildren(...list.map(([color,text])=>{
+    const x=document.createElement("span"), dot=document.createElement("i");
+    dot.className="dot";dot.style.background=color;
+    x.append(dot,document.createTextNode(text));
+    return x;
+  }));
+}
+
+function update(full=false) {
+  if(!state.data) return;
+  const {data,frame,stage}=state;
+  const shot=data.frames[frame];
+  $("timeline").value=frame;
+  $("progress").textContent=number(frame+1)+" / "+number(data.frames.length);
+  $("frame-id").textContent="Frame "+shot.sequence+" · Station "+shot.station;
+  $("frame-time").textContent=shot.time.toFixed(2)+" s simulation time";
+  $("frame-lane").textContent="Lane "+shot.lane;
+  $("back").disabled=frame===0;
+  $("forward").disabled=frame===data.frames.length-1;
+  const lane=data.lanes.findIndex(l=>frame>=l.from&&frame<=l.through);
+  Array.from($("lanes").children).forEach((e,i)=>e.classList.toggle("current",i===lane));
+  if(full){
+    $("cloud-title").textContent=stageTitles[stage];
+    $("level-toggle").hidden=stage!==3;
+    updateClusterControls(data.methods[state.method]);
+    Array.from($("stages").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===stage));
+    $("reference").setAttribute("aria-pressed",Boolean(state.reference));
+    $("reference").textContent=state.reference?"Hide reference":"Reference";
+    $("stage-note").textContent=notes[stage]+(stage>=2?" "+catalog.methods[state.method][1]+".":"");
+    const d=data.methods[state.method];
+    const stats=[[number(d.correct)+" / "+number(d.qualified),"Correct / eligible points"],
+                 [percent(d.correct,d.qualified),"Overall accuracy"],[percent(d.correct,d.assigned),"Assigned-only accuracy"],
+                 [percent(d.assigned,d.qualified),"Assignment coverage"]];
+    $("stats").replaceChildren(...stats.map(([v,caption])=>{
+      const item=document.createElement("div"),b=document.createElement("b"),span=document.createElement("span");
+      item.className="stat";b.textContent=v;span.textContent=caption;item.append(b,span);return item;
+    }));
+    setLegend();
+  }
+  drawUltrasound(); drawCloud();
+}
+
+function stop() {
+  cancelAnimationFrame(state.animation);
+  state.playing=false;
+  state.stageEnd=0;
+  $("play").textContent="▶ Play full replay";
+}
+
+function animate(now) {
+  if(!state.playing||!state.data) return;
+  if(!state.lastTime) state.lastTime=now;
+  const elapsed=now-state.lastTime;
+  if(state.stage===0){
+    const stride=Math.floor(elapsed*Number($("speed").value)/1000);
+    if(stride>0){
+      state.lastTime=now;
+      const end=state.data.frames.length-1;
+      state.frame=Math.min(end,state.frame+stride);
+      update();
+      if(state.frame===end){state.stageEnd=now+1300;setStage(1,true);}
+    }
+  } else if(now>=state.stageEnd){
+    if(state.stage===1){state.stageEnd=now+1450;setStage(2,true);}
+    else {setStage(3,true); stop();return;}
+  }
+  state.animation=requestAnimationFrame(animate);
+}
+
+function reset(){
+  state.camera={yaw:-.30,pitch:.19,zoom:1};
+  drawCloud();
+}
+
+for(const [key,name] of Object.entries({all:"All cases",...cohorts})){
+  const b=button(name,()=>{state.group=key;catalogList();});
+  b.dataset.cohort=key;
+  $("filter").append(b);
+}
+names.forEach((name,index)=>{
+  const b=button(name,()=>setStage(index)), s=document.createElement("span");
+  s.textContent=index+1;b.prepend(s);b.className="stage";$("stages").append(b);
+});
+$("total").textContent=catalog.cases.length+" cases · "+number(catalog.frameCount)+" ultrasound frames";
+$("search").addEventListener("input",catalogList);
+$("method").addEventListener("change",e=>{state.method=e.target.value;state.selectedCluster=null;update(true);});
+$("reference").addEventListener("click",flipReference);
+$("timeline").addEventListener("input",e=>seek(Number(e.target.value)));
+$("back").addEventListener("click",()=>seek(state.frame-1));
+$("forward").addEventListener("click",()=>seek(state.frame+1));
+$("show-depth").addEventListener("change",e=>{$("depth-ruler").hidden=!e.target.checked;});
+$("trapezoid").addEventListener("change",()=>state.data && drawUltrasound());
+$("overlay").addEventListener("change",()=>state.data && drawUltrasound());
+$("reset").addEventListener("click",reset);
+$("show-levels").addEventListener("change",drawCloud);
+$("play").addEventListener("click",()=>{
+  if(!state.data) return;
+  if(state.playing) {stop();return;}
+  if(state.stage>=2||state.frame===state.data.frames.length-1) state.frame=0;
+  state.stage=0;state.lastTime=0;state.playing=true;
+  $("play").textContent="Ⅱ Pause";
+  update(true);
+  state.animation=requestAnimationFrame(animate);
+});
+const cloud=$("cloud");
+let drag=null;
+cloud.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cloud.setPointerCapture(e.pointerId);});
+cloud.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  state.camera.yaw+=(e.clientX-drag[0])*.009;
+  state.camera.pitch=Math.max(-1.5,Math.min(1.5,state.camera.pitch+(e.clientY-drag[1])*.009));
+  drag=[e.clientX,e.clientY];drawCloud();
+});
+for(const event of ["pointerup","pointercancel"]) cloud.addEventListener(event,()=>{drag=null;});
+cloud.addEventListener("wheel",e=>{
+  e.preventDefault();state.camera.zoom=Math.max(.55,Math.min(4.5,state.camera.zoom*Math.exp(-e.deltaY*.0016)));
+  drawCloud();
+},{passive:false});
+new ResizeObserver(drawCloud).observe(cloud);
+window.addEventListener("hashchange",()=>{
+  const next=location.hash.slice(1);
+  if(catalog.cases.some(r=>r.id===next)) loadCase(next);
+});
+const initial=location.hash.slice(1);
+catalogList();
+loadCase(catalog.cases.find(r=>r.id===initial)?.id??"s0703");
