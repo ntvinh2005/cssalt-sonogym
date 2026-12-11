@@ -6,6 +6,7 @@ import unittest
 
 import numpy as np
 
+from workflows.multi_anatomy.stage1_landmark_v164_actor import graph_admission_failure
 from workflows.multi_anatomy.stage1_model_a_v3 import full_batches, partition
 from workflows.multi_anatomy.stage1_model_a_v3_additive import append_new_voxels, corroborated
 from workflows.multi_anatomy.stage1_multilane_clouds import fuse
@@ -73,3 +74,17 @@ class Additive(unittest.TestCase):
         rays={"frame":np.arange(6),"origin":np.array([[0,0,0],[6,0,0],[0,0,0],[6,0,0],[0,0,0],[1,0,0]])}
         supported=corroborated(proposals,rays,5,1.5)
         np.testing.assert_array_equal(supported["frame"],[0,1])
+
+
+class GraphAdmission(unittest.TestCase):
+    def test_frozen_graph_gate_rejects_invalid_incumbent_and_allows_valid_map(self):
+        graph={"source":"signed graph","anchor_index":0,"labels":{1:3}}
+        source={"absolute_candidates":[[{"translations":[{"passed":[0],"labels":{"1":3}}]}]]}
+        solver={"incumbent":True,"incumbent_admissible":True,"decoder":"MILP"}
+        self.assertIsNone(graph_admission_failure(graph,source,solver))
+        invalid={**solver,"incumbent_admissible":False,"decoder":"confidence forest"}
+        self.assertEqual(graph_admission_failure(graph,source,invalid),
+                         "solver principal incumbent is not anatomically admissible")
+        wrong={**graph,"labels":{1:4}}
+        self.assertEqual(graph_admission_failure(wrong,source,solver),
+                         "no common archived anchor across assigned components")

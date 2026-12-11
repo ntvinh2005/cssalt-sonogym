@@ -31,7 +31,7 @@ from .stage1_landmark_v162_relation import LEARNED,design,probability,symmetric_
 from .stage1_landmark_v163_reproduce import archived
 from .stage1_landmark_v163_solver import constrained
 from .stage1_landmark_v163_study import H0,H2,H3,V161
-from .stage1_landmark_v164_actor import P2,V163,assembly,decide_case,rank_inputs,ranks
+from .stage1_landmark_v164_actor import P2,V163,assembly,decide_case,graph_admission_failure,rank_inputs,ranks
 from .stage1_model_a_v2_data import BASE,SPEC
 from .stage1_multilane_clouds import read_cloud
 from .stage1_transition_v155 import source_case
@@ -46,7 +46,7 @@ def measurement(pred,raw,mapping):
     return x,visits,{"anchor":anchor,"rows":descriptors(x,pred["semantic"],p,pred["membership"],visits,anchor,config()[1])}
 
 
-def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalty):
+def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalty,*,record_rejections=False):
     x,visits,measured=measurement(pred,raw,mapping)
     n=Numbering(measured,setup["prior"],*config())
     pool=n.verification_pool()
@@ -83,6 +83,20 @@ def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalt
         for arm in ((H2,H3) if use_h3 else (H2,)):
             card["arms"][arm]={"numbering":revised["numbering"],"pool":[],"absolute_candidates":[],"relative":[]}
             card["constrained"][arm]={"solver":{"decoder":"no measured edges","incumbent":False}}
+    if record_rejections:
+        rejections={}
+        for arm,record in card["constrained"].items():
+            inferred=card["arms"][arm]
+            eligible=[]
+            for hypothesis in inferred["pool"]:
+                reason=graph_admission_failure(hypothesis,inferred,record["solver"])
+                if reason is None:
+                    eligible.append(hypothesis)
+                else:
+                    rejections.setdefault(arm,[]).append(
+                        {"id":hypothesis["id"],"anchor":hypothesis["anchor_index"],"reason":reason})
+            inferred["pool"]=eligible
+        card["invalid_graph_candidates"]=rejections
     cs,inputs=assembly(card,revised["numbering"],pred["membership"],pred["vertex_index"])
     order=ranks(cs,rank_inputs(inputs),setup)
     case={"candidates":cs,"ranked_raw":order,"original_assigned":int((maps(pred,revised["numbering"])[0]>0).sum())}
@@ -191,7 +205,8 @@ def run(root,out,shard,workers):
                     r2_pred=None
                 else:
                     graph,decisions=numbering(pred,raw,index,stages[stage][4],fit[stage],graph_plan,solver_plan,
-                                              fit_card["h3_active"],old163["h3_edge_penalty_nats"])
+                                              fit_card["h3_active"],old163["h3_edge_penalty_nats"],
+                                              record_rejections="routes" in trained)
                     result=decisions["arms"][P2]["numbering"]
                     decisions["inventory"]=decisions["candidates"]
                     replayed=None
@@ -212,9 +227,11 @@ def run(root,out,shard,workers):
                     "inventory":decisions["inventory"],"h3_available":fit_card["h3_active"],"edges":graph["edges"],
                     "nodes":graph["nodes"],"anchors":graph["anchors"],"probabilities":graph["probabilities"],
                     "graph_arms":{a:v for a,v in graph["arms"].items() if a in (H2,H3)},
+                    "invalid_graph_candidates":graph.get("invalid_graph_candidates",{}),
                     "solvers":{a:v["solver"] for a,v in graph["constrained"].items() if a in (H2,H3)},
                     "baseline_replay":replayed,"official_numbering":official_result,
                     "seconds":perf_counter()-start,"job":__import__("os").environ.get("SLURM_JOB_ID")})
                 published.setdefault(arm,{})[sid]=file_sha256(dest/"actor.json")
-                print("Frozen downstream",arm,sid,len(level),len(graph["edges"]),flush=True)
+                print("Frozen downstream",arm,sid,len(level),len(graph["edges"]),
+                      "rejected",sum(map(len,graph.get("invalid_graph_candidates",{}).values())),flush=True)
     receipt(out/"pipeline"/f"shard-{shard}.json",published)

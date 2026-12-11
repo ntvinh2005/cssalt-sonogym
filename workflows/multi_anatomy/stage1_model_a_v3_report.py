@@ -249,6 +249,18 @@ def report(root,out):
     if ("D28","A4") in rec:
         lines.append("Additive geometry retains every original measured observation and voxel representative. Downstream semantic and numbering "
                      "inference may still change because the whole cloud is processed together.")
+    rejected=[]
+    for sid,row in data.items():
+        for arm in row["e2e"]:
+            card=sealed(out/"pipeline"/arm/sid/"actor.json")
+            for generator,items in card.get("invalid_graph_candidates",{}).items():
+                rejected.extend({"anatomy":sid,"arm":arm,"generator":generator,**item} for item in items)
+    if rejected:
+        table(out/"review"/"rejected_graph_candidates.csv",rejected)
+        lines += ["## Frozen graph admission on new geometry",
+                  f'The original V16.4 inventory assertion stopped an initial actor shard. During the resumed run, {len(rejected)} '
+                  'hypotheses were recorded and excluded by the exact existing graph admission predicates before assembly. '
+                  'Ranking, thresholds and the original A1 fallback were unchanged. Previously sealed actor outputs were reused.']
     budgets=sealed(out/"d28_budget_diagnostic.json")
     lines += ["## Optimization controls on matched D28 anatomy folds",
               "All entries use the same 0.53 column threshold. V2 selected checkpoints are drawn from the six-epoch campaign. V3 at 6 and 18 epochs uses the same full-frame training recipe, so the change between those rows isolates training duration within V3.",

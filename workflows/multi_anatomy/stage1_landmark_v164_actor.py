@@ -58,6 +58,18 @@ def start_supported(item, partitions):
     return False
 
 
+def graph_admission_failure(item, source, solver):
+    if item["source"]!="signed graph":
+        return "unexpected graph origin"
+    if not start_supported(item,source["absolute_candidates"]):
+        return "no common archived anchor across assigned components"
+    if solver["incumbent"] and not solver["incumbent_admissible"]:
+        return "solver principal incumbent is not anatomically admissible"
+    if not solver["incumbent"] and solver["decoder"]!="confidence forest":
+        return "no admissible solver incumbent or confidence forest"
+    return None
+
+
 def assembly(card, baseline, membership, vertex):
     completed_ids = {}
     candidates = []
@@ -90,11 +102,8 @@ def assembly(card, baseline, membership, vertex):
         for position,item in enumerate(hypotheses(source["pool"])):
             if item["source"]=="signed graph" and family=="A1" or not (0<=item["anchor_index"]<len(card["anchors"])):
                 raise ValueError("Unexpected candidate origin or anchor")
-            if family!="A1":
-                if (item["source"]!="signed graph" or not start_supported(item,source["absolute_candidates"]) or
-                    solver["incumbent"] and not solver["incumbent_admissible"] or
-                    not solver["incumbent"] and solver["decoder"]!="confidence forest"):
-                    raise ValueError("Graph candidate lacks archived anatomical admission")
+            if family!="A1" and graph_admission_failure(item,source,solver):
+                raise ValueError("Graph candidate lacks archived anatomical admission")
             identity = add(item["completed"],{"family":family,"source":item["source"],"source_id":item["id"],
                 "position":position,"raw":item["labels"],"completed":item["completed"],"anchor":item["anchor_index"],
                 "solver":None if solver is None else {k:solver[k] for k in
