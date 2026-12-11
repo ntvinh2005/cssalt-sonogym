@@ -140,6 +140,25 @@ async function main() {
     await wait("!document.getElementById('eval').hidden");
     assert.equal(await read("Object.hasOwn(evaluation.v164.oracle,'100')"),true);
   }
+  if (await read("Boolean(document.getElementById('dataset'))")) {
+    for (const arm of ["E1","E2"]) {
+      await read(`(() => { const d=document.getElementById('dataset'); d.value='${arm}';
+        d.dispatchEvent(new Event('change')); })()`);
+      await wait(`actor.dataset && $('status').textContent.includes('measured') && $('dataset').value === '${arm}'`);
+      assert.equal(await read("evaluation === null"),true);
+      assert.equal(await read("actor.xyz.length === 3*actor.vertex.length && actor.levels.P2.length === actor.vertex.length"),true);
+      assert.equal(await read("actor.raw.length > 0 && actor.edges.E2.length > 0"),true);
+      await read("$('graph').value='E2'; $('colors').value='raw-a'; paint(); $('colors').value='P2'; paint();");
+      await read("$('open-evaluator').click()");
+      await wait("!$('eval').hidden");
+      assert.equal(await read("evaluation.dataset === actor.dataset && evaluation.truth.length === actor.vertex.length"),true);
+      await read("$('oracle').value='reference'; paint();");
+    }
+    await read("$('dataset').value='E0'; $('dataset').dispatchEvent(new Event('change'))");
+    await wait("Boolean(actor.v164) && $('status').textContent.includes('measured')");
+    assert.equal(await read("evaluation === null"),true);
+    console.log("PASS Model A V2 detector and fusion switch, native vertex alignment, E2 and separated evaluator layers");
+  }
   assert.equal(errors.length,0,JSON.stringify(errors));
   console.log("PASS offline 44-case catalog, separated layers, measured vertex alignment, 3D controls and case change");
 }
