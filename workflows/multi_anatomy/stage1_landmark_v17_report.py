@@ -285,7 +285,9 @@ def report(out,totals,recipe,plan,gate,promote,data):
     lines.extend(["","## Observation update","",
                   "The s0058 audit added the archived A4 observations to the same original coordinates and reused each "
                   "checkpoint across the two point sets. The receipts trace shared-point embedding changes, cluster correspondence, "
-                  "Sacrum motion, graph size and candidate decisions. They do not establish a causal effect of global pooling.","",
+                  "Sacrum motion, graph size and candidate decisions. They also count correctly rejoined and newly fragmented "
+                  "same-instance pairs, repaired and introduced cross-instance overlaps, and center errors against a fixed "
+                  "reference. These are comparative observations with the complete J-Long model.","",
                   "| Weights | Added points | Changed original semantic labels | Changed original levels | Correct levels gained / damaged |",
                   "|---|---:|---:|---:|---:|"])
     for a,r in sealed(out/"observation_update"/"s0058.json").items():

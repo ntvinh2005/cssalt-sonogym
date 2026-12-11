@@ -87,7 +87,8 @@ def package(root,out):
     for name in ("review","fits","fitting","targets","adaptation","evaluation","pipeline","results","observation_update"):
         for p in (out/name).rglob("*"):
             if p.is_file():
-                items[str(p.relative_to(out))]=p
+                base=review if p.is_relative_to(review/"viewer") else out
+                items[str(p.relative_to(base))]=p
     seal=sealed(out/"plan.json")
     all_clouds={}
     for arm in ("E0","E1","E3","E4","E5","E5-control"):

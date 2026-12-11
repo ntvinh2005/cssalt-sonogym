@@ -10,6 +10,7 @@ from workflows.multi_anatomy.stage1_landmark_v17 import mixed_domain,reference_r
 from workflows.multi_anatomy.stage1_landmark_v17_adapt import candidate_preferences,check_fitting_source
 from workflows.multi_anatomy.stage1_landmark_v17_data import verify_dependencies
 from workflows.multi_anatomy.stage1_landmark_v17_evaluate import shared
+from workflows.multi_anatomy.stage1_landmark_v17_update import pair_transitions
 
 
 class TestModelBV17(unittest.TestCase):
@@ -60,6 +61,16 @@ class TestModelBV17(unittest.TestCase):
         self.assertEqual(rows[0]["identity"],"L2_SAP_L")
         np.testing.assert_array_equal(rows[0]["vertices"],[0,1])
         self.assertFalse(rows[0]["eligible"])
+
+    def test_qualified_observation_split_and_merge(self):
+        truth=np.array([0,0,1,1,2,2,-1])
+        before=np.array([0,1,1,1,2,2,2])
+        after=np.array([0,0,3,3,0,2,0])
+        result=pair_transitions(before,after,truth)
+        self.assertEqual(result["same_instance_pairs_rejoined"],1)
+        self.assertEqual(result["same_instance_pairs_fragmented"],1)
+        self.assertEqual(result["cross_instance_pairs_separated"],2)
+        self.assertEqual(result["cross_instance_pairs_merged"],2)
 
     def test_preference_and_shared_damage_frozen_domains(self):
         x=np.array([True,False,True,True])

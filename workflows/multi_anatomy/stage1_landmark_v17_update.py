@@ -23,6 +23,47 @@ def changed(before,after,truth,known):
             "gained":int((revised&~base).sum()),"damaged":int((base&~revised).sum())}
 
 
+def pair_transitions(before,after,truth):
+    """Count same-instance and cross-instance corrections on shared assigned support."""
+    at=(before>=0)&(after>=0)&(truth>=0)
+    a,b,t=before[at],after[at],truth[at]
+    def pairs(*columns):
+        _,sizes=np.unique(np.column_stack(columns),axis=0,return_counts=True)
+        return int(np.sum(sizes*(sizes-1)//2))
+
+    both_same=pairs(a,b,t)
+    both_wrong=pairs(a,b)-both_same
+    return {"qualified_shared_clustered_vertices":int(at.sum()),
+            "same_instance_pairs_rejoined":pairs(b,t)-both_same,
+            "same_instance_pairs_fragmented":pairs(a,t)-both_same,
+            "cross_instance_pairs_separated":pairs(a)-pairs(a,t)-both_wrong,
+            "cross_instance_pairs_merged":pairs(b)-pairs(b,t)-both_wrong}
+
+
+def center_transitions(before,after,truth):
+    """Compare dominant clusters against the same original reference samples."""
+    n=len(truth)
+    rows=[]
+    for ref in np.unique(truth[truth>=0]):
+        at=np.flatnonzero(truth==ref)
+        if len(at)<6:
+            continue
+        target=np.median(before["xyz_mm"][at],axis=0)
+        distances=[]
+        for result in (before,after):
+            size=np.bincount(result["membership"][at][result["membership"][at]>=0])
+            if not len(size):
+                break
+            chosen=result["membership"]==int(size.argmax())
+            qualified=chosen[:n]&(truth>=0)
+            if size.max()<.5*len(at) or size.max()<.85*qualified.sum():
+                break
+            distances.append(float(np.linalg.norm(np.median(result["xyz_mm"][chosen],axis=0)-target)))
+        if len(distances)==2:
+            rows.append({"reference_identity_code":int(ref),"before_mm":distances[0],"after_mm":distances[1]})
+    return rows
+
+
 def run(root,out):
     sid="s0058"
     manifest=sealed(out/"plan.json")
@@ -64,6 +105,8 @@ def run(root,out):
         check(path,sealed(path.with_suffix(".json"))["reference_sha256"])
         ref=npz(path)
         total=np.isin(ref["E0_reference_part"],(0,1,2))&(ref["E0_reference_level"]>0)
+        part,owner,side=(ref[f"E0_reference_{kind}"] for kind in ("part","level","side"))
+        truth=np.where(total&(side>=0),32*owner.astype(np.int32)+4*part+side,-1)
         before,after=b["numbering"]["anchor"],a["numbering"]["anchor"]
         old=p["membership"]; new=q["membership"][:n]
         overlap=set(zip(old[(old>=0)&(new>=0)],new[(old>=0)&(new>=0)]))
@@ -73,6 +116,8 @@ def run(root,out):
              "semantic":changed(p["semantic"],q["semantic"][:n],ref["E0_reference_part"],ref["E0_reference_part"]>=0),
              "numbering":changed(p["level"],q["level"][:n],ref["E0_reference_level"],total),
              "embedding_median_delta":float(np.median(np.linalg.norm(p["embedding"]-q["embedding"][:n],axis=1))),
+             "qualified_pair_changes":pair_transitions(old,new,truth),
+             "qualified_center_changes":center_transitions(p,q,truth),
              "splits_on_original_points":sum(v>1 for v in before_sizes.values()),
              "merges_on_original_points":sum(v>1 for v in after_sizes.values()),
              "anchor_displacement_mm":float(np.linalg.norm(np.asarray(before["anchor_xyz"])-

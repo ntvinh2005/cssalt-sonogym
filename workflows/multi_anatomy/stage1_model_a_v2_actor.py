@@ -103,7 +103,7 @@ def numbering(pred,raw,mapping,setup,fit,graph_plan,solver_plan,use_h3,h3_penalt
     decisions=decide_case(n,case,card,{"numbering":revised["numbering"],"selected":0 if selected else None},
                           anchors,setup,solver_plan["anchor_margin"])
     if rank_examples:
-        decisions["rank_examples"]=[{k:h[k] for k in ("features","completed")} for h in order]
+        decisions["rank_examples"]=order
     n.clear()
     return card,decisions
 
