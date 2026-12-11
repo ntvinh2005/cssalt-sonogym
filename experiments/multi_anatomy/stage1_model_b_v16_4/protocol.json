@@ -1,0 +1,21 @@
+{
+  "base": "2a9f3f244154c53ca8170c1f56640475cc8f7c29",
+  "phase": "selection-only",
+  "candidate_sources": ["A1", "H2", "H3"],
+  "inventories": ["A1", "A1+H2", "A1+H2+H3"],
+  "budget_basis_points": [0, 25, 50, 100, 200, 500],
+  "minimum_d28_correct": 30524,
+  "minimum_net": 171,
+  "minimum_improved": 2,
+  "maximum_d28_damage": 303,
+  "catastrophic_percent": 20,
+  "scientific_target": 32322,
+  "bootstrap_seed": 61,
+  "bootstrap_replicates": 2000,
+  "p2_configs": ["fixed_original_margins"],
+  "p2_fill": "positive S2 difference, at least one newly assigned measured vertex, no previously assigned label changed",
+  "p2_reassign": "S2 difference exceeds original margin, anchor residual dominance by original translation margin on identical support, no observed anchor contradicts it, at least two archived source families and nondecreasing mean signed edge probability on common support",
+  "p2_priority": "normalized S2 advantage minus measured reassignment fraction, then S2 and stable signature",
+  "p3_requires_complete_nested_lineage": true,
+  "reference_never_in_actor": true
+}

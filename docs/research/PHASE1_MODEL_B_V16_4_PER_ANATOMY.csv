@@ -1,0 +1,309 @@
+anatomy,cohort,fold,h3_available,arm,qualified,correct,actual,distinct,raw_ceiling,zero_damage,top3,top5,beneficial,oracle_99_identity,assigned,part_level_correct,strict,high,L5_eligible,L5_correct,systematic_shift,reason,identity,regret,A1_gained,A1_damaged,A1_preserved,R2_gained,R2_damaged,R2_preserved
+s0015,D28,fold-0,False,A1,1658,1653,False,14,1653,1653,1653,1653,0,0,,,,,,,,,,,,,,,,
+s0015,D28,fold-0,False,A1+H2,1658,1654,False,25,1654,1654,1654,1654,9,14,,,,,,,,,,,,,,,,
+s0015,D28,fold-0,False,A1+H2+H3,1658,1654,False,25,1654,1654,1654,1654,9,14,,,,,,,,,,,,,,,,
+s0015,D28,fold-0,False,V164-P0,1658,1653,True,,,,,,,,1654,1652,20,20,True,True,0,exact A1,0,1,0,0,1653,17,2,1636
+s0015,D28,fold-0,False,V164-P1a,1658,1654,True,,,,,,,,1655,1653,20,20,True,True,0,frozen S2 best completed map,23,0,1,0,1653,18,2,1636
+s0015,D28,fold-0,False,V164-P1b,1658,1654,True,,,,,,,,1655,1653,20,20,True,True,0,frozen replacement accepted,23,0,1,0,1653,18,2,1636
+s0015,D28,fold-0,False,V164-P2,1658,1654,True,,,,,,,,1655,1653,20,20,True,True,0,fill-only support,22,0,1,0,1653,18,2,1636
+s0720,D28,fold-0,False,A1,783,766,False,15,760,766,766,766,0,0,,,,,,,,,,,,,,,,
+s0720,D28,fold-0,False,A1+H2,783,768,False,30,768,768,766,768,13,15,,,,,,,,,,,,,,,,
+s0720,D28,fold-0,False,A1+H2+H3,783,768,False,30,768,768,766,768,13,15,,,,,,,,,,,,,,,,
+s0720,D28,fold-0,False,V164-P0,783,766,True,,,,,,,,766,728,18,17,True,True,0,exact A1,0,2,0,0,766,260,5,506
+s0720,D28,fold-0,False,V164-P1a,783,766,True,,,,,,,,768,728,18,17,True,True,0,frozen S2 best completed map,18,2,0,0,766,260,5,506
+s0720,D28,fold-0,False,V164-P1b,783,766,True,,,,,,,,768,728,18,17,True,True,0,frozen replacement accepted,18,2,0,0,766,260,5,506
+s0720,D28,fold-0,False,V164-P2,783,766,True,,,,,,,,766,728,18,17,True,True,0,exact A1 fallback,0,2,0,0,766,260,5,506
+s0762,D28,fold-0,False,A1,1616,1350,False,19,1318,1318,1342,1342,10,12,,,,,,,,,,,,,,,,
+s0762,D28,fold-0,False,A1+H2,1616,1350,False,28,1342,1318,1342,1342,19,12,,,,,,,,,,,,,,,,
+s0762,D28,fold-0,False,A1+H2+H3,1616,1350,False,28,1342,1318,1342,1342,19,12,,,,,,,,,,,,,,,,
+s0762,D28,fold-0,False,V164-P0,1616,1318,True,,,,,,,,1364,1296,18,17,True,True,0,exact A1,0,32,0,0,1318,78,194,1240
+s0762,D28,fold-0,False,V164-P1a,1616,1318,True,,,,,,,,1364,1296,18,17,True,True,0,exact A1,0,32,0,0,1318,78,194,1240
+s0762,D28,fold-0,False,V164-P1b,1616,1318,True,,,,,,,,1364,1296,18,17,True,True,0,highest S2 candidate is archived,0,32,0,0,1318,78,194,1240
+s0762,D28,fold-0,False,V164-P2,1616,1318,True,,,,,,,,1364,1296,18,17,True,True,0,exact A1 fallback,0,32,0,0,1318,78,194,1240
+s1267,D28,fold-0,False,A1,1568,1552,False,15,1549,1552,1552,1552,0,0,,,,,,,,,,,,,,,,
+s1267,D28,fold-0,False,A1+H2,1568,1555,False,24,1555,1555,1552,1552,1,23,,,,,,,,,,,,,,,,
+s1267,D28,fold-0,False,A1+H2+H3,1568,1555,False,24,1555,1555,1552,1552,1,23,,,,,,,,,,,,,,,,
+s1267,D28,fold-0,False,V164-P0,1568,1552,True,,,,,,,,1558,1550,21,21,True,True,0,exact A1,0,3,0,0,1552,22,3,1530
+s1267,D28,fold-0,False,V164-P1a,1568,1552,True,,,,,,,,1558,1550,21,21,True,True,0,frozen S2 best completed map,21,3,0,0,1552,22,3,1530
+s1267,D28,fold-0,False,V164-P1b,1568,1552,True,,,,,,,,1558,1550,21,21,True,True,0,frozen replacement accepted,21,3,0,0,1552,22,3,1530
+s1267,D28,fold-0,False,V164-P2,1568,1552,True,,,,,,,,1558,1550,21,21,True,True,0,fill-only support,21,3,0,0,1552,22,3,1530
+s1361,D28,fold-0,False,A1,1612,1591,False,25,1591,1591,1591,1591,0,0,,,,,,,,,,,,,,,,
+s1361,D28,fold-0,False,A1+H2,1612,1591,False,25,1591,1591,1591,1591,0,0,,,,,,,,,,,,,,,,
+s1361,D28,fold-0,False,A1+H2+H3,1612,1591,False,25,1591,1591,1591,1591,0,0,,,,,,,,,,,,,,,,
+s1361,D28,fold-0,False,V164-P0,1612,1591,True,,,,,,,,1593,1589,16,16,True,True,0,exact A1,0,0,0,0,1591,9,15,1582
+s1361,D28,fold-0,False,V164-P1a,1612,1591,True,,,,,,,,1593,1589,16,16,True,True,0,exact A1,0,0,0,0,1591,9,15,1582
+s1361,D28,fold-0,False,V164-P1b,1612,1591,True,,,,,,,,1593,1589,16,16,True,True,0,highest S2 candidate is archived,0,0,0,0,1591,9,15,1582
+s1361,D28,fold-0,False,V164-P2,1612,1591,True,,,,,,,,1593,1589,16,16,True,True,0,exact A1 fallback,0,0,0,0,1591,9,15,1582
+s1364,D28,fold-0,False,A1,1231,1219,False,9,1219,1219,1219,1219,0,0,,,,,,,,,,,,,,,,
+s1364,D28,fold-0,False,A1+H2,1231,1219,False,19,1219,1219,1219,1219,0,0,,,,,,,,,,,,,,,,
+s1364,D28,fold-0,False,A1+H2+H3,1231,1219,False,19,1219,1219,1219,1219,0,0,,,,,,,,,,,,,,,,
+s1364,D28,fold-0,False,V164-P0,1231,1219,True,,,,,,,,1228,1219,21,20,True,True,0,exact A1,0,0,0,0,1219,10,2,1209
+s1364,D28,fold-0,False,V164-P1a,1231,1219,True,,,,,,,,1228,1219,21,20,True,True,0,exact A1,0,0,0,0,1219,10,2,1209
+s1364,D28,fold-0,False,V164-P1b,1231,1219,True,,,,,,,,1228,1219,21,20,True,True,0,highest S2 candidate is archived,0,0,0,0,1219,10,2,1209
+s1364,D28,fold-0,False,V164-P2,1231,1219,True,,,,,,,,1228,1219,21,20,True,True,0,exact A1 fallback,0,0,0,0,1219,10,2,1209
+s1374,D28,fold-0,False,A1,1277,1270,False,20,1161,1270,1270,1270,4,2,,,,,,,,,,,,,,,,
+s1374,D28,fold-0,False,A1+H2,1277,1270,False,28,1186,1270,1270,1270,12,2,,,,,,,,,,,,,,,,
+s1374,D28,fold-0,False,A1+H2+H3,1277,1270,False,28,1186,1270,1270,1270,12,2,,,,,,,,,,,,,,,,
+s1374,D28,fold-0,False,V164-P0,1277,1120,True,,,,,,,,1121,1120,21,21,True,True,0,exact A1,0,150,0,0,1120,25,151,1095
+s1374,D28,fold-0,False,V164-P1a,1277,1120,True,,,,,,,,1121,1120,21,21,True,True,0,exact A1,0,150,0,0,1120,25,151,1095
+s1374,D28,fold-0,False,V164-P1b,1277,1120,True,,,,,,,,1121,1120,21,21,True,True,0,highest S2 candidate is archived,0,150,0,0,1120,25,151,1095
+s1374,D28,fold-0,False,V164-P2,1277,1120,True,,,,,,,,1121,1120,21,21,True,True,0,exact A1 fallback,0,150,0,0,1120,25,151,1095
+s0461,D28,fold-1,True,A1,1013,989,False,17,989,989,989,989,0,0,,,,,,,,,,,,,,,,
+s0461,D28,fold-1,True,A1+H2,1013,1012,False,27,1012,1012,989,989,10,17,,,,,,,,,,,,,,,,
+s0461,D28,fold-1,True,A1+H2+H3,1013,1012,False,33,1012,1012,1012,1012,16,17,,,,,,,,,,,,,,,,
+s0461,D28,fold-1,True,V164-P0,1013,989,True,,,,,,,,989,989,20,20,True,True,0,exact A1,0,23,0,0,989,2,23,987
+s0461,D28,fold-1,True,V164-P1a,1013,1012,True,,,,,,,,1012,1012,21,21,True,True,0,frozen S2 best completed map,31,0,23,0,989,2,0,1010
+s0461,D28,fold-1,True,V164-P1b,1013,1012,True,,,,,,,,1012,1012,21,21,True,True,0,frozen replacement accepted,31,0,23,0,989,2,0,1010
+s0461,D28,fold-1,True,V164-P2,1013,1012,True,,,,,,,,1012,1012,21,21,True,True,0,fill-only support,27,0,23,0,989,2,0,1010
+s0703,D28,fold-1,True,A1,1575,1556,False,17,1476,1468,1468,1468,9,2,,,,,,,,,,,,,,,,
+s0703,D28,fold-1,True,A1+H2,1575,1557,False,27,1557,1557,1468,1557,19,17,,,,,,,,,,,,,,,,
+s0703,D28,fold-1,True,A1+H2+H3,1575,1557,False,30,1557,1557,1468,1557,19,17,,,,,,,,,,,,,,,,
+s0703,D28,fold-1,True,V164-P0,1575,1468,True,,,,,,,,1471,1466,20,20,True,True,0,exact A1,0,89,0,0,1468,35,98,1433
+s0703,D28,fold-1,True,V164-P1a,1575,1358,True,,,,,,,,1560,1356,19,19,True,True,0,frozen S2 best completed map,28,199,0,110,1358,35,208,1323
+s0703,D28,fold-1,True,V164-P1b,1575,1358,True,,,,,,,,1560,1356,19,19,True,True,0,frozen replacement accepted,28,199,0,110,1358,35,208,1323
+s0703,D28,fold-1,True,V164-P2,1575,1557,True,,,,,,,,1560,1555,21,21,True,True,0,fill-only support,23,0,89,0,1468,37,11,1520
+s0878,D28,fold-1,True,A1,1208,1206,False,15,1206,1206,1102,1102,3,2,,,,,,,,,,,,,,,,
+s0878,D28,fold-1,True,A1+H2,1208,1206,False,24,1206,1206,1102,1102,3,2,,,,,,,,,,,,,,,,
+s0878,D28,fold-1,True,A1+H2+H3,1208,1206,False,31,1206,1206,1102,1102,3,2,,,,,,,,,,,,,,,,
+s0878,D28,fold-1,True,V164-P0,1208,1102,True,,,,,,,,1102,1102,16,16,True,True,0,exact A1,0,104,0,0,1102,8,2,1094
+s0878,D28,fold-1,True,V164-P1a,1208,1102,True,,,,,,,,1206,1102,16,16,True,True,0,frozen S2 best completed map,30,104,0,0,1102,8,2,1094
+s0878,D28,fold-1,True,V164-P1b,1208,1102,True,,,,,,,,1206,1102,16,16,True,True,0,frozen replacement accepted,30,104,0,0,1102,8,2,1094
+s0878,D28,fold-1,True,V164-P2,1208,1102,True,,,,,,,,1206,1102,16,16,True,True,0,fill-only support,25,104,0,0,1102,8,2,1094
+s1029,D28,fold-1,True,A1,561,543,False,17,543,543,543,543,0,0,,,,,,,,,,,,,,,,
+s1029,D28,fold-1,True,A1+H2,561,543,False,27,543,543,543,543,0,0,,,,,,,,,,,,,,,,
+s1029,D28,fold-1,True,A1+H2+H3,561,543,False,47,543,543,543,543,0,0,,,,,,,,,,,,,,,,
+s1029,D28,fold-1,True,V164-P0,561,543,True,,,,,,,,544,542,9,9,True,True,0,exact A1,0,0,0,0,543,543,0,0
+s1029,D28,fold-1,True,V164-P1a,561,543,True,,,,,,,,544,542,9,9,True,True,0,frozen S2 best completed map,18,0,0,0,543,543,0,0
+s1029,D28,fold-1,True,V164-P1b,561,543,True,,,,,,,,544,542,9,9,True,True,0,frozen replacement accepted,18,0,0,0,543,543,0,0
+s1029,D28,fold-1,True,V164-P2,561,543,True,,,,,,,,544,542,9,9,True,True,0,exact A1 fallback,0,0,0,0,543,543,0,0
+s1391,D28,fold-1,True,A1,885,884,False,21,884,884,0,0,4,12,,,,,,,,,,,,,,,,
+s1391,D28,fold-1,True,A1+H2,885,884,False,21,884,884,0,0,4,12,,,,,,,,,,,,,,,,
+s1391,D28,fold-1,True,A1+H2+H3,885,884,False,28,884,884,0,0,11,12,,,,,,,,,,,,,,,,
+s1391,D28,fold-1,True,V164-P0,885,0,True,,,,,,,,884,0,0,0,True,False,-1,exact A1,0,884,0,0,0,0,0,0
+s1391,D28,fold-1,True,V164-P1a,885,0,True,,,,,,,,884,0,0,0,True,False,-1,exact A1,0,884,0,0,0,0,0,0
+s1391,D28,fold-1,True,V164-P1b,885,0,True,,,,,,,,884,0,0,0,True,False,-1,highest S2 candidate is archived,0,884,0,0,0,0,0,0
+s1391,D28,fold-1,True,V164-P2,885,0,True,,,,,,,,884,0,0,0,True,False,-1,exact A1 fallback,0,884,0,0,0,0,0,0
+s1400,D28,fold-1,True,A1,1614,1600,False,16,1600,1600,1516,1516,5,2,,,,,,,,,,,,,,,,
+s1400,D28,fold-1,True,A1+H2,1614,1602,False,31,1602,1602,1600,1600,19,22,,,,,,,,,,,,,,,,
+s1400,D28,fold-1,True,A1+H2+H3,1614,1602,False,41,1602,1602,1600,1600,28,22,,,,,,,,,,,,,,,,
+s1400,D28,fold-1,True,V164-P0,1614,1516,True,,,,,,,,1520,1506,19,19,True,True,0,exact A1,0,86,0,0,1516,8,5,1508
+s1400,D28,fold-1,True,V164-P1a,1614,1600,True,,,,,,,,1606,1590,20,20,True,True,0,frozen S2 best completed map,39,2,84,0,1516,92,5,1508
+s1400,D28,fold-1,True,V164-P1b,1614,1600,True,,,,,,,,1606,1590,20,20,True,True,0,frozen replacement accepted,39,2,84,0,1516,92,5,1508
+s1400,D28,fold-1,True,V164-P2,1614,1600,True,,,,,,,,1606,1590,20,20,True,True,0,fill-only support,39,2,84,0,1516,92,5,1508
+s1403,D28,fold-1,True,A1,1516,1477,False,12,1477,1477,1477,1477,0,0,,,,,,,,,,,,,,,,
+s1403,D28,fold-1,True,A1+H2,1516,1477,False,21,1477,1477,1477,1477,0,0,,,,,,,,,,,,,,,,
+s1403,D28,fold-1,True,A1+H2+H3,1516,1477,False,26,1477,1477,1477,1477,0,0,,,,,,,,,,,,,,,,
+s1403,D28,fold-1,True,V164-P0,1516,1477,True,,,,,,,,1490,1469,21,19,True,True,0,exact A1,0,0,0,0,1477,23,17,1454
+s1403,D28,fold-1,True,V164-P1a,1516,1477,True,,,,,,,,1491,1469,21,19,True,True,0,frozen S2 best completed map,25,0,0,0,1477,23,17,1454
+s1403,D28,fold-1,True,V164-P1b,1516,1477,True,,,,,,,,1490,1469,21,19,True,True,0,legacy consensus map absent from sealed inventory,0,0,0,0,1477,23,17,1454
+s1403,D28,fold-1,True,V164-P2,1516,1477,True,,,,,,,,1491,1469,21,19,True,True,0,fill-only support,21,0,0,0,1477,23,17,1454
+s0010,D28,fold-2,False,A1,1393,1390,False,11,1390,1390,1390,1390,0,0,,,,,,,,,,,,,,,,
+s0010,D28,fold-2,False,A1+H2,1393,1390,False,23,1390,1390,1390,1390,0,0,,,,,,,,,,,,,,,,
+s0010,D28,fold-2,False,A1+H2+H3,1393,1390,False,23,1390,1390,1390,1390,0,0,,,,,,,,,,,,,,,,
+s0010,D28,fold-2,False,V164-P0,1393,1390,True,,,,,,,,1390,1390,23,23,True,True,0,exact A1,0,0,0,0,1390,3,3,1387
+s0010,D28,fold-2,False,V164-P1a,1393,1390,True,,,,,,,,1390,1390,23,23,True,True,0,exact A1,0,0,0,0,1390,3,3,1387
+s0010,D28,fold-2,False,V164-P1b,1393,1390,True,,,,,,,,1390,1390,23,23,True,True,0,highest S2 candidate is archived,0,0,0,0,1390,3,3,1387
+s0010,D28,fold-2,False,V164-P2,1393,1390,True,,,,,,,,1390,1390,23,23,True,True,0,exact A1 fallback,0,0,0,0,1390,3,3,1387
+s0058,D28,fold-2,False,A1,908,836,False,5,836,836,836,836,0,0,,,,,,,,,,,,,,,,
+s0058,D28,fold-2,False,A1+H2,908,846,False,20,846,836,846,846,14,5,,,,,,,,,,,,,,,,
+s0058,D28,fold-2,False,A1+H2+H3,908,846,False,20,846,836,846,846,14,0,,,,,,,,,,,,,,,,
+s0058,D28,fold-2,False,V164-P0,908,836,True,,,,,,,,836,836,14,14,True,False,0,exact A1,0,10,0,0,836,8,69,828
+s0058,D28,fold-2,False,V164-P1a,908,846,True,,,,,,,,908,846,14,14,True,True,0,frozen S2 best completed map,17,0,72,62,774,11,62,835
+s0058,D28,fold-2,False,V164-P1b,908,846,True,,,,,,,,908,846,14,14,True,True,0,frozen replacement accepted,17,0,72,62,774,11,62,835
+s0058,D28,fold-2,False,V164-P2,908,836,True,,,,,,,,836,836,14,14,True,False,0,exact A1 fallback,0,10,0,0,836,8,69,828
+s0513,D28,fold-2,False,A1,164,164,False,12,164,164,164,164,0,0,,,,,,,,,,,,,,,,
+s0513,D28,fold-2,False,A1+H2,164,164,False,23,164,164,164,164,0,0,,,,,,,,,,,,,,,,
+s0513,D28,fold-2,False,A1+H2+H3,164,164,False,23,164,164,164,164,0,0,,,,,,,,,,,,,,,,
+s0513,D28,fold-2,False,V164-P0,164,164,True,,,,,,,,164,164,3,3,True,True,0,exact A1,0,0,0,0,164,0,0,164
+s0513,D28,fold-2,False,V164-P1a,164,164,True,,,,,,,,164,164,3,3,True,True,0,exact A1,0,0,0,0,164,0,0,164
+s0513,D28,fold-2,False,V164-P1b,164,164,True,,,,,,,,164,164,3,3,True,True,0,highest S2 candidate is archived,0,0,0,0,164,0,0,164
+s0513,D28,fold-2,False,V164-P2,164,164,True,,,,,,,,164,164,3,3,True,True,0,exact A1 fallback,0,0,0,0,164,0,0,164
+s0519,D28,fold-2,False,A1,1236,1235,False,14,1232,1235,1088,1088,8,1,,,,,,,,,,,,,,,,
+s0519,D28,fold-2,False,A1+H2,1236,1235,False,28,1235,1235,1235,1235,22,1,,,,,,,,,,,,,,,,
+s0519,D28,fold-2,False,A1+H2+H3,1236,1235,False,28,1235,1235,1235,1235,22,1,,,,,,,,,,,,,,,,
+s0519,D28,fold-2,False,V164-P0,1236,1088,True,,,,,,,,1088,1088,19,19,True,True,0,exact A1,0,147,0,0,1088,4,147,1084
+s0519,D28,fold-2,False,V164-P1a,1236,1235,True,,,,,,,,1235,1235,20,20,True,True,0,frozen S2 best completed map,15,0,147,0,1088,4,0,1231
+s0519,D28,fold-2,False,V164-P1b,1236,1235,True,,,,,,,,1235,1235,20,20,True,True,0,frozen replacement accepted,15,0,147,0,1088,4,0,1231
+s0519,D28,fold-2,False,V164-P2,1236,1235,True,,,,,,,,1235,1235,20,20,True,True,0,fill-only support,15,0,147,0,1088,4,0,1231
+s0763,D28,fold-2,False,A1,1238,1230,False,11,1230,1230,1230,1230,0,0,,,,,,,,,,,,,,,,
+s0763,D28,fold-2,False,A1+H2,1238,1230,False,11,1230,1230,1230,1230,0,0,,,,,,,,,,,,,,,,
+s0763,D28,fold-2,False,A1+H2+H3,1238,1230,False,11,1230,1230,1230,1230,0,0,,,,,,,,,,,,,,,,
+s0763,D28,fold-2,False,V164-P0,1238,1230,True,,,,,,,,1231,1216,21,20,True,True,0,exact A1,0,0,0,0,1230,3,3,1227
+s0763,D28,fold-2,False,V164-P1a,1238,1230,True,,,,,,,,1231,1216,21,20,True,True,0,exact A1,0,0,0,0,1230,3,3,1227
+s0763,D28,fold-2,False,V164-P1b,1238,1230,True,,,,,,,,1231,1216,21,20,True,True,0,highest S2 candidate is archived,0,0,0,0,1230,3,3,1227
+s0763,D28,fold-2,False,V164-P2,1238,1230,True,,,,,,,,1231,1216,21,20,True,True,0,exact A1 fallback,0,0,0,0,1230,3,3,1227
+s0970,D28,fold-2,False,A1,967,950,False,27,950,950,950,950,0,0,,,,,,,,,,,,,,,,
+s0970,D28,fold-2,False,A1+H2,967,955,False,37,955,955,950,950,10,29,,,,,,,,,,,,,,,,
+s0970,D28,fold-2,False,A1+H2+H3,967,955,False,37,955,955,950,950,10,29,,,,,,,,,,,,,,,,
+s0970,D28,fold-2,False,V164-P0,967,950,True,,,,,,,,956,948,19,19,True,True,0,exact A1,0,5,0,0,950,5,13,945
+s0970,D28,fold-2,False,V164-P1a,967,950,True,,,,,,,,956,948,19,19,True,True,0,exact A1,0,5,0,0,950,5,13,945
+s0970,D28,fold-2,False,V164-P1b,967,950,True,,,,,,,,956,948,19,19,True,True,0,highest S2 candidate is archived,0,5,0,0,950,5,13,945
+s0970,D28,fold-2,False,V164-P2,967,950,True,,,,,,,,956,948,19,19,True,True,0,exact A1 fallback,0,5,0,0,950,5,13,945
+s1405,D28,fold-2,False,A1,1436,773,False,12,773,763,773,773,4,1,,,,,,,,,,,,,,,,
+s1405,D28,fold-2,False,A1+H2,1436,773,False,12,773,763,773,773,4,1,,,,,,,,,,,,,,,,
+s1405,D28,fold-2,False,A1+H2+H3,1436,773,False,12,773,763,773,773,4,1,,,,,,,,,,,,,,,,
+s1405,D28,fold-2,False,V164-P0,1436,763,True,,,,,,,,1240,643,7,5,True,True,0,exact A1,0,10,0,0,763,66,123,697
+s1405,D28,fold-2,False,V164-P1a,1436,763,True,,,,,,,,1240,643,7,5,True,True,0,exact A1,0,10,0,0,763,66,123,697
+s1405,D28,fold-2,False,V164-P1b,1436,763,True,,,,,,,,1240,643,7,5,True,True,0,highest S2 candidate is archived,0,10,0,0,763,66,123,697
+s1405,D28,fold-2,False,V164-P2,1436,763,True,,,,,,,,1240,643,7,5,True,True,0,exact A1 fallback,0,10,0,0,763,66,123,697
+s0014,D28,fold-3,True,A1,750,743,False,9,743,743,743,743,0,0,,,,,,,,,,,,,,,,
+s0014,D28,fold-3,True,A1+H2,750,746,False,20,746,746,743,743,1,17,,,,,,,,,,,,,,,,
+s0014,D28,fold-3,True,A1+H2+H3,750,746,False,29,746,746,743,743,1,17,,,,,,,,,,,,,,,,
+s0014,D28,fold-3,True,V164-P0,750,743,True,,,,,,,,743,741,22,21,True,True,0,exact A1,0,3,0,0,743,11,4,732
+s0014,D28,fold-3,True,V164-P1a,750,718,True,,,,,,,,746,715,21,20,True,True,0,frozen S2 best completed map,24,28,3,28,715,12,30,706
+s0014,D28,fold-3,True,V164-P1b,750,718,True,,,,,,,,746,715,21,20,True,True,0,frozen replacement accepted,24,28,3,28,715,12,30,706
+s0014,D28,fold-3,True,V164-P2,750,743,True,,,,,,,,743,741,22,21,True,True,0,exact A1 fallback,0,3,0,0,743,11,4,732
+s0358,D28,fold-3,True,A1,633,633,False,18,617,633,617,617,1,1,,,,,,,,,,,,,,,,
+s0358,D28,fold-3,True,A1+H2,633,633,False,27,617,633,617,617,1,1,,,,,,,,,,,,,,,,
+s0358,D28,fold-3,True,A1+H2+H3,633,633,False,33,617,633,617,617,1,1,,,,,,,,,,,,,,,,
+s0358,D28,fold-3,True,V164-P0,633,617,True,,,,,,,,617,617,12,12,True,True,0,exact A1,0,16,0,0,617,3,0,614
+s0358,D28,fold-3,True,V164-P1a,633,460,True,,,,,,,,633,460,9,9,True,True,0,frozen S2 best completed map,30,173,0,157,460,3,157,457
+s0358,D28,fold-3,True,V164-P1b,633,460,True,,,,,,,,633,460,9,9,True,True,0,frozen replacement accepted,30,173,0,157,460,3,157,457
+s0358,D28,fold-3,True,V164-P2,633,617,True,,,,,,,,617,617,12,12,True,True,0,exact A1 fallback,0,16,0,0,617,3,0,614
+s0726,D28,fold-3,True,A1,1122,1077,False,18,1077,1077,1077,1077,0,0,,,,,,,,,,,,,,,,
+s0726,D28,fold-3,True,A1+H2,1122,1096,False,30,1096,1096,1077,1077,12,18,,,,,,,,,,,,,,,,
+s0726,D28,fold-3,True,A1+H2+H3,1122,1096,False,39,1096,1096,1085,1085,21,18,,,,,,,,,,,,,,,,
+s0726,D28,fold-3,True,V164-P0,1122,1077,True,,,,,,,,1091,1068,18,17,True,True,0,exact A1,0,19,0,0,1077,25,5,1052
+s0726,D28,fold-3,True,V164-P1a,1122,1085,True,,,,,,,,1111,1069,18,17,True,True,0,frozen S2 best completed map,36,11,8,0,1077,32,4,1053
+s0726,D28,fold-3,True,V164-P1b,1122,1085,True,,,,,,,,1111,1069,18,17,True,True,0,frozen replacement accepted,36,11,8,0,1077,32,4,1053
+s0726,D28,fold-3,True,V164-P2,1122,1085,True,,,,,,,,1111,1069,18,17,True,True,0,fill-only support,30,11,8,0,1077,32,4,1053
+s0812,D28,fold-3,True,A1,1660,1654,False,23,1654,1654,1654,1654,0,0,,,,,,,,,,,,,,,,
+s0812,D28,fold-3,True,A1+H2,1660,1655,False,32,1655,1655,1654,1654,9,23,,,,,,,,,,,,,,,,
+s0812,D28,fold-3,True,A1+H2+H3,1660,1655,False,37,1655,1655,1654,1654,9,23,,,,,,,,,,,,,,,,
+s0812,D28,fold-3,True,V164-P0,1660,1654,True,,,,,,,,1654,1654,22,22,True,True,0,exact A1,0,1,0,0,1654,14,3,1640
+s0812,D28,fold-3,True,V164-P1a,1660,1654,True,,,,,,,,1654,1654,22,22,True,True,0,frozen S2 best completed map,32,1,0,0,1654,14,3,1640
+s0812,D28,fold-3,True,V164-P1b,1660,1654,True,,,,,,,,1654,1654,22,22,True,True,0,legacy consensus map absent from sealed inventory,0,1,0,0,1654,14,3,1640
+s0812,D28,fold-3,True,V164-P2,1660,1654,True,,,,,,,,1654,1654,22,22,True,True,0,fill-only support,32,1,0,0,1654,14,3,1640
+s1123,D28,fold-3,True,A1,1125,437,False,16,128,437,368,368,1,15,,,,,,,,,,,,,,,,
+s1123,D28,fold-3,True,A1+H2,1125,437,False,30,199,437,368,368,1,15,,,,,,,,,,,,,,,,
+s1123,D28,fold-3,True,A1+H2+H3,1125,934,False,39,934,437,368,368,7,30,,,,,,,,,,,,,,,,
+s1123,D28,fold-3,True,V164-P0,1125,368,True,,,,,,,,1095,368,3,2,True,False,0,exact A1,0,566,0,0,368,368,0,0
+s1123,D28,fold-3,True,V164-P1a,1125,199,True,,,,,,,,1111,198,2,2,True,False,-1,frozen S2 best completed map,20,735,199,368,0,199,0,0
+s1123,D28,fold-3,True,V164-P1b,1125,199,True,,,,,,,,1111,198,2,2,True,False,-1,frozen replacement accepted,20,735,199,368,0,199,0,0
+s1123,D28,fold-3,True,V164-P2,1125,368,True,,,,,,,,1095,368,3,2,True,False,0,exact A1 fallback,0,566,0,0,368,368,0,0
+s1373,D28,fold-3,True,A1,1358,1301,False,22,1300,1301,1301,1301,0,0,,,,,,,,,,,,,,,,
+s1373,D28,fold-3,True,A1+H2,1358,1301,False,22,1300,1301,1301,1301,0,0,,,,,,,,,,,,,,,,
+s1373,D28,fold-3,True,A1+H2+H3,1358,1309,False,23,1309,1309,1309,1309,1,22,,,,,,,,,,,,,,,,
+s1373,D28,fold-3,True,V164-P0,1358,1301,True,,,,,,,,1318,1289,23,21,True,True,0,exact A1,0,8,0,0,1301,1301,0,0
+s1373,D28,fold-3,True,V164-P1a,1358,1309,True,,,,,,,,1328,1293,23,21,True,True,0,frozen S2 best completed map,22,0,8,0,1301,1309,0,0
+s1373,D28,fold-3,True,V164-P1b,1358,1309,True,,,,,,,,1328,1293,23,21,True,True,0,frozen replacement accepted,22,0,8,0,1301,1309,0,0
+s1373,D28,fold-3,True,V164-P2,1358,1309,True,,,,,,,,1328,1293,23,21,True,True,0,fill-only support,22,0,8,0,1301,1309,0,0
+s1379,D28,fold-3,True,A1,1916,1858,False,4,1858,1858,1858,1858,0,0,,,,,,,,,,,,,,,,
+s1379,D28,fold-3,True,A1+H2,1916,1858,False,17,1858,1858,1858,1858,0,0,,,,,,,,,,,,,,,,
+s1379,D28,fold-3,True,A1+H2+H3,1916,1858,False,41,1858,1858,1858,1858,0,0,,,,,,,,,,,,,,,,
+s1379,D28,fold-3,True,V164-P0,1916,1858,True,,,,,,,,1861,1856,22,22,True,True,0,exact A1,0,0,0,0,1858,48,17,1810
+s1379,D28,fold-3,True,V164-P1a,1916,1858,True,,,,,,,,1861,1856,22,22,True,True,0,exact A1,0,0,0,0,1858,48,17,1810
+s1379,D28,fold-3,True,V164-P1b,1916,1858,True,,,,,,,,1861,1856,22,22,True,True,0,highest S2 candidate is archived,0,0,0,0,1858,48,17,1810
+s1379,D28,fold-3,True,V164-P2,1916,1858,True,,,,,,,,1861,1856,22,22,True,True,0,exact A1 fallback,0,0,0,0,1858,48,17,1810
+s0885,calibration,calibration,False,A1,1686,1664,False,12,1664,1664,1664,1664,0,0,,,,,,,,,,,,,,,,
+s0885,calibration,calibration,False,A1+H2,1686,1670,False,24,1670,1670,1670,1670,12,12,,,,,,,,,,,,,,,,
+s0885,calibration,calibration,False,A1+H2+H3,1686,1670,False,24,1670,1670,1670,1670,12,12,,,,,,,,,,,,,,,,
+s0885,calibration,calibration,False,V164-P0,1686,1664,True,,,,,,,,1664,1660,20,19,True,True,0,exact A1,0,6,0,0,1664,9,9,1655
+s0885,calibration,calibration,False,V164-P1a,1686,1670,True,,,,,,,,1671,1661,20,19,True,True,0,frozen S2 best completed map,19,0,6,0,1664,14,8,1656
+s0885,calibration,calibration,False,V164-P1b,1686,1670,True,,,,,,,,1671,1661,20,19,True,True,0,frozen replacement accepted,19,0,6,0,1664,14,8,1656
+s0885,calibration,calibration,False,V164-P2,1686,1670,True,,,,,,,,1671,1661,20,19,True,True,0,fill-only support,19,0,6,0,1664,14,8,1656
+s0915,calibration,calibration,False,A1,1221,1166,False,9,1166,1166,1166,1166,0,0,,,,,,,,,,,,,,,,
+s0915,calibration,calibration,False,A1+H2,1221,1166,False,9,1166,1166,1166,1166,0,0,,,,,,,,,,,,,,,,
+s0915,calibration,calibration,False,A1+H2+H3,1221,1166,False,9,1166,1166,1166,1166,0,0,,,,,,,,,,,,,,,,
+s0915,calibration,calibration,False,V164-P0,1221,1166,True,,,,,,,,1201,1150,19,18,True,True,0,exact A1,0,0,0,0,1166,17,32,1149
+s0915,calibration,calibration,False,V164-P1a,1221,1166,True,,,,,,,,1201,1150,19,18,True,True,0,exact A1,0,0,0,0,1166,17,32,1149
+s0915,calibration,calibration,False,V164-P1b,1221,1166,True,,,,,,,,1201,1150,19,18,True,True,0,highest S2 candidate is archived,0,0,0,0,1166,17,32,1149
+s0915,calibration,calibration,False,V164-P2,1221,1166,True,,,,,,,,1201,1150,19,18,True,True,0,exact A1 fallback,0,0,0,0,1166,17,32,1149
+s0928,calibration,calibration,False,A1,1623,1494,False,13,1492,1494,1492,1494,2,1,,,,,,,,,,,,,,,,
+s0928,calibration,calibration,False,A1+H2,1623,1495,False,26,1495,1495,1494,1494,13,25,,,,,,,,,,,,,,,,
+s0928,calibration,calibration,False,A1+H2+H3,1623,1495,False,26,1495,1495,1494,1494,13,25,,,,,,,,,,,,,,,,
+s0928,calibration,calibration,False,V164-P0,1623,1492,True,,,,,,,,1508,1481,19,17,True,True,0,exact A1,0,3,0,0,1492,64,25,1428
+s0928,calibration,calibration,False,V164-P1a,1623,1492,True,,,,,,,,1508,1481,19,17,True,True,0,exact A1,0,3,0,0,1492,64,25,1428
+s0928,calibration,calibration,False,V164-P1b,1623,1492,True,,,,,,,,1508,1481,19,17,True,True,0,highest S2 candidate is archived,0,3,0,0,1492,64,25,1428
+s0928,calibration,calibration,False,V164-P2,1623,1492,True,,,,,,,,1508,1481,19,17,True,True,0,exact A1 fallback,0,3,0,0,1492,64,25,1428
+s1206,calibration,calibration,False,A1,1738,1606,False,11,1606,1606,1606,1606,0,0,,,,,,,,,,,,,,,,
+s1206,calibration,calibration,False,A1+H2,1738,1606,False,11,1606,1606,1606,1606,0,0,,,,,,,,,,,,,,,,
+s1206,calibration,calibration,False,A1+H2+H3,1738,1606,False,11,1606,1606,1606,1606,0,0,,,,,,,,,,,,,,,,
+s1206,calibration,calibration,False,V164-P0,1738,1606,True,,,,,,,,1608,1602,22,22,True,True,0,exact A1,0,0,0,0,1606,12,122,1594
+s1206,calibration,calibration,False,V164-P1a,1738,1606,True,,,,,,,,1608,1602,22,22,True,True,0,exact A1,0,0,0,0,1606,12,122,1594
+s1206,calibration,calibration,False,V164-P1b,1738,1606,True,,,,,,,,1608,1602,22,22,True,True,0,highest S2 candidate is archived,0,0,0,0,1606,12,122,1594
+s1206,calibration,calibration,False,V164-P2,1738,1606,True,,,,,,,,1608,1602,22,22,True,True,0,exact A1 fallback,0,0,0,0,1606,12,122,1594
+s0344,retrospective,retrospective,False,A1,1462,1437,False,24,1437,1437,1437,1437,0,0,,,,,,,,,,,,,,,,
+s0344,retrospective,retrospective,False,A1+H2,1462,1437,False,33,1437,1437,1437,1437,0,0,,,,,,,,,,,,,,,,
+s0344,retrospective,retrospective,False,A1+H2+H3,1462,1437,False,33,1437,1437,1437,1437,0,0,,,,,,,,,,,,,,,,
+s0344,retrospective,retrospective,False,V164-P0,1462,1437,True,,,,,,,,1454,1435,22,22,True,True,0,exact A1,0,0,0,0,1437,11,4,1426
+s0344,retrospective,retrospective,False,V164-P1a,1462,1329,True,,,,,,,,1454,1327,21,21,True,True,0,frozen S2 best completed map,30,108,0,108,1329,11,112,1318
+s0344,retrospective,retrospective,False,V164-P1b,1462,1329,True,,,,,,,,1454,1327,21,21,True,True,0,frozen replacement accepted,30,108,0,108,1329,11,112,1318
+s0344,retrospective,retrospective,False,V164-P2,1462,1437,True,,,,,,,,1454,1435,22,22,True,True,0,exact A1 fallback,0,0,0,0,1437,11,4,1426
+s0727,retrospective,retrospective,False,A1,765,551,False,26,548,551,551,551,1,1,,,,,,,,,,,,,,,,
+s0727,retrospective,retrospective,False,A1+H2,765,551,False,26,548,551,551,551,1,1,,,,,,,,,,,,,,,,
+s0727,retrospective,retrospective,False,A1+H2+H3,765,551,False,26,548,551,551,551,1,1,,,,,,,,,,,,,,,,
+s0727,retrospective,retrospective,False,V164-P0,765,548,True,,,,,,,,593,524,12,9,True,True,0,exact A1,0,3,0,0,548,140,49,408
+s0727,retrospective,retrospective,False,V164-P1a,765,548,True,,,,,,,,593,524,12,9,True,True,0,exact A1,0,3,0,0,548,140,49,408
+s0727,retrospective,retrospective,False,V164-P1b,765,548,True,,,,,,,,593,524,12,9,True,True,0,highest S2 candidate is archived,0,3,0,0,548,140,49,408
+s0727,retrospective,retrospective,False,V164-P2,765,548,True,,,,,,,,593,524,12,9,True,True,0,exact A1 fallback,0,3,0,0,548,140,49,408
+s0912,retrospective,retrospective,False,A1,1310,1302,False,14,1268,1257,1302,1302,3,2,,,,,,,,,,,,,,,,
+s0912,retrospective,retrospective,False,A1+H2,1310,1302,False,14,1268,1257,1302,1302,3,2,,,,,,,,,,,,,,,,
+s0912,retrospective,retrospective,False,A1+H2+H3,1310,1302,False,14,1268,1257,1302,1302,3,2,,,,,,,,,,,,,,,,
+s0912,retrospective,retrospective,False,V164-P0,1310,1257,True,,,,,,,,1258,1247,20,19,True,True,0,exact A1,0,45,0,0,1257,15,47,1242
+s0912,retrospective,retrospective,False,V164-P1a,1310,1257,True,,,,,,,,1258,1247,20,19,True,True,0,exact A1,0,45,0,0,1257,15,47,1242
+s0912,retrospective,retrospective,False,V164-P1b,1310,1257,True,,,,,,,,1258,1247,20,19,True,True,0,highest S2 candidate is archived,0,45,0,0,1257,15,47,1242
+s0912,retrospective,retrospective,False,V164-P2,1310,1257,True,,,,,,,,1258,1247,20,19,True,True,0,exact A1 fallback,0,45,0,0,1257,15,47,1242
+s0963,retrospective,retrospective,False,A1,1056,1037,False,16,1036,1037,1036,1037,1,4,,,,,,,,,,,,,,,,
+s0963,retrospective,retrospective,False,A1+H2,1056,1037,False,25,1037,1037,1036,1037,10,4,,,,,,,,,,,,,,,,
+s0963,retrospective,retrospective,False,A1+H2+H3,1056,1037,False,25,1037,1037,1036,1037,10,4,,,,,,,,,,,,,,,,
+s0963,retrospective,retrospective,False,V164-P0,1056,1036,True,,,,,,,,1044,1035,20,20,True,True,0,exact A1,0,1,0,0,1036,13,6,1023
+s0963,retrospective,retrospective,False,V164-P1a,1056,1036,True,,,,,,,,1044,1035,20,20,True,True,0,exact A1,0,1,0,0,1036,13,6,1023
+s0963,retrospective,retrospective,False,V164-P1b,1056,1036,True,,,,,,,,1044,1035,20,20,True,True,0,highest S2 candidate is archived,0,1,0,0,1036,13,6,1023
+s0963,retrospective,retrospective,False,V164-P2,1056,1036,True,,,,,,,,1044,1035,20,20,True,True,0,exact A1 fallback,0,1,0,0,1036,13,6,1023
+s0965,retrospective,retrospective,False,A1,942,934,False,24,927,934,934,934,0,0,,,,,,,,,,,,,,,,
+s0965,retrospective,retrospective,False,A1+H2,942,934,False,24,927,934,934,934,0,0,,,,,,,,,,,,,,,,
+s0965,retrospective,retrospective,False,A1+H2+H3,942,934,False,24,927,934,934,934,0,0,,,,,,,,,,,,,,,,
+s0965,retrospective,retrospective,False,V164-P0,942,934,True,,,,,,,,938,919,20,20,True,True,0,exact A1,0,0,0,0,934,31,2,903
+s0965,retrospective,retrospective,False,V164-P1a,942,934,True,,,,,,,,938,919,20,20,True,True,0,exact A1,0,0,0,0,934,31,2,903
+s0965,retrospective,retrospective,False,V164-P1b,942,934,True,,,,,,,,938,919,20,20,True,True,0,highest S2 candidate is archived,0,0,0,0,934,31,2,903
+s0965,retrospective,retrospective,False,V164-P2,942,934,True,,,,,,,,938,919,20,20,True,True,0,exact A1 fallback,0,0,0,0,934,31,2,903
+s1233,retrospective,retrospective,False,A1,1443,836,False,19,681,836,770,775,4,8,,,,,,,,,,,,,,,,
+s1233,retrospective,retrospective,False,A1+H2,1443,836,False,28,824,836,770,775,5,8,,,,,,,,,,,,,,,,
+s1233,retrospective,retrospective,False,A1+H2+H3,1443,836,False,28,824,836,770,775,5,8,,,,,,,,,,,,,,,,
+s1233,retrospective,retrospective,False,V164-P0,1443,770,True,,,,,,,,1201,726,11,11,True,True,0,exact A1,0,66,0,0,770,53,161,717
+s1233,retrospective,retrospective,False,V164-P1a,1443,763,True,,,,,,,,1378,719,10,10,True,True,0,frozen S2 best completed map,20,73,8,15,755,55,170,708
+s1233,retrospective,retrospective,False,V164-P1b,1443,763,True,,,,,,,,1378,719,10,10,True,True,0,frozen replacement accepted,20,73,8,15,755,55,170,708
+s1233,retrospective,retrospective,False,V164-P2,1443,770,True,,,,,,,,1201,726,11,11,True,True,0,exact A1 fallback,0,66,0,0,770,53,161,717
+s1287,retrospective,retrospective,False,A1,904,877,False,21,872,877,872,872,1,3,,,,,,,,,,,,,,,,
+s1287,retrospective,retrospective,False,A1+H2,904,877,False,31,877,877,877,877,11,3,,,,,,,,,,,,,,,,
+s1287,retrospective,retrospective,False,A1+H2+H3,904,877,False,31,877,877,877,877,11,3,,,,,,,,,,,,,,,,
+s1287,retrospective,retrospective,False,V164-P0,904,872,True,,,,,,,,892,869,15,14,True,True,0,exact A1,0,5,0,0,872,8,6,864
+s1287,retrospective,retrospective,False,V164-P1a,904,876,True,,,,,,,,897,869,15,14,True,True,0,frozen S2 best completed map,29,1,4,0,872,10,4,866
+s1287,retrospective,retrospective,False,V164-P1b,904,876,True,,,,,,,,897,869,15,14,True,True,0,frozen replacement accepted,29,1,4,0,872,10,4,866
+s1287,retrospective,retrospective,False,V164-P2,904,877,True,,,,,,,,897,869,15,14,True,True,0,fill-only support,22,0,5,0,872,11,4,866
+s1372,retrospective,retrospective,False,A1,1168,548,False,14,506,104,117,537,12,6,,,,,,,,,,,,,,,,
+s1372,retrospective,retrospective,False,A1+H2,1168,548,False,14,506,104,117,537,12,6,,,,,,,,,,,,,,,,
+s1372,retrospective,retrospective,False,A1+H2+H3,1168,548,False,14,506,104,117,537,12,6,,,,,,,,,,,,,,,,
+s1372,retrospective,retrospective,False,V164-P0,1168,104,True,,,,,,,,829,100,2,1,True,False,0,exact A1,0,444,0,0,104,20,2,84
+s1372,retrospective,retrospective,False,V164-P1a,1168,104,True,,,,,,,,829,100,2,1,True,False,0,exact A1,0,444,0,0,104,20,2,84
+s1372,retrospective,retrospective,False,V164-P1b,1168,104,True,,,,,,,,829,100,2,1,True,False,0,highest S2 candidate is archived,0,444,0,0,104,20,2,84
+s1372,retrospective,retrospective,False,V164-P2,1168,104,True,,,,,,,,829,100,2,1,True,False,0,exact A1 fallback,0,444,0,0,104,20,2,84
+s1383,retrospective,retrospective,False,A1,1715,1652,False,8,1652,1652,1652,1652,0,0,,,,,,,,,,,,,,,,
+s1383,retrospective,retrospective,False,A1+H2,1715,1656,False,18,1656,1656,1652,1652,1,10,,,,,,,,,,,,,,,,
+s1383,retrospective,retrospective,False,A1+H2+H3,1715,1656,False,18,1656,1656,1652,1652,1,10,,,,,,,,,,,,,,,,
+s1383,retrospective,retrospective,False,V164-P0,1715,1652,True,,,,,,,,1667,1642,20,20,True,True,0,exact A1,0,4,0,0,1652,36,20,1616
+s1383,retrospective,retrospective,False,V164-P1a,1715,1582,True,,,,,,,,1675,1571,19,19,True,True,0,frozen S2 best completed map,13,74,4,74,1578,38,92,1544
+s1383,retrospective,retrospective,False,V164-P1b,1715,1582,True,,,,,,,,1675,1571,19,19,True,True,0,frozen replacement accepted,13,74,4,74,1578,38,92,1544
+s1383,retrospective,retrospective,False,V164-P2,1715,1652,True,,,,,,,,1667,1642,20,20,True,True,0,exact A1 fallback,0,4,0,0,1652,36,20,1616
+s1387,retrospective,retrospective,False,A1,1412,1361,False,24,1340,1345,1345,1361,2,3,,,,,,,,,,,,,,,,
+s1387,retrospective,retrospective,False,A1+H2,1412,1361,False,24,1340,1345,1345,1361,2,3,,,,,,,,,,,,,,,,
+s1387,retrospective,retrospective,False,A1+H2+H3,1412,1361,False,24,1340,1345,1345,1361,2,3,,,,,,,,,,,,,,,,
+s1387,retrospective,retrospective,False,V164-P0,1412,1345,True,,,,,,,,1354,1325,18,18,True,True,0,exact A1,0,16,0,0,1345,24,38,1321
+s1387,retrospective,retrospective,False,V164-P1a,1412,1345,True,,,,,,,,1354,1325,18,18,True,True,0,exact A1,0,16,0,0,1345,24,38,1321
+s1387,retrospective,retrospective,False,V164-P1b,1412,1345,True,,,,,,,,1354,1325,18,18,True,True,0,highest S2 candidate is archived,0,16,0,0,1345,24,38,1321
+s1387,retrospective,retrospective,False,V164-P2,1412,1345,True,,,,,,,,1354,1325,18,18,True,True,0,exact A1 fallback,0,16,0,0,1345,24,38,1321
+s1395,retrospective,retrospective,False,A1,916,748,False,14,676,748,673,748,6,3,,,,,,,,,,,,,,,,
+s1395,retrospective,retrospective,False,A1+H2,916,748,False,15,684,748,684,748,7,3,,,,,,,,,,,,,,,,
+s1395,retrospective,retrospective,False,A1+H2+H3,916,748,False,15,684,748,684,748,7,3,,,,,,,,,,,,,,,,
+s1395,retrospective,retrospective,False,V164-P0,916,673,True,,,,,,,,778,659,10,9,True,True,0,exact A1,0,75,0,0,673,52,93,621
+s1395,retrospective,retrospective,False,V164-P1a,916,684,True,,,,,,,,865,665,10,9,True,True,0,frozen S2 best completed map,14,64,11,0,673,58,88,626
+s1395,retrospective,retrospective,False,V164-P1b,916,684,True,,,,,,,,865,665,10,9,True,True,0,frozen replacement accepted,14,64,11,0,673,58,88,626
+s1395,retrospective,retrospective,False,V164-P2,916,684,True,,,,,,,,865,665,10,9,True,True,0,fill-only support,14,64,11,0,673,58,88,626
+s1404,retrospective,retrospective,False,A1,990,981,False,12,981,981,981,981,0,0,,,,,,,,,,,,,,,,
+s1404,retrospective,retrospective,False,A1+H2,990,981,False,13,981,981,981,981,0,0,,,,,,,,,,,,,,,,
+s1404,retrospective,retrospective,False,A1+H2+H3,990,981,False,13,981,981,981,981,0,0,,,,,,,,,,,,,,,,
+s1404,retrospective,retrospective,False,V164-P0,990,981,True,,,,,,,,982,979,19,19,True,True,0,exact A1,0,0,0,0,981,5,4,976
+s1404,retrospective,retrospective,False,V164-P1a,990,981,True,,,,,,,,982,979,19,19,True,True,0,exact A1,0,0,0,0,981,5,4,976
+s1404,retrospective,retrospective,False,V164-P1b,990,981,True,,,,,,,,982,979,19,19,True,True,0,highest S2 candidate is archived,0,0,0,0,981,5,4,976
+s1404,retrospective,retrospective,False,V164-P2,990,981,True,,,,,,,,982,979,19,19,True,True,0,exact A1 fallback,0,0,0,0,981,5,4,976

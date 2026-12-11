@@ -114,11 +114,32 @@ async function main() {
     await read("document.getElementById('v163-edges').value='status'; paint(); true");
     console.log("PASS V16.3 numbering comparisons, component and edge inspection, violations and evaluator overlays");
   }
+  if (await read("Boolean(actor.v164)")) {
+    assert.equal(await read("actor.v164.candidates[0].identity"),0);
+    assert.equal(await read("evaluation.v164.reference_levels.length === actor.vertex.length"),true);
+    await read(`(() => {
+      const c=document.getElementById('v164-candidate');
+      c.selectedIndex=1;
+      c.dispatchEvent(new Event('change'));
+      document.getElementById('v164-evaluator').value='100';
+      paint();
+    })()`);
+    assert.match(await read("document.getElementById('v164-detail').textContent"),/Oracle selection/);
+    assert.match(await read("document.getElementById('v164-detail').textContent"),/S2 rank/);
+    console.log("PASS V16.4 candidate browser, measured overlays and evaluator-only preservation oracle");
+  }
   const shot = await command("Page.captureScreenshot",{format:"png"});
   fs.writeFileSync(process.argv[4],Buffer.from(shot.data,"base64"));
   await read("selectCase('s1391'); true");
   await wait("actor.id === 's1391'");
   assert.equal(await read("evaluation === null"),true);
+  if (await read("Boolean(actor.v164)")) {
+    assert.equal(await read("actor.v164.h3_available"),true);
+    assert.equal(await read("evaluation===null"),true);
+    await read("document.getElementById('open-evaluator').click()");
+    await wait("!document.getElementById('eval').hidden");
+    assert.equal(await read("Object.hasOwn(evaluation.v164.oracle,'100')"),true);
+  }
   assert.equal(errors.length,0,JSON.stringify(errors));
   console.log("PASS offline 44-case catalog, separated layers, measured vertex alignment, 3D controls and case change");
 }
