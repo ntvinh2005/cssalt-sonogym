@@ -152,7 +152,7 @@ def fit_ranker(records, penalty):
 class Numbering:
     """Keep hypothesis generation fixed when comparing ranking and propagation."""
 
-    def __init__(self, measured, stats, old, original, cfg, protocol):
+    def __init__(self, measured, stats, old, original, cfg, protocol, *, measured_reliability=None):
         self.old,self.original,self.cfg,self.protocol=old,original,cfg,protocol
         self.prior=stats["prior"]
         self.priors={**stats["pairs"],"start":stats["start"]}
@@ -160,6 +160,9 @@ class Numbering:
         self.anchor=correction(measured["anchor"],stats["bias"],old)
         self.anchors=[self.anchor,measured["anchor"]]
         self.rows=descriptors(self.raw,self.prior,old)
+        if measured_reliability is not None:
+            for row in self.rows:
+                row["reliability"] = measured_reliability[row["id"]]
         self.by_id={r["id"]:r for r in self.rows}
         self.tracks=independent_tracks(self.rows,self.prior,old,cfg)
 

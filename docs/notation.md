@@ -1015,3 +1015,17 @@ This is the single registry for project-specific methods, metrics, states, and n
 - **Definition:** In V8 only, C0 is the historical 4 mm part component, C1 adds selective splitting, C2 adds constrained fragment merging, and C3 combines them. Oracle-Split and Oracle-Merge change membership only on the evaluator side.
 - **Intuition:** Isolates the change in recovery from splitting or merging the same measured surfaces.
 - **Source:** `experiments/multi_anatomy/stage1_model_b_v8/clustering.json`.
+
+### Task-aware Geometric Representativeness
+
+- **Kind:** method
+- **Definition:** Evaluator comparison of a measured cluster's median position, robust extent, spatial occupancy and qualified anatomical relationships against the corresponding reference instance at each available representation stage. The comparison is reported as separate quantities in their original units and under their own denominators.
+- **Intuition:** Measures which geometry remains useful for vertebral association and numbering after acquisition, reconstruction, recognition and clustering.
+- **Source:** V16.1 study protocol, research-owner specification.
+
+### R_full, R_visible, R_measured and C_pred
+
+- **Kind:** object
+- **Definition:** R_full is the complete available registered simulator surface for a reference anatomical instance. R_visible is the subset supported by archived registered first-hit rays. R_measured is the qualifying reconstructed support of the same instance. C_pred is the frozen predicted cluster.
+- **Intuition:** The four representations locate the source of missing support or geometric displacement.
+- **Source:** V16.1 study protocol, research-owner specification.

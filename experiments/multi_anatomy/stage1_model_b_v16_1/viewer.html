@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SonoGym | Anatomy review</title>
+<style>
+:root{color-scheme:dark;--back:#10171d;--panel:#18232b;--ink:#e6edf0;--muted:#a7bdc7;--accent:#86e0cc;--line:#31434d}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:14px system-ui,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:20px;margin:0 auto 0 0}
+label{display:block;margin:.5em 0}input[type=checkbox]{accent-color:var(--accent)}select,button{max-width:100%;font:inherit;padding:.45em;background:#19313a;border:1px solid #476471;border-radius:4px;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;min-height:80vh}section{min-width:0;position:relative}
+#cloud{display:block;width:100%;height:min(78vh,900px);min-height:360px;touch-action:none;cursor:grab}
+aside{min-width:0;padding:12px 18px;border-left:1px solid var(--line);background:var(--panel)}
+fieldset{min-inline-size:0;border:1px solid var(--line);margin:0 0 15px;padding:8px 12px}legend{font-weight:650}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 9px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+#status,#legend,#instructions{padding:0 22px;color:var(--muted)}#legend span{margin-right:1em}
+#cluster{width:100%}.oracle legend{color:#ffd99b}[hidden]{display:none!important}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}#cloud{height:55vh}}
+</style>
+<script defer src="catalog.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header><h1>SonoGym anatomy review</h1><label>Case <select id="case"></select></label><button id="reset">Reset view</button></header>
+<main>
+<section><canvas id="cloud" aria-label="Rotatable 3D anatomical point cloud"></canvas><p id="status" role="status"></p><p id="legend"></p><p id="instructions">Drag to rotate and scroll to zoom. Select a cluster from the menu or click its center in the 3D view.</p></section>
+<aside>
+<fieldset><legend>Actor</legend>
+<label><input type="checkbox" id="cloud-on" checked> Model A measured points</label>
+<label>Measured point colors <select id="colors"><option value="A1">A1 numbering</option><option value="semantic">Model B semantics</option><option value="membership">G0 clusters</option><option value="raw">Measured XYZ</option></select></label>
+<label>Relationship graph <select id="graph"><option value="">Off</option><option value="E0">E0</option><option value="E1">E1</option><option value="E2">E2</option></select></label>
+<label><input type="checkbox" id="centers" checked> Cluster centers</label>
+</fieldset>
+<label><input type="checkbox" id="open-evaluator"> Open evaluator data</label>
+<fieldset id="eval" class="oracle" hidden><legend>Evaluator only</legend>
+<label><input type="checkbox" id="full"> Complete registered surface</label>
+<label><input type="checkbox" id="visible"> First-hit surface</label>
+<label><input type="checkbox" id="ref"> Measured reference instances</label>
+<label><input type="checkbox" id="missing"> Measured support outside selected cluster</label>
+<label><input type="checkbox" id="bias"> Cluster center displacement</label>
+<label><input type="checkbox" id="extents"> Predicted and measured extents</label>
+<label>Point overlay <select id="oracle"><option value="">Off</option><option value="correctness">Cluster ownership agreement</option><option value="groups">E2 oracle relative groups</option><option value="E2_sacrum">E2 oracle with measured Sacrum</option><option value="E2_ideal">E2 oracle with ideal translations</option><option value="D1">D1 descriptor oracle</option><option value="D2">D2 descriptor oracle</option><option value="D3">D3 descriptor oracle</option><option value="D4">D4 descriptor oracle</option></select></label>
+</fieldset>
+<label>Selected cluster <select id="cluster"></select></label><dl id="details"></dl>
+</aside>
+</main>
+</body>
+</html>

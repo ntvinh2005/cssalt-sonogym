@@ -1,0 +1,17 @@
+{
+  "base": "4630abf72c11ab87d768ada48cd904a88dd87795",
+  "graph_radius_spacing": 2.5,
+  "minimum_longitudinal_spacing": 0.55,
+  "local_quota": 0.4,
+  "bin_mm": 3.0,
+  "position_mm": 5.0,
+  "minimum_geometry_points": 3,
+  "minimum_orientation_points": 10,
+  "minimum_orientation_ratio": 2.0,
+  "integrated_topology": "E2",
+  "integrated_descriptor": "D2",
+  "bootstrap_seed": 61,
+  "bootstrap_replicates": 2000,
+  "prospective_ceiling_points": 171,
+  "prospective_min_anatomies": 2
+}
