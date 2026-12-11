@@ -236,7 +236,8 @@ def native_score(pred,numbering,ref,inventory):
             "cluster_center_error_mm":float(np.median(centroids)) if centroids else None}
 
 
-def evaluate_case(root,out,cfg,row,sid):
+def evaluate_case(root,out,cfg,row,sid,*,detectors=("MA0",*ARMS,"MA4"),pipelines=("E0","E1","E2"),
+                  lumbar_geometry=False):
     target=out/"evaluation"/f"{sid}.json"
     if target.with_suffix(".sha256").exists():
         return
@@ -248,7 +249,7 @@ def evaluate_case(root,out,cfg,row,sid):
     base_xyz=base_cloud["xyz_mm"]
     baseline=cKDTree(base_xyz)
     result={"cohort":row["cohort"],"reconstruction":{},"e2e":{}}
-    for arm in ("MA0",*ARMS,"MA4"):
+    for arm in detectors:
         path=d if arm=="MA0" else out/"reconstruction"/arm/sid
         pred=npz(path/"columns.npz")
         receipt_=sealed(path/"actor.json")
@@ -256,8 +257,17 @@ def evaluate_case(root,out,cfg,row,sid):
             check(path/name,receipt_["files"][name])
         raw=base_raw if arm=="MA0" else read_cloud(path/"A_raw.npz")
         fused=base_cloud if arm=="MA0" else read_cloud(path/"A_fused.npz")
+        physical=geom.geometry(fused["xyz_mm"],baseline)
+        if lumbar_geometry:
+            lumbar=geom.fixed["xyz"][geom.fixed["part"]<3]
+            distances=cKDTree(fused["xyz_mm"]).query(lumbar)[0]
+            previous=baseline.query(lumbar)[0]<=2
+            present=distances<=2
+            physical["lumbar_echo"]={"count":len(lumbar),"within_2":int(present.sum()),
+                                     "previously":int(previous.sum()),"lost":int((previous&~present).sum()),
+                                     "recovered":int((present&~previous).sum())}
         result["reconstruction"][arm]={"2d":columns(rays,pred,cfg,raw,receipt_["threshold"]),
-            "3d":geom.geometry(fused["xyz_mm"],baseline),"raw":len(raw["xyz_mm"]),"fused":len(fused["xyz_mm"])}
+            "3d":physical,"raw":len(raw["xyz_mm"]),"fused":len(fused["xyz_mm"])}
     if row["cohort"]=="D28":
         stage=next(p.name for p in (root/BASE/"actor").glob("fold-*") if (p/f"{sid}.json").exists())
     else:
@@ -266,7 +276,7 @@ def evaluate_case(root,out,cfg,row,sid):
     result["archived_E0"]={k:archived[k] for k in ("correct","assigned")}
     original=None
     layers={}
-    for arm in ("E0","E1","E2"):
+    for arm in pipelines:
         card=sealed(out/"pipeline"/arm/sid/"actor.json")
         p=out/"pipeline"/arm/sid/"prediction.npz"
         check(p,card["sha256"])
@@ -300,6 +310,12 @@ def evaluate_case(root,out,cfg,row,sid):
             outrow["official_native"]=native_score(compared,official,ref,[])["numbering"]
             _,_,ok,_=geom.fixed_result(compared)
             outrow["official_fixed_correct"]=int(ok.sum())
+        if lumbar_geometry:
+            lumbar=geom.fixed["part"]<3
+            stats.update(lumbar_support=int(lumbar.sum()),lumbar_correct=int((lumbar&correct).sum()),
+                         lumbar_shared_preserved=int((lumbar&common_correct&correct).sum()),
+                         lumbar_shared_damaged=int((lumbar&common_correct&~correct).sum()),
+                         lumbar_shared_gained=int((lumbar&shared&correct&~original[1]).sum()))
         result["e2e"][arm]=outrow
         layers.update({f"{arm}_reference_part":ref["part"],f"{arm}_reference_level":ref["owner"],
                        f"{arm}_reference_side":ref["side"],f"{arm}_fixed_index":index,

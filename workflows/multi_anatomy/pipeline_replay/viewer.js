@@ -2,6 +2,8 @@
 
 const $ = id => document.getElementById(id);
 const catalog = window.SONO_INDEX;
+const configurations = window.SONO_CONFIGS;
+const methodLabels = {...catalog.methods,...configurations?.methods};
 const fmt = new Intl.NumberFormat("en-US");
 const levels = ["#54677b","#60dad0","#7fa8ff","#ba92ec","#ffbf69","#ff816a"];
 const partNames = ["TP","SAP","SP","Sacrum","Other"];
@@ -54,15 +56,23 @@ function catalogList() {
   for(const b of $("filter").children) b.setAttribute("aria-pressed",b.dataset.cohort===state.group);
 }
 
-async function loadCase(id) {
-  if (state.loading || state.data?.id===id) return;
+async function loadCase(id,variant) {
+  const choices=configurations?.cases[id];
+  const preferred=variant ?? state.data?.variant;
+  const selected=choices?.includes(preferred) ? preferred : choices?.[0];
+  const preserveFrame=state.data?.id===id;
+  if (state.loading || (preserveFrame && state.data?.variant===selected)) return;
+  const previousFrame=state.frame, previousStage=state.stage;
   stop();
   state.loading=true;
   const sequence=++state.load;
   message("Loading case "+id+"…");
   try {
-    const data=await fileScript("cases/"+id+"/case.js","SONO_CASE");
-    if(data.id!==id) throw new Error("Unexpected case ID");
+    const entry="cases/"+id+(selected ? "/"+selected : "/case");
+    const data=await fileScript(entry+".js","SONO_CASE");
+    if(data.id!==id || data.variant!==selected) throw new Error("Unexpected replay dataset");
+    if (data.graph) data.graph=typed(data.graph,Float32Array);
+    data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
                         rawXYZ:typed(data.rawXYZ,Float32Array),rawRow:typed(data.rawRow,Uint16Array),
                         rawCol:typed(data.rawCol,Uint16Array),rawScore:typed(data.rawScore,Float32Array),
@@ -89,16 +99,22 @@ async function loadCase(id) {
     data.span=Math.max(...hi.map((v,j)=>v-lo[j]));
     if(sequence!==state.load) return;
     state.data=data;
-    state.frame=data.frames.length-1;
-    state.stage=3;
+    state.frame=preserveFrame ? Math.min(previousFrame,data.frames.length-1) : data.frames.length-1;
+    state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method="A1";
+    state.method=data.methods.P2 ? "P2" : "A1";
     state.selectedCluster=null;
-    $("method").replaceChildren(...Object.keys(catalog.methods).filter(k=>data.methods[k]).map(k=>{
-      return Object.assign(document.createElement("option"),{value:k,textContent:catalog.methods[k][0]});
+    $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
+      return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
     }));
-    $("timeline").max=state.frame;
+    $("method").value=state.method;
+    $("reconstruction-label").hidden=!choices;
+    $("reconstruction").replaceChildren(...(choices || []).map(a=>new Option(configurations.labels[a],a)));
+    $("reconstruction").value=selected ?? "";
+    $("graph-toggle").hidden=!data.graph?.length;
+    $("additive-toggle").hidden=data.additionsFrom==null;
+    $("timeline").max=data.frames.length-1;
     $("case-id").textContent=id;
     $("usd-link").href="isaac-sim/"+id+".usd";
     $("cohort").textContent=cohorts[data.cohort]+" · "+number(data.frames.length)+" frames · "+data.lanes.length+" scan lanes";
@@ -145,11 +161,11 @@ function flipReference() {
     update(true);
     return;
   }
-  const id=state.data.id;
+  const data=state.data;
   $("reference").disabled=true;
-  fileScript("cases/"+id+"/evaluation.js","SONO_EVALUATION").then(ref=>{
-    if(state.data.id!==id) return;
-    if(ref.id!==id) throw new Error("Unexpected reference case ID");
+  fileScript(data.referenceFile,"SONO_EVALUATION").then(ref=>{
+    if(state.data!==data) return;
+    if(ref.id!==data.id || ref.variant!==data.variant) throw new Error("Unexpected reference dataset");
     state.reference=typed(ref.owner,Uint8Array);
     setStage(3);
   }).catch(e=>{message("Unable to load the reference comparison."); console.error(e);})
@@ -367,21 +383,23 @@ function drawCloud() {
   };
   const method=data.methods[state.method], repr=data.representations[method.representation];
   const current=data.frames[frame];
+  const additions=data.additionsFrom!=null && $("show-additions").checked;
+  const isAdded=i=>additions && i>=data.additionsFrom;
   let visible=0;
   if(stage<=1){
     if(stage===1 && frame===data.frames.length-1){
       visible=data.pointCount;
-      for(let i=0;i<visible;i++) add(data.xyz,i,"#76bacc");
+      for(let i=0;i<visible;i++) add(data.xyz,i,isAdded(i)?"#ffd078":"#76bacc");
     } else {
       const picked=data.fusion.seek(current.end);
-      for(const i of picked) if(i>=0){visible++;add(data.rawXYZ,i,stage===0?"#4e8593":"#83bfd0");}
+      for(const i of picked) if(i>=0){visible++;add(data.rawXYZ,i,isAdded(data.rawVoxel[i])?"#ffd078":stage===0?"#4e8593":"#83bfd0");}
     }
   } else {
     visible=data.pointCount;
     const showSelected=stage===3&&state.selectedCluster!==null;
     for(let i=0;i<visible;i++){
       const color=showSelected&&repr.membership[i]!==state.selectedCluster ? "#344654" : colorFor(i,repr,method);
-      add(data.xyz,i,color);
+      add(data.xyz,i,isAdded(i) ? "#ffd078" : color);
     }
   }
   for(const [color,pixels] of visual){
@@ -392,6 +410,17 @@ function drawCloud() {
       ctx.rect(x,y,size,size);
     }
     ctx.fill();
+  }
+  if(data.graph?.length && stage>=2 && $("show-graph").checked){
+    ctx.strokeStyle="#b0dfb899";
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    for(let i=0;i<data.graph.length;i+=6){
+      const [x0,y0]=project(data.graph[i],data.graph[i+1],data.graph[i+2]);
+      const [x1,y1]=project(data.graph[i+3],data.graph[i+4],data.graph[i+5]);
+      ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+    }
+    ctx.stroke();
   }
   if(stage===0){
     ctx.strokeStyle="#5fb4c7aa";
@@ -467,7 +496,7 @@ function update(full=false) {
     Array.from($("stages").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===stage));
     $("reference").setAttribute("aria-pressed",Boolean(state.reference));
     $("reference").textContent=state.reference?"Hide reference":"Reference";
-    $("stage-note").textContent=notes[stage]+(stage>=2?" "+catalog.methods[state.method][1]+".":"");
+    $("stage-note").textContent=notes[stage]+(stage>=2?" "+methodLabels[state.method][1]+".":"");
     const d=data.methods[state.method];
     const stats=[[number(d.correct)+" / "+number(d.qualified),"Correct / eligible points"],
                  [percent(d.correct,d.qualified),"Overall accuracy"],[percent(d.correct,d.assigned),"Assigned-only accuracy"],
@@ -524,6 +553,9 @@ names.forEach((name,index)=>{
 });
 $("total").textContent=catalog.cases.length+" cases · "+number(catalog.frameCount)+" ultrasound frames";
 $("search").addEventListener("input",catalogList);
+$("reconstruction").addEventListener("change",e=>state.data && loadCase(state.data.id,e.target.value));
+$("show-graph").addEventListener("change",drawCloud);
+$("show-additions").addEventListener("change",drawCloud);
 $("method").addEventListener("change",e=>{state.method=e.target.value;state.selectedCluster=null;update(true);});
 $("reference").addEventListener("click",flipReference);
 $("timeline").addEventListener("input",e=>seek(Number(e.target.value)));

@@ -37,3 +37,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);padding:8px 9p
 .tick.minor::before{width:4px;border-color:#909090}
 .scan-options{flex-wrap:wrap;align-items:center}
 .scan-options .toggle{margin:0}
+
+#reconstruction-label{display:flex;align-items:center;gap:6px}
+#reconstruction{max-width:220px}
+@media(max-width:1050px){.case-heading .controls{flex-wrap:wrap;justify-content:end}}

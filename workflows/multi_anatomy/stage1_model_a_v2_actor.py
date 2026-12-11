@@ -151,10 +151,14 @@ def run(root,out,shard,workers):
             stage=role if role!="D28" else case_stage[sid]
             if not sid in dataset["splits"][case_stage[sid]]["held"]:
                 raise ValueError("Held anatomy scope changed")
-            selected=trained["stages"][case_stage[sid]]["selected"]
+            if "routes" in trained:
+                routes=trained["routes"][sid].items()
+            else:
+                selected=trained["stages"][case_stage[sid]]["selected"]
+                routes=(("E0","MA0"),("E1",selected),("E2","MA4"))
             fit_card=sealed(root/V163/"fitting"/f"{stage}.json") if role=="D28" else sealed(
                 root/V163/"development.json")["historical"]
-            for arm,ma in (("E0","MA0"),("E1",selected),("E2","MA4")):
+            for arm,ma in routes:
                 dest=out/"pipeline"/arm/sid
                 if (dest/"actor.sha256").is_file():
                     card=sealed(dest/"actor.json")

@@ -10,7 +10,8 @@
   <script defer src="fusion.js"></script>
   <script defer src="scan-calibration.js?v=1"></script>
   <script defer src="scan-display.js?v=1"></script>
-  <script defer src="viewer.js?v=9"></script>
+  <!-- review-configurations -->
+  <script defer src="viewer.js?v=10"></script>
 </head>
 <body>
   <header class="top">
@@ -29,6 +30,7 @@
       <div class="case-heading">
         <div><p id="cohort"></p><h1 id="case-id">Loading…</h1></div>
         <div class="controls">
+          <label id="reconstruction-label" hidden>Reconstruction <select id="reconstruction"></select></label>
           <label for="method">Method</label>
           <select id="method"></select>
         </div>
@@ -36,7 +38,7 @@
       <div class="stages" id="stages" aria-label="Pipeline stages"></div>
       <div class="view-grid">
         <section class="panel cloud-panel">
-          <div class="panel-top"><h2 id="cloud-title">3D points</h2><div class="actions"><label class="toggle" id="level-toggle" hidden><input id="show-levels" type="checkbox" checked> Cluster labels</label><button id="reference" title="Show the reference comparison">Reference</button><button id="reset" title="Reset camera view">Reset view</button></div></div>
+          <div class="panel-top"><h2 id="cloud-title">3D points</h2><div class="actions"><label class="toggle" id="graph-toggle" hidden><input id="show-graph" type="checkbox"> E2 graph</label><label class="toggle" id="additive-toggle" hidden><input id="show-additions" type="checkbox"> Added points</label><label class="toggle" id="level-toggle" hidden><input id="show-levels" type="checkbox" checked> Cluster labels</label><button id="reference" title="Show the reference comparison">Reference</button><button id="reset" title="Reset camera view">Reset view</button></div></div>
           <div class="canvas-wrap">
             <canvas id="cloud" aria-label="3D point cloud. Drag to rotate and scroll to zoom."></canvas>
             <div id="cluster-tags" aria-label="Labels for numbered clusters"></div>

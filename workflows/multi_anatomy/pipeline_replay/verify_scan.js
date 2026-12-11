@@ -229,6 +229,26 @@ async function main() {
   assert.notEqual(paused.frame,await read("state.frame"));
   await read("loadCase('s0703'); true");
   await wait('scanRaster.dataset.case==="s0703" && Number(scanRaster.dataset.frame)===state.frame');
+  if (await read("Boolean(configurations)")) {
+    await open(after,"s1379",.55);
+    await wait("state.data.id==='s1379' && !state.loading");
+    const frame=await read("state.frame");
+    const variants=await read('Array.from($("reconstruction").options).map(x=>x.value)');
+    assert(variants.includes("E0") && variants.includes("V2") && variants.includes("E1"));
+    for (const variant of variants) {
+      await read(`$("reconstruction").value="${variant}"; $("reconstruction").dispatchEvent(new Event("change")); true`);
+      await wait(`state.data.variant==="${variant}" && !scanRaster.hidden && !state.loading`);
+      assert.equal(await read("state.frame"),frame);
+      assert.equal(await read("state.reference===null"),true);
+      assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods.P2.values.length===state.data.vertex.length'),true);
+      await read("flipReference(); true");
+      await wait("state.reference!==null");
+      assert.equal(await read("state.reference.length===state.data.vertex.length"),true);
+      await read(`flipReference(); setStage(0); seek(${frame}); true`);
+      await wait("Number(scanRaster.dataset.frame)===state.frame");
+    }
+    console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
+  }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
     previous,previousImageHeight:contentHeight,cases:rows,mobile,paused},null,2)+"\n");
