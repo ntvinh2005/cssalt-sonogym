@@ -139,7 +139,7 @@ def viewer(root, out):
     print("Exact V20 geometry and emitted assignments verified", len(manifest), flush=True)
 
 
-def package(out, release=RELEASE, protocol=PROTOCOL, report_glob="PHASE1_MODEL_B_V20*", extra=()):
+def package(out, release=RELEASE, protocol=PROTOCOL, report_glob="PHASE1_MODEL_B_V20*", extra=(), destination=None):
     items = {}
     for directory in ("actor", "evaluator", "fitting", "inventory", "neural", "verification", "results", "review", *extra):
         for p in (out / directory).rglob("*"):
@@ -154,7 +154,8 @@ def package(out, release=RELEASE, protocol=PROTOCOL, report_glob="PHASE1_MODEL_B
             items[str(p)] = p
     items["START_HERE.md"] = out / "review" / "START_HERE.md"
     sums = "".join(f"{file_sha256(p)}  {k}\n" for k, p in sorted(items.items()))
-    tmp = out / f"{release}.writing"
+    destination = out if destination is None else destination
+    tmp = destination / f"{release}.writing"
     with ZipFile(tmp, "w", ZIP_DEFLATED, compresslevel=3) as z:
         for name, p in sorted(items.items()):
             z.write(p, name, compress_type=ZIP_STORED if p.suffix in {".webp", ".png"} else ZIP_DEFLATED)
@@ -162,7 +163,7 @@ def package(out, release=RELEASE, protocol=PROTOCOL, report_glob="PHASE1_MODEL_B
     with ZipFile(tmp) as z:
         if failed := z.testzip():
             raise ValueError(f"Failed review CRC check for {failed}")
-    dest = out / release
+    dest = destination / release
     tmp.replace(dest)
     digest = file_sha256(dest)
     dest.with_suffix(".zip.sha256").write_text(f"{digest}  {dest.name}\n")

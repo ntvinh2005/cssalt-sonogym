@@ -121,8 +121,9 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("out",type=Path)
     p.add_argument("action",choices=("viewer","package"))
+    p.add_argument("--destination",type=Path)
     a=p.parse_args()
     if a.action=="viewer":
         viewer(a.root,a.out)
     else:
-        package(a.out,RELEASE,PROTOCOL,"PHASE1_MODEL_B_V21*",("bridge",))
+        package(a.out,RELEASE,PROTOCOL,"PHASE1_MODEL_B_V21*",("bridge",), destination=a.destination)

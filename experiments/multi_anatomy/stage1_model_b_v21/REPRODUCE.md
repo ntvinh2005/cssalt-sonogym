@@ -21,8 +21,10 @@ bash "$cpu" "$runtime" -m workflows.multi_anatomy.stage1_landmark_v21_evaluate "
 bash "$cpu" "$runtime" -m unittest discover -s tests -p 'test_stage1_landmark_v[12][678901]*.py' -v
 bash "$cpu" "$runtime" -m workflows.multi_anatomy.stage1_landmark_v21_review "$archive" "$out" viewer
 bash hpg/jobs/stage1_model_b_v21_browser.sh "$archive" "$out"
-bash "$cpu" "$runtime" -m workflows.multi_anatomy.stage1_landmark_v21_review "$archive" "$out" package
-(cd "$out" && sha256sum -c MODEL_B_V21_MODEL_C_INTEGRATION_REVIEW.zip.sha256)
+release=/orange/lampotan/shared/vinhnguyen1/sonogym-v21
+mkdir -p -m 700 "$release"
+bash "$cpu" "$runtime" -m workflows.multi_anatomy.stage1_landmark_v21_review "$archive" "$out" package --destination "$release"
+(cd "$release" && sha256sum -c MODEL_B_V21_MODEL_C_INTEGRATION_REVIEW.zip.sha256)
 ```
 
 The actor records V20 candidate, pose, graph, detector and bridge seals and emits exact original candidate IDs. The evaluator opens the registered reference arrays only after actor decisions are sealed. The browser loads reference landmarks only in evaluator mode.
