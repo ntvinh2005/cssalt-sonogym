@@ -1,5 +1,12 @@
 # Setup status
 
+## Phase 1 Model B V18
+
+The absolute-identity audit reproduced four sealed representations on 44
+exposed anatomies. The measured-evidence gate closed and V18 carried forward
+the original numbering on each representation. The retained pipeline and
+official R2/G0 method remain unchanged. See the [V18 report](docs/research/PHASE1_MODEL_B_V18_REPORT.md).
+
 ## Phase 1 Model B V17
 
 The completed 44-anatomy reconstruction-adaptation study failed the frozen

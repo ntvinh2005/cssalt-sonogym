@@ -68,9 +68,12 @@ async function loadCase(id,variant) {
   const sequence=++state.load;
   message("Loading case "+id+"…");
   try {
-    const entry="cases/"+id+(selected ? "/"+selected : "/case");
+    const payloadVariant=configurations?.routes?.[id]?.[selected] ?? selected;
+    const entry="cases/"+id+(payloadVariant ? "/"+payloadVariant : "/case");
     const data=await fileScript(entry+".js","SONO_CASE");
-    if(data.id!==id || data.variant!==selected) throw new Error("Unexpected replay dataset");
+    if(data.id!==id || data.variant!==payloadVariant) throw new Error("Unexpected replay dataset");
+    data.payloadVariant=payloadVariant;
+    data.variant=selected;
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -129,6 +132,7 @@ async function loadCase(id,variant) {
     reset();
     message("");
     update(true);
+    updateIdentityAudit();
   } catch(error) {
     message("Unable to load case "+id+". If you opened the offline viewer, extract the entire ZIP first.");
     console.error(error);
@@ -159,18 +163,67 @@ function flipReference() {
   if(state.reference){
     state.reference=null;
     update(true);
+    updateIdentityAudit();
     return;
   }
   const data=state.data;
   $("reference").disabled=true;
   fileScript(data.referenceFile,"SONO_EVALUATION").then(ref=>{
     if(state.data!==data) return;
-    if(ref.id!==data.id || ref.variant!==data.variant) throw new Error("Unexpected reference dataset");
+    if(ref.id!==data.id || ref.variant!==data.payloadVariant) throw new Error("Unexpected reference dataset");
     state.reference=typed(ref.owner,Uint8Array);
     setStage(3);
+    updateIdentityAudit();
   }).catch(e=>{message("Unable to load the reference comparison."); console.error(e);})
     .finally(()=>{$("reference").disabled=false;});
 }
+
+async function updateIdentityAudit() {
+  const panel=$("identity-audit"), data=state.data;
+  if (!panel || !data) return;
+  panel.hidden=!configurations?.identity?.[data.variant];
+  const content=$("identity-audit-content");
+  content.replaceChildren();
+  if (panel.hidden || !panel.open) return;
+  const source=configurations.identity[data.variant];
+  const add=(name,text) => {
+    const label=document.createElement("dt");
+    const value=document.createElement("dd");
+    label.textContent=name;
+    value.textContent=text;
+    content.append(label,value);
+  };
+  try {
+    const get=(key,suffix,global) => data[key] ??= fileScript("cases/"+data.id+"/absolute-"+suffix+".js",global);
+    const card=await get("identityActor","actor","SONO_ABSOLUTE_ACTOR");
+    if (state.data!==data || !panel.open) return;
+    const r=card[source];
+    const format=v=>v==null ? "Unavailable" : Number(v).toFixed(2);
+    content.replaceChildren();
+    add("V18 decision",r.reason);
+    add("Selected candidate",r.selected+" · S2 "+format(r.selectedScore)+" · "+r.selectedReason);
+    add("Inspected alternative",r.alternative==null ? "No matched alternative" :
+        r.alternative+" · S2 "+format(r.alternativeScore)+" · "+r.alternativeReason);
+    add("Relative grouping",r.alternative==null ? r.groups+" archived groups" :
+        (r.exact ? "Identical assigned clusters" : "Matched on "+Math.round(100*r.shared)+"% of measured support"));
+    add("Absolute translation",r.shift==null ? r.legal+" legal, "+r.admitted+" under measured anchor" :
+        (r.shift>0 ? "+" : "")+r.shift+" levels · "+r.admitted+" shifts under measured anchor");
+    add("Measured Sacrum",r.sacrum==null ? "Unavailable" : "Anchor "+format(r.sacrum)+" mm · alternate margin "+format(r.sacrumMargin));
+    add("L5–S1 evidence",r.C1+" · "+r.lanes+" corroborating lane centers · alternate margin "+format(r.C1Margin));
+    add("Combined verification margin",format(r.combinedMargin));
+    if (state.reference) {
+      const evaluator=await get("identityEvaluator","evaluator","SONO_ABSOLUTE_EVALUATOR");
+      if (state.data!==data || !state.reference || !panel.open) return;
+      add("Evaluator-only candidate oracle",evaluator[source].candidate+" · "+
+          number(evaluator[source].correct)+"/"+number(evaluator[source].qualified)+" correct native points");
+    }
+  } catch (error) {
+    if (state.data===data) add("Absolute identity evidence","Audit data unavailable");
+    console.error(error);
+  }
+}
+
+$("identity-audit")?.addEventListener("toggle",updateIdentityAudit);
 
 function loadScan(sheet) {
   const {data,buffers}=state;

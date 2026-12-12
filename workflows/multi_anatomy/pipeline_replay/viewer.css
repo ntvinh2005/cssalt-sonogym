@@ -41,3 +41,9 @@ input[type=search],select{width:100%;border:1px solid var(--line);padding:8px 9p
 #reconstruction-label{display:flex;align-items:center;gap:6px}
 #reconstruction{max-width:220px}
 @media(max-width:1050px){.case-heading .controls{flex-wrap:wrap;justify-content:end}}
+
+.identity-audit{margin-block:12px;padding:12px 16px}
+.identity-audit summary{cursor:pointer}
+.identity-audit dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:7px 12px;margin:12px 0 0;font-size:13px}
+.identity-audit dt{color:var(--muted)}
+.identity-audit dd{margin:0;overflow-wrap:anywhere}

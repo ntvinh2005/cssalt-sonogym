@@ -255,6 +255,25 @@ async function main() {
       await read(`flipReference(); setStage(0); seek(${frame}); true`);
       await wait("Number(scanRaster.dataset.frame)===state.frame");
     }
+    if (await read("Boolean(configurations.identity)")) {
+      await read('loadCase("s1379","V17-frozen"); true');
+      await wait('state.data.variant==="V17-frozen" && !state.loading');
+      const original=await read('Array.from(state.data.methods.P2.values)');
+      await read('loadCase("s1379","V18"); true');
+      await wait('state.data.variant==="V18" && !state.loading');
+      assert.deepEqual(await read('Array.from(state.data.methods.P2.values)'),original);
+      await read('$("identity-audit").open=true; true');
+      await wait('$("identity-audit-content").textContent.includes("gate closed")');
+      assert.equal(await read('$("identity-audit-content").textContent.includes("Evaluator-only")'),false);
+      assert(!loaded.some(url=>url.endsWith("absolute-evaluator.js")));
+      await shot("v18-actor-evidence");
+      await read('flipReference(); true');
+      await wait('$("identity-audit-content").textContent.includes("Evaluator-only candidate oracle")');
+      await shot("v18-evaluator-evidence");
+      await read('flipReference(); true');
+      await wait('!$("identity-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V18 exact fallback, measured evidence panel and evaluator-only candidate oracle separation");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
