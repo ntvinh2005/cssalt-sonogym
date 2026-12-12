@@ -1,0 +1,45 @@
+anatomy,flags,echo_qualified,independent_lanes,detector_scope,detector_true_positive_frames,detector_center_error_mm,cluster_minus_candidate_native,lumbar_headroom,joint_candidate,joint_net_lumbar,joint_robust_margin,associated_l5,joint_unsupported_changes,final_gain,final_damage
+s0010,little fixed lumbar headroom; no compatible held detector evaluation,57,6,training,,,2,0,0,0,,[],0,0,0
+s0014,no compatible held detector evaluation,41,5,training,,,49,7,0,0,,[],0,0,0
+s0015,little fixed lumbar headroom; no compatible held detector evaluation,98,5,training,,,7,1,0,0,,[],0,0,0
+s0058,little fixed lumbar headroom; no compatible held detector evaluation,21,2,calibration,,,4,0,0,0,,[],0,0,0
+s0344,little fixed lumbar headroom; no compatible held detector evaluation,81,7,outside pilot,,,11,0,0,0,,[],0,0,0
+s0358,little fixed lumbar headroom; no compatible held detector evaluation,55,5,training,,,0,0,0,0,,[],0,0,0
+s0461,joint benefit blocked by evidence or path guard,41,5,held,40,5.369610031691494,11,12,4,12,0.15784582995714955,"[3, 9, 26, 27, 30, 48]",6,0,0
+s0513,little fixed lumbar headroom; no compatible held detector evaluation,54,6,training,,,9,0,0,0,,[],0,0,0
+s0519,little fixed lumbar headroom; no compatible held detector evaluation,65,8,calibration,,,0,2,0,0,,[],0,0,0
+s0703,little fixed lumbar headroom; competing separated modes,66,5,held,41,,20,0,12,0,,[],0,0,0
+s0720,little fixed lumbar headroom; insufficient echo-qualified multi-lane support; no compatible held detector evaluation,0,0,training,,,1,0,19,0,,[],0,0,0
+s0726,little fixed lumbar headroom; no compatible held detector evaluation,38,5,training,,,19,0,0,0,,[],0,0,0
+s0727,little fixed lumbar headroom; no compatible held detector evaluation,21,4,outside pilot,,,36,0,0,0,,[],0,0,0
+s0762,no compatible held detector evaluation,51,3,training,,,91,60,0,0,,[],0,0,0
+s0763,little fixed lumbar headroom; no compatible held detector evaluation,62,6,training,,,2,1,0,0,,[],0,0,0
+s0812,little fixed lumbar headroom; no compatible held detector evaluation,36,7,training,,,14,0,19,0,,[],0,0,0
+s0878,joint benefit blocked by evidence or path guard,35,7,held,25,1.723609381511478,3,41,5,41,1.478499824727847,"[0, 6, 25, 28, 37, 46]",14,0,0
+s0885,little fixed lumbar headroom; no compatible held detector evaluation,29,4,outside pilot,,,1,0,20,0,,[],0,0,0
+s0912,little fixed lumbar headroom; no compatible held detector evaluation,11,4,outside pilot,,,4,0,0,0,,[],0,0,0
+s0915,no compatible held detector evaluation,54,5,outside pilot,,,6,51,0,0,,[],0,0,0
+s0928,little fixed lumbar headroom; no compatible held detector evaluation,72,7,outside pilot,,,16,0,0,0,,[],0,0,0
+s0963,no compatible held detector evaluation,81,8,outside pilot,,,0,8,0,0,,[],0,0,0
+s0965,little fixed lumbar headroom; no compatible held detector evaluation,56,9,outside pilot,,,0,0,22,0,,[],0,0,0
+s0970,little fixed lumbar headroom; no compatible held detector evaluation,97,9,training,,,3,0,0,0,,[],0,0,0
+s1029,little fixed lumbar headroom; insufficient echo-qualified multi-lane support; no multi-lane consistent cluster,0,0,held,0,,3,0,0,0,,[],0,0,0
+s1123,candidate availability gap; no compatible held detector evaluation,40,9,calibration,,,1084,42,0,0,,[],0,0,0
+s1206,little fixed lumbar headroom; no compatible held detector evaluation,57,6,outside pilot,,,0,0,0,0,,[],0,0,0
+s1233,candidate availability gap; no compatible held detector evaluation,8,3,outside pilot,,,553,28,21,0,,[],0,0,0
+s1267,little fixed lumbar headroom; no compatible held detector evaluation,46,4,training,,,2,1,28,0,,[],0,0,0
+s1287,little fixed lumbar headroom; no compatible held detector evaluation,40,5,outside pilot,,,0,0,0,0,,[],0,0,0
+s1361,little fixed lumbar headroom; no compatible held detector evaluation,43,7,training,,,59,0,0,0,,[],0,0,0
+s1364,no compatible held detector evaluation,85,7,training,,,27,15,0,0,,[],0,0,0
+s1372,candidate availability gap; no compatible held detector evaluation,37,5,outside pilot,,,414,262,0,0,,[],0,0,0
+s1373,little fixed lumbar headroom; no compatible held detector evaluation,42,6,calibration,,,49,0,0,0,,[],0,0,0
+s1374,little fixed lumbar headroom; no compatible held detector evaluation,85,7,training,,,11,0,0,0,,[],0,0,0
+s1379,no ideal-compatible maps under the fitted correspondence; no compatible held detector evaluation,81,6,training,,,4,768,0,0,,[],0,0,0
+s1383,little fixed lumbar headroom; no compatible held detector evaluation,119,8,outside pilot,,,1,0,25,0,,[],0,0,0
+s1387,little fixed lumbar headroom; no compatible held detector evaluation,50,6,outside pilot,,,6,0,0,0,,[],0,0,0
+s1391,joint benefit blocked by evidence or path guard,24,3,held,20,22.1171012889648,1,325,5,325,0.1334645517838314,"[3, 16, 24, 34]",4,0,0
+s1395,little fixed lumbar headroom; no compatible held detector evaluation,10,3,outside pilot,,,33,0,0,0,,[],0,0,0
+s1400,little fixed lumbar headroom,73,6,held,58,3.0997343463771823,6,0,0,0,0.0,"[3, 6, 17, 18, 33, 43]",0,0,0
+s1403,little fixed lumbar headroom,70,5,held,67,2.924579158290573,11,0,0,0,2.041139569080445,"[1, 9, 12, 14, 21, 24, 38]",14,0,0
+s1404,little fixed lumbar headroom; no compatible held detector evaluation,49,6,outside pilot,,,0,0,18,0,,[],0,0,0
+s1405,insufficient echo-qualified multi-lane support; candidate availability gap; no compatible held detector evaluation,4,1,training,,,423,43,14,0,,[],0,0,0

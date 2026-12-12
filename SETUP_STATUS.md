@@ -1,5 +1,9 @@
 # Setup status
 
+## Phase 1 Model B V21
+
+The 44-case landmark audit reproduced the seven-case C1 detector holdout. The structured joint diagnostic recovered 378 fixed lumbar bins with zero damage on that pilot. The path-guarded emitter retained all R2 maps, and archived E0 stays the end-to-end champion. See the [V21 report](docs/research/PHASE1_MODEL_B_V21_REPORT.md).
+
 ## Phase 1 Model B V20
 
 The completed 44-case assignment-aware selector recovered 15 D28 lumbar bins on one case and lost 19 retrospective bins. It failed component advancement and E0 promotion. No new candidates were generated. See the [V20 report](docs/research/PHASE1_MODEL_B_V20_REPORT.md) for the matched-support, redundancy and preservation audit.

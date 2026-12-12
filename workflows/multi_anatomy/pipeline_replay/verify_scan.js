@@ -308,6 +308,24 @@ async function main() {
       await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V20 original indices, counterfactual inspector and separate evaluator fetch");
     }
+    if (await read("Boolean(configurations.landmark)")) {
+      await read('loadCase("s1391","V21"); true');
+      await wait('state.data.id==="s1391" && state.data.variant==="V21" && !state.loading');
+      assert.equal(await read('state.method==="E5" && state.data.methods.E5.values.length===state.data.vertex.length'),true);
+      await read('setStage(0); seek(state.data.frames.findIndex(r=>state.data.landmarkActor.frames[r.sequence])); true');
+      await wait('scanOverlay.dataset.landmarkMarks==="2"');
+      await shot("v21-c1-paired-margins");
+      await read('$("factor-audit").open=true; true');
+      await wait('$("factor-audit-content").textContent.includes("Associated L5 clusters")');
+      assert(!loaded.some(url=>url.endsWith("landmark-evaluator.js")));
+      await read('flipReference(); true');
+      await wait('$("factor-audit-content").textContent.includes("Evaluator-only ideal L5 / S1")');
+      await read('$("factor-audit").scrollIntoView({block:"start"}); true');
+      await shot("v21-reference-landmark");
+      await read('flipReference(); true');
+      await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V21 held margin projection, original point indexing and separate oracle fetch");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));

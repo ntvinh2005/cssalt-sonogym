@@ -84,6 +84,11 @@ async function loadCase(id,variant) {
       if(data.assignmentActor.case!==id) throw new Error("Unexpected assignment dataset");
       data.methods.S6=data.assignmentActor.method;
     }
+    if (configurations?.landmark?.[selected]) {
+      data.landmarkActor=await fileScript("cases/"+id+"/landmark-actor.js","SONO_LANDMARK_ACTOR");
+      if(data.landmarkActor.case!==id) throw new Error("Unexpected landmark dataset");
+      data.methods.E5=data.landmarkActor.method;
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -116,7 +121,7 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method=data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    state.method=data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -247,6 +252,8 @@ async function updateFactorAudit() {
   content.replaceChildren();
   if (!r || !panel.open) return;
   $("factor-group").parentElement.hidden=Boolean(data.assignmentActor);
+  for(const id of ["factor-node","factor-edge"]) $(id).parentElement.hidden=Boolean(data.landmarkActor);
+  if(data.landmarkActor) return updateLandmarkAudit(data,panel,content);
   if (data.assignmentActor) return updateAssignmentAudit(data,panel,content);
   function options(id, pairs, initial) {
     const select=$(id);
@@ -378,6 +385,92 @@ async function updateAssignmentAudit(data,panel,content) {
   } catch(error) { console.error(error); }
 }
 
+async function updateLandmarkAudit(data,panel,content) {
+  const a=data.landmarkActor;
+  const choices=new Map();
+  for(const [name,key] of Object.entries(a.selected))
+    choices.set(key,[choices.get(key),name].filter(Boolean).join(" · "));
+  const selector=$("factor-candidate");
+  const chosen=selector.dataset.case===data.id ? selector.value : String(a.selected.E5);
+  selector.dataset.case=data.id;
+  selector.replaceChildren(...Array.from(choices,([k,name])=>new Option(k+" · "+name,k)));
+  if(choices.has(Number(chosen))) selector.value=chosen;
+  function add(k,v) {
+    const name=document.createElement("dt"), value=document.createElement("dd");
+    name.textContent=k;
+    value.textContent=v;
+    content.append(name,value);
+  }
+  const n=v=>v==null ? "Unavailable" : Number(v).toFixed(2);
+  const vector=v=>v?.map(n).join(", ") ?? "Unavailable";
+  const candidate=selector.value;
+  const s=a.scores[candidate];
+  add("Model C status",a.availability+" · "+a.scope);
+  add("V21 decision",a.reason);
+  add("Structured L5 / S1",a.endpoints ? a.endpoints.map(vector).join(" / ")+" mm" : "Unavailable");
+  add("Lane center dispersion",vector(a.dispersion));
+  add("Spatial modes",a.modes.map(m=>m.lanes+" lanes · "+vector(m.center)+" mm").join(" / ") || "Unavailable");
+  add("Candidate landmark cost",n(s.cost));
+  add("Robust gain over baseline",n(s.robust_gain));
+  add("Associated L5 clusters",s.supported_l5.join(", ") || "Unavailable");
+  add("S1 to measured Sacrum hypotheses",a.sacrum.map(q=>q.hypothesis+" · "+vector(q.s1_delta_mm)+" mm").join(" / ") || "Unavailable");
+  add("Reliable paths to changed nodes",Object.entries(s.paths).map(([i,p])=>p ? p.join(" → ") : i+" unsupported").join(" / ") || "No changes");
+  add("B-mode margins","C1 L5 orange · C1 S1 violet");
+  if(state.reference){
+    try {
+      if(!data.landmarkTruth) data.landmarkTruth=await fileScript("cases/"+data.id+"/landmark-evaluator.js","SONO_LANDMARK_EVALUATOR");
+      if(state.data!==data || !state.reference || !panel.open || $("factor-candidate").value!==candidate) return;
+      const t=data.landmarkTruth;
+      if(t.case!==data.id) throw new Error("Unexpected landmark evaluator data");
+      add("Evaluator-only ideal L5 / S1",t.ideal?.map(vector).join(" / ") || "Unavailable");
+      add("Evaluator-only echo-qualified L5 / S1",t.observed?.map(vector).join(" / ") || "Unavailable");
+      add("Evaluator-only O2 / O3 / O4 lumbar",["O2","O3","O4"].map(k=>t.selected[k].lumbar).join(" / "));
+      drawUltrasound();
+      drawCloud();
+    } catch(error) { console.error(error); }
+  }
+}
+
+function drawLandmarkOverlay(data,frame,trapezoid) {
+  const ctx=scanOverlay.getContext("2d");
+  const actor=data.landmarkActor?.frames[frame];
+  const evaluator=state.reference ? data.landmarkTruth?.frames[frame] : null;
+  function pair(points,colors){
+    if(!points) return;
+    points.forEach(([col,row],i)=>{
+      const [left,span]=scanRow(row,scanOverlay.width,trapezoid);
+      const x=left+(col+.5)*span/scanCalibration.width;
+      ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=1.35;
+      ctx.arc(x,row+.5,3.4,0,Math.PI*2);
+      ctx.stroke();
+    });
+  }
+  pair(actor?.uv,["#ffad68","#bda5ff"]);
+  pair(evaluator,["#ffd66b","#8cffde"]);
+  scanOverlay.dataset.landmarkMarks=Number(Boolean(actor))*2+Number(Boolean(evaluator))*2;
+}
+
+function drawWorldLandmarks(data,frame,stage,project,ctx){
+  if(!data.landmarkActor) return;
+  const actor=data.landmarkActor;
+  const a=stage===0 ? actor.frames[frame]?.world : actor.endpoints;
+  const truth=state.reference ? data.landmarkTruth : null;
+  const groups=[[a,["#ffad68","#bda5ff"]],[truth?.ideal,["#ffea7f","#ffea7f"]],
+                [truth?.observed,["#85ffc8","#85ffc8"]]];
+  for(const [pair,colors] of groups)
+    pair?.forEach((x,i)=>{
+      const [u,v]=project(...x);
+      ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=2;
+      ctx.arc(u,v,5,0,Math.PI*2);ctx.stroke();
+    });
+  if(stage!==0)
+    for(const mode of actor.modes){
+      const [u,v]=project(...mode.center);
+      ctx.beginPath();ctx.strokeStyle="#a9c4cf";ctx.lineWidth=1.2;
+      ctx.arc(u,v,3,0,Math.PI*2);ctx.stroke();
+    }
+}
+
 $("factor-audit")?.addEventListener("toggle",updateFactorAudit);
 for(const id of ["factor-candidate","factor-node","factor-edge","factor-group"])
   $(id)?.addEventListener("change",()=>{
@@ -420,6 +513,7 @@ function drawUltrasound() {
     }
     const current=data.frames[frame];
     drawScanOverlay(data.rawCol,data.rawRow,current.start,current.end,trapezoid,$("overlay").checked);
+    drawLandmarkOverlay(data,current.sequence,trapezoid);
     if(sheet+1<Math.ceil(data.frames.length/data.perSheet)) loadScan(sheet+1);
   }).catch(err=>{
     if(state.data===data && state.frame===frame) message("Unable to load the B-mode image for this frame.");
@@ -666,6 +760,7 @@ function drawCloud() {
     const [x,y]=project(...method.anchor);
     ctx.beginPath();ctx.strokeStyle="#fff6b1";ctx.lineWidth=1.4;ctx.arc(x,y,5,0,Math.PI*2);ctx.stroke();
   }
+  drawWorldLandmarks(data,data.frames[frame].sequence,stage,project,ctx);
   drawClusterLabels(ctx,project,method,box);
   ctx.font="11px Segoe UI, sans-serif";
   ctx.fillStyle="#a8bbc8";

@@ -139,9 +139,9 @@ def viewer(root, out):
     print("Exact V20 geometry and emitted assignments verified", len(manifest), flush=True)
 
 
-def package(out):
+def package(out, release=RELEASE, protocol=PROTOCOL, report_glob="PHASE1_MODEL_B_V20*", extra=()):
     items = {}
-    for directory in ("actor", "evaluator", "fitting", "inventory", "neural", "verification", "results", "review"):
+    for directory in ("actor", "evaluator", "fitting", "inventory", "neural", "verification", "results", "review", *extra):
         for p in (out / directory).rglob("*"):
             if p.is_file():
                 rel = out / "review" if p.is_relative_to(out / "review" / "viewer") else out
@@ -149,12 +149,12 @@ def package(out):
     for p in out.iterdir():
         if p.is_file() and p.suffix in {".log", ".json", ".sha256", ".psv"} and not p.name.startswith(("MODEL_B", "ood-")):
             items[p.name] = p
-    for p in (*Path("docs/research").glob("PHASE1_MODEL_B_V20*"), *PROTOCOL.parent.iterdir()):
+    for p in (*Path("docs/research").glob(report_glob), *protocol.parent.iterdir()):
         if p.is_file():
             items[str(p)] = p
     items["START_HERE.md"] = out / "review" / "START_HERE.md"
     sums = "".join(f"{file_sha256(p)}  {k}\n" for k, p in sorted(items.items()))
-    tmp = out / f"{RELEASE}.writing"
+    tmp = out / f"{release}.writing"
     with ZipFile(tmp, "w", ZIP_DEFLATED, compresslevel=3) as z:
         for name, p in sorted(items.items()):
             z.write(p, name, compress_type=ZIP_STORED if p.suffix in {".webp", ".png"} else ZIP_DEFLATED)
@@ -162,7 +162,7 @@ def package(out):
     with ZipFile(tmp) as z:
         if failed := z.testzip():
             raise ValueError(f"Failed review CRC check for {failed}")
-    dest = out / RELEASE
+    dest = out / release
     tmp.replace(dest)
     digest = file_sha256(dest)
     dest.with_suffix(".zip.sha256").write_text(f"{digest}  {dest.name}\n")

@@ -1,0 +1,23 @@
+{
+  "reference": "0f179f486d3750c89dec1e7c07a002aa8fc0bba5",
+  "v20": "stage1-model-b-v20",
+  "v19": "stage1-model-b-v19",
+  "v150": "stage1-model-b-v15-0-20261209",
+  "v154": "stage1-model-b-v15-4-20261210",
+  "detector": "stage1-model-b-v15-2-20261209",
+  "primary": "R2",
+  "minimum_comparable_families": 2,
+  "landmark_cost_limit": 2.5,
+  "minimum_landmark_gain": 0.5,
+  "longitudinal_uncertainty_mm": 5,
+  "minimum_observed_lanes": 2,
+  "link_minimum_probability": 0.65,
+  "shared_absolute_budget": 0.20,
+  "joint_landmark_fraction": 0.50,
+  "perturbations_mm": [0, -2, 2, -5, 5, -10, 10, -15, 15],
+  "minimum_pair_native_difference": 10,
+  "minimum_discrimination_anatomies": 6,
+  "bootstrap_seed": 61,
+  "bootstrap_draws": 10000,
+  "fitting": "Frozen regional offsets and extent from V15.0/V15.2. Endpoint translation uses fitting-only V15.4 paired geometry. No detector or ranker fitting."
+}
