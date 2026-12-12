@@ -25,6 +25,10 @@ case "$action" in
       if [[ "$stage" == final ]]; then call adapt final E5-control; fi
     done
     ;;
+  adapted)
+    call adapt final
+    call adapt final E5-control
+    ;;
   evaluation)
     call evaluate "$@"
     ;;
@@ -34,6 +38,8 @@ case "$action" in
     done > "$out/regression.log" 2>&1
     call update
     call report
+    ;;&
+  review|publish)
     call review viewer
     node=/apps/nodejs/22.12.0/bin/node
     "$node" workflows/multi_anatomy/pipeline_replay/check.mjs "$out/review/viewer"

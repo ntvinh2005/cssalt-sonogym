@@ -1,5 +1,6 @@
 """Calibrate the existing ordinal pipeline on upstream-omitted fitting predictions."""
 
+from fcntl import LOCK_EX,flock
 from pathlib import Path
 
 import numpy as np
@@ -141,6 +142,15 @@ def fit(root,out,stage,control=False):
 
 
 def run(root,out,stage,which="E5"):
+    # A prefetch job may finish adaptation while the frozen numbering job is still running.
+    locks=out/".locks"
+    locks.mkdir(exist_ok=True)
+    with (locks/f"{stage}-{which}.lock").open("a") as lock:
+        flock(lock,LOCK_EX)
+        emit_adapted(root,out,stage,which)
+
+
+def emit_adapted(root,out,stage,which):
     control=which=="E5-control"
     fit(root,out,stage,control)
     settings=out/"adaptation"/which/f"{stage}.json"

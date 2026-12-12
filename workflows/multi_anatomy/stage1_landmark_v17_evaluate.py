@@ -1,5 +1,6 @@
 """Score sealed V17 actors on the native and matched V3 reference domains."""
 
+from fcntl import LOCK_EX,flock
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,7 @@ from .stage1_landmark_v131_evaluate import reference_domains
 from .stage1_landmark_v134b_priors import qualified_owners
 from .stage1_landmark_v17 import TEST_DOMAIN
 from .stage1_landmark_v17_actor import fold_for
-from .stage1_landmark_v17_data import V3,measured
+from .stage1_landmark_v17_data import FOLDS,V3,measured
 from .stage1_model_a_v2_evaluate import Geometry,native_score
 
 PARTS=("TP","SAP","SP","Sacrum")
@@ -157,12 +158,31 @@ def evaluate(root,out,sid,case):
 
 def run(root,out,shard="0",workers="1"):
     plan=sealed(out/"plan.json")
-    for sid in sorted(plan["cases"])[int(shard)::int(workers)]:
+    if shard=="d28-ready":
+        ids=[sid for f in FOLDS if (out/"adaptation"/"E5"/f"{f}-actors.sha256").exists()
+             for sid in plan["splits"][f]["held"]]
+    elif shard in plan["splits"]:
+        ids=plan["splits"][shard]["held"]
+    else:
+        ids=sorted(plan["cases"])[int(shard)::int(workers)]
+    locks=out/".locks"
+    locks.mkdir(exist_ok=True)
+    for sid in ids:
         case=plan["cases"][sid]
         for arm in ("E5",)+(("E5-control",) if case["cohort"]!="D28" else ()):
             stage=fold_for(plan,sid)
             sealed(out/"adaptation"/arm/f"{stage}-actors.json")
-        evaluate(root,out,sid,case)
+        with (locks/f"evaluate-{sid}.lock").open("a") as lock:
+            flock(lock,LOCK_EX)
+            existing=out/"evaluation"/f"{sid}.json"
+            if existing.with_suffix(".sha256").exists():
+                result=sealed(existing)
+                check(existing.with_suffix(".npz"),result["reference_sha256"])
+                for arm,row in result["arms"].items():
+                    archive=root/V3 if arm in ("E0","E1") else out
+                    check(archive/"pipeline"/arm/sid/"actor.json",row["actor_sha256"])
+                continue
+            evaluate(root,out,sid,case)
 
 
 if __name__=="__main__":

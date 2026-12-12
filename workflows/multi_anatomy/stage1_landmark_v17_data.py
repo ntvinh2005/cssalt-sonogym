@@ -79,6 +79,29 @@ def plan(root,out):
     return record
 
 
+def archived_lineage(root,manifest):
+    audit_path=root/V139/"training_audit.json"
+    split_path=root/"stage1-model-b-v11-1-20261207"/"split.json"
+    audit,split=sealed(audit_path),sealed(split_path)
+    direct=manifest["archived_jlong"]["training"]
+    if audit["initialization"]!=split["initialization"] or direct!=audit["parents"] or direct!=split["training"]:
+        raise ValueError("Archived J-Long training and initialization receipts disagree")
+    for value in audit["initialization"].values():
+        check(Path(value["path"]),value["sha256"])
+    inherited=split["initialization_roles"]
+    dependencies=set(direct).union(*(set(ids) for ids in inherited.values()))
+    target=manifest["splits"]["final"]
+    if dependencies.intersection(target["held"]):
+        raise ValueError("Archived J-Long dependencies overlap the historical control holdout")
+    eligible=sorted(set(target["fit"])-dependencies)
+    if sorted(set(target["fit"])-set(direct))!=eligible:
+        raise ValueError("Inherited J-Long dependencies change the downstream control fitting partition")
+    return {"checkpoint":manifest["archived_jlong"]["checkpoint_sha256"],"direct":direct,
+            "initialization":audit["initialization"],"inherited":inherited,
+            "dependencies":sorted(dependencies),"eligible_control_fit":eligible,
+            "training_audit_sha256":file_sha256(audit_path),"initial_split_sha256":file_sha256(split_path)}
+
+
 def materialize(root,out,stage,parameters):
     if stage=="final":
         return

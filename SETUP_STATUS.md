@@ -1,5 +1,12 @@
 # Setup status
 
+## Phase 1 Model B V17
+
+The completed 44-anatomy reconstruction-adaptation study failed the frozen
+promotion gate. The archived end-to-end champion and official R2/G0 remain
+in service. See the [Model B V17 report](docs/research/PHASE1_MODEL_B_V17_REPORT.md)
+for the lineage audit, matched comparisons, and per-anatomy results.
+
 ## Phase 1 Model B V15.5
 
 The fixed-inventory audit reproduced the V15.4 ceilings and the exact V15.2 C1/U3

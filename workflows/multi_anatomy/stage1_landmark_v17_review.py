@@ -50,6 +50,9 @@ def viewer(root,out):
             check(d/"actor.json",score["arms"][method]["actor_sha256"])
             check(d/"prediction.npz",card["sha256"])
             pred=npz(d/"prediction.npz")
+            # The downstream-only control inherits auxiliary arrays from E1.
+            # Its viewer variant shows the V17 actor and the A1 fallback.
+            pred={key:value for key,value in pred.items() if not key.startswith("R2_")}
             cloud=Path(card["reconstruction_dir"])
             raw=read_cloud(cloud/"A_raw.npz")
             np.testing.assert_array_equal(pred["vertex_index"],evaluator[f"{method}_vertex_index"])
@@ -83,6 +86,7 @@ def viewer(root,out):
 
 
 def package(root,out):
+    review=out/"review"
     items={}
     for name in ("review","fits","fitting","targets","adaptation","evaluation","pipeline","results","observation_update"):
         for p in (out/name).rglob("*"):
@@ -137,5 +141,5 @@ def package(root,out):
 
 if __name__=="__main__":
     import sys
-    action,root,out=sys.argv[1:]
+    root,out,action=sys.argv[1:]
     {"viewer":viewer,"package":package}[action](Path(root),Path(out))
