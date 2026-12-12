@@ -1,5 +1,9 @@
 # Setup status
 
+## Phase 1 Model B V20
+
+The completed 44-case assignment-aware selector recovered 15 D28 lumbar bins on one case and lost 19 retrospective bins. It failed component advancement and E0 promotion. No new candidates were generated. See the [V20 report](docs/research/PHASE1_MODEL_B_V20_REPORT.md) for the matched-support, redundancy and preservation audit.
+
 ## Phase 1 Model B V19
 
 The frozen-pool anatomical factor graph study scored 1,167 maps on all 44 development-exposed anatomies. The conservative arm carried forward exact R2 numbering. The fixed-pool advancement gate closed before candidate generation. Archived E0 remains the retained end-to-end champion. See the [V19 report](docs/research/PHASE1_MODEL_B_V19_REPORT.md).

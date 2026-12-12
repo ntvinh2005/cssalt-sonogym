@@ -50,3 +50,4 @@ input[type=search],select{width:100%;border:1px solid var(--line);padding:8px 9p
 
 .factor-controls { display:flex; flex-wrap:wrap; gap:.65rem; padding:.3rem .8rem; }
 .factor-controls label { display:flex; gap:.3rem; align-items:center; }
+.factor-controls label[hidden] { display:none; }

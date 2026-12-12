@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "b_mode": [],
+    "poses_calibration": [],
+    "model_a_confidence": ["b_mode"],
+    "fused_xyz": ["b_mode", "model_a_confidence", "poses_calibration"],
+    "acoustic": ["b_mode", "model_a_confidence"],
+    "acquisition": ["poses_calibration", "fused_xyz"],
+    "shared_56": ["fused_xyz"],
+    "semantic": ["shared_56"],
+    "embedding_8": ["shared_56", "semantic", "fused_xyz"],
+    "pooled_168": ["shared_56"],
+    "g0": ["embedding_8", "semantic", "fused_xyz"],
+    "geometry": ["g0", "fused_xyz"],
+    "relative": ["geometry", "semantic", "acquisition"],
+    "group": ["geometry"],
+    "anchor": ["semantic", "geometry"],
+    "quality": ["geometry", "acoustic", "acquisition", "semantic", "embedding_8", "pooled_168"]
+  },
+  "roles": {
+    "relative_group_anchor": "Fixed convex evidence budget. Independence is not assumed.",
+    "quality": "One bounded attenuation of the combined local profile. Every usage arm spends the same budget.",
+    "pooled_168": "Checkpoint-local norm-of-dispersion summary only. Never pools raw feature coordinates across checkpoints.",
+    "s2": "Frozen evaluation comparator only.",
+    "e0": "Evaluation comparator only.",
+    "risk": "Evidence margin heuristic. The energy is uncalibrated."
+  }
+}

@@ -231,8 +231,8 @@ def oracle(rows, references, bps, cfg, objective, promote=False):
     return record
 
 
-def summarize(rows, settings):
-    names = ("R0", "R1", "R3", *ARMS)
+def summarize(rows, settings, arm_names=ARMS):
+    names = ("R0", "R1", "R3", *arm_names)
     table = {}
     for arm in names:
         if arm in ("R0", "R1", "R3"):
@@ -270,7 +270,7 @@ def summarize(rows, settings):
                                "fixed_worsened_cases": sum(x < 0 for x, _ in fixed)}
             t[ref]["catastrophes"] = [a["sid"] for a, r in zip(rows, records, strict=True)
                                       if r["newly_catastrophic"][ref]]
-        if arm in ARMS:
+        if arm in arm_names:
             t["top3"] = sum(r["top3"] for r in records)
             t["top5"] = sum(r["top5"] for r in records)
             t["native_assigned"] = sum(r["native_assigned"] for r in records)

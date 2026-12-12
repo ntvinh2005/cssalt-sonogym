@@ -79,6 +79,11 @@ async function loadCase(id,variant) {
       if(data.factorActor.case!==id) throw new Error("Unexpected factor dataset");
       data.methods.F5=data.factorActor.method;
     }
+    if (configurations?.assignment?.[selected]) {
+      data.assignmentActor=await fileScript("cases/"+id+"/assignment-actor.js","SONO_ASSIGNMENT_ACTOR");
+      if(data.assignmentActor.case!==id) throw new Error("Unexpected assignment dataset");
+      data.methods.S6=data.assignmentActor.method;
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -111,7 +116,7 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method=data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    state.method=data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -241,6 +246,8 @@ async function updateFactorAudit() {
   const content=$("factor-audit-content");
   content.replaceChildren();
   if (!r || !panel.open) return;
+  $("factor-group").parentElement.hidden=Boolean(data.assignmentActor);
+  if (data.assignmentActor) return updateAssignmentAudit(data,panel,content);
   function options(id, pairs, initial) {
     const select=$(id);
     const retained=select.dataset.case===data.id ? select.value : initial;
@@ -305,6 +312,69 @@ async function updateFactorAudit() {
     if(truth.case!==data.id) throw new Error("Unexpected factor evaluation dataset");
     add("Evaluator-only candidate oracle",truth.best+" · "+number(truth.native)+"/"+number(truth.eligible));
     add("Fixed lumbar gain / damage",truth.gain+" / "+truth.damage);
+  } catch(error) { console.error(error); }
+}
+
+async function updateAssignmentAudit(data,panel,content) {
+  const r=data.assignmentActor;
+  function options(id, entries, initial) {
+    const select=$(id);
+    const retained=select.dataset.case===data.id ? select.value : initial;
+    select.dataset.case=data.id;
+    select.replaceChildren(...entries.map(([k,label])=>new Option(label,k)));
+    if(entries.some(([k])=>String(k)===String(retained))) select.value=retained;
+    return select.value;
+  }
+  const choices=new Map();
+  for(const [label,key] of Object.entries(r.choices))
+    choices.set(key,[choices.get(key),label].filter(Boolean).join(" · "));
+  const candidate=options("factor-candidate",[...choices].map(([k,v])=>[k,k+" · "+v]),r.choices.emitted);
+  if(state.selectedCluster!=null && r.nodes[state.selectedCluster]) $("factor-node").value=String(state.selectedCluster);
+  const node=options("factor-node",Object.entries(r.nodes).map(([k,v])=>[k,k+" · "+(v.track || partNames[v.part])]),state.selectedCluster);
+  const profile=r.profiles[candidate][node], measured=r.nodes[node], change=r.comparisons[candidate];
+  const evt=change?.changes[node];
+  const edge=options("factor-edge",profile.neighbor_ids.map(j=>[j,node+" ↔ "+j]),profile.neighbor_ids[0]);
+  const graphEdge=edge!=="" && data.factorActor.edges.find(e=>e.nodes.includes(Number(node)) && e.nodes.includes(Number(edge)));
+  $("factor-group").parentElement.hidden=true;
+  function add(k,v) {
+    const a=document.createElement("dt"), b=document.createElement("dd");
+    a.textContent=k;
+    b.textContent=v;
+    content.append(a,b);
+  }
+  const f=x=>x==null ? "Unavailable" : Number(x).toFixed(3);
+  const list=values=>values.map(f).join(" · ");
+  add("V20 decision",r.reason);
+  add("Baseline / minimum energy / emitted",r.choices.original+" / "+r.choices["minimum energy"]+" / "+r.choices.emitted);
+  add("Assignment-aware energy",f(r.scores[candidate].N1));
+  if(change) {
+    const support=change.support;
+    add("Common assigned support",number(support.unchanged.points+support.reassigned.points)+" points");
+    add("Added / reassigned / removed points",["added","reassigned","removed"].map(k=>number(support[k].points)).join(" / "));
+    add("Matched-support advantage",f(change.matched.advantage));
+    add("Replacement evidence under perturbation",f(change.risk.robust_mean)+" · "+change.risk.reason);
+  }
+  add("Node",partNames[measured.part]+" · "+number(measured.points)+" points");
+  add("Structure reliability",f(r.quality[node].N1)+" · single attenuation of anatomical evidence");
+  add("Evidence provenance","Archived measured XYZ, normalized B-mode contrast and registered probe poses");
+  add("Retained / diagnostic descriptors","Geometry + acoustic + acquisition · semantic, embedding and pooled neural descriptors used in ablations");
+  add("Shared information","Signed edges, group geometry and Sacrum use overlapping measured geometry");
+  add("Assigned level",profile.assigned ? "L"+profile.assigned : "Unresolved");
+  add("Counterfactual L1–L5",list(profile.q));
+  add("Best / ambiguity",profile.margin<=.08 ? "Ambiguous · margin "+f(profile.margin) : "L"+profile.best+" · margin "+f(profile.margin));
+  add("Unresolved / L1–L5 costs",list(profile.cost));
+  add("Relative evidence",list(profile.edge));
+  add("Vertebral group evidence",profile.group.map((x,i)=>profile.group_available[i] ? f(x) : "Unavailable").join(" · "));
+  add("Absolute anchor evidence",r.sharedAnchors.length ? list(profile.anchor) : "Unavailable");
+  if(graphEdge) add("Selected relationship probabilities",list(graphEdge.probabilities));
+  if(evt) add("Changed node evidence",evt.kind+" · range "+f(evt.lower)+" to "+f(evt.upper));
+  if(state.reference) try {
+    data.assignmentEvaluator ??= fileScript("cases/"+data.id+"/assignment-evaluator.js","SONO_ASSIGNMENT_EVALUATOR");
+    const truth=await data.assignmentEvaluator;
+    if(state.data!==data || !state.reference || !panel.open || $("factor-candidate").value!==candidate) return;
+    if(truth.case!==data.id) throw new Error("Unexpected assignment evaluation data");
+    add("Evaluator-only candidate oracle",truth.oracle+" · "+number(truth.correct)+" correct native points");
+    add("Fixed lumbar gain / damage",truth.cases[candidate].gained+" / "+truth.cases[candidate].damaged);
   } catch(error) { console.error(error); }
 }
 

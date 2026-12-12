@@ -292,6 +292,22 @@ async function main() {
       await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V19 factor inspection, exact per-cloud vertex alignment and separate evaluator fetch");
     }
+    if (await read("Boolean(configurations.assignment)")) {
+      await read('loadCase("s1364","V20"); true');
+      await wait('state.data.id==="s1364" && state.data.variant==="V20" && !state.loading');
+      assert.equal(await read('state.method==="S6" && state.data.methods.S6.values.length===state.data.vertex.length'),true);
+      await read('$("factor-audit").open=true; true');
+      await wait('$("factor-audit-content").textContent.includes("Counterfactual L1–L5")');
+      await read('$("factor-audit").scrollIntoView({block:"start"}); true');
+      await shot("v20-assignment-actor");
+      assert(!loaded.some(url=>url.endsWith("assignment-evaluator.js")));
+      await read('flipReference(); true');
+      await wait('$("factor-audit-content").textContent.includes("Evaluator-only candidate oracle")');
+      await shot("v20-assignment-evaluator");
+      await read('flipReference(); true');
+      await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V20 original indices, counterfactual inspector and separate evaluator fetch");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
