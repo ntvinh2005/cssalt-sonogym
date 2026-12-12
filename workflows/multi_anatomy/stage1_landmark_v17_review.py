@@ -9,6 +9,7 @@ import numpy as np
 
 from run_stage1_confirmation import file_sha256
 from .stage1_landmark_v6_data import check,sealed
+from .stage1_landmark_v81_data import receipt
 from .stage1_landmark_v92_evaluate import npz
 from .stage1_landmark_v17_data import V3
 from .stage1_model_a_v3_review import js,measured_payload,packed,read_js
