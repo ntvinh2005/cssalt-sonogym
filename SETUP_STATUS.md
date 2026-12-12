@@ -1,5 +1,9 @@
 # Setup status
 
+## Phase 1 Model B V19
+
+The frozen-pool anatomical factor graph study scored 1,167 maps on all 44 development-exposed anatomies. The conservative arm carried forward exact R2 numbering. The fixed-pool advancement gate closed before candidate generation. Archived E0 remains the retained end-to-end champion. See the [V19 report](docs/research/PHASE1_MODEL_B_V19_REPORT.md).
+
 ## Phase 1 Model B V18
 
 The absolute-identity audit reproduced four sealed representations on 44

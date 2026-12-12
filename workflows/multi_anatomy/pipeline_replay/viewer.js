@@ -74,6 +74,11 @@ async function loadCase(id,variant) {
     if(data.id!==id || data.variant!==payloadVariant) throw new Error("Unexpected replay dataset");
     data.payloadVariant=payloadVariant;
     data.variant=selected;
+    if (configurations?.factor?.[selected]) {
+      data.factorActor=await fileScript("cases/"+id+"/factor-actor.js","SONO_FACTOR_ACTOR");
+      if(data.factorActor.case!==id) throw new Error("Unexpected factor dataset");
+      data.methods.F5=data.factorActor.method;
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -106,7 +111,7 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method=data.methods.P2 ? "P2" : "A1";
+    state.method=data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -133,6 +138,7 @@ async function loadCase(id,variant) {
     message("");
     update(true);
     updateIdentityAudit();
+    updateFactorAudit();
   } catch(error) {
     message("Unable to load case "+id+". If you opened the offline viewer, extract the entire ZIP first.");
     console.error(error);
@@ -164,6 +170,7 @@ function flipReference() {
     state.reference=null;
     update(true);
     updateIdentityAudit();
+    updateFactorAudit();
     return;
   }
   const data=state.data;
@@ -174,6 +181,7 @@ function flipReference() {
     state.reference=typed(ref.owner,Uint8Array);
     setStage(3);
     updateIdentityAudit();
+    updateFactorAudit();
   }).catch(e=>{message("Unable to load the reference comparison."); console.error(e);})
     .finally(()=>{$("reference").disabled=false;});
 }
@@ -224,6 +232,89 @@ async function updateIdentityAudit() {
 }
 
 $("identity-audit")?.addEventListener("toggle",updateIdentityAudit);
+
+async function updateFactorAudit() {
+  const data=state.data, panel=$("factor-audit");
+  if (!panel || !data) return;
+  const r=data.factorActor;
+  panel.hidden=!r;
+  const content=$("factor-audit-content");
+  content.replaceChildren();
+  if (!r || !panel.open) return;
+  function options(id, pairs, initial) {
+    const select=$(id);
+    const retained=select.dataset.case===data.id ? select.value : initial;
+    select.dataset.case=data.id;
+    select.replaceChildren(...pairs.map(([k,label])=>new Option(label,k)));
+    if(pairs.some(([k])=>String(k)===String(retained))) select.value=retained;
+    return select.value;
+  }
+  const candidates=new Map();
+  for(const [key,id] of [["Original",r.original],["Minimum energy",r.decision.proposed],["Emitted",r.decision.selected]]){
+    candidates.set(id,[candidates.get(id),key].filter(Boolean).join(" · "));
+  }
+  const id=options("factor-candidate",[...candidates].map(([k,v])=>[k,`${k} · ${v}`]),r.decision.selected);
+  const terms=r.details[id], changes=r.changes[id];
+  const nodeOptions=Object.entries(r.nodes).map(([k,n])=>[k,`${k} · ${n.track || partNames[n.part]}`]);
+  const picked=state.selectedCluster;
+  if(picked!=null && r.nodes[picked]) $("factor-node").value=String(picked);
+  const n=r.nodes[options("factor-node",nodeOptions,picked)];
+  const edgeIndex=options("factor-edge",r.edges.map((e,k)=>[k,e.nodes.join(" ↔ ")]),0);
+  const e=r.edges[edgeIndex], edgeCost=terms.edge_costs[edgeIndex];
+  const groupKey=options("factor-group",Object.keys(terms.group_detail).map(k=>[k,"L"+k]),"5");
+  const group=terms.group_detail[groupKey];
+  function add(key,value) {
+    const name=document.createElement("dt"), text=document.createElement("dd");
+    name.textContent=key;
+    text.textContent=value;
+    content.append(name,text);
+  }
+  const fmt=v=>v==null ? "Unavailable" : Number(v).toFixed(3);
+  const vector=v=>v.map(x=>fmt(x)).join(", ");
+  add("Decision",r.decision.reason);
+  add("Original / proposed / emitted",[r.original,r.decision.proposed,r.decision.selected].join(" / "));
+  add("Candidate energy",fmt(terms.F4));
+  add("Node / edge / order / group / anchor",vector(["node","edge","order","group","anchor"].map(k=>terms[k])));
+  add("Candidate changes",changes.changes.length+" clusters · ΔE "+fmt(changes.delta.F4)+
+      " · shared assigned support ΔE "+fmt(changes.common_support_delta));
+  add("Measured Sacrum",terms.anchor_detail.chosen.map(i=>i ?? "unavailable").join(" / "));
+  if(n) {
+    add("Node",partNames[n.part]+" · "+number(n.points)+" points · confidence "+fmt(n.confidence)+" · reliability "+fmt(n.reliability));
+    add("Instance coherence","Median embedding distance "+fmt(n.dispersion)+" · "+n.fragments+" spatial regions");
+    add("Center / extent (mm)",vector(n.center)+" / "+vector(n.extent));
+    add("Observation support",n.frames+" frames · "+n.lanes+" lanes · "+n.viewCells+" pose cells");
+    add("Acoustic evidence","Median normalized local contrast "+fmt(n.acoustic.contrast.quantiles_10_50_90?.[1]));
+  }
+  if(e) {
+    const most=e.probabilities.indexOf(Math.max(...e.probabilities))-4;
+    add("Relative offsets −4 … +4",vector(e.probabilities));
+    add("Relationship evidence","Assigned "+(edgeCost.offset ?? "unresolved")+" · mode "+most+
+        " · weight "+fmt(e.legacy_weight)+" · cost "+fmt(edgeCost.cost)+
+        (edgeCost.offset!=null && edgeCost.offset!==most ? " · modal disagreement" : ""));
+  }
+  if(group) {
+    add("Group support",Object.entries(group.members).map(([family,ids])=>family+" ["+ids.join(", ")+"]").join(" · "));
+    add("Group residuals",Object.entries(group.residuals).map(([family,x])=>family+" "+fmt(x)).join(" · ") ||
+        "Insufficient overlapping families");
+    add("Group consistency cost",fmt(group.cost));
+  }
+  if(state.reference) try {
+    data.factorEvaluator ??= fileScript("cases/"+data.id+"/factor-evaluator.js","SONO_FACTOR_EVALUATOR");
+    const truth=await data.factorEvaluator;
+    if(state.data!==data || !state.reference || !panel.open || $("factor-candidate").value!==id) return;
+    if(truth.case!==data.id) throw new Error("Unexpected factor evaluation dataset");
+    add("Evaluator-only candidate oracle",truth.best+" · "+number(truth.native)+"/"+number(truth.eligible));
+    add("Fixed lumbar gain / damage",truth.gain+" / "+truth.damage);
+  } catch(error) { console.error(error); }
+}
+
+$("factor-audit")?.addEventListener("toggle",updateFactorAudit);
+for(const id of ["factor-candidate","factor-node","factor-edge","factor-group"])
+  $(id)?.addEventListener("change",()=>{
+    if(id==="factor-node") state.selectedCluster=null;
+    updateFactorAudit();
+  });
+
 
 function loadScan(sheet) {
   const {data,buffers}=state;
@@ -319,6 +410,7 @@ function selectCluster(id) {
   state.selectedCluster=state.selectedCluster===id ? null : id;
   for(const [key,row] of clusterRows) row.setAttribute("aria-pressed",key===state.selectedCluster);
   drawCloud();
+  updateFactorAudit();
 }
 
 function updateClusterControls(method) {

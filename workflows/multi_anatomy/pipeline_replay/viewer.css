@@ -47,3 +47,6 @@ input[type=search],select{width:100%;border:1px solid var(--line);padding:8px 9p
 .identity-audit dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:7px 12px;margin:12px 0 0;font-size:13px}
 .identity-audit dt{color:var(--muted)}
 .identity-audit dd{margin:0;overflow-wrap:anywhere}
+
+.factor-controls { display:flex; flex-wrap:wrap; gap:.65rem; padding:.3rem .8rem; }
+.factor-controls label { display:flex; gap:.3rem; align-items:center; }

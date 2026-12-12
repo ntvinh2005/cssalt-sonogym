@@ -274,6 +274,24 @@ async function main() {
       await wait('!$("identity-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V18 exact fallback, measured evidence panel and evaluator-only candidate oracle separation");
     }
+    if (await read("Boolean(configurations.factor)")) {
+      await read('loadCase("s1379","V19"); true');
+      await wait('state.data.variant==="V19" && !state.loading');
+      assert.equal(await read('state.method==="F5" && state.data.methods.F5.values.length===state.data.vertex.length'),true);
+      await read('$("factor-audit").open=true; true');
+      await wait('$("factor-audit-content").textContent.includes("Candidate energy")');
+      assert.equal(await read('$("factor-node").options.length>0 && $("factor-edge").options.length>0 && $("factor-group").options.length>0'),true);
+      await read('$("factor-edge").selectedIndex=1; $("factor-edge").dispatchEvent(new Event("change")); true');
+      assert.equal(await read('$("factor-audit-content").textContent.includes("Relationship evidence")'),true);
+      assert(!loaded.some(url=>url.endsWith("factor-evaluator.js")));
+      await shot("v19-factor-actor");
+      await read('flipReference(); true');
+      await wait('$("factor-audit-content").textContent.includes("Evaluator-only candidate oracle")');
+      await shot("v19-factor-evaluator");
+      await read('flipReference(); true');
+      await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V19 factor inspection, exact per-cloud vertex alignment and separate evaluator fetch");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
