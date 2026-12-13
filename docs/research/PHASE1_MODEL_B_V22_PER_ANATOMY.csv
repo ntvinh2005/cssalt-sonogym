@@ -1,0 +1,749 @@
+sid,scope,cohort,detector_held,landmark,reason,arm,candidate,native,native_assigned,native_regret,native_den,full,full_den,lumbar,lumbar_den,catastrophe,lumbar_gain,lumbar_damage,cluster_oracle,candidate_oracle
+s0010,fold-2,D28,True,accepted landmark,,Ideal_P5,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,Ideal_P6,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,O1,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,Observed_P5,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,Observed_P6,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,P0,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,P1,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,P2,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,P3,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,P4,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,P5,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,S2,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,V19_F4,2,1396,1399,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,V20_S6,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,V21_O2,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0010,fold-2,D28,True,accepted landmark,,V21_O3,0,1396,1400,0,1426,1502,1840,405,700,False,0,0,1398,1396
+s0014,fold-3,D28,True,competing separated modes,,Ideal_P5,32,688,747,2,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,Ideal_P6,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,O1,14,690,747,0,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,Observed_P5,32,688,747,2,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,Observed_P6,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,P0,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,P1,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,P2,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,P3,16,688,747,2,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,P4,31,688,747,2,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,P5,31,688,747,2,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,competing observations,P6,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,S2,15,690,747,0,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,V19_F4,31,688,747,2,781,1784,1986,294,443,False,10,3,739,690
+s0014,fold-3,D28,True,competing separated modes,,V20_S6,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,V21_O2,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0014,fold-3,D28,True,competing separated modes,,V21_O3,0,681,699,9,781,1777,1986,287,443,False,0,0,739,690
+s0015,fold-0,D28,True,accepted landmark,,Ideal_P5,7,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,Ideal_P6,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,O1,5,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,Observed_P5,7,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,Observed_P6,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,P0,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,P1,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,P2,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,P3,7,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,P4,7,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,P5,7,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,S2,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,V19_F4,7,1675,1688,0,1722,1833,2078,660,879,False,1,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,V20_S6,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,V21_O2,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0015,fold-0,D28,True,accepted landmark,,V21_O3,0,1671,1684,4,1722,1832,2078,659,879,False,0,0,1682,1675
+s0058,fold-2,D28,True,accepted landmark,,Ideal_P5,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,Ideal_P6,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,O1,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,Observed_P5,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,Observed_P6,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,P0,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,P1,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,P2,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,P3,4,81,895,797,928,993,1461,51,512,True,7,417,882,878
+s0058,fold-2,D28,True,accepted landmark,,P4,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,P5,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,insufficient independent change evidence,P6,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,S2,7,85,895,793,928,994,1461,52,512,True,7,416,882,878
+s0058,fold-2,D28,True,accepted landmark,,V19_F4,2,81,895,797,928,993,1461,51,512,True,7,417,882,878
+s0058,fold-2,D28,True,accepted landmark,,V20_S6,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,V21_O2,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0058,fold-2,D28,True,accepted landmark,,V21_O3,0,878,894,0,928,1403,1461,461,512,False,0,0,882,878
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,22,630,1505,863,1519,1754,2228,278,748,False,0,429,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,12,556,1505,937,1519,1712,2228,236,748,False,0,471,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,12,556,1505,937,1519,1712,2228,236,748,False,0,471,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,9,556,1505,937,1519,1712,2228,236,748,False,0,471,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0344,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,1493,1505,0,1519,2183,2228,707,748,False,0,0,1504,1493
+s0358,fold-3,D28,True,accepted landmark,,Ideal_P5,6,526,607,75,635,595,944,0,332,False,0,48,601,601
+s0358,fold-3,D28,True,accepted landmark,,Ideal_P6,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,O1,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,Observed_P5,6,526,607,75,635,595,944,0,332,False,0,48,601,601
+s0358,fold-3,D28,True,accepted landmark,,Observed_P6,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,P0,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,P1,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,P2,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,P3,4,528,607,73,635,596,944,1,332,False,0,47,601,601
+s0358,fold-3,D28,True,accepted landmark,,P4,2,458,537,143,635,596,944,1,332,False,0,47,601,601
+s0358,fold-3,D28,True,accepted landmark,,P5,1,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,insufficient independent change evidence,P6,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,S2,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,V19_F4,15,577,610,24,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,V20_S6,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,V21_O2,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0358,fold-3,D28,True,accepted landmark,,V21_O3,0,601,610,0,635,643,944,48,332,False,0,0,601,601
+s0461,fold-1,D28,True,accepted landmark,,Ideal_P5,2,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,Ideal_P6,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,O1,1,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,Observed_P5,2,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,Observed_P6,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,P0,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,P1,4,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,P2,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,P3,1,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,P4,2,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,P5,2,982,995,0,1023,1438,1696,260,495,False,12,0,993,982
+s0461,fold-1,D28,True,accepted landmark,insufficient independent change evidence,P6,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,S2,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,V19_F4,8,959,997,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,V20_S6,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,V21_O2,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0461,fold-1,D28,True,accepted landmark,,V21_O3,21,959,972,23,1023,1426,1696,248,495,False,0,0,993,982
+s0513,fold-2,D28,True,insufficient accepted detections,,Ideal_P5,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,Ideal_P6,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,O1,6,154,163,0,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,Observed_P5,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,Observed_P6,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,P0,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,P1,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,P2,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,P3,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,P4,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,P5,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,no compatible landmark association,P6,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,S2,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,V19_F4,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,V20_S6,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,V21_O2,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0513,fold-2,D28,True,insufficient accepted detections,,V21_O3,0,153,154,1,163,1675,1775,82,93,False,0,0,163,154
+s0519,fold-2,D28,True,competing separated modes,,Ideal_P5,14,1288,1292,0,1315,1392,1745,347,672,False,2,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,Ideal_P6,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,O1,9,1288,1292,0,1315,1392,1745,347,672,False,2,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,Observed_P5,14,1288,1292,0,1315,1392,1745,347,672,False,2,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,Observed_P6,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,P0,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,P1,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,P2,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,P3,19,1288,1292,0,1315,1392,1745,347,672,False,2,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,P4,25,1166,1292,122,1315,1332,1745,287,672,False,2,60,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,P5,25,1166,1292,122,1315,1332,1745,287,672,False,2,60,1288,1288
+s0519,fold-2,D28,True,competing separated modes,competing observations,P6,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,S2,23,1288,1292,0,1315,1392,1745,347,672,False,2,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,V19_F4,23,1288,1292,0,1315,1392,1745,347,672,False,2,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,V20_S6,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,V21_O2,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0519,fold-2,D28,True,competing separated modes,,V21_O3,0,1107,1111,181,1315,1390,1745,345,672,False,0,0,1288,1288
+s0703,fold-1,D28,True,competing separated modes,,Ideal_P5,13,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,Ideal_P6,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,O1,15,1502,1544,0,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,Observed_P5,13,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,Observed_P6,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,P0,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,P1,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,P2,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,P3,15,1502,1544,0,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,P4,13,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,P5,13,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,competing observations,P6,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,S2,18,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,V19_F4,11,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,V20_S6,23,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,V21_O2,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0703,fold-1,D28,True,competing separated modes,,V21_O3,12,1494,1544,8,1627,1934,2083,685,781,False,0,0,1522,1502
+s0720,fold-0,D28,True,accepted landmark,,Ideal_P5,10,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,Ideal_P6,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,O1,13,806,810,0,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,Observed_P5,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,Observed_P6,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,P0,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,P1,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,P2,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,P3,13,806,810,0,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,P4,13,806,810,0,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,P5,13,806,810,0,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,S2,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,V19_F4,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,V20_S6,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,V21_O2,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0720,fold-0,D28,True,accepted landmark,,V21_O3,19,804,810,2,847,1305,1374,415,462,False,0,0,807,806
+s0726,fold-3,D28,True,accepted landmark,,Ideal_P5,3,1051,1064,63,1155,1787,1906,473,569,False,0,46,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,Ideal_P6,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,O1,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,Observed_P5,3,1051,1064,63,1155,1787,1906,473,569,False,0,46,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,Observed_P6,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,P0,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,P1,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,P2,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,P3,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,P4,3,1051,1064,63,1155,1787,1906,473,569,False,0,46,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,P5,3,1051,1064,63,1155,1787,1906,473,569,False,0,46,1133,1114
+s0726,fold-3,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,S2,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,V19_F4,29,543,1143,571,1155,1582,1906,268,569,False,4,255,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,V20_S6,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,V21_O2,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0726,fold-3,D28,True,accepted landmark,,V21_O3,0,1114,1124,0,1155,1833,1906,519,569,False,0,0,1133,1114
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0727,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,717,744,0,889,1488,1709,372,549,False,0,0,753,717
+s0762,fold-0,D28,True,accepted landmark,,Ideal_P5,7,1270,1583,212,1669,1726,2163,343,760,False,97,154,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,Ideal_P6,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,O1,13,1482,1583,0,1669,1843,2163,460,760,False,96,36,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,Observed_P5,7,1270,1583,212,1669,1726,2163,343,760,False,97,154,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,Observed_P6,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,P0,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,P1,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,P2,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,P3,10,945,1388,537,1669,1665,2163,282,760,False,98,216,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,P4,20,1054,1584,428,1669,1743,2163,360,760,False,96,136,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,P5,7,1270,1583,212,1669,1726,2163,343,760,False,97,154,1573,1482
+s0762,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,S2,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,V19_F4,20,1054,1584,428,1669,1743,2163,360,760,False,96,136,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,V20_S6,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,V21_O2,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0762,fold-0,D28,True,accepted landmark,,V21_O3,0,1349,1470,133,1669,1783,2163,400,760,False,0,0,1573,1482
+s0763,fold-2,D28,True,accepted landmark,,Ideal_P5,20,1296,1300,2,1313,2018,2288,423,656,False,1,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,Ideal_P6,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,O1,19,1298,1300,0,1313,2018,2288,423,656,False,1,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,Observed_P5,20,1296,1300,2,1313,2018,2288,423,656,False,1,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,Observed_P6,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,P0,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,P1,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,P2,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,P3,13,1200,1300,98,1313,1973,2288,378,656,False,1,45,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,P4,20,1296,1300,2,1313,2018,2288,423,656,False,1,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,P5,20,1296,1300,2,1313,2018,2288,423,656,False,1,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,S2,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,V19_F4,13,1200,1300,98,1313,1973,2288,378,656,False,1,45,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,V20_S6,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,V21_O2,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0763,fold-2,D28,True,accepted landmark,,V21_O3,0,1295,1295,3,1313,2017,2288,422,656,False,0,0,1300,1298
+s0812,fold-3,D28,True,accepted landmark,,Ideal_P5,21,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,Ideal_P6,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,O1,0,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,Observed_P5,21,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,Observed_P6,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,P0,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,P1,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,P2,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,P3,4,1559,1561,104,1709,2093,2249,726,833,False,0,61,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,P4,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,P5,21,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,insufficient independent change evidence,P6,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,S2,18,1551,1679,112,1709,2103,2249,736,833,False,5,56,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,V19_F4,8,1551,1679,112,1709,2103,2249,736,833,False,5,56,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,V20_S6,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,V21_O2,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0812,fold-3,D28,True,accepted landmark,,V21_O3,19,1663,1676,0,1709,2154,2249,787,833,False,0,0,1677,1663
+s0878,fold-1,D28,True,accepted landmark,,Ideal_P5,22,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,Ideal_P6,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,O1,5,1210,1216,0,1225,2140,2219,545,565,False,41,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,Observed_P5,22,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,Observed_P6,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,P0,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,P1,5,1210,1216,0,1225,2140,2219,545,565,False,41,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,P2,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,P3,5,1210,1216,0,1225,2140,2219,545,565,False,41,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,P4,22,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,P5,10,1200,1214,10,1225,2140,2219,545,565,False,41,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,insufficient independent change evidence,P6,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,S2,26,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,V19_F4,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,V20_S6,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,V21_O2,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0878,fold-1,D28,True,accepted landmark,,V21_O3,24,1107,1216,103,1225,2099,2219,504,565,False,0,0,1213,1210
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P5,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P6,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,O1,14,1716,1719,0,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P5,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P6,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,P0,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,P1,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,P2,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,P3,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,P4,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,P5,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,no compatible landmark association,P6,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,S2,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,V19_F4,11,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,V20_S6,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,V21_O2,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0885,calibration,calibration,False,outside the held D28 C1 routes,,V21_O3,20,1715,1719,1,1739,1895,2142,512,754,False,0,0,1717,1716
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,2,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,2,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,12,1167,1316,145,1334,1524,1944,258,653,False,0,75,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,1,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0912,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,1312,1312,0,1334,1599,1944,333,653,False,0,0,1316,1312
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P5,2,1231,1252,0,1289,1776,1974,515,682,False,51,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P6,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,O1,2,1231,1252,0,1289,1776,1974,515,682,False,51,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P5,2,1231,1252,0,1289,1776,1974,515,682,False,51,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P6,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,P0,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,P1,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,P2,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,P3,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,P4,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,P5,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,S2,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,V19_F4,12,1172,1258,59,1289,1741,1974,480,682,False,44,28,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,V20_S6,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,V21_O2,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0915,calibration,calibration,False,outside the held D28 C1 routes,,V21_O3,0,1147,1163,84,1289,1725,1974,464,682,False,0,0,1237,1231
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P5,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P6,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,O1,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P5,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P6,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,P0,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,P1,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,P2,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,P3,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,P4,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,P5,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,S2,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,V19_F4,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,V20_S6,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,V21_O2,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0928,calibration,calibration,False,outside the held D28 C1 routes,,V21_O3,0,1440,1453,0,1695,1714,1843,637,753,False,0,0,1456,1440
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,16,1063,1066,0,1092,1926,2051,477,567,False,8,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,16,1063,1066,0,1092,1926,2051,477,567,False,8,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,16,1063,1066,0,1092,1926,2051,477,567,False,8,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,16,1063,1066,0,1092,1926,2051,477,567,False,8,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0963,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,1052,1054,11,1092,1918,2051,469,567,False,0,0,1063,1063
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,17,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,0,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,16,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,18,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0965,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,22,992,996,0,1006,1733,1788,539,575,False,0,0,992,992
+s0970,fold-2,D28,True,accepted landmark,,Ideal_P5,26,990,1031,34,1041,1687,1770,491,536,False,0,23,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,Ideal_P6,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,O1,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,Observed_P5,26,990,1031,34,1041,1687,1770,491,536,False,0,23,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,Observed_P6,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,P0,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,P1,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,P2,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,P3,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,P4,20,1024,1031,0,1041,1706,1770,510,536,False,0,4,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,P5,26,990,1031,34,1041,1687,1770,491,536,False,0,23,1027,1024
+s0970,fold-2,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,S2,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,V19_F4,19,990,1031,34,1041,1687,1770,491,536,False,0,23,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,V20_S6,1,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,V21_O2,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s0970,fold-2,D28,True,accepted landmark,,V21_O3,0,1024,1028,0,1041,1710,1770,514,536,False,0,0,1027,1024
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,Ideal_P5,5,355,547,199,578,659,951,24,306,True,0,60,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,Ideal_P6,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,O1,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,Observed_P5,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,Observed_P6,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,P0,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,P1,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,P2,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,P3,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,P4,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,P5,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,no compatible landmark association,P6,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,S2,35,79,558,475,578,659,951,24,306,True,0,60,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,V19_F4,27,79,558,475,578,659,951,24,306,True,0,60,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,V20_S6,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,V21_O2,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1029,fold-1,D28,True,no multi-lane consistent cluster,,V21_O3,0,554,555,0,578,719,951,84,306,False,0,0,557,554
+s1123,fold-3,D28,True,insufficient accepted detections,,Ideal_P5,19,22,664,64,1277,250,936,4,687,False,4,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,Ideal_P6,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,O1,16,86,621,0,1277,288,936,42,687,False,42,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,Observed_P5,19,22,664,64,1277,250,936,4,687,False,4,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,Observed_P6,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,P0,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,P1,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,P2,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,P3,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,P4,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,P5,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,no compatible landmark association,P6,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,S2,29,14,1174,72,1277,257,936,11,687,False,11,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,V19_F4,29,14,1174,72,1277,257,936,11,687,False,11,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,V20_S6,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,V21_O2,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1123,fold-3,D28,True,insufficient accepted detections,,V21_O3,0,0,906,86,1277,246,936,0,687,False,0,0,1170,86
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P5,22,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,Ideal_P6,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,O1,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P5,22,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,Observed_P6,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,P0,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,P1,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,P2,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,P3,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,P4,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,P5,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,S2,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,V19_F4,21,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,V20_S6,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,V21_O2,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1206,calibration,calibration,False,outside the held D28 C1 routes,,V21_O3,0,1777,1779,0,1796,2059,2231,649,809,False,0,0,1777,1777
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,20,649,1418,130,1539,1583,2066,267,745,False,0,19,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,15,779,1418,0,1539,1630,2066,314,745,False,49,21,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,19,670,1418,109,1539,1583,2066,267,745,False,0,19,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,28,670,1418,109,1539,1583,2066,267,745,False,0,19,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,14,670,1418,109,1539,1583,2066,267,745,False,0,19,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,14,670,1418,109,1539,1583,2066,267,745,False,0,19,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1233,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,21,697,1418,82,1539,1602,2066,286,745,False,0,0,1332,779
+s1267,fold-0,D28,True,accepted landmark,,Ideal_P5,18,1555,1561,0,1619,1819,1974,590,705,False,1,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,Ideal_P6,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,O1,18,1555,1561,0,1619,1819,1974,590,705,False,1,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,Observed_P5,18,1555,1561,0,1619,1819,1974,590,705,False,1,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,Observed_P6,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,P0,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,P1,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,P2,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,P3,22,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,P4,22,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,P5,22,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,S2,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,V19_F4,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,V20_S6,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,V21_O2,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1267,fold-0,D28,True,accepted landmark,,V21_O3,28,1553,1561,2,1619,1818,1974,589,705,False,0,0,1557,1555
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,11,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,11,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,21,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,11,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1287,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,913,939,0,948,1225,1519,178,442,False,0,0,913,913
+s1361,fold-0,D28,True,accepted landmark,,Ideal_P5,1,1391,1419,167,1690,1887,2131,602,817,False,0,81,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,Ideal_P6,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,O1,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,Observed_P5,1,1391,1419,167,1690,1887,2131,602,817,False,0,81,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,Observed_P6,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,P0,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,P1,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,P2,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,P3,8,1143,1170,415,1690,1777,2131,492,817,False,0,191,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,P4,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,P5,1,1391,1419,167,1690,1887,2131,602,817,False,0,81,1617,1558
+s1361,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,S2,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,V19_F4,17,187,1639,1371,1690,1376,2131,91,817,True,13,605,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,V20_S6,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,V21_O2,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1361,fold-0,D28,True,accepted landmark,,V21_O3,0,1558,1587,0,1690,1968,2131,683,817,False,0,0,1617,1558
+s1364,fold-0,D28,True,accepted landmark,,Ideal_P5,14,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,Ideal_P6,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,O1,11,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,Observed_P5,14,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,Observed_P6,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,P0,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,P1,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,P2,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,P3,14,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,P4,14,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,P5,14,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,S2,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,V19_F4,14,1193,1229,0,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,V20_S6,2,1192,1208,1,1281,1656,1799,597,695,False,15,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,V21_O2,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1364,fold-0,D28,True,accepted landmark,,V21_O3,0,1170,1186,23,1281,1641,1799,582,695,False,0,0,1220,1193
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,9,321,1043,293,1206,1535,2045,165,623,False,124,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,3,614,1051,0,1206,1673,2045,303,623,False,263,1,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,9,321,1043,293,1206,1535,2045,165,623,False,124,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,0,83,988,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,2,83,1026,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,2,83,1026,531,1206,1411,2045,41,623,False,0,0,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,3,614,1051,0,1206,1673,2045,303,623,False,263,1,1028,614
+s1372,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,3,614,1051,0,1206,1673,2045,303,623,False,263,1,1028,614
+s1373,fold-3,D28,True,accepted landmark,,Ideal_P5,5,1271,1302,15,1400,1741,2010,487,715,False,11,19,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,Ideal_P6,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,O1,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,Observed_P5,5,1271,1302,15,1400,1741,2010,487,715,False,11,19,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,Observed_P6,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,P0,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,P1,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,P2,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,P3,5,1271,1302,15,1400,1741,2010,487,715,False,11,19,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,P4,5,1271,1302,15,1400,1741,2010,487,715,False,11,19,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,P5,5,1271,1302,15,1400,1741,2010,487,715,False,11,19,1335,1286
+s1373,fold-3,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,S2,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,V19_F4,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,V20_S6,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,V21_O2,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1373,fold-3,D28,True,accepted landmark,,V21_O3,0,1286,1310,0,1400,1749,2010,495,715,False,0,0,1335,1286
+s1374,fold-0,D28,True,accepted landmark,,Ideal_P5,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,Ideal_P6,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,O1,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,Observed_P5,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,Observed_P6,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,P0,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,P1,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,P2,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,P3,9,62,1020,1120,1360,974,1692,31,713,True,0,533,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,P4,9,62,1020,1120,1360,974,1692,31,713,True,0,533,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,P5,9,62,1020,1120,1360,974,1692,31,713,True,0,533,1193,1182
+s1374,fold-0,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,S2,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,V19_F4,18,1128,1207,54,1360,1475,1692,532,713,False,1,33,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,V20_S6,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,V21_O2,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1374,fold-0,D28,True,accepted landmark,,V21_O3,0,1182,1203,0,1360,1507,1692,564,713,False,0,0,1193,1182
+s1379,fold-3,D28,True,accepted landmark,,Ideal_P5,13,1928,1934,0,1992,1849,2072,769,938,False,768,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,Ideal_P6,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,O1,8,1928,1934,0,1992,1849,2072,769,938,False,768,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,Observed_P5,13,1928,1934,0,1992,1849,2072,769,938,False,768,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,Observed_P6,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,P0,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,P1,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,P2,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,P3,13,1928,1934,0,1992,1849,2072,769,938,False,768,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,P4,13,1928,1934,0,1992,1849,2072,769,938,False,768,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,P5,13,1928,1934,0,1992,1849,2072,769,938,False,768,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,insufficient independent change evidence,P6,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,S2,29,1621,1934,307,1992,1736,2072,656,938,False,656,1,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,V19_F4,33,1621,1934,307,1992,1736,2072,656,938,False,656,1,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,V20_S6,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,V21_O2,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1379,fold-3,D28,True,accepted landmark,,V21_O3,0,4,1724,1924,1992,1081,2072,1,938,False,0,0,1932,1928
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,16,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,26,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,16,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1383,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,25,1685,1697,0,1782,2065,2181,789,893,False,0,0,1686,1685
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,17,1423,1429,0,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,17,1423,1429,0,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,17,1423,1429,0,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,17,1423,1429,0,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1387,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,1422,1428,1,1466,1993,2053,670,722,False,0,0,1429,1423
+s1391,fold-1,D28,True,accepted landmark,,Ideal_P5,15,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,Ideal_P6,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,O1,5,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,Observed_P5,15,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,Observed_P6,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,P0,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,P1,5,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,P2,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,P3,15,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,P4,15,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,P5,15,887,890,0,919,1011,1204,325,414,False,325,0,888,887
+s1391,fold-1,D28,True,accepted landmark,insufficient independent change evidence,P6,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,S2,18,819,890,68,919,976,1204,290,414,False,290,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,V19_F4,18,819,890,68,919,976,1204,290,414,False,290,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,V20_S6,3,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,V21_O2,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1391,fold-1,D28,True,accepted landmark,,V21_O3,0,2,890,885,919,686,1204,0,414,False,0,0,888,887
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,9,177,767,622,960,1193,1678,64,502,True,0,177,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,3,799,875,0,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,9,177,767,622,960,1193,1678,64,502,True,0,177,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,30,728,880,71,960,1340,1678,211,502,False,0,30,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,17,728,880,71,960,1340,1678,211,502,False,0,30,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,1,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1395,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,0,795,871,4,960,1370,1678,241,502,False,0,0,832,799
+s1400,fold-1,D28,True,accepted landmark,,Ideal_P5,5,1605,1618,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,Ideal_P6,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,O1,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,Observed_P5,5,1605,1618,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,Observed_P6,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,P0,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,P1,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,P2,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,P3,9,1236,1460,369,1636,2093,2389,538,789,False,7,175,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,P4,24,1516,1618,89,1636,2214,2389,659,789,False,1,48,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,P5,5,1605,1618,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,insufficient independent change evidence,P6,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,S2,28,1516,1618,89,1636,2214,2389,659,789,False,1,48,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,V19_F4,16,1516,1618,89,1636,2214,2389,659,789,False,1,48,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,V20_S6,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,V21_O2,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1400,fold-1,D28,True,accepted landmark,,V21_O3,0,1605,1613,0,1636,2261,2389,706,789,False,0,0,1611,1605
+s1403,fold-1,D28,True,accepted landmark,,Ideal_P5,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,Ideal_P6,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,O1,10,1545,1558,0,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,Observed_P5,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,Observed_P6,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,P0,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,P1,0,1544,1556,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,P2,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,P3,10,1545,1558,0,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,P4,10,1545,1558,0,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,P5,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,insufficient independent change evidence,P6,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,S2,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,V19_F4,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,V20_S6,15,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,V21_O2,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1403,fold-1,D28,True,accepted landmark,,V21_O3,11,1544,1558,1,1578,1870,1972,692,743,False,0,0,1556,1545
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P5,13,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,Ideal_P6,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,O1,24,1050,1051,0,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P5,13,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,Observed_P6,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,P0,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,P1,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,P2,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,P3,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,P4,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,P5,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,no compatible landmark association,P6,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,S2,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,V19_F4,13,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,V20_S6,13,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O2,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1404,retrospective,retrospective,False,outside the held D28 C1 routes,,V21_O3,18,1047,1051,3,1056,2146,2223,504,529,False,0,0,1050,1050
+s1405,fold-2,D28,True,accepted landmark,,Ideal_P5,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,Ideal_P6,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,O1,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,Observed_P5,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,Observed_P6,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,P0,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,P1,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,P2,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,P3,13,301,776,597,1492,1683,2406,94,782,True,69,277,1321,898
+s1405,fold-2,D28,True,accepted landmark,,P4,13,301,776,597,1492,1683,2406,94,782,True,69,277,1321,898
+s1405,fold-2,D28,True,accepted landmark,,P5,13,301,776,597,1492,1683,2406,94,782,True,69,277,1321,898
+s1405,fold-2,D28,True,accepted landmark,insufficient independent change evidence,P6,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,S2,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,V19_F4,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,V20_S6,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,V21_O2,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898
+s1405,fold-2,D28,True,accepted landmark,,V21_O3,14,898,1387,0,1492,1891,2406,302,782,False,0,0,1321,898

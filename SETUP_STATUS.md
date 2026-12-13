@@ -1,5 +1,9 @@
 # Setup status
 
+## Phase 1 Model B V22
+
+C1 detector-held coverage expanded to all 28 D28 anatomies. The unrestricted multi-path arm gained 378 fixed lumbar bins on the original seven and lost 222 on the additional 21, with two new catastrophes. The guarded emitter accepted no replacements and candidate generation remained gated off. See the [V22 report](docs/research/PHASE1_MODEL_B_V22_REPORT.md).
+
 ## Phase 1 Model B V21
 
 The 44-case landmark audit reproduced the seven-case C1 detector holdout. The structured joint diagnostic recovered 378 fixed lumbar bins with zero damage on that pilot. The path-guarded emitter retained all R2 maps, and archived E0 stays the end-to-end champion. See the [V21 report](docs/research/PHASE1_MODEL_B_V21_REPORT.md).

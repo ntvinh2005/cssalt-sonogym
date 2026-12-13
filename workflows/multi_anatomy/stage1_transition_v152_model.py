@@ -281,17 +281,17 @@ def aggregate_landmark(a,prediction,threshold,cfg):
             "lane_centers_mm":lane_centers,"cluster_frames":ids[keep]}
 
 
-def calibrate(root,out):
+def calibrate(root,out,arms_to_fit=ARMS):
     d=sealed(out/"split.json")
     cfg=read_json(SPEC)
-    models={arm:sealed(out/"models"/arm/"training.json") for arm in ARMS}
+    models={arm:sealed(out/"models"/arm/"training.json") for arm in arms_to_fit}
     if len({m["draw_sha256"] for m in models.values()})!=1:
         raise ValueError("The C1 and C2 optimization sample streams differ")
     landmark_source=root/V150/"observability"
     extent=np.median([sealed(landmark_source/s/"inventory.json")["reference_support"]["half_extent_robot_mm"]
                       for s in d["train"]],axis=0)
     arms={}
-    for arm in ARMS:
+    for arm in arms_to_fit:
         loaded={}
         threshold_trials={}
         for sid in d["calibration"]:
@@ -322,10 +322,10 @@ def calibrate(root,out):
         "protocol_sha256":file_sha256(SPEC),"split_sha256":file_sha256(out/"split.json")})
 
 
-def finish_inference(out):
+def finish_inference(out,arms_to_fit=ARMS):
     cases={}
     d=sealed(out/"split.json")
-    for arm in ARMS:
+    for arm in arms_to_fit:
         cases[arm]={}
         for sid in d["held"]:
             f=out/"predictions/held"/arm/f"{sid}.npz"

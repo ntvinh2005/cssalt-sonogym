@@ -89,6 +89,12 @@ async function loadCase(id,variant) {
       if(data.landmarkActor.case!==id) throw new Error("Unexpected landmark dataset");
       data.methods.E5=data.landmarkActor.method;
     }
+    if (configurations?.propagation?.[selected]) {
+      data.propagationActor=await fileScript("cases/"+id+"/propagation-actor.js","SONO_PROPAGATION_ACTOR");
+      if(data.propagationActor.case!==id) throw new Error("Unexpected propagation dataset");
+      data.landmarkActor=data.propagationActor.landmark;
+      Object.assign(data.methods,data.propagationActor.methods);
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -121,7 +127,7 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method=data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    state.method=data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -253,6 +259,7 @@ async function updateFactorAudit() {
   if (!r || !panel.open) return;
   $("factor-group").parentElement.hidden=Boolean(data.assignmentActor);
   for(const id of ["factor-node","factor-edge"]) $(id).parentElement.hidden=Boolean(data.landmarkActor);
+  if(data.propagationActor) return updatePropagationAudit(data,panel,content);
   if(data.landmarkActor) return updateLandmarkAudit(data,panel,content);
   if (data.assignmentActor) return updateAssignmentAudit(data,panel,content);
   function options(id, pairs, initial) {
@@ -431,6 +438,77 @@ async function updateLandmarkAudit(data,panel,content) {
   }
 }
 
+async function updatePropagationAudit(data,panel,content) {
+  const a=data.propagationActor, graph=a.graph;
+  $("factor-node").parentElement.hidden=false;
+  function options(id,entries,fallback) {
+    const select=$(id), key=data.id+":"+data.variant;
+    const retained=select.dataset.case===key ? select.value : fallback;
+    select.dataset.case=key;
+    select.replaceChildren(...entries.map(([k,label])=>new Option(label,k)));
+    if(entries.some(([k])=>String(k)===String(retained))) select.value=retained;
+    return select.value;
+  }
+  const methods={P0:"R2 original",P1:"V21 joint",P2:"V21 guard",P3:"L5 association",
+                 P4:"Single route",P5:"Multi-route diagnostic",P6:"V22 guarded"};
+  const choices=new Map();
+  for(const [arm,id] of Object.entries(a.selected))
+    choices.set(id,[choices.get(id),methods[arm]].filter(Boolean).join(" · "));
+  const candidate=options("factor-candidate",Array.from(choices,([k,label])=>[k,k+" · "+label]),a.selected.P6);
+  const cluster=options("factor-node",graph.nodes.map(id=>[id,"C"+id+" · "+partNames[a.nodes[id].part]]),
+                        graph.seed??graph.nodes[0]);
+  if(state.selectedCluster!=null && a.nodes[state.selectedCluster]) $("factor-node").value=state.selectedCluster;
+  const id=$("factor-node").value || cluster;
+  const i=graph.nodes.indexOf(Number(id));
+  const fixed=n=>Number(n).toFixed(3);
+  function add(term,value){
+    const t=document.createElement("dt"),d=document.createElement("dd");
+    t.textContent=term; d.textContent=value; content.append(t,d);
+  }
+  function belief(values){
+    return values.map((q,j)=>(j?"L"+j:"U")+" "+fixed(q)).join(" · ");
+  }
+  add("Model C status",a.landmark.availability+" · "+a.landmark.scope);
+  add("V22 decision",a.reason);
+  add("L5 / S1 margins",a.landmark.endpoints?.map(p=>p.map(fixed).join(", ")+" mm").join(" / ")??"Unavailable");
+  add("Spatial modes",a.landmark.modes.map(m=>m.lanes+" lanes · "+m.center.map(fixed).join(", ")+" mm").join(" / ")||"Unavailable");
+  add("Candidate-independent L5 associations",graph.hypotheses.map(h=>"C"+h.node+" · cost "+fixed(h.cost)+" · weight "+fixed(h.weight)).join(" / ")||"Unavailable");
+  if(i>=0){
+    const b=graph.belief.P5[i];
+    add("Initial level beliefs",belief(graph.belief.P3[i]));
+    add("Single-route level beliefs",belief(graph.belief.P4[i]));
+    add("Propagated level beliefs",belief(b));
+    add("Without Model C",belief(graph.null.P5[i]));
+    add("Uncertainty",fixed(-b.reduce((n,p)=>n+(p>0?p*Math.log(p):0),0))+" nats");
+    const route=graph.paths[id];
+    add("Display route",route?.map(j=>"C"+j).join(" → ")??"Disconnected or no usable landmark");
+    add("Distinct forest routes",graph.route_counts[id]);
+    const signed=a.edges.filter(e=>e.nodes.includes(Number(id))).map(e=>{
+      const p=e.distribution;
+      return "C"+e.nodes.join(" → C")+" · offset "+(p.indexOf(Math.max(...p))-4)+" · "+fixed(Math.max(...p));
+    });
+    add("Measured signed relationships",signed.join(" / ")||"Unavailable");
+  }
+  const score=a.scores[candidate];
+  add("Candidate evidence margin",fixed(score.score));
+  for(const [kind,nodes] of Object.entries(score.support))
+    add(kind[0].toUpperCase()+kind.slice(1)+" clusters",nodes.map(id=>"C"+id).join(", ")||"None");
+  if(state.reference){
+    try {
+      if(!data.propagationTruth) data.propagationTruth=await fileScript("cases/"+data.id+"/propagation-evaluator.js","SONO_PROPAGATION_EVALUATOR");
+      if(!data.landmarkTruth) data.landmarkTruth=await fileScript("cases/"+data.id+"/landmark-evaluator.js","SONO_LANDMARK_EVALUATOR");
+      if(state.data!==data || !state.reference || !panel.open || $("factor-candidate").value!==candidate) return;
+      if(data.propagationTruth.case!==data.id || data.landmarkTruth.case!==data.id) throw new Error("Unexpected evaluator dataset");
+      add("Evaluator-only fixed lumbar correctness",Object.entries(data.propagationTruth.selected)
+        .map(([key,v])=>key+" "+v.lumbar).join(" · "));
+      add("Evaluator-only ideal / echo-qualified margins",(data.landmarkTruth.ideal?"Ideal available":"Ideal unavailable")+
+        " · "+(data.landmarkTruth.observed?"Echo-qualified available":"Echo-qualified unavailable"));
+      drawUltrasound();
+      drawCloud();
+    } catch(error) { console.error(error); }
+  }
+}
+
 function drawLandmarkOverlay(data,frame,trapezoid) {
   const ctx=scanOverlay.getContext("2d");
   const actor=data.landmarkActor?.frames[frame];
@@ -463,6 +541,18 @@ function drawWorldLandmarks(data,frame,stage,project,ctx){
       ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=2;
       ctx.arc(u,v,5,0,Math.PI*2);ctx.stroke();
     });
+  if(stage>=2 && data.propagationActor && $("factor-audit").open){
+    const id=state.selectedCluster??$("factor-node").value;
+    const route=data.propagationActor.graph.paths[id];
+    if(route?.length>=2){
+      const byId=new Map(data.methods.V22P6.clusters.map(c=>[c.id,c.point]));
+      if(route.every(n=>byId.get(n))){
+        ctx.beginPath();ctx.strokeStyle="#ffb776";ctx.lineWidth=2;
+        route.forEach((n,i)=>ctx[i===0?"moveTo":"lineTo"](...project(...byId.get(n)).slice(0,2)));
+        ctx.stroke();
+      }
+    }
+  }
   if(stage!==0)
     for(const mode of actor.modes){
       const [u,v]=project(...mode.center);
@@ -476,6 +566,7 @@ for(const id of ["factor-candidate","factor-node","factor-edge","factor-group"])
   $(id)?.addEventListener("change",()=>{
     if(id==="factor-node") state.selectedCluster=null;
     updateFactorAudit();
+    if(state.data?.propagationActor) drawCloud();
   });
 
 
@@ -808,9 +899,11 @@ function update(full=false) {
     $("reference").textContent=state.reference?"Hide reference":"Reference";
     $("stage-note").textContent=notes[stage]+(stage>=2?" "+methodLabels[state.method][1]+".":"");
     const d=data.methods[state.method];
-    const stats=[[number(d.correct)+" / "+number(d.qualified),"Correct / eligible points"],
+    let stats=[[number(d.correct)+" / "+number(d.qualified),"Correct / eligible points"],
                  [percent(d.correct,d.qualified),"Overall accuracy"],[percent(d.correct,d.assigned),"Assigned-only accuracy"],
                  [percent(d.assigned,d.qualified),"Assignment coverage"]];
+    if(d.measuredTotal!=null) stats=[[number(d.measuredAssigned)+" / "+number(d.measuredTotal),"Measured points assigned"],
+                                    [percent(d.measuredAssigned,d.measuredTotal),"Measured assignment coverage"]];
     $("stats").replaceChildren(...stats.map(([v,caption])=>{
       const item=document.createElement("div"),b=document.createElement("b"),span=document.createElement("span");
       item.className="stat";b.textContent=v;span.textContent=caption;item.append(b,span);return item;

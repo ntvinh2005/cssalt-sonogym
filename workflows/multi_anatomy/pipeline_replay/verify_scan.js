@@ -326,6 +326,27 @@ async function main() {
       await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V21 held margin projection, original point indexing and separate oracle fetch");
     }
+    if (await read("Boolean(configurations.propagation)")) {
+      await read('loadCase("s1391","V22"); true');
+      await wait('state.data.id==="s1391" && state.data.variant==="V22" && !state.loading');
+      assert(await read('state.method==="V22P6" && ["V22P0","V22P1","V22P6"].every(k=>state.data.methods[k].values.length===state.data.vertex.length)'));
+      await read('setStage(0); seek(state.data.frames.findIndex(r=>state.data.landmarkActor.frames[r.sequence])); true');
+      await wait('scanOverlay.dataset.landmarkMarks==="2"');
+      await read('setStage(3); $("factor-audit").open=true; true');
+      await wait('$("factor-audit-content").textContent.includes("Propagated level beliefs")');
+      await read('$("factor-node").selectedIndex=Math.min(2,$("factor-node").length-1); $("factor-node").dispatchEvent(new Event("change")); true');
+      await wait('$("factor-audit-content").textContent.includes("Initial level beliefs")');
+      assert(!loaded.some(url=>url.endsWith("propagation-evaluator.js")));
+      await shot("v22-graph-propagation");
+      await read('flipReference(); true');
+      await wait('$("factor-audit-content").textContent.includes("Evaluator-only fixed lumbar correctness")');
+      await read('flipReference(); true');
+      await wait('!$("factor-audit-content").textContent.includes("Evaluator-only")');
+      await read('loadCase("s1372","V22"); true');
+      await wait('state.data.id==="s1372" && state.data.variant==="V22" && !state.loading');
+      assert.equal(await read("state.data.landmarkActor.scope"),"unavailable");
+      console.log("PASS V22 landmark overlays, V21/V22 aligned arrays, propagation controls and evaluator-only fetch");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
