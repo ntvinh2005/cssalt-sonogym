@@ -1,5 +1,9 @@
 # Setup status
 
+## Phase 1 Model B V24
+
+The audit reproduced the R2 retrospective Perfect Cluster Oracle of 13,898 / 14,797 and reconciled 614 omissions plus 285 mixed-level errors. Perfect semantic routing added 466 evaluator-only points. A spatial split gained 61 retrospective points but failed the instance-quality gate. E0 and official R2/G0 remain in place. See the [V24 report](docs/research/PHASE1_MODEL_B_V24_REPORT.md).
+
 ## Phase 1 Model B V23
 
 The joint two-margin interface reduced wrong-gap stress catastrophes but left residual identity, correspondence and ranking errors. The frozen guard accepted no replacements. Keep E0 as the end-to-end champion and R2/G0 as the official method. See the [V23 report](docs/research/PHASE1_MODEL_B_V23_REPORT.md).

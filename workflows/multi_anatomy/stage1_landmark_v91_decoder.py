@@ -45,8 +45,10 @@ def measured_saddle(tree, bins, mass, a, b, cfg):
     return float(kernel(distance, cfg["density_kernel_sigma"]) @ mass[at])
 
 
-def assign(position, center, shape, cfg):
+def assign(position, center, shape, cfg, *, trace=None):
     if not len(center):
+        if trace is not None:
+            trace["assignment"] = np.full(len(position),"no surviving center",dtype="<U32")
         return np.full(len(position), -1, np.int32)
     distances = np.column_stack([
         np.linalg.norm((position - coordinate) / extent, axis=1)
@@ -54,11 +56,16 @@ def assign(position, center, shape, cfg):
     ])
     membership = distances.argmin(axis=1).astype(np.int32)
     closest = distances[np.arange(len(position)), membership]
-    eligible = closest <= cfg["assignment_max"]
+    in_range = closest <= cfg["assignment_max"]
+    separated = np.ones(len(position),bool)
     if len(center) >= 2:
         second = np.partition(distances, 1, axis=1)[:, 1]
-        eligible &= second - closest >= cfg["assignment_margin"]
-    membership[~eligible] = -1
+        separated = second - closest >= cfg["assignment_margin"]
+    if trace is not None:
+        trace["assignment"] = np.select((~in_range & ~separated,~in_range,~separated),
+            ("distance and margin","distance rejection","margin rejection"),default="admitted").astype("<U32")
+        trace["closest"] = closest
+    membership[~(in_range & separated)] = -1
     return membership
 
 
@@ -75,7 +82,7 @@ def update_shape(position, membership, centers, shape, cfg):
     return centers, shape, keep
 
 
-def discover(xyz, position, probability, cfg):
+def discover(xyz, position, probability, cfg, *, trace=None):
     bins, physical, mass, count, bin_id = weighted_bins(xyz, position, probability, cfg["measured_pooling_mm"])
     tree, density, parent = density_modes(bins, mass, cfg)
     basin_count = np.bincount(parent, weights=count, minlength=len(bins))
@@ -110,7 +117,7 @@ def discover(xyz, position, probability, cfg):
         membership = assign(position, center, shape, cfg)
         center, shape, keep = update_shape(position, membership, center, shape, cfg)
         chosen = chosen[keep]
-    membership = assign(position, center, shape, cfg)
+    membership = assign(position, center, shape, cfg, trace=trace)
     count_after = np.bincount(membership[membership >= 0], minlength=len(center))
     keep = count_after >= cfg["minimum_measured_cluster"]
     remap = np.full(len(center) + 1, -1, np.int32)
@@ -129,10 +136,18 @@ def discover(xyz, position, probability, cfg):
     labels = np.array(reason, dtype="<U28")
     labels[(output_id < 0) & (labels == "candidate")] = "weak final support"
     labels[output_id >= 0] = "accepted"
+    if trace is not None:
+        peak_lookup = np.full(len(bins),-1,dtype=int)
+        peak_lookup[peaks] = np.arange(len(peaks))
+        trace["basin_id"] = peak_lookup[parent[bin_id]]
+        trace["basin_fate"] = labels[trace["basin_id"]]
+        trace["assignment"][membership >= 0] = "accepted"
+        failed_size = (membership < 0) & (trace["assignment"] == "admitted")
+        trace["assignment"][failed_size] = "final center below minimum"
     return membership, marker, final_center, output_id, basin_count[peaks].astype(np.int32), labels
 
 
-def decode(xyz, probability, cfg, factor, *, embedding=None, votes=None):
+def decode(xyz, probability, cfg, factor, *, embedding=None, votes=None, trace=None):
     """Use identical center discovery for XYZ, frozen embeddings and predicted votes."""
     xyz = np.asarray(xyz, dtype=np.float64)
     probability = np.asarray(probability)
@@ -155,13 +170,23 @@ def decode(xyz, probability, cfg, factor, *, embedding=None, votes=None):
     membership = np.full(len(xyz), -1, np.int32)
     output = {k: [] for k in ("centers_xyz_mm", "center_part", "center_instance_id", "center_support", "center_status")}
     next_id = 0
+    if trace is not None:
+        trace["routing"] = np.select((semantic==3,score<cfg["semantic_min_probability"]),
+                                      ("Sacrum route","below confidence"),default="pending").astype("<U32")
+        trace["basin_id"] = np.full(len(xyz),-1,dtype=np.int32)
+        trace["basin_fate"] = np.full(len(xyz),"not routed",dtype="<U28")
     for part in range(3):
         at = np.flatnonzero((score >= cfg["semantic_min_probability"]) & (semantic == part))
         if not len(at):
             continue
         base = np.array(cfg["bandwidth_mm"][part], dtype=float) * factor
         scale = np.r_[base, np.repeat(np.exp(np.log(base).mean()), coordinates.shape[1] - 3)]
-        m, marker, c, labels, support, reason = discover(xyz[at], coordinates[at] / scale, score[at], cfg)
+        local_trace = {} if trace is not None else None
+        m, marker, c, labels, support, reason = discover(xyz[at], coordinates[at] / scale, score[at], cfg,trace=local_trace)
+        if trace is not None:
+            trace["routing"][at] = local_trace["assignment"]
+            trace["basin_id"][at] = local_trace["basin_id"]
+            trace["basin_fate"][at] = local_trace["basin_fate"]
         if embedding is None:
             marker = c * scale
         membership[at[m >= 0]] = m[m >= 0] + next_id

@@ -95,6 +95,15 @@
         </div>
         <dl id="factor-audit-content"></dl>
       </details>
+      <details class="panel identity-audit" id="representation-audit" hidden>
+        <summary>Representation audit</summary>
+        <div class="factor-controls">
+          <label>Color <select id="representation-color"></select></label>
+          <label>Cluster <select id="representation-cluster"></select></label>
+        </div>
+        <dl id="representation-audit-content"></dl>
+        <canvas id="representation-embedding" width="560" height="220" style="width:100%;height:auto" aria-label="Case-local embedding projection"></canvas>
+      </details>
       <p class="stage-note" id="stage-note"></p>
       <footer><div><a href="START_HERE.md">Guide and data sources</a> · <a id="usd-link" download>Case USD file</a></div><span>Development simulator data · Clinical validation not established</span></footer>
     </section>

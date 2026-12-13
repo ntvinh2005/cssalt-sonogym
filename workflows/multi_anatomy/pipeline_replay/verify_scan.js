@@ -240,8 +240,8 @@ async function main() {
       await wait(`state.data.variant==="${variant}" && !scanRaster.hidden && !state.loading`);
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
-      assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods.P2.values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant)) {
+      assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
+      if (requiredVariants.includes(variant) && variant!=="V24") {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -374,6 +374,31 @@ async function main() {
       await wait('state.data.id==="s1372" && state.data.variant==="V23" && !state.loading');
       assert.equal(await read("state.data.landmarkActor.scope"),"unavailable");
       console.log("PASS V23 measured and perfect correspondence layering, six-state beliefs and sealed vertex alignment");
+    }
+    if (await read("Boolean(configurations.representationAudit)")) {
+      await read('loadCase("s1391","V24"); true');
+      await wait('state.data.id==="s1391" && state.data.variant==="V24" && !state.loading');
+      assert(await read('!state.data.graph && ["V24R1","V24R2"].every(k=>state.data.representations[k].membership.length===state.data.vertex.length)'));
+      await read('setStage(2); $("representation-audit").open=true; true');
+      await wait('Number($("representation-embedding").dataset.points)===state.data.vertex.length');
+      assert(!loaded.some(url=>url.endsWith("representation-evaluator.js")));
+      await read('$("method").value="V24R1"; $("method").dispatchEvent(new Event("change")); true');
+      await wait('$("representation-audit-content").textContent.includes("Mean semantic confidence") && state.method==="V24R1"');
+      await shot("v24-measured-representation");
+      if(await read("Boolean(state.data.methods.V24G1)")){
+        await read('$("method").value="V24G1"; $("method").dispatchEvent(new Event("change")); true');
+        await wait('state.method==="V24G1" && state.data.representations.V24G1.membership.length===state.data.vertex.length');
+        assert(await read('!state.data.graph && !state.data.graphDetails && state.data.methods.V24G1.values.every(x=>x===0)'));
+      }
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Evaluator-only cluster loss")');
+      await read('$("representation-color").value="Mixed levels"; $("representation-color").dispatchEvent(new Event("change")); true');
+      await shot("v24-evaluator-mixed-levels");
+      await read('flipReference(); true');
+      await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
+      await read('loadCase("s1233","V24"); true');
+      await wait('state.data.id==="s1233" && state.data.variant==="V24" && !state.loading');
+      console.log("PASS V24 measured and reference layering, embeddings, cluster switching and no stale graph");
     }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }

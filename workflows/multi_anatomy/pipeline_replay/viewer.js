@@ -100,6 +100,14 @@ async function loadCase(id,variant) {
       if(data.correspondenceActor.case!==id) throw new Error("Unexpected landmark correspondence dataset");
       Object.assign(data.methods,data.correspondenceActor.methods);
     }
+    if(configurations?.representationAudit?.[selected]){
+      data.representationAudit=await fileScript("cases/"+id+"/representation-actor.js","SONO_REPRESENTATION_ACTOR");
+      if(data.representationAudit.case!==id) throw new Error("Unexpected representation dataset");
+      data.methods=data.representationAudit.methods;
+      data.representations=data.representationAudit.representations;
+      data.graph=null;
+      data.graphDetails=null;
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -132,7 +140,8 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method=data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    if(data.representationAudit && state.stage===3) state.stage=2;
+    state.method=data.representationAudit ? "V24R2" : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -160,6 +169,7 @@ async function loadCase(id,variant) {
     update(true);
     updateIdentityAudit();
     updateFactorAudit();
+    updateRepresentationAudit();
   } catch(error) {
     message("Unable to load case "+id+". If you opened the offline viewer, extract the entire ZIP first.");
     console.error(error);
@@ -192,6 +202,7 @@ function flipReference() {
     update(true);
     updateIdentityAudit();
     updateFactorAudit();
+    updateRepresentationAudit();
     return;
   }
   const data=state.data;
@@ -200,9 +211,10 @@ function flipReference() {
     if(state.data!==data) return;
     if(ref.id!==data.id || ref.variant!==data.payloadVariant) throw new Error("Unexpected reference dataset");
     state.reference=typed(ref.owner,Uint8Array);
-    setStage(3);
+    setStage(data.representationAudit ? 2 : 3);
     updateIdentityAudit();
     updateFactorAudit();
+    updateRepresentationAudit();
   }).catch(e=>{message("Unable to load the reference comparison."); console.error(e);})
     .finally(()=>{$("reference").disabled=false;});
 }
@@ -710,7 +722,99 @@ function drawUltrasound() {
   });
 }
 
+function representationColor(i,repr){
+  const data=state.data;
+  const mode=$("representation-color").value;
+  const membership=repr.membership[i];
+  const part=repr.semantic[i];
+  const truth=state.reference ? data.representationTruth : null;
+  if(mode==="Unclustered") return membership<0&&part<3 ? "#ffb570" : "#344654";
+  if(mode==="Semantic") return semantics[part]??semantics[4];
+  if(mode==="Mixed levels" && truth) return truth.arms[state.method]?.clusters[membership]?.oracle_loss>0 ? "#ff7384" : "#344654";
+  if(mode==="Qualified ownership" && truth) return truth.qualified[i] ? levels[truth.owner[i]] : "#344654";
+  return part===3 ? semantics[3] : membership<0 ? semantics[4] : groups[membership%groups.length];
+}
+
+async function updateRepresentationAudit(){
+  const data=state.data,panel=$("representation-audit");
+  if(!panel) return;
+  const record=data?.representationAudit;
+  panel.hidden=!record;
+  if(!record || !panel.open) return;
+  const key=state.method, method=data.methods[key], actor=record.arms[key];
+  if(!actor) return;
+  const repr=data.representations[method.representation];
+  if(state.reference&&!data.representationTruth) {
+    try {
+      const q=await fileScript("cases/"+data.id+"/representation-evaluator.js","SONO_REPRESENTATION_EVALUATOR");
+      if(state.data!==data || !state.reference || key!==state.method) return;
+      if(q.case!==data.id) throw new Error("Unexpected representation reference");
+      q.owner=typed(q.owner,Uint8Array);
+      q.qualified=typed(q.qualified,Uint8Array);
+      data.representationTruth=q;
+    } catch(error) { console.error(error); return; }
+  }
+  const truth=state.reference ? data.representationTruth?.arms[key] : null;
+  const color=$("representation-color"), previous=color.value;
+  const colors=["Clusters","Semantic","Unclustered",...(truth?["Mixed levels","Qualified ownership"]:[])];
+  if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
+    color.replaceChildren(...colors.map(v=>new Option(v,v)));
+    if(colors.includes(previous)) color.value=previous;
+  }
+  const cluster=$("representation-cluster");
+  const ids=Object.keys(actor.clusters);
+  if(cluster.dataset.method!==data.id+key){
+    cluster.dataset.method=data.id+key;
+    cluster.replaceChildren(...ids.map(k=>new Option("C"+k+" · "+actor.clusters[k].count+" points",k)));
+  }
+  const selected=actor.clusters[cluster.value];
+  const content=$("representation-audit-content");
+  content.replaceChildren();
+  function add(k,v){
+    const term=document.createElement("dt"),value=document.createElement("dd");
+    term.textContent=k;value.textContent=v;content.append(term,value);
+  }
+  add("Measured clusters",ids.length);
+  if(selected){
+    add("Cluster extent",selected.extent.map(v=>v.toFixed(1)).join(" × ")+" mm");
+    add("Cluster center",selected.center.map(v=>v.toFixed(1)).join(", ")+" mm");
+  }
+  if(truth){
+    add("Evaluator-only level oracle",truth.oracle+" / "+truth.qualified);
+    add("Evaluator-only unclustered qualified points",truth.unclustered);
+    const q=truth.clusters[cluster.value];
+    if(q) add("Evaluator-only cluster loss",q.oracle_loss+" · "+q.counts.map((n,i)=>"L"+(i+1)+" "+n).join(" · "));
+  }
+  const e=(data.representationPlots??={});
+  e[actor.embedding]??=typed(record.features[actor.embedding],Float32Array);
+  const conf=(data.representationConfidence??={});
+  conf[actor.embedding]??=typed(record.confidence[actor.embedding],Float32Array);
+  if(selected){
+    let sum=0;
+    for(let i=0;i<repr.membership.length;i++) if(repr.membership[i]===Number(cluster.value)) sum+=conf[actor.embedding][i];
+    add("Mean semantic confidence",(sum/selected.count).toFixed(3));
+  }
+  add("Embedding view","Two case-local axes");
+  const canvas=$("representation-embedding"), ctx=canvas.getContext("2d");
+  const xy=e[actor.embedding];
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for(let i=0;i<xy.length;i+=2){x0=Math.min(x0,xy[i]);x1=Math.max(x1,xy[i]);y0=Math.min(y0,xy[i+1]);y1=Math.max(y1,xy[i+1]);}
+  ctx.fillStyle="#101923";ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<xy.length;i+=2){
+    const k=i/2;
+    ctx.fillStyle=representationColor(k,repr);
+    const m=repr.membership[k]===Number(cluster.value) ? 3 : 1.8;
+    ctx.fillRect(8+(canvas.width-16)*(xy[i]-x0)/Math.max(1e-9,x1-x0),8+(canvas.height-16)*(y1-xy[i+1])/Math.max(1e-9,y1-y0),m,m);
+  }
+  canvas.dataset.points=String(xy.length/2);
+  drawCloud();
+}
+$("representation-audit")?.addEventListener("toggle",updateRepresentationAudit);
+for(const id of ["representation-color","representation-cluster"]) $(id)?.addEventListener("change",updateRepresentationAudit);
+
 function colorFor(i,repr,method) {
+  if(state.data.representationAudit && state.stage>=2 && state.method.startsWith("V24"))
+    return representationColor(i,repr);
   if(state.stage===2){
     if(repr.semantic[i]===3) return semantics[3];
     const member=repr.membership[i];
@@ -1057,7 +1161,7 @@ $("search").addEventListener("input",catalogList);
 $("reconstruction").addEventListener("change",e=>state.data && loadCase(state.data.id,e.target.value));
 $("show-graph").addEventListener("change",drawCloud);
 $("show-additions").addEventListener("change",drawCloud);
-$("method").addEventListener("change",e=>{state.method=e.target.value;state.selectedCluster=null;update(true);});
+$("method").addEventListener("change",e=>{state.method=e.target.value;state.selectedCluster=null;update(true);updateRepresentationAudit();});
 $("reference").addEventListener("click",flipReference);
 $("timeline").addEventListener("input",e=>seek(Number(e.target.value)));
 $("back").addEventListener("click",()=>seek(state.frame-1));
