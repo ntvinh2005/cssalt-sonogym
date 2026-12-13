@@ -1,5 +1,15 @@
 # Setup status
 
+## 2026-12-13 UTC. Stage 1 Model B V25 semantic routing
+
+Frozen V17 predictions and the active G0 decoder reproduced all 44 anatomy
+scenes. S4 raised the retrospective level oracle from 13,898 to 13,997
+of 14,797 qualified points. Every eligible variant failed the locked
+instance-quality gate. Retain S0 and skip downstream compatibility.
+Archived E0 and Model A V3 A2 remain the respective champions.
+
+[Protocol, results and viewer checks](docs/research/PHASE1_MODEL_B_V25_REPORT.md)
+
 ## Phase 1 Model B V24
 
 The audit reproduced the R2 retrospective Perfect Cluster Oracle of 13,898 / 14,797 and reconciled 614 omissions plus 285 mixed-level errors. Perfect semantic routing added 466 evaluator-only points. A spatial split gained 61 retrospective points but failed the instance-quality gate. E0 and official R2/G0 remain in place. See the [V24 report](docs/research/PHASE1_MODEL_B_V24_REPORT.md).

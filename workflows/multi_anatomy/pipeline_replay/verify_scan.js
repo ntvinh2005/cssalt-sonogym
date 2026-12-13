@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[];
+  const rows=[], routingCases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -241,7 +241,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && variant!=="V24") {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant)) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -375,7 +375,7 @@ async function main() {
       assert.equal(await read("state.data.landmarkActor.scope"),"unavailable");
       console.log("PASS V23 measured and perfect correspondence layering, six-state beliefs and sealed vertex alignment");
     }
-    if (await read("Boolean(configurations.representationAudit)")) {
+    if (await read("Boolean(configurations.representationAudit?.V24)")) {
       await read('loadCase("s1391","V24"); true');
       await wait('state.data.id==="s1391" && state.data.variant==="V24" && !state.loading');
       assert(await read('!state.data.graph && ["V24R1","V24R2"].every(k=>state.data.representations[k].membership.length===state.data.vertex.length)'));
@@ -400,11 +400,45 @@ async function main() {
       await wait('state.data.id==="s1233" && state.data.variant==="V24" && !state.loading');
       console.log("PASS V24 measured and reference layering, embeddings, cluster switching and no stale graph");
     }
+    if (await read("Boolean(configurations.representationAudit?.V25)")) {
+      assert(!loaded.some(url=>url.endsWith("routing-evaluator.js")));
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        await read(`loadCase("${id}","V25"); true`);
+        await wait(`state.data.id==="${id}" && state.data.variant==="V25" && !state.loading`);
+        assert(await read(`(() => {
+          const d=state.data, r=d.representationAudit, n=d.vertex.length;
+          return !state.reference && !d.graph && !d.graphDetails
+            && d.xyz.length===3*n && d.vertex.every((v,i)=>v===i)
+            && r.routingAudit.probability.length===4*n && r.routingAudit.conditional.length===3*n
+            && r.routingAudit.lumbar.length===n
+            && Object.entries(r.arms).every(([k,a])=>a.routing.length===n && a.region.length===n
+               && a.context.length===n && a.admission.length===n
+               && d.representations[k].membership.length===n
+               && (k==="V25S0" || d.methods[k].values.every(x=>x===0)));
+        })()`));
+        routingCases.push(id);
+      }
+      assert.equal(routingCases.length,44);
+      assert(!loaded.some(url=>url.endsWith("routing-evaluator.js")));
+      await read('loadCase("s1372","V25"); true');
+      await wait('state.data.id==="s1372" && !state.loading');
+      await read('setStage(2); $("representation-audit").open=true; $("method").value="V25S3"; $("method").dispatchEvent(new Event("change")); true');
+      await wait('$("representation-audit-content").textContent.includes("Conditional TP / SAP / SP") && state.method==="V25S3"');
+      await read('$("representation-color").value="Context recovery"; $("representation-color").dispatchEvent(new Event("change")); true');
+      await shot("v25-routing-actor");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Evaluator-only cluster loss")');
+      assert(loaded.some(url=>url.endsWith("routing-evaluator.js")));
+      await shot("v25-routing-evaluator");
+      await read('flipReference(); true');
+      await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V25 all 44 browser-loaded actor routes, probability inspection and separate evaluator load");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -413,7 +447,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, 75000);
+}, requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),

@@ -147,8 +147,13 @@ def discover(xyz, position, probability, cfg, *, trace=None):
     return membership, marker, final_center, output_id, basin_count[peaks].astype(np.int32), labels
 
 
-def decode(xyz, probability, cfg, factor, *, embedding=None, votes=None, trace=None):
-    """Use identical center discovery for XYZ, frozen embeddings and predicted votes."""
+def decode(xyz, probability, cfg, factor, *, embedding=None, votes=None, trace=None,
+           admission=None):
+    """Discover centers from frozen inputs and an optional explicit (part, admitted) route.
+
+    An admitted point contributes its original probability for the chosen part.
+    The default route keeps the original argmax and confidence threshold.
+    """
     xyz = np.asarray(xyz, dtype=np.float64)
     probability = np.asarray(probability)
     if (xyz.ndim != 2 or xyz.shape[1] != 3 or probability.shape != (len(xyz), 4)
@@ -167,16 +172,25 @@ def decode(xyz, probability, cfg, factor, *, embedding=None, votes=None, trace=N
         raise ValueError("Center-discovery coordinates and bandwidth must be finite")
     score = probability.max(axis=1)
     semantic = probability.argmax(axis=1)
+    admitted = score >= cfg["semantic_min_probability"]
+    if admission is not None:
+        semantic, admitted = map(np.asarray, admission)
+        if (semantic.shape != score.shape or admitted.shape != score.shape
+                or admitted.dtype != np.bool_ or not np.issubdtype(semantic.dtype, np.integer)
+                or not np.isin(semantic, (-1, 0, 1, 2, 3)).all()
+                or not np.isin(semantic[admitted], (0, 1, 2)).all()):
+            raise ValueError("Invalid vertex-aligned semantic admission")
+        score = probability[np.arange(len(xyz)), np.maximum(semantic, 0)]
     membership = np.full(len(xyz), -1, np.int32)
     output = {k: [] for k in ("centers_xyz_mm", "center_part", "center_instance_id", "center_support", "center_status")}
     next_id = 0
     if trace is not None:
-        trace["routing"] = np.select((semantic==3,score<cfg["semantic_min_probability"]),
-                                      ("Sacrum route","below confidence"),default="pending").astype("<U32")
+        trace["routing"] = np.select((semantic == 3, semantic < 0, ~admitted),
+                                      ("Sacrum route", "uncertain region", "below confidence"), default="pending").astype("<U32")
         trace["basin_id"] = np.full(len(xyz),-1,dtype=np.int32)
         trace["basin_fate"] = np.full(len(xyz),"not routed",dtype="<U28")
     for part in range(3):
-        at = np.flatnonzero((score >= cfg["semantic_min_probability"]) & (semantic == part))
+        at = np.flatnonzero(admitted & (semantic == part))
         if not len(at):
             continue
         base = np.array(cfg["bandwidth_mm"][part], dtype=float) * factor

@@ -101,7 +101,15 @@ async function loadCase(id,variant) {
       Object.assign(data.methods,data.correspondenceActor.methods);
     }
     if(configurations?.representationAudit?.[selected]){
-      data.representationAudit=await fileScript("cases/"+id+"/representation-actor.js","SONO_REPRESENTATION_ACTOR");
+      const sheet=configurations.representationAudit[selected]==="routing" ? "routing" : "representation";
+      data.representationSheet=sheet;
+      data.representationAudit=await fileScript("cases/"+id+"/"+sheet+"-actor.js","SONO_REPRESENTATION_ACTOR");
+      const routing=data.representationAudit.routingAudit;
+      if(routing){
+        for(const key of ["probability","lumbar","conditional"]) routing[key]=typed(routing[key],Float32Array);
+        for(const arm of Object.values(data.representationAudit.arms))
+          for(const key of ["routing","region","context","admission"]) arm[key]=typed(arm[key],Uint8Array);
+      }
       if(data.representationAudit.case!==id) throw new Error("Unexpected representation dataset");
       data.methods=data.representationAudit.methods;
       data.representations=data.representationAudit.representations;
@@ -141,7 +149,7 @@ async function loadCase(id,variant) {
     state.reference=null;
     state.buffers=new Map();
     if(data.representationAudit && state.stage===3) state.stage=2;
-    state.method=data.representationAudit ? "V24R2" : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    state.method=data.representationAudit ? (data.representationSheet==="routing" ? "V25S0" : "V24R2") : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -728,6 +736,14 @@ function representationColor(i,repr){
   const membership=repr.membership[i];
   const part=repr.semantic[i];
   const truth=state.reference ? data.representationTruth : null;
+  if(data.representationAudit.routingAudit){
+    const arm=data.representationAudit.arms[state.method], base=data.representationAudit.arms.V25S0;
+    if(mode==="New admission") return arm.admission[i]&&!base.admission[i] ? "#91da80" : "#344654";
+    if(mode==="Context recovery") return arm.context[i] ? "#95deff" : "#344654";
+    if(mode==="Confidence rejection") return data.representationAudit.routingAudit.routes[base.routing[i]]==="below confidence" ? "#ffb570" : "#344654";
+    if(mode==="Uncertain region") return arm.region[i]===0&&membership<0 ? "#dfb4ff" : "#344654";
+    if(mode==="Sacrum changes") return data.representations.V25S0.semantic[i]===3 ? (part===3 ? "#3b7184" : "#ff8d80") : "#344654";
+  }
   if(mode==="Unclustered") return membership<0&&part<3 ? "#ffb570" : "#344654";
   if(mode==="Semantic") return semantics[part]??semantics[4];
   if(mode==="Mixed levels" && truth) return truth.arms[state.method]?.clusters[membership]?.oracle_loss>0 ? "#ff7384" : "#344654";
@@ -740,13 +756,14 @@ async function updateRepresentationAudit(){
   if(!panel) return;
   const record=data?.representationAudit;
   panel.hidden=!record;
+  $("routing-vertex-label").hidden=!record?.routingAudit;
   if(!record || !panel.open) return;
   const key=state.method, method=data.methods[key], actor=record.arms[key];
   if(!actor) return;
   const repr=data.representations[method.representation];
   if(state.reference&&!data.representationTruth) {
     try {
-      const q=await fileScript("cases/"+data.id+"/representation-evaluator.js","SONO_REPRESENTATION_EVALUATOR");
+      const q=await fileScript("cases/"+data.id+"/"+data.representationSheet+"-evaluator.js","SONO_REPRESENTATION_EVALUATOR");
       if(state.data!==data || !state.reference || key!==state.method) return;
       if(q.case!==data.id) throw new Error("Unexpected representation reference");
       q.owner=typed(q.owner,Uint8Array);
@@ -756,7 +773,7 @@ async function updateRepresentationAudit(){
   }
   const truth=state.reference ? data.representationTruth?.arms[key] : null;
   const color=$("representation-color"), previous=color.value;
-  const colors=["Clusters","Semantic","Unclustered",...(truth?["Mixed levels","Qualified ownership"]:[])];
+  const colors=["Clusters","Semantic","Unclustered",...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership"]:[])];
   if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
     color.replaceChildren(...colors.map(v=>new Option(v,v)));
     if(colors.includes(previous)) color.value=previous;
@@ -775,6 +792,22 @@ async function updateRepresentationAudit(){
     term.textContent=k;value.textContent=v;content.append(term,value);
   }
   add("Measured clusters",ids.length);
+  if(record.routingAudit){
+    const input=$("routing-vertex"), routing=record.routingAudit, base=record.arms.V25S0;
+    input.max=repr.membership.length-1;
+    const i=Math.min(Number(input.max),Math.max(0,Math.trunc(input.valueAsNumber||0)));
+    const format=(a,start,n)=>Array.from(a.subarray(start,start+n),x=>x.toFixed(3)).join(" / ");
+    const desc=(r,representation)=>routing.routes[r.routing[i]]+" · "+(["TP","SAP","SP","Sacrum","Other"][representation.semantic[i]])
+      +" · "+(representation.membership[i]<0 ? "no cluster" : "C"+representation.membership[i]);
+    add("Original TP / SAP / SP / Sacrum",format(routing.probability,i*4,4));
+    add("Lumbar / Sacrum support",routing.lumbar[i].toFixed(3)+" / "+routing.probability[i*4+3].toFixed(3));
+    add("Conditional TP / SAP / SP",format(routing.conditional,i*3,3));
+    add("Original route",desc(base,data.representations.V25S0));
+    add("Current route",desc(actor,repr));
+    add("Region status",["Uncertain","Lumbar","Sacrum"][actor.region[i]]);
+    add("Cranial Sacrum edge", [actor.originalAnchorEdge,actor.anchorEdge].map(v=>v==null?"Unavailable":v.toFixed(1)+" mm").join(" → "));
+    add("Measured Sacrum regions",actor.anchorRegions);
+  }
   if(selected){
     add("Cluster extent",selected.extent.map(v=>v.toFixed(1)).join(" × ")+" mm");
     add("Cluster center",selected.center.map(v=>v.toFixed(1)).join(", ")+" mm");
@@ -810,10 +843,10 @@ async function updateRepresentationAudit(){
   drawCloud();
 }
 $("representation-audit")?.addEventListener("toggle",updateRepresentationAudit);
-for(const id of ["representation-color","representation-cluster"]) $(id)?.addEventListener("change",updateRepresentationAudit);
+for(const id of ["representation-color","representation-cluster","routing-vertex"]) $(id)?.addEventListener("change",updateRepresentationAudit);
 
 function colorFor(i,repr,method) {
-  if(state.data.representationAudit && state.stage>=2 && state.method.startsWith("V24"))
+  if(state.data.representationAudit && state.stage>=2 && state.data.representationAudit.arms[state.method])
     return representationColor(i,repr);
   if(state.stage===2){
     if(repr.semantic[i]===3) return semantics[3];

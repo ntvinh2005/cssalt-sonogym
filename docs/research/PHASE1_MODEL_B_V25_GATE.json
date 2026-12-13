@@ -1,0 +1,35 @@
+{
+  "arms": {
+    "S1": {
+      "failures": [
+        "D28 instance quality",
+        "retrospective instance quality"
+      ],
+      "pass": false
+    },
+    "S2": {
+      "failures": [
+        "D28 instance quality",
+        "retrospective instance quality"
+      ],
+      "pass": false
+    },
+    "S3": {
+      "failures": [
+        "D28 instance quality",
+        "retrospective instance quality"
+      ],
+      "pass": false
+    },
+    "S4": {
+      "failures": [
+        "D28 instance quality",
+        "retrospective instance quality"
+      ],
+      "pass": false
+    }
+  },
+  "downstream_eligible": false,
+  "selected": "S0",
+  "selection_sha256": "45641ece95d7c2ba3537aa9c6a31f280c81a69a98084adbc892bae79eb0213e7"
+}

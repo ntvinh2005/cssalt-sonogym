@@ -1,0 +1,31 @@
+{
+  "baseline": "7b47f70ade6d54738eb57992d842d16aa3c8f302",
+  "confidence": [0.55, 0.50],
+  "hierarchical": [
+    {"lumbar": 0.57, "part_given_lumbar": 0.58, "part": 0.32},
+    {"lumbar": 0.52, "part_given_lumbar": 0.55, "part": 0.29}
+  ],
+  "recovery": {
+    "lumbar": 0.46, "part_given_lumbar": 0.52, "part": 0.26,
+    "embedding_radius": 0.40, "neighbors": 3, "spatial_radius_mm": 3.0,
+    "sacrum_core_probability": 0.65, "sacrum_clearance_mm": 2.5,
+    "maximum_scene_fraction": 0.04, "maximum_instance_growth": 0.10
+  },
+  "evidence_strata_sacrum": [0.50, 0.55, 0.75, 1.01],
+  "fit": {
+    "max_true_sacrum_consumed_fraction": 0.005,
+    "max_anchor_displacement_mm": 2.0,
+    "min_positive_anatomies_per_fold": 2
+  },
+  "gate": {
+    "d28_net_minimum": 25, "d28_improved_anatomies_minimum": 2,
+    "min_ci_lower": 0.0, "sacrum_macro_drop_max": 0.0025,
+    "max_anchor_displacement_mm": 2.0, "max_boundary_p90_regression_mm": 1.0,
+    "maximum_cluster_count_growth_fraction": 0.05,
+    "maximum_fragmentation_increase_fraction": 0.05,
+    "maximum_tiny_cluster_increase": 0,
+    "maximum_strict_recovery_loss": 0
+  },
+  "bootstrap_seed": 61,
+  "bootstrap_draws": 10000
+}
