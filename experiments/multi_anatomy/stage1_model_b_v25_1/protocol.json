@@ -1,0 +1,24 @@
+{
+  "reference": "af2181f3ea3eb5421ee4ec61d4fdb1ce8b948084",
+  "arms": {"D0": "S0", "D1": "S1", "D2": "S3", "D3": "S4"},
+  "expected": {
+    "D28": {"native_den": 35401, "full_den": 51113, "lumbar_den": 17592, "D0": [28652, 43920, 11479], "E0": [30506, 45058, 12607], "oracle": [33955, 34240, 34048, 34219]},
+    "calibration": {"native_den": 6519, "full_den": 8190, "lumbar_den": 2998, "D0": [6079, 7393, 2262], "E0": [5934, 7221, 2198], "oracle": [6187, 6215, 6195, 6218]},
+    "retrospective": {"native_den": 14797, "full_den": 23485, "lumbar_den": 7548, "D0": [12208, 20733, 5129], "E0": [11625, 20103, 4874], "oracle": [13898, 13986, 13927, 13997]}
+  },
+  "promotion": {
+    "min_d28_lumbar_gain": 25,
+    "min_d28_improved_anatomies": 2,
+    "min_preservation": 0.99,
+    "catastrophe_threshold": 0.20,
+    "max_sacrum_macro_drop": 0.0025,
+    "max_raw_edge_shift_mm": 2.0,
+    "max_selected_edge_error_increase_mm": 2.0,
+    "minimum_d28_lumbar_ci_lower": 0.0
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 61,
+  "small_cluster_vertices": 12,
+  "marginal_purity_delta": 0.02,
+  "marginal_coverage_delta": 0.05
+}

@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "D1": {
+      "capacity_improved": true,
+      "complete_promotion": false,
+      "vs_R0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation below 99%",
+          "D28 newly catastrophic",
+          "D28 fixed lumbar efficacy",
+          "calibration shared preservation below 99%",
+          "retrospective shared preservation below 99%"
+        ],
+        "passes": false
+      },
+      "vs_same": {
+        "failures": [
+          "D28 shared preservation below 99%",
+          "D28 fixed lumbar efficacy",
+          "retrospective shared preservation below 99%"
+        ],
+        "passes": false
+      }
+    },
+    "D2": {
+      "capacity_improved": true,
+      "complete_promotion": false,
+      "vs_R0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation below 99%",
+          "D28 newly catastrophic",
+          "D28 fixed lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation below 99%",
+          "retrospective shared preservation below 99%"
+        ],
+        "passes": false
+      },
+      "vs_same": {
+        "failures": [
+          "D28 native numbering does not improve",
+          "D28 fixed lumbar efficacy",
+          "D28 Sacrum protection"
+        ],
+        "passes": false
+      }
+    },
+    "D3": {
+      "capacity_improved": true,
+      "complete_promotion": false,
+      "vs_R0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation below 99%",
+          "D28 newly catastrophic",
+          "D28 fixed lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation below 99%",
+          "retrospective shared preservation below 99%"
+        ],
+        "passes": false
+      },
+      "vs_same": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation below 99%",
+          "D28 native numbering does not improve",
+          "D28 fixed lumbar efficacy",
+          "D28 Sacrum protection",
+          "retrospective shared preservation below 99%"
+        ],
+        "passes": false
+      }
+    }
+  },
+  "protocol": "8653f1a9549e0d276cb2989df76c49e7d6a6f75e1b20b1ebd10670261e505098"
+}

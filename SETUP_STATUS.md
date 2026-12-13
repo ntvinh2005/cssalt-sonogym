@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-13 UTC. Stage 1 Model B V25.1 end-to-end routing diagnostic
+
+The independent frozen R2 recipe reproduced D0 on 44 anatomy cases. S1
+added 954 native and 405 fixed lumbar correct labels across the cohort,
+but missed the D28 and retrospective lumbar preservation requirement.
+S3 lost 141 previously correct D28 native labels despite zero
+representation-oracle damage. S4 raised D28 candidate capacity by 822
+and reduced emitted native correctness by 90. Keep S0 and the retained
+R2/G0 and E0 methods.
+
+[Protocol, results and viewer checks](docs/research/PHASE1_MODEL_B_V25_1_REPORT.md)
+
 ## 2026-12-13 UTC. Stage 1 Model B V25 semantic routing
 
 Frozen V17 predictions and the active G0 decoder reproduced all 44 anatomy

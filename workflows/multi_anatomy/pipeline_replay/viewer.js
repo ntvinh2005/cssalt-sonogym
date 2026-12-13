@@ -116,6 +116,10 @@ async function loadCase(id,variant) {
       data.graph=null;
       data.graphDetails=null;
     }
+    if(data.representationAudit?.numbering){
+      if(data.representationAudit.case!==id) throw new Error("Unexpected numbered routing dataset");
+      data.representationAudit.recovered=typed(data.representationAudit.recovered,Uint8Array);
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -148,8 +152,8 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    if(data.representationAudit && state.stage===3) state.stage=2;
-    state.method=data.representationAudit ? (data.representationSheet==="routing" ? "V25S0" : "V24R2") : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    if(data.representationAudit && !data.representationAudit.numbering && state.stage===3) state.stage=2;
+    state.method=data.representationAudit?.numbering ? "P2" : data.representationAudit ? (data.representationSheet==="routing" ? "V25S0" : "V24R2") : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -219,7 +223,15 @@ function flipReference() {
     if(state.data!==data) return;
     if(ref.id!==data.id || ref.variant!==data.payloadVariant) throw new Error("Unexpected reference dataset");
     state.reference=typed(ref.owner,Uint8Array);
-    setStage(data.representationAudit ? 2 : 3);
+    if(data.representationAudit?.numbering && ref.numberingAudit){
+      const q=ref.numberingAudit;
+      if(q.case!==data.id) throw new Error("Unexpected numbered routing evaluation");
+      q.owner=state.reference;
+      q.qualified=typed(q.qualified,Uint8Array);
+      q.lostMask=typed(q.lostMask,Uint8Array);
+      data.representationTruth=q;
+    }
+    setStage(data.representationAudit && !data.representationAudit.numbering ? 2 : 3);
     updateIdentityAudit();
     updateFactorAudit();
     updateRepresentationAudit();
@@ -744,6 +756,11 @@ function representationColor(i,repr){
     if(mode==="Uncertain region") return arm.region[i]===0&&membership<0 ? "#dfb4ff" : "#344654";
     if(mode==="Sacrum changes") return data.representations.V25S0.semantic[i]===3 ? (part===3 ? "#3b7184" : "#ff8d80") : "#344654";
   }
+  if(data.representationAudit.numbering){
+    if(mode==="Recovered support") return data.representationAudit.recovered[i] ? "#95deff" : "#344654";
+    if(mode==="Lost strict support" && truth) return truth.lostMask[i] ? "#ff7384" : "#344654";
+    if(mode==="Numbering") return part===3 ? semantics[3] : levels[data.methods[state.method].values[i]];
+  }
   if(mode==="Unclustered") return membership<0&&part<3 ? "#ffb570" : "#344654";
   if(mode==="Semantic") return semantics[part]??semantics[4];
   if(mode==="Mixed levels" && truth) return truth.arms[state.method]?.clusters[membership]?.oracle_loss>0 ? "#ff7384" : "#344654";
@@ -761,7 +778,7 @@ async function updateRepresentationAudit(){
   const key=state.method, method=data.methods[key], actor=record.arms[key];
   if(!actor) return;
   const repr=data.representations[method.representation];
-  if(state.reference&&!data.representationTruth) {
+  if(state.reference&&!data.representationTruth&&!record.numbering) {
     try {
       const q=await fileScript("cases/"+data.id+"/"+data.representationSheet+"-evaluator.js","SONO_REPRESENTATION_EVALUATOR");
       if(state.data!==data || !state.reference || key!==state.method) return;
@@ -773,10 +790,11 @@ async function updateRepresentationAudit(){
   }
   const truth=state.reference ? data.representationTruth?.arms[key] : null;
   const color=$("representation-color"), previous=color.value;
-  const colors=["Clusters","Semantic","Unclustered",...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership"]:[])];
+  const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering?["Lost strict support"]:[])]:[])];
   if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
     color.replaceChildren(...colors.map(v=>new Option(v,v)));
-    if(colors.includes(previous)) color.value=previous;
+    if(colors.includes(previous) && color.dataset.variant===data.variant) color.value=previous;
+    color.dataset.variant=data.variant;
   }
   const cluster=$("representation-cluster");
   const ids=Object.keys(actor.clusters);
@@ -807,6 +825,18 @@ async function updateRepresentationAudit(){
     add("Region status",["Uncertain","Lumbar","Sacrum"][actor.region[i]]);
     add("Cranial Sacrum edge", [actor.originalAnchorEdge,actor.anchorEdge].map(v=>v==null?"Unavailable":v.toFixed(1)+" mm").join(" → "));
     add("Measured Sacrum regions",actor.anchorRegions);
+  }
+  if(record.numbering){
+    add("Selected candidate",actor.candidateId+" of "+actor.candidateCount+(actor.rank==null ? "" : " · S2 rank "+actor.rank));
+    add("P2 decision",actor.reason);
+    add("Measured Sacrum edge",actor.rawEdge==null?"Unavailable":actor.rawEdge.toFixed(1)+" mm");
+    add("Selected Sacrum edge",actor.selectedEdge==null?"Unavailable":actor.selectedEdge.toFixed(1)+" mm"+(actor.selectedSource?" · "+actor.selectedSource:""));
+    add("Measured Sacrum regions",actor.regionCount);
+    add("Recovered measured vertices",record.recovered.reduce((n,v)=>n+v,0));
+    if(truth){
+      add("Evaluator-only actual / candidate oracle",truth.actual+" / "+truth.candidateOracle+" of "+truth.qualified);
+      add("Evaluator-only lost strict instances",truth.lostMatches.join(", ") || "None");
+    }
   }
   if(selected){
     add("Cluster extent",selected.extent.map(v=>v.toFixed(1)).join(" × ")+" mm");
@@ -846,7 +876,8 @@ $("representation-audit")?.addEventListener("toggle",updateRepresentationAudit);
 for(const id of ["representation-color","representation-cluster","routing-vertex"]) $(id)?.addEventListener("change",updateRepresentationAudit);
 
 function colorFor(i,repr,method) {
-  if(state.data.representationAudit && state.stage>=2 && state.data.representationAudit.arms[state.method])
+  if(state.data.representationAudit && state.stage>=2 && state.data.representationAudit.arms[state.method] &&
+      (!state.data.representationAudit.numbering || ($("representation-audit").open && $("representation-color").value!=="Numbering")))
     return representationColor(i,repr);
   if(state.stage===2){
     if(repr.semantic[i]===3) return semantics[3];

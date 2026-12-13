@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[], routingCases=[];
+  const rows=[], routingCases=[], numberedRoutingCases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -241,7 +241,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant)) {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_")) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -434,11 +434,49 @@ async function main() {
       await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V25 all 44 browser-loaded actor routes, probability inspection and separate evaluator load");
     }
+    if (await read("Boolean(configurations.numberedRouting)")) {
+      const variants=await read("configurations.numberedRouting");
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        for(const variant of variants){
+          await read(`loadCase("${id}","${variant}"); true`);
+          await wait(`state.data.id==="${id}" && state.data.variant==="${variant}" && !state.loading`);
+          assert(await read(`(() => {
+            const d=state.data, n=d.vertex.length, repr=d.representations["J-Long"];
+            const ids=new Set(repr.membership);
+            return !state.reference && !d.representationTruth && d.xyz.length===3*n
+              && d.vertex.every((v,i)=>v===i) && repr.membership.length===n
+              && d.methods.P2.values.length===n && d.representationAudit.recovered.length===n
+              && d.graph.length===6*d.graphDetails.edges.length
+              && d.graphDetails.edges.every(edge=>edge.every(i=>ids.has(i)))
+              && d.graphDetails.probability.every(p=>p.length===9)
+              && d.graphDetails.probability.length===d.graphDetails.edges.length;
+          })()`));
+        }
+        numberedRoutingCases.push(id);
+      }
+      assert.equal(numberedRoutingCases.length,44);
+      const beforeInspector=loaded.length;
+      await read('loadCase("s1372","V25_1_D3"); true');
+      await wait('state.data.id==="s1372" && state.data.variant==="V25_1_D3" && !state.loading');
+      await read('setStage(3); $("representation-audit").open=true; $("show-graph").checked=true; drawCloud(); true');
+      await wait('$("representation-audit-content").textContent.includes("Selected candidate")');
+      assert(!loaded.slice(beforeInspector).some(url=>url.endsWith("-evaluation.js")));
+      assert(await read('state.data.methods.P2.values.some(v=>v>0) && state.data.graph.length>0'));
+      await shot("v25-1-numbering-actor");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Evaluator-only lost strict instances")');
+      assert(loaded.slice(beforeInspector).some(url=>url.endsWith("V25_1_D3-evaluation.js")));
+      await read('$("representation-color").value="Lost strict support"; $("representation-color").dispatchEvent(new Event("change")); true');
+      await shot("v25-1-instance-evaluator");
+      await read('flipReference(); true');
+      await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V25.1 all 176 numbered variants, aligned actor graph, recovery and evaluator switching");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -447,7 +485,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, requiredVariants.includes("V25") ? 150000 : 75000);
+}, requiredVariants.some(k=>k.startsWith("V25_1_")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),
