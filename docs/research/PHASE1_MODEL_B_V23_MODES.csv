@@ -1,0 +1,13 @@
+scope,class,total,original_pass,joint_pass,available_to_joint_gate,structured_gate_pass,s1_verified
+original_7,correct,6,5,5,6,5,5
+original_7,incorrect,1,0,0,0,1,1
+original_7,mixed,2,0,1,1,1,1
+original_7,unresolved,0,0,0,0,0,0
+additional_21,correct,12,10,11,12,11,11
+additional_21,incorrect,5,1,1,2,2,2
+additional_21,mixed,11,6,6,7,6,6
+additional_21,unresolved,3,0,1,1,1,1
+D28,correct,18,15,16,18,16,16
+D28,incorrect,6,1,1,2,3,3
+D28,mixed,13,6,7,8,7,7
+D28,unresolved,3,0,1,1,1,1

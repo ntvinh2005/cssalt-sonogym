@@ -1,5 +1,9 @@
 # Setup status
 
+## Phase 1 Model B V23
+
+The joint two-margin interface reduced wrong-gap stress catastrophes but left residual identity, correspondence and ranking errors. The frozen guard accepted no replacements. Keep E0 as the end-to-end champion and R2/G0 as the official method. See the [V23 report](docs/research/PHASE1_MODEL_B_V23_REPORT.md).
+
 ## Phase 1 Model B V22
 
 C1 detector-held coverage expanded to all 28 D28 anatomies. The unrestricted multi-path arm gained 378 fixed lumbar bins on the original seven and lost 222 on the additional 21, with two new catastrophes. The guarded emitter accepted no replacements and candidate generation remained gated off. See the [V22 report](docs/research/PHASE1_MODEL_B_V22_REPORT.md).

@@ -95,6 +95,11 @@ async function loadCase(id,variant) {
       data.landmarkActor=data.propagationActor.landmark;
       Object.assign(data.methods,data.propagationActor.methods);
     }
+    if (configurations?.correspondence?.[selected]) {
+      data.correspondenceActor=await fileScript("cases/"+id+"/correspondence-actor.js","SONO_CORRESPONDENCE_ACTOR");
+      if(data.correspondenceActor.case!==id) throw new Error("Unexpected landmark correspondence dataset");
+      Object.assign(data.methods,data.correspondenceActor.methods);
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -127,7 +132,7 @@ async function loadCase(id,variant) {
     state.stage=preserveFrame ? previousStage : 3;
     state.reference=null;
     state.buffers=new Map();
-    state.method=data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    state.method=data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -259,6 +264,8 @@ async function updateFactorAudit() {
   if (!r || !panel.open) return;
   $("factor-group").parentElement.hidden=Boolean(data.assignmentActor || data.propagationActor);
   for(const id of ["factor-node","factor-edge"]) $(id).parentElement.hidden=Boolean(data.landmarkActor);
+  $("factor-candidate").parentElement.firstChild.textContent=data.correspondenceActor ? "Association " : "Candidate ";
+  if(data.correspondenceActor) return updateCorrespondenceAudit(data,panel,content);
   if(data.propagationActor) return updatePropagationAudit(data,panel,content);
   if(data.landmarkActor) return updateLandmarkAudit(data,panel,content);
   if (data.assignmentActor) return updateAssignmentAudit(data,panel,content);
@@ -509,6 +516,75 @@ async function updatePropagationAudit(data,panel,content) {
   }
 }
 
+async function updateCorrespondenceAudit(data,panel,content) {
+  const actor=data.correspondenceActor;
+  $("factor-node").parentElement.hidden=false;
+  function add(key,text) {
+    const term=document.createElement("dt"), value=document.createElement("dd");
+    term.textContent=key;
+    value.textContent=text;
+    content.append(term,value);
+  }
+  const views={...actor.views};
+  if(state.reference){
+    try {
+      if(!data.correspondenceTruth)
+        data.correspondenceTruth=await fileScript("cases/"+data.id+"/correspondence-evaluator.js","SONO_CORRESPONDENCE_EVALUATOR");
+      if(!data.landmarkTruth)
+        data.landmarkTruth=await fileScript("cases/"+data.id+"/landmark-evaluator.js","SONO_LANDMARK_EVALUATOR");
+      if(state.data!==data || !state.reference || !panel.open) return;
+      if(data.correspondenceTruth.case!==data.id || data.landmarkTruth.case!==data.id) throw new Error("Unexpected evaluator data");
+      Object.assign(views,data.correspondenceTruth.views);
+    } catch(error) { if(state.data===data) add("Reference","Evaluator layer unavailable"); console.error(error); }
+  }
+  if(state.data!==data || !panel.open) return;
+  content.replaceChildren();
+  function select(id,entries,initial,scope=data.id+":"+data.variant){
+    const field=$(id);
+    const retained=field.dataset.case===scope ? field.value : initial;
+    field.dataset.case=scope;
+    field.replaceChildren(...entries.map(([key,text])=>new Option(text,key)));
+    if(entries.some(([key])=>String(key)===String(retained))) field.value=retained;
+    return field.value;
+  }
+  const labels={J0:"V22 isolated nodes",J5:"V23 joint groups",
+                O5:"Evaluator-only perfect group",O6:"Evaluator-only acquisition-compatible group"};
+  const key=select("factor-candidate",Object.keys(views).map(k=>[k,labels[k]]),"J5");
+  const view=views[key], fmt=n=>Number(n).toFixed(3);
+  const groups=view.groups;
+  $("factor-group").parentElement.hidden=groups.length===0;
+  const g=select("factor-group",groups.map((h,i)=>[i,"Mode "+(h.mode+1)+" · "+h.members.map(m=>"C"+m).join(", ")]),0,data.id+key);
+  const group=groups[Number(g)];
+  const id=select("factor-node",view.nodes.map(i=>[i,"C"+i+" · "+partNames[actor.nodePart[i]]]),group?.node??view.nodes[0]);
+  if(state.selectedCluster!=null && view.nodes.includes(state.selectedCluster)) $("factor-node").value=state.selectedCluster;
+  const idx=view.nodes.indexOf(Number($("factor-node").value||id));
+  const vector=v=>v.map((p,i)=>(i?"L"+i:"U")+" "+fmt(p)).join(" · ");
+  add("Model C observed modes",data.landmarkActor.modes.map((m,i)=>"Mode "+(i+1)+" · "+m.lanes+" lanes").join(" / ")||data.landmarkActor.availability);
+  if(data.landmarkActor.endpoints)
+    add("Observed L5 / S1 margins",data.landmarkActor.endpoints.map(q=>q.map(fmt).join(", ")+" mm").join(" / "));
+  add("V23 correspondence decision",actor.reason);
+  add("V23 S1 corroboration",actor.audit.map(a=>"Mode "+(a.mode+1)+" · "+a.reason).join(" / ")||"Unavailable");
+  if(group){
+    add("Associated L5 structures",group.members.map(i=>"C"+i+" "+partNames[actor.nodePart[i]]).join(" · "));
+    add("Measured Sacrum region",group.sacrum==null?"Unavailable":"Region "+group.sacrum);
+    add("Joint correspondence cost / weight",fmt(group.cost)+" / "+fmt(group.weight));
+    if(group.cost_l5!=null) add("L5 / S1 costs",fmt(group.cost_l5)+" / "+(group.cost_s1==null?"Unavailable":fmt(group.cost_s1)));
+  } else add("Joint correspondence","Unavailable");
+  if(idx>=0){
+    add("Initial absolute-level evidence",vector(view.initial[idx]));
+    add("Propagated level beliefs",vector(view.propagated[idx]));
+    add("Without Model C",vector(view.counterfactual[idx]));
+  }
+  if(state.reference){
+    const truth=data.correspondenceTruth;
+    add("Evaluator-only verified mode identities",truth.modes.map(m=>"Mode "+(m.mode+1)+" · "+m.classification).join(" / ")||"Unavailable");
+    add("Evaluator-only fixed lumbar bins",Object.entries(truth.oracleLumbar).map(([k,v])=>k+" "+v).join(" · "));
+  }
+  data.displayedCorrespondence={group,key};
+  drawUltrasound();
+  drawCloud();
+}
+
 function drawLandmarkOverlay(data,frame,trapezoid) {
   const ctx=scanOverlay.getContext("2d");
   const actor=data.landmarkActor?.frames[frame];
@@ -541,7 +617,29 @@ function drawWorldLandmarks(data,frame,stage,project,ctx){
       ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=2;
       ctx.arc(u,v,5,0,Math.PI*2);ctx.stroke();
     });
-  if(stage>=2 && data.propagationActor && $("factor-audit").open){
+  if(stage>=2 && data.correspondenceActor && $("factor-audit").open){
+    const selected=data.displayedCorrespondence;
+    const actorHypothesis=selected?.key==="J5";
+    const oracleHypothesis=state.reference && selected?.key.startsWith("O");
+    if(selected?.group && (actorHypothesis || oracleHypothesis)){
+      const mode=data.correspondenceActor.audit.find(a=>a.mode===selected.group.mode);
+      const region=mode?.regions.find(a=>a.id===selected.group.sacrum);
+      const origin=oracleHypothesis ? (selected.key==="O5"?truth?.ideal?.[0]:truth?.observed?.[0]) :
+        (actor.endpoints?.[0]??actor.modes[selected.group.mode]?.center);
+      const clusters=new Map(data.methods.V23T5.clusters.map(c=>[c.id,c.point]));
+      ctx.strokeStyle=oracleHypothesis?"#ffea7f":"#ffad68";
+      ctx.lineWidth=1.5;
+      if(origin) for(const id of selected.group.members){
+        const p=clusters.get(id);
+        if(!p) continue;
+        ctx.beginPath();ctx.moveTo(...project(...origin).slice(0,2));ctx.lineTo(...project(...p).slice(0,2));ctx.stroke();
+      }
+      if(actorHypothesis) for(const p of region?.local??[]){
+        const [x,y]=project(...p);
+        ctx.beginPath();ctx.strokeStyle="#bda5ff";ctx.arc(x,y,4,0,Math.PI*2);ctx.stroke();
+      }
+    }
+  } else if(stage>=2 && data.propagationActor && $("factor-audit").open){
     const id=state.selectedCluster??$("factor-node").value;
     const route=data.propagationActor.graph.paths[id];
     if(route?.length>=2){

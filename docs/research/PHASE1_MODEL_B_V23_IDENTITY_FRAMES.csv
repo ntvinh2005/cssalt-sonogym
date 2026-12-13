@@ -1,0 +1,25 @@
+scope,identity,accepted_frame_margins,s1_contact,paired_geometry_match
+original_7,L5-S1,239,216,213
+original_7,L4-L5,12,9,9
+original_7,other gap,0,0,0
+original_7,L3-L4,0,0,0
+original_7,L2-L3,0,0,0
+original_7,L1-L2,0,0,0
+original_7,sacral-only,18,13,0
+original_7,unresolved,194,156,0
+additional_21,L5-S1,605,439,502
+additional_21,L4-L5,50,10,45
+additional_21,other gap,0,0,0
+additional_21,L3-L4,0,0,0
+additional_21,L2-L3,0,0,0
+additional_21,L1-L2,0,0,0
+additional_21,sacral-only,125,71,0
+additional_21,unresolved,527,342,0
+D28,L5-S1,844,655,715
+D28,L4-L5,62,19,54
+D28,other gap,0,0,0
+D28,L3-L4,0,0,0
+D28,L2-L3,0,0,0
+D28,L1-L2,0,0,0
+D28,sacral-only,143,84,0
+D28,unresolved,721,498,0

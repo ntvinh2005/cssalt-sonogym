@@ -348,6 +348,33 @@ async function main() {
       assert.equal(await read("state.data.landmarkActor.scope"),"unavailable");
       console.log("PASS V22 landmark overlays, V21/V22 aligned arrays, propagation controls and evaluator-only fetch");
     }
+    if (await read("Boolean(configurations.correspondence)")) {
+      await read('loadCase("s1391","V23"); true');
+      await wait('state.data.id==="s1391" && state.data.variant==="V23" && !state.loading');
+      assert(await read('state.method==="V23T5" && ["V23T0","V23T3","V23T4","V23T5"].every(k=>state.data.methods[k].values.length===state.data.vertex.length)'));
+      await read('setStage(0); seek(state.data.frames.findIndex(r=>state.data.landmarkActor.frames[r.sequence])); true');
+      await wait('scanOverlay.dataset.landmarkMarks==="2"');
+      await read('setStage(3); $("factor-audit").open=true; true');
+      await wait('$("factor-audit-content").textContent.includes("Initial absolute-level evidence")');
+      assert(!loaded.some(url=>url.endsWith("correspondence-evaluator.js")));
+      assert(await read('[...$("factor-candidate").options].every(o=>!o.value.startsWith("O"))'));
+      await read('$("factor-candidate").value="J0"; $("factor-candidate").dispatchEvent(new Event("change")); true');
+      await wait('state.data.displayedCorrespondence.key==="J0"');
+      await read('$("factor-candidate").value="J5"; $("factor-candidate").dispatchEvent(new Event("change")); true');
+      await wait('state.data.displayedCorrespondence.key==="J5"');
+      await shot("v23-measured-joint-correspondence");
+      await read('flipReference(); true');
+      await wait('[...$("factor-candidate").options].some(o=>o.value==="O5")');
+      await read('$("factor-candidate").value="O5"; $("factor-candidate").dispatchEvent(new Event("change")); true');
+      await wait('state.data.displayedCorrespondence.key==="O5" && $("factor-audit-content").textContent.includes("Evaluator-only fixed lumbar bins")');
+      await shot("v23-perfect-correspondence-evaluator");
+      await read('flipReference(); true');
+      await wait('[...$("factor-candidate").options].every(o=>!o.value.startsWith("O"))');
+      await read('loadCase("s1372","V23"); true');
+      await wait('state.data.id==="s1372" && state.data.variant==="V23" && !state.loading');
+      assert.equal(await read("state.data.landmarkActor.scope"),"unavailable");
+      console.log("PASS V23 measured and perfect correspondence layering, six-state beliefs and sealed vertex alignment");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
