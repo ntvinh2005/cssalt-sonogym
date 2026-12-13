@@ -334,6 +334,7 @@ async function main() {
       await wait('scanOverlay.dataset.landmarkMarks==="2"');
       await read('setStage(3); $("factor-audit").open=true; true');
       await wait('$("factor-audit-content").textContent.includes("Propagated level beliefs")');
+      assert(await read('$("factor-group").parentElement.hidden'));
       await read('$("factor-node").selectedIndex=Math.min(2,$("factor-node").length-1); $("factor-node").dispatchEvent(new Event("change")); true');
       await wait('$("factor-audit-content").textContent.includes("Initial level beliefs")');
       assert(!loaded.some(url=>url.endsWith("propagation-evaluator.js")));

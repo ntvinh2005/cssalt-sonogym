@@ -257,7 +257,7 @@ async function updateFactorAudit() {
   const content=$("factor-audit-content");
   content.replaceChildren();
   if (!r || !panel.open) return;
-  $("factor-group").parentElement.hidden=Boolean(data.assignmentActor);
+  $("factor-group").parentElement.hidden=Boolean(data.assignmentActor || data.propagationActor);
   for(const id of ["factor-node","factor-edge"]) $(id).parentElement.hidden=Boolean(data.landmarkActor);
   if(data.propagationActor) return updatePropagationAudit(data,panel,content);
   if(data.landmarkActor) return updateLandmarkAudit(data,panel,content);
