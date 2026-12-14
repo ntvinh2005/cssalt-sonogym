@@ -175,13 +175,19 @@ def viewer(root, out):
     acq = observations(out, dst)
     page = (previous/"index.html").read_text()
     dialog = """
-    <button type="button" id="v33-open" style="position:fixed;top:12px;right:14px;z-index:4">Complementary ultrasound</button>
+    <style>
+      #v33-observations {padding:1rem;border:1px solid #2c3d4d;border-radius:12px}
+      #v33-observations .v33-views {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+      #v33-observations figure {margin:0}
+      #v33-observations figure img {max-width:100%;height:auto}
+      @media (max-width:620px) {#v33-observations .v33-views {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+    </style>
     <dialog id="v33-observations" style="width:min(960px,94vw);max-height:86vh">
       <form method="dialog"><button>Close</button></form>
       <h2>Complementary ultrasound</h2>
       <label>Anatomy <select id="v33-case"></select></label>
       <label>Measured pose pair <select id="v33-sample"></select></label>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <div class="v33-views">
         <figure><img width="150" height="200" alt="Virtual same-plane ultrasound"><figcaption><b>Virtual same-plane</b><br><span class="v33-pose"></span></figcaption></figure>
         <figure><img width="150" height="200" alt="Virtual complementary ultrasound"><figcaption><b>Virtual complementary</b><br><span class="v33-pose"></span></figcaption></figure>
         <figure><img width="150" height="200" alt="Executed robot rotation ultrasound"><figcaption><b>Separate robot rotation</b><br><span class="v33-pose"></span></figcaption></figure>
@@ -190,7 +196,11 @@ def viewer(root, out):
     <script defer src="v33-observations-data.js"></script>
     <script defer src="v33-observations.js"></script>
     """
-    (dst/"index.html").write_text(page.replace("</body>", dialog + "</body>"))
+    control = '<button type="button" id="v33-open">Complementary ultrasound</button>'
+    hook = '<select id="method"></select>'
+    if hook not in page:
+        raise ValueError("Pipeline Replay method controls changed")
+    (dst/"index.html").write_text(page.replace(hook, hook + control, 1).replace("</body>", dialog + "</body>"))
     cfg = read_js(previous/"configurations.js", "SONO_CONFIGS")
     cfg["labels"][ROUTE] = "V33 · Nested fold 2"
     method_names = ("P2", "S2", "pairwise", "gain_damage", "pairwise_safeguarded",

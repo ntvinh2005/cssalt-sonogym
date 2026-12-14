@@ -155,6 +155,52 @@ async function synthetic() {
   assert.deepEqual(matched,[true,true]);
 }
 
+async function verifyV33(){
+  if(await read("Boolean(window.SONO_V33_OBSERVATIONS)")){
+    const names=await read("Object.keys(window.SONO_V33_OBSERVATIONS)");
+    assert.equal(names.length,8);
+    await position(false);
+    const controlPosition=await read('getComputedStyle($("v33-open")).position');
+    assert(!["fixed","absolute"].includes(controlPosition));
+    await position(true);
+    await read('$("v33-open").click(); true');
+    for(const id of names){
+      await read(`$("v33-case").value="${id}"; $("v33-case").dispatchEvent(new Event("change")); true`);
+      assert.equal(await read('$("v33-sample").options.length'),12);
+      const items=await read('$("v33-sample").options.length');
+      for(let i=0;i<items;i++){
+        await read(`$("v33-sample").value="${i}"; $("v33-sample").dispatchEvent(new Event("change")); true`);
+        await wait('[...$("v33-observations").querySelectorAll("img")].filter(el=>!el.hidden).every(el=>el.complete&&el.naturalWidth===150&&el.naturalHeight===200)');
+      }
+    }
+    await shot("v33-paired-observations");
+    await read('$("v33-observations").close(); true');
+    const nested=await read('Object.entries(configurations.cases).filter(([,a])=>a.includes("V33-Nested")).map(([k])=>k)');
+    for(const id of nested){
+      const initial=loaded.length;
+      await read(`loadCase("${id}","V33-Nested"); true`);
+      await wait(`state.data.id==="${id}" && state.data.variant==="V33-Nested" && !state.loading`);
+      assert(await read(`(() => {
+        const d=state.data,n=d.vertex.length;
+        return !state.reference && !d.jointIdentityTruth && d.vertex.every((v,i)=>v===i) &&
+          d.xyz.length===3*n && d.rawVoxel.every(v=>v<n) &&
+          Object.values(d.methods).every(m=>m.values.length===n && m.side.length===n);
+      })()`));
+      assert(!loaded.slice(initial).some(url=>/V33-Nested-evaluation\.js$/.test(url)));
+    }
+    if(nested.length){
+      await read('setStage(3); $("representation-audit").open=true; true');
+      await shot("v33-nested-actor");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Fixed lumbar joint identity")');
+      assert(loaded.some(url=>/V33-Nested-evaluation\.js$/.test(url)));
+      await shot("v33-nested-evaluator");
+    }
+    fs.writeFileSync(path.join(evidence,"v33-browser-audit.json"),JSON.stringify({pairedAnatomies:names,nestedAnatomies:nested,pairedViews:96},null,2)+"\n");
+    console.log(`PASS V33 matched 96 image pairs and ${nested.length} nested anatomies`);
+  }
+}
+
 async function main() {
   fs.mkdirSync(evidence,{recursive:true});
   const {targetId} = await command("Target.createTarget",{url:"about:blank"},false);
@@ -163,6 +209,13 @@ async function main() {
   await command("Runtime.enable");
   await command("Network.enable");
   await position(true);
+  if(process.env.SONOGYM_V33_ONLY==="1"){
+    await open(after,"s0010",.48);
+    assert(await read("Boolean(window.SONO_V33_OBSERVATIONS)"));
+    await verifyV33();
+    assert.equal(errors.length,0,JSON.stringify(errors));
+    return;
+  }
   await open(before,"s0513",sample.s0513);
   const previous = await live();
   const contentHeight = previous.canvasWidth/(previous.bufferWidth/previous.bufferHeight);
@@ -713,45 +766,7 @@ async function main() {
       await shot("v32-evaluator");
       console.log("PASS V32 132 whole-map views on all 44 anatomies and separate reference loading");
     }
-    if(await read("Boolean(window.SONO_V33_OBSERVATIONS)")){
-      const names=await read("Object.keys(window.SONO_V33_OBSERVATIONS)");
-      assert.equal(names.length,8);
-      await read('$("v33-open").click(); true');
-      for(const id of names){
-        await read(`$("v33-case").value="${id}"; $("v33-case").dispatchEvent(new Event("change")); true`);
-        assert.equal(await read('$("v33-sample").options.length'),12);
-        const items=await read('$("v33-sample").options.length');
-        for(let i=0;i<items;i++){
-          await read(`$("v33-sample").value="${i}"; $("v33-sample").dispatchEvent(new Event("change")); true`);
-          await wait('[...$("v33-observations").querySelectorAll("img")].filter(el=>!el.hidden).every(el=>el.complete&&el.naturalWidth===150&&el.naturalHeight===200)');
-        }
-      }
-      await shot("v33-paired-observations");
-      await read('$("v33-observations").close(); true');
-      const nested=await read('Object.entries(configurations.cases).filter(([,a])=>a.includes("V33-Nested")).map(([k])=>k)');
-      for(const id of nested){
-        const initial=loaded.length;
-        await read(`loadCase("${id}","V33-Nested"); true`);
-        await wait(`state.data.id==="${id}" && state.data.variant==="V33-Nested" && !state.loading`);
-        assert(await read(`(() => {
-          const d=state.data,n=d.vertex.length;
-          return !state.reference && !d.jointIdentityTruth && d.vertex.every((v,i)=>v===i) &&
-            d.xyz.length===3*n && d.rawVoxel.every(v=>v<n) &&
-            Object.values(d.methods).every(m=>m.values.length===n && m.side.length===n);
-        })()`));
-        assert(!loaded.slice(initial).some(url=>/V33-Nested-evaluation\.js$/.test(url)));
-      }
-      if(nested.length){
-        await read('setStage(3); $("representation-audit").open=true; true');
-        await shot("v33-nested-actor");
-        await read('flipReference(); true');
-        await wait('$("representation-audit-content").textContent.includes("Fixed lumbar joint identity")');
-        assert(loaded.some(url=>/V33-Nested-evaluation\.js$/.test(url)));
-        await shot("v33-nested-evaluator");
-      }
-      fs.writeFileSync(path.join(evidence,"v33-browser-audit.json"),JSON.stringify({pairedAnatomies:names,nestedAnatomies:nested,pairedViews:96},null,2)+"\n");
-      console.log(`PASS V33 matched 96 image pairs and ${nested.length} nested anatomies`);
-    }
+    await verifyV33();
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));

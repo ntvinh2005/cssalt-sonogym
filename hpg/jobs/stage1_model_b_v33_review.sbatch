@@ -30,6 +30,9 @@ case "$action" in
         "$node" workflows/multi_anatomy/pipeline_replay/check.mjs "$out/review/viewer" > "$out/verification/fusion.log"
         "$node" workflows/multi_anatomy/pipeline_replay/verify_scan.js /apps/chrome/bin/chrome \
             "$root/stage1-pipeline-replay-bmode-20261211/before" "$out/review/viewer" "$out/verification" V32-E0 ;;
+    viewer-quick)
+        py -m workflows.multi_anatomy.stage1_landmark_v33_review "$root" "$out" viewer
+        SONOGYM_V33_ONLY=1 "$node" workflows/multi_anatomy/pipeline_replay/verify_scan.js /apps/chrome/bin/chrome             "$root/stage1-pipeline-replay-bmode-20261211/before" "$out/review/viewer" "$out/verification" ;;
     package)
         sha256sum docs/research/PHASE1_MODEL_B_V33* > "$stage/reports.sha256"
         py -m workflows.multi_anatomy.stage1_landmark_v33_release "$out" docs/research
