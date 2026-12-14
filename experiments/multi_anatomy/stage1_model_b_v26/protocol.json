@@ -1,0 +1,33 @@
+{
+  "reference": "541e2a346d5a80de64c3dd6f47af776ba1fcd3ef",
+  "seed": 260061,
+  "passes": 12,
+  "save_passes": [6, 12],
+  "lr": {"semantic": 0.0001, "encoder": 0.00003, "instance": 0.00005},
+  "weight_decay": 0.0001,
+  "region_weight": 0.5,
+  "instance_weight": 4.0,
+  "hard_semantic_multiplier": 2.0,
+  "hard_semantic_confidence": 0.75,
+  "hard_region_minimum_ray_frames": 2,
+  "hard_region_maximum_surface_mm": 1.0,
+  "joint_near_mm": 8.0,
+  "joint_extra_pairs_per_instance_pair": 4,
+  "joint_extra_pair_cap_per_class": 96,
+  "joint_residual_lumbar_sacrum_fraction": 0.005,
+  "inner_minimum_lumbar_gain": 25,
+  "inner_minimum_improved_anatomies": 2,
+  "inner_max_cluster_oracle_drop_pp": 0.25,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 61,
+  "promotion": {
+    "min_d28_lumbar_gain": 25,
+    "min_d28_improved_anatomies": 2,
+    "min_preservation": 0.99,
+    "catastrophe_threshold": 0.20,
+    "max_sacrum_macro_drop": 0.0025,
+    "max_raw_edge_shift_mm": 2.0,
+    "max_selected_edge_error_increase_mm": 2.0,
+    "minimum_d28_lumbar_ci_lower": 0.0
+  }
+}

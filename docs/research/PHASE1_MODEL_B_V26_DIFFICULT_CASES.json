@@ -1,0 +1,2092 @@
+{
+  "s0344": {
+    "E3-S0": {
+      "candidate_oracle": 1493,
+      "confident_lumbar_to_sacrum": 4,
+      "edges": 126,
+      "generation_gap": 11,
+      "lumbar": 707,
+      "lumbar_to_sacrum": 5,
+      "native": 1493,
+      "native_den": 1519,
+      "oracle": 1504,
+      "selected_anchor_mm": -51.01164379119872,
+      "selection_gap": 0
+    },
+    "E3-S1": {
+      "candidate_oracle": 1500,
+      "confident_lumbar_to_sacrum": 4,
+      "edges": 130,
+      "generation_gap": 13,
+      "lumbar": 709,
+      "lumbar_to_sacrum": 5,
+      "native": 1500,
+      "native_den": 1519,
+      "oracle": 1513,
+      "selected_anchor_mm": -51.01164379119872,
+      "selection_gap": 0
+    },
+    "E4-S0": {
+      "candidate_oracle": 1504,
+      "confident_lumbar_to_sacrum": 2,
+      "edges": 122,
+      "generation_gap": 0,
+      "lumbar": 607,
+      "lumbar_to_sacrum": 4,
+      "native": 1489,
+      "native_den": 1519,
+      "oracle": 1504,
+      "selected_anchor_mm": -51.0074535369873,
+      "selection_gap": 15
+    },
+    "E4-S1": {
+      "candidate_oracle": 1491,
+      "confident_lumbar_to_sacrum": 2,
+      "edges": 128,
+      "generation_gap": 16,
+      "lumbar": 56,
+      "lumbar_to_sacrum": 4,
+      "native": 137,
+      "native_den": 1519,
+      "oracle": 1507,
+      "selected_anchor_mm": -51.0074535369873,
+      "selection_gap": 1354
+    },
+    "JLong-S0": {
+      "candidate_oracle": 1395,
+      "confident_lumbar_to_sacrum": 1,
+      "edges": 90,
+      "generation_gap": 96,
+      "lumbar": 534,
+      "lumbar_to_sacrum": 3,
+      "native": 1395,
+      "native_den": 1519,
+      "oracle": 1491,
+      "selected_anchor_mm": -51.75497474670412,
+      "selection_gap": 0
+    },
+    "JLong-S1": {
+      "candidate_oracle": 1419,
+      "confident_lumbar_to_sacrum": 1,
+      "edges": 92,
+      "generation_gap": 90,
+      "lumbar": 534,
+      "lumbar_to_sacrum": 3,
+      "native": 1419,
+      "native_den": 1519,
+      "oracle": 1509,
+      "selected_anchor_mm": -51.75497474670412,
+      "selection_gap": 0
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 1495,
+      "confident_lumbar_to_sacrum": 3,
+      "edges": 126,
+      "generation_gap": 13,
+      "lumbar": 693,
+      "lumbar_to_sacrum": 6,
+      "native": 1495,
+      "native_den": 1519,
+      "oracle": 1508,
+      "selected_anchor_mm": -51.046395492553714,
+      "selection_gap": 0
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 1498,
+      "confident_lumbar_to_sacrum": 3,
+      "edges": 126,
+      "generation_gap": 14,
+      "lumbar": 695,
+      "lumbar_to_sacrum": 6,
+      "native": 1498,
+      "native_den": 1519,
+      "oracle": 1512,
+      "selected_anchor_mm": -51.046395492553714,
+      "selection_gap": 0
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 1495,
+      "confident_lumbar_to_sacrum": 4,
+      "edges": 135,
+      "generation_gap": 12,
+      "lumbar": 703,
+      "lumbar_to_sacrum": 6,
+      "native": 1495,
+      "native_den": 1519,
+      "oracle": 1507,
+      "selected_anchor_mm": -50.99299755096435,
+      "selection_gap": 0
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 1498,
+      "confident_lumbar_to_sacrum": 4,
+      "edges": 132,
+      "generation_gap": 13,
+      "lumbar": 705,
+      "lumbar_to_sacrum": 6,
+      "native": 1498,
+      "native_den": 1519,
+      "oracle": 1511,
+      "selected_anchor_mm": -50.99299755096435,
+      "selection_gap": 0
+    },
+    "Selected-S0": {
+      "candidate_oracle": 1493,
+      "confident_lumbar_to_sacrum": 4,
+      "edges": 126,
+      "generation_gap": 11,
+      "lumbar": 707,
+      "lumbar_to_sacrum": 5,
+      "native": 1493,
+      "native_den": 1519,
+      "oracle": 1504,
+      "selected_anchor_mm": -51.01164379119872,
+      "selection_gap": 0
+    },
+    "Selected-S1": {
+      "candidate_oracle": 1500,
+      "confident_lumbar_to_sacrum": 4,
+      "edges": 130,
+      "generation_gap": 13,
+      "lumbar": 709,
+      "lumbar_to_sacrum": 5,
+      "native": 1500,
+      "native_den": 1519,
+      "oracle": 1513,
+      "selected_anchor_mm": -51.01164379119872,
+      "selection_gap": 0
+    }
+  },
+  "s0727": {
+    "E3-S0": {
+      "candidate_oracle": 717,
+      "confident_lumbar_to_sacrum": 53,
+      "edges": 125,
+      "generation_gap": 36,
+      "lumbar": 372,
+      "lumbar_to_sacrum": 98,
+      "native": 717,
+      "native_den": 889,
+      "oracle": 753,
+      "selected_anchor_mm": -48.062778472900376,
+      "selection_gap": 0
+    },
+    "E3-S1": {
+      "candidate_oracle": 706,
+      "confident_lumbar_to_sacrum": 53,
+      "edges": 130,
+      "generation_gap": 61,
+      "lumbar": 376,
+      "lumbar_to_sacrum": 98,
+      "native": 706,
+      "native_den": 889,
+      "oracle": 767,
+      "selected_anchor_mm": -48.062778472900376,
+      "selection_gap": 0
+    },
+    "E4-S0": {
+      "candidate_oracle": 845,
+      "confident_lumbar_to_sacrum": 13,
+      "edges": 119,
+      "generation_gap": 2,
+      "lumbar": 400,
+      "lumbar_to_sacrum": 23,
+      "native": 845,
+      "native_den": 889,
+      "oracle": 847,
+      "selected_anchor_mm": -66.0425266265869,
+      "selection_gap": 0
+    },
+    "E4-S1": {
+      "candidate_oracle": 847,
+      "confident_lumbar_to_sacrum": 13,
+      "edges": 117,
+      "generation_gap": 3,
+      "lumbar": 399,
+      "lumbar_to_sacrum": 23,
+      "native": 842,
+      "native_den": 889,
+      "oracle": 850,
+      "selected_anchor_mm": -66.0425266265869,
+      "selection_gap": 5
+    },
+    "JLong-S0": {
+      "candidate_oracle": 803,
+      "confident_lumbar_to_sacrum": 12,
+      "edges": 101,
+      "generation_gap": 12,
+      "lumbar": 322,
+      "lumbar_to_sacrum": 28,
+      "native": 803,
+      "native_den": 889,
+      "oracle": 815,
+      "selected_anchor_mm": -62.42895851135259,
+      "selection_gap": 0
+    },
+    "JLong-S1": {
+      "candidate_oracle": 817,
+      "confident_lumbar_to_sacrum": 12,
+      "edges": 97,
+      "generation_gap": 4,
+      "lumbar": 322,
+      "lumbar_to_sacrum": 28,
+      "native": 806,
+      "native_den": 889,
+      "oracle": 821,
+      "selected_anchor_mm": -62.42895851135259,
+      "selection_gap": 11
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 735,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 118,
+      "generation_gap": 9,
+      "lumbar": 382,
+      "lumbar_to_sacrum": 88,
+      "native": 735,
+      "native_den": 889,
+      "oracle": 744,
+      "selected_anchor_mm": -48.011083602905266,
+      "selection_gap": 0
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 744,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 120,
+      "generation_gap": 11,
+      "lumbar": 383,
+      "lumbar_to_sacrum": 88,
+      "native": 744,
+      "native_den": 889,
+      "oracle": 755,
+      "selected_anchor_mm": -48.011083602905266,
+      "selection_gap": 0
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 704,
+      "confident_lumbar_to_sacrum": 56,
+      "edges": 123,
+      "generation_gap": 42,
+      "lumbar": 371,
+      "lumbar_to_sacrum": 98,
+      "native": 703,
+      "native_den": 889,
+      "oracle": 746,
+      "selected_anchor_mm": -47.951988410949696,
+      "selection_gap": 1
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 735,
+      "confident_lumbar_to_sacrum": 56,
+      "edges": 120,
+      "generation_gap": 11,
+      "lumbar": 383,
+      "lumbar_to_sacrum": 98,
+      "native": 735,
+      "native_den": 889,
+      "oracle": 746,
+      "selected_anchor_mm": -47.951988410949696,
+      "selection_gap": 0
+    },
+    "Selected-S0": {
+      "candidate_oracle": 717,
+      "confident_lumbar_to_sacrum": 53,
+      "edges": 125,
+      "generation_gap": 36,
+      "lumbar": 372,
+      "lumbar_to_sacrum": 98,
+      "native": 717,
+      "native_den": 889,
+      "oracle": 753,
+      "selected_anchor_mm": -48.062778472900376,
+      "selection_gap": 0
+    },
+    "Selected-S1": {
+      "candidate_oracle": 706,
+      "confident_lumbar_to_sacrum": 53,
+      "edges": 130,
+      "generation_gap": 61,
+      "lumbar": 376,
+      "lumbar_to_sacrum": 98,
+      "native": 706,
+      "native_den": 889,
+      "oracle": 767,
+      "selected_anchor_mm": -48.062778472900376,
+      "selection_gap": 0
+    }
+  },
+  "s1123": {
+    "E3-S0": {
+      "candidate_oracle": 86,
+      "confident_lumbar_to_sacrum": 17,
+      "edges": 136,
+      "generation_gap": 1084,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 67,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1170,
+      "selected_anchor_mm": -112.27619743347168,
+      "selection_gap": 86
+    },
+    "E3-S1": {
+      "candidate_oracle": 178,
+      "confident_lumbar_to_sacrum": 17,
+      "edges": 136,
+      "generation_gap": 1015,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 67,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1193,
+      "selected_anchor_mm": -112.27619743347168,
+      "selection_gap": 178
+    },
+    "E4-S0": {
+      "candidate_oracle": 197,
+      "confident_lumbar_to_sacrum": 9,
+      "edges": 138,
+      "generation_gap": 936,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 90,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1133,
+      "selected_anchor_mm": -112.36693458557127,
+      "selection_gap": 197
+    },
+    "E4-S1": {
+      "candidate_oracle": 496,
+      "confident_lumbar_to_sacrum": 9,
+      "edges": 156,
+      "generation_gap": 671,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 90,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1167,
+      "selected_anchor_mm": -112.36693458557127,
+      "selection_gap": 496
+    },
+    "JLong-S0": {
+      "candidate_oracle": 447,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 125,
+      "generation_gap": 767,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 37,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1214,
+      "selected_anchor_mm": -112.22211418151855,
+      "selection_gap": 447
+    },
+    "JLong-S1": {
+      "candidate_oracle": 575,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 127,
+      "generation_gap": 637,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 37,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1212,
+      "selected_anchor_mm": -112.22211418151855,
+      "selection_gap": 575
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 602,
+      "confident_lumbar_to_sacrum": 18,
+      "edges": 125,
+      "generation_gap": 562,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 62,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1164,
+      "selected_anchor_mm": -112.2835865020752,
+      "selection_gap": 602
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 644,
+      "confident_lumbar_to_sacrum": 18,
+      "edges": 130,
+      "generation_gap": 549,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 62,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1193,
+      "selected_anchor_mm": -112.2835865020752,
+      "selection_gap": 644
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 339,
+      "confident_lumbar_to_sacrum": 21,
+      "edges": 135,
+      "generation_gap": 822,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 74,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1161,
+      "selected_anchor_mm": -112.23788566589354,
+      "selection_gap": 339
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 523,
+      "confident_lumbar_to_sacrum": 21,
+      "edges": 138,
+      "generation_gap": 655,
+      "lumbar": 4,
+      "lumbar_to_sacrum": 74,
+      "native": 23,
+      "native_den": 1277,
+      "oracle": 1178,
+      "selected_anchor_mm": -112.23788566589354,
+      "selection_gap": 500
+    },
+    "Selected-S0": {
+      "candidate_oracle": 86,
+      "confident_lumbar_to_sacrum": 17,
+      "edges": 136,
+      "generation_gap": 1084,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 67,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1170,
+      "selected_anchor_mm": -112.27619743347168,
+      "selection_gap": 86
+    },
+    "Selected-S1": {
+      "candidate_oracle": 178,
+      "confident_lumbar_to_sacrum": 17,
+      "edges": 136,
+      "generation_gap": 1015,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 67,
+      "native": 0,
+      "native_den": 1277,
+      "oracle": 1193,
+      "selected_anchor_mm": -112.27619743347168,
+      "selection_gap": 178
+    }
+  },
+  "s1233": {
+    "E3-S0": {
+      "candidate_oracle": 779,
+      "confident_lumbar_to_sacrum": 51,
+      "edges": 122,
+      "generation_gap": 552,
+      "lumbar": 286,
+      "lumbar_to_sacrum": 89,
+      "native": 697,
+      "native_den": 1539,
+      "oracle": 1331,
+      "selected_anchor_mm": -47.43083686828612,
+      "selection_gap": 82
+    },
+    "E3-S1": {
+      "candidate_oracle": 1198,
+      "confident_lumbar_to_sacrum": 51,
+      "edges": 119,
+      "generation_gap": 147,
+      "lumbar": 476,
+      "lumbar_to_sacrum": 89,
+      "native": 1198,
+      "native_den": 1539,
+      "oracle": 1345,
+      "selected_anchor_mm": -47.43083686828612,
+      "selection_gap": 0
+    },
+    "E4-S0": {
+      "candidate_oracle": 905,
+      "confident_lumbar_to_sacrum": 8,
+      "edges": 112,
+      "generation_gap": 519,
+      "lumbar": 206,
+      "lumbar_to_sacrum": 33,
+      "native": 617,
+      "native_den": 1539,
+      "oracle": 1424,
+      "selected_anchor_mm": -49.80420322418212,
+      "selection_gap": 288
+    },
+    "E4-S1": {
+      "candidate_oracle": 916,
+      "confident_lumbar_to_sacrum": 8,
+      "edges": 112,
+      "generation_gap": 522,
+      "lumbar": 207,
+      "lumbar_to_sacrum": 33,
+      "native": 627,
+      "native_den": 1539,
+      "oracle": 1438,
+      "selected_anchor_mm": -49.80420322418212,
+      "selection_gap": 289
+    },
+    "JLong-S0": {
+      "candidate_oracle": 830,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 98,
+      "generation_gap": 580,
+      "lumbar": 186,
+      "lumbar_to_sacrum": 23,
+      "native": 689,
+      "native_den": 1539,
+      "oracle": 1410,
+      "selected_anchor_mm": -50.37691116333007,
+      "selection_gap": 141
+    },
+    "JLong-S1": {
+      "candidate_oracle": 898,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 101,
+      "generation_gap": 536,
+      "lumbar": 131,
+      "lumbar_to_sacrum": 23,
+      "native": 525,
+      "native_den": 1539,
+      "oracle": 1434,
+      "selected_anchor_mm": -50.37691116333007,
+      "selection_gap": 373
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 776,
+      "confident_lumbar_to_sacrum": 54,
+      "edges": 109,
+      "generation_gap": 532,
+      "lumbar": 220,
+      "lumbar_to_sacrum": 88,
+      "native": 549,
+      "native_den": 1539,
+      "oracle": 1308,
+      "selected_anchor_mm": -47.456230163574205,
+      "selection_gap": 227
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 788,
+      "confident_lumbar_to_sacrum": 54,
+      "edges": 110,
+      "generation_gap": 536,
+      "lumbar": 199,
+      "lumbar_to_sacrum": 88,
+      "native": 457,
+      "native_den": 1539,
+      "oracle": 1324,
+      "selected_anchor_mm": -47.456230163574205,
+      "selection_gap": 331
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 1169,
+      "confident_lumbar_to_sacrum": 59,
+      "edges": 113,
+      "generation_gap": 137,
+      "lumbar": 459,
+      "lumbar_to_sacrum": 95,
+      "native": 1169,
+      "native_den": 1539,
+      "oracle": 1306,
+      "selected_anchor_mm": -47.45104160308837,
+      "selection_gap": 0
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 1179,
+      "confident_lumbar_to_sacrum": 59,
+      "edges": 114,
+      "generation_gap": 141,
+      "lumbar": 466,
+      "lumbar_to_sacrum": 95,
+      "native": 1179,
+      "native_den": 1539,
+      "oracle": 1320,
+      "selected_anchor_mm": -47.45104160308837,
+      "selection_gap": 0
+    },
+    "Selected-S0": {
+      "candidate_oracle": 779,
+      "confident_lumbar_to_sacrum": 51,
+      "edges": 122,
+      "generation_gap": 552,
+      "lumbar": 286,
+      "lumbar_to_sacrum": 89,
+      "native": 697,
+      "native_den": 1539,
+      "oracle": 1331,
+      "selected_anchor_mm": -47.43083686828612,
+      "selection_gap": 82
+    },
+    "Selected-S1": {
+      "candidate_oracle": 1198,
+      "confident_lumbar_to_sacrum": 51,
+      "edges": 119,
+      "generation_gap": 147,
+      "lumbar": 476,
+      "lumbar_to_sacrum": 89,
+      "native": 1198,
+      "native_den": 1539,
+      "oracle": 1345,
+      "selected_anchor_mm": -47.43083686828612,
+      "selection_gap": 0
+    }
+  },
+  "s1372": {
+    "E3-S0": {
+      "candidate_oracle": 614,
+      "confident_lumbar_to_sacrum": 42,
+      "edges": 138,
+      "generation_gap": 414,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9467941494221941,
+          "geometry_auc": 0.9894522168000225,
+          "l2": 71,
+          "l3": 64
+        },
+        {
+          "cluster": 43,
+          "embedding_auc": 0.7345063025210085,
+          "geometry_auc": 0.5785567556940809,
+          "l2": 4,
+          "l3": 112
+        }
+      ],
+      "lumbar": 41,
+      "lumbar_to_sacrum": 65,
+      "native": 83,
+      "native_den": 1206,
+      "oracle": 1028,
+      "selected_anchor_mm": -46.00145978927611,
+      "selection_gap": 531,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7248376623376623,
+          "joint": 0.39457070707070707,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.14570086151361467,
+          0.40104803442955017,
+          1.0462792634963989
+        ],
+        "joint": [
+          0.37386639416217804,
+          0.5275639295578003,
+          1.3865198493003847
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "E3-S1": {
+      "candidate_oracle": 621,
+      "confident_lumbar_to_sacrum": 42,
+      "edges": 143,
+      "generation_gap": 418,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9467941494221941,
+          "geometry_auc": 0.9894522168000225,
+          "l2": 71,
+          "l3": 64
+        },
+        {
+          "cluster": 45,
+          "embedding_auc": 0.7286402523475345,
+          "geometry_auc": 0.5775801342584309,
+          "l2": 4,
+          "l3": 115
+        }
+      ],
+      "lumbar": 1,
+      "lumbar_to_sacrum": 65,
+      "native": 2,
+      "native_den": 1206,
+      "oracle": 1039,
+      "selected_anchor_mm": -46.00145978927611,
+      "selection_gap": 619,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7248376623376623,
+          "joint": 0.39457070707070707,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.14570086151361467,
+          0.40104803442955017,
+          1.0462792634963989
+        ],
+        "joint": [
+          0.37386639416217804,
+          0.5275639295578003,
+          1.3865198493003847
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "E4-S0": {
+      "candidate_oracle": 515,
+      "confident_lumbar_to_sacrum": 18,
+      "edges": 136,
+      "generation_gap": 604,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 1,
+          "embedding_auc": 0.7840906985791297,
+          "geometry_auc": 0.9683468874851028,
+          "l2": 69,
+          "l3": 2
+        },
+        {
+          "cluster": 32,
+          "embedding_auc": 1.0,
+          "geometry_auc": 1.0,
+          "l2": 3,
+          "l3": 1
+        },
+        {
+          "cluster": 39,
+          "embedding_auc": 0.7493146929824561,
+          "geometry_auc": 0.6752421418128655,
+          "l2": 96,
+          "l3": 1
+        }
+      ],
+      "lumbar": 9,
+      "lumbar_to_sacrum": 47,
+      "native": 13,
+      "native_den": 1206,
+      "oracle": 1119,
+      "selected_anchor_mm": -46.21714553833007,
+      "selection_gap": 502,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.8407287157287158,
+          "joint": 0.487463924963925,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.25135553181171416,
+          0.7670452892780304,
+          1.0432819366455077
+        ],
+        "joint": [
+          0.4442461520433426,
+          1.0015728771686554,
+          1.3698100209236146
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "E4-S1": {
+      "candidate_oracle": 531,
+      "confident_lumbar_to_sacrum": 18,
+      "edges": 135,
+      "generation_gap": 599,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 1,
+          "embedding_auc": 0.7840906985791297,
+          "geometry_auc": 0.9683468874851028,
+          "l2": 69,
+          "l3": 2
+        },
+        {
+          "cluster": 33,
+          "embedding_auc": 1.0,
+          "geometry_auc": 1.0,
+          "l2": 3,
+          "l3": 1
+        },
+        {
+          "cluster": 39,
+          "embedding_auc": 0.7493146929824561,
+          "geometry_auc": 0.6752421418128655,
+          "l2": 96,
+          "l3": 1
+        }
+      ],
+      "lumbar": 9,
+      "lumbar_to_sacrum": 47,
+      "native": 14,
+      "native_den": 1206,
+      "oracle": 1130,
+      "selected_anchor_mm": -46.21714553833007,
+      "selection_gap": 517,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.8407287157287158,
+          "joint": 0.487463924963925,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.25135553181171416,
+          0.7670452892780304,
+          1.0432819366455077
+        ],
+        "joint": [
+          0.4442461520433426,
+          1.0015728771686554,
+          1.3698100209236146
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "JLong-S0": {
+      "candidate_oracle": 507,
+      "confident_lumbar_to_sacrum": 15,
+      "edges": 131,
+      "generation_gap": 609,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 35,
+          "embedding_auc": 0.8320521835409271,
+          "geometry_auc": 0.7401099935595216,
+          "l2": 91,
+          "l3": 9
+        },
+        {
+          "cluster": 1,
+          "embedding_auc": 0.7634938823790337,
+          "geometry_auc": 0.9696743429564189,
+          "l2": 65,
+          "l3": 2
+        },
+        {
+          "cluster": 18,
+          "embedding_auc": 0.9993048897411313,
+          "geometry_auc": 1.0,
+          "l2": 2,
+          "l3": 35
+        },
+        {
+          "cluster": 22,
+          "embedding_auc": 0.6936,
+          "geometry_auc": 0.9586666666666667,
+          "l2": 25,
+          "l3": 1
+        }
+      ],
+      "lumbar": 41,
+      "lumbar_to_sacrum": 30,
+      "native": 103,
+      "native_den": 1206,
+      "oracle": 1116,
+      "selected_anchor_mm": -46.41914939880371,
+      "selection_gap": 404,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.6544011544011544,
+          "joint": 0.3777958152958153,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.16261276453733445,
+          0.41666799783706665,
+          0.7965683996677398
+        ],
+        "joint": [
+          0.37787907719612124,
+          0.7713064551353455,
+          1.1629922509193422
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "JLong-S1": {
+      "candidate_oracle": 600,
+      "confident_lumbar_to_sacrum": 15,
+      "edges": 136,
+      "generation_gap": 534,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 37,
+          "embedding_auc": 0.8342072351634068,
+          "geometry_auc": 0.7426246118216748,
+          "l2": 92,
+          "l3": 9
+        },
+        {
+          "cluster": 1,
+          "embedding_auc": 0.7639689062102856,
+          "geometry_auc": 0.9686520376175548,
+          "l2": 66,
+          "l3": 2
+        },
+        {
+          "cluster": 19,
+          "embedding_auc": 0.9993616833949639,
+          "geometry_auc": 1.0,
+          "l2": 2,
+          "l3": 36
+        },
+        {
+          "cluster": 23,
+          "embedding_auc": 0.6552662721893491,
+          "geometry_auc": 0.9457988165680473,
+          "l2": 26,
+          "l3": 1
+        }
+      ],
+      "lumbar": 48,
+      "lumbar_to_sacrum": 30,
+      "native": 111,
+      "native_den": 1206,
+      "oracle": 1134,
+      "selected_anchor_mm": -46.41914939880371,
+      "selection_gap": 489,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.6544011544011544,
+          "joint": 0.3777958152958153,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.16261276453733445,
+          0.41666799783706665,
+          0.7965683996677398
+        ],
+        "joint": [
+          0.37787907719612124,
+          0.7713064551353455,
+          1.1629922509193422
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 623,
+      "confident_lumbar_to_sacrum": 36,
+      "edges": 142,
+      "generation_gap": 418,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9517770927799392,
+          "geometry_auc": 0.9886371565830571,
+          "l2": 68,
+          "l3": 64
+        },
+        {
+          "cluster": 44,
+          "embedding_auc": 0.5365539672176586,
+          "geometry_auc": 0.5966467610141543,
+          "l2": 4,
+          "l3": 123
+        }
+      ],
+      "lumbar": 3,
+      "lumbar_to_sacrum": 57,
+      "native": 7,
+      "native_den": 1206,
+      "oracle": 1041,
+      "selected_anchor_mm": -46.06103229522704,
+      "selection_gap": 616,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7429653679653679,
+          "joint": 0.4161255411255411,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.14420802593231202,
+          0.54593226313591,
+          1.049735927581787
+        ],
+        "joint": [
+          0.34474166929721833,
+          0.6458003520965576,
+          1.394092619419098
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 629,
+      "confident_lumbar_to_sacrum": 36,
+      "edges": 143,
+      "generation_gap": 423,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9517770927799392,
+          "geometry_auc": 0.9886371565830571,
+          "l2": 68,
+          "l3": 64
+        },
+        {
+          "cluster": 41,
+          "embedding_auc": 0.5365539672176586,
+          "geometry_auc": 0.5966467610141543,
+          "l2": 4,
+          "l3": 123
+        }
+      ],
+      "lumbar": 4,
+      "lumbar_to_sacrum": 57,
+      "native": 9,
+      "native_den": 1206,
+      "oracle": 1052,
+      "selected_anchor_mm": -46.06103229522704,
+      "selection_gap": 620,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7429653679653679,
+          "joint": 0.4161255411255411,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.14420802593231202,
+          0.54593226313591,
+          1.049735927581787
+        ],
+        "joint": [
+          0.34474166929721833,
+          0.6458003520965576,
+          1.394092619419098
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 616,
+      "confident_lumbar_to_sacrum": 36,
+      "edges": 133,
+      "generation_gap": 416,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9516054271178662,
+          "geometry_auc": 0.9886371565830571,
+          "l2": 68,
+          "l3": 64
+        },
+        {
+          "cluster": 41,
+          "embedding_auc": 0.5526907844301433,
+          "geometry_auc": 0.5944062177969167,
+          "l2": 4,
+          "l3": 121
+        }
+      ],
+      "lumbar": 3,
+      "lumbar_to_sacrum": 58,
+      "native": 6,
+      "native_den": 1206,
+      "oracle": 1032,
+      "selected_anchor_mm": -46.041629695892325,
+      "selection_gap": 610,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7257395382395382,
+          "joint": 0.411976911976912,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.12842456847429276,
+          0.5389690101146698,
+          1.0510983347892762
+        ],
+        "joint": [
+          0.3350176066160202,
+          0.6346534490585327,
+          1.394337558746338
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 626,
+      "confident_lumbar_to_sacrum": 36,
+      "edges": 138,
+      "generation_gap": 422,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9516054271178662,
+          "geometry_auc": 0.9886371565830571,
+          "l2": 68,
+          "l3": 64
+        },
+        {
+          "cluster": 41,
+          "embedding_auc": 0.5486613895303954,
+          "geometry_auc": 0.5966467610141543,
+          "l2": 4,
+          "l3": 123
+        }
+      ],
+      "lumbar": 4,
+      "lumbar_to_sacrum": 58,
+      "native": 8,
+      "native_den": 1206,
+      "oracle": 1048,
+      "selected_anchor_mm": -46.041629695892325,
+      "selection_gap": 618,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7257395382395382,
+          "joint": 0.411976911976912,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.12842456847429276,
+          0.5389690101146698,
+          1.0510983347892762
+        ],
+        "joint": [
+          0.3350176066160202,
+          0.6346534490585327,
+          1.394337558746338
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "Selected-S0": {
+      "candidate_oracle": 614,
+      "confident_lumbar_to_sacrum": 42,
+      "edges": 138,
+      "generation_gap": 414,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9467941494221941,
+          "geometry_auc": 0.9894522168000225,
+          "l2": 71,
+          "l3": 64
+        },
+        {
+          "cluster": 43,
+          "embedding_auc": 0.7345063025210085,
+          "geometry_auc": 0.5785567556940809,
+          "l2": 4,
+          "l3": 112
+        }
+      ],
+      "lumbar": 41,
+      "lumbar_to_sacrum": 65,
+      "native": 83,
+      "native_den": 1206,
+      "oracle": 1028,
+      "selected_anchor_mm": -46.00145978927611,
+      "selection_gap": 531,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7248376623376623,
+          "joint": 0.39457070707070707,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.14570086151361467,
+          0.40104803442955017,
+          1.0462792634963989
+        ],
+        "joint": [
+          0.37386639416217804,
+          0.5275639295578003,
+          1.3865198493003847
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    },
+    "Selected-S1": {
+      "candidate_oracle": 621,
+      "confident_lumbar_to_sacrum": 42,
+      "edges": 143,
+      "generation_gap": 418,
+      "l2_l3_mixed_clusters": [
+        {
+          "cluster": 0,
+          "embedding_auc": 0.9467941494221941,
+          "geometry_auc": 0.9894522168000225,
+          "l2": 71,
+          "l3": 64
+        },
+        {
+          "cluster": 45,
+          "embedding_auc": 0.7286402523475345,
+          "geometry_auc": 0.5775801342584309,
+          "l2": 4,
+          "l3": 115
+        }
+      ],
+      "lumbar": 1,
+      "lumbar_to_sacrum": 65,
+      "native": 2,
+      "native_den": 1206,
+      "oracle": 1039,
+      "selected_anchor_mm": -46.00145978927611,
+      "selection_gap": 619,
+      "whole_scene_nearby_pairs": {
+        "AUC": {
+          "embedding": 0.7248376623376623,
+          "joint": 0.39457070707070707,
+          "xyz": 0.2977092352092352
+        },
+        "embedding": [
+          0.14570086151361467,
+          0.40104803442955017,
+          1.0462792634963989
+        ],
+        "joint": [
+          0.37386639416217804,
+          0.5275639295578003,
+          1.3865198493003847
+        ],
+        "pairs": 12,
+        "xyz_mm": [
+          2.256332039833069,
+          3.1871241331100464,
+          7.545636558532715
+        ]
+      }
+    }
+  },
+  "s1379": {
+    "E3-S0": {
+      "candidate_oracle": 1928,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 131,
+      "generation_gap": 4,
+      "lumbar": 1,
+      "lumbar_to_sacrum": 40,
+      "native": 4,
+      "native_den": 1992,
+      "oracle": 1932,
+      "selected_anchor_mm": -99.09232368469239,
+      "selection_gap": 1924
+    },
+    "E3-S1": {
+      "candidate_oracle": 1629,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 141,
+      "generation_gap": 316,
+      "lumbar": 106,
+      "lumbar_to_sacrum": 40,
+      "native": 208,
+      "native_den": 1992,
+      "oracle": 1945,
+      "selected_anchor_mm": -99.09232368469239,
+      "selection_gap": 1421
+    },
+    "E4-S0": {
+      "candidate_oracle": 1942,
+      "confident_lumbar_to_sacrum": 3,
+      "edges": 148,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 28,
+      "native": 2,
+      "native_den": 1992,
+      "oracle": 1942,
+      "selected_anchor_mm": -95.5126838684082,
+      "selection_gap": 1940
+    },
+    "E4-S1": {
+      "candidate_oracle": 1942,
+      "confident_lumbar_to_sacrum": 3,
+      "edges": 149,
+      "generation_gap": 4,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 28,
+      "native": 2,
+      "native_den": 1992,
+      "oracle": 1946,
+      "selected_anchor_mm": -95.5126838684082,
+      "selection_gap": 1940
+    },
+    "JLong-S0": {
+      "candidate_oracle": 1953,
+      "confident_lumbar_to_sacrum": 5,
+      "edges": 93,
+      "generation_gap": 2,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 18,
+      "native": 1,
+      "native_den": 1992,
+      "oracle": 1955,
+      "selected_anchor_mm": -98.88833580017089,
+      "selection_gap": 1952
+    },
+    "JLong-S1": {
+      "candidate_oracle": 1955,
+      "confident_lumbar_to_sacrum": 5,
+      "edges": 89,
+      "generation_gap": 2,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 18,
+      "native": 1,
+      "native_den": 1992,
+      "oracle": 1957,
+      "selected_anchor_mm": -98.88833580017089,
+      "selection_gap": 1954
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 1939,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 113,
+      "generation_gap": 5,
+      "lumbar": 1,
+      "lumbar_to_sacrum": 38,
+      "native": 3,
+      "native_den": 1992,
+      "oracle": 1944,
+      "selected_anchor_mm": -99.07415122985839,
+      "selection_gap": 1936
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 1940,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 120,
+      "generation_gap": 11,
+      "lumbar": 107,
+      "lumbar_to_sacrum": 38,
+      "native": 209,
+      "native_den": 1992,
+      "oracle": 1951,
+      "selected_anchor_mm": -99.07415122985839,
+      "selection_gap": 1731
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 1930,
+      "confident_lumbar_to_sacrum": 19,
+      "edges": 113,
+      "generation_gap": 6,
+      "lumbar": 1,
+      "lumbar_to_sacrum": 42,
+      "native": 3,
+      "native_den": 1992,
+      "oracle": 1936,
+      "selected_anchor_mm": -99.05913734436035,
+      "selection_gap": 1927
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 1934,
+      "confident_lumbar_to_sacrum": 19,
+      "edges": 122,
+      "generation_gap": 11,
+      "lumbar": 107,
+      "lumbar_to_sacrum": 42,
+      "native": 209,
+      "native_den": 1992,
+      "oracle": 1945,
+      "selected_anchor_mm": -99.05913734436035,
+      "selection_gap": 1725
+    },
+    "Selected-S0": {
+      "candidate_oracle": 1928,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 131,
+      "generation_gap": 4,
+      "lumbar": 1,
+      "lumbar_to_sacrum": 40,
+      "native": 4,
+      "native_den": 1992,
+      "oracle": 1932,
+      "selected_anchor_mm": -99.09232368469239,
+      "selection_gap": 1924
+    },
+    "Selected-S1": {
+      "candidate_oracle": 1629,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 141,
+      "generation_gap": 316,
+      "lumbar": 106,
+      "lumbar_to_sacrum": 40,
+      "native": 208,
+      "native_den": 1992,
+      "oracle": 1945,
+      "selected_anchor_mm": -99.09232368469239,
+      "selection_gap": 1421
+    }
+  },
+  "s1383": {
+    "E3-S0": {
+      "candidate_oracle": 1685,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 106,
+      "generation_gap": 1,
+      "lumbar": 789,
+      "lumbar_to_sacrum": 68,
+      "native": 1685,
+      "native_den": 1782,
+      "oracle": 1686,
+      "selected_anchor_mm": -45.80274915695189,
+      "selection_gap": 0
+    },
+    "E3-S1": {
+      "candidate_oracle": 1690,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 109,
+      "generation_gap": 1,
+      "lumbar": 789,
+      "lumbar_to_sacrum": 68,
+      "native": 1689,
+      "native_den": 1782,
+      "oracle": 1691,
+      "selected_anchor_mm": -45.80274915695189,
+      "selection_gap": 1
+    },
+    "E4-S0": {
+      "candidate_oracle": 1707,
+      "confident_lumbar_to_sacrum": 24,
+      "edges": 117,
+      "generation_gap": 1,
+      "lumbar": 800,
+      "lumbar_to_sacrum": 42,
+      "native": 1702,
+      "native_den": 1782,
+      "oracle": 1708,
+      "selected_anchor_mm": -46.23544578552246,
+      "selection_gap": 5
+    },
+    "E4-S1": {
+      "candidate_oracle": 1718,
+      "confident_lumbar_to_sacrum": 24,
+      "edges": 116,
+      "generation_gap": 1,
+      "lumbar": 805,
+      "lumbar_to_sacrum": 42,
+      "native": 1707,
+      "native_den": 1782,
+      "oracle": 1719,
+      "selected_anchor_mm": -46.23544578552246,
+      "selection_gap": 11
+    },
+    "JLong-S0": {
+      "candidate_oracle": 1729,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 98,
+      "generation_gap": 0,
+      "lumbar": 801,
+      "lumbar_to_sacrum": 27,
+      "native": 1723,
+      "native_den": 1782,
+      "oracle": 1729,
+      "selected_anchor_mm": -46.318477821350086,
+      "selection_gap": 6
+    },
+    "JLong-S1": {
+      "candidate_oracle": 1732,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 101,
+      "generation_gap": 0,
+      "lumbar": 802,
+      "lumbar_to_sacrum": 27,
+      "native": 1726,
+      "native_den": 1782,
+      "oracle": 1732,
+      "selected_anchor_mm": -46.318477821350086,
+      "selection_gap": 6
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 1686,
+      "confident_lumbar_to_sacrum": 46,
+      "edges": 107,
+      "generation_gap": 0,
+      "lumbar": 788,
+      "lumbar_to_sacrum": 66,
+      "native": 1684,
+      "native_den": 1782,
+      "oracle": 1686,
+      "selected_anchor_mm": -45.93419256210326,
+      "selection_gap": 2
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 1696,
+      "confident_lumbar_to_sacrum": 46,
+      "edges": 110,
+      "generation_gap": 2,
+      "lumbar": 790,
+      "lumbar_to_sacrum": 66,
+      "native": 1694,
+      "native_den": 1782,
+      "oracle": 1698,
+      "selected_anchor_mm": -45.93419256210326,
+      "selection_gap": 2
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 1678,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 105,
+      "generation_gap": 3,
+      "lumbar": 783,
+      "lumbar_to_sacrum": 70,
+      "native": 1677,
+      "native_den": 1782,
+      "oracle": 1681,
+      "selected_anchor_mm": -45.79336147308349,
+      "selection_gap": 1
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 1688,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 111,
+      "generation_gap": 3,
+      "lumbar": 788,
+      "lumbar_to_sacrum": 70,
+      "native": 1687,
+      "native_den": 1782,
+      "oracle": 1691,
+      "selected_anchor_mm": -45.79336147308349,
+      "selection_gap": 1
+    },
+    "Selected-S0": {
+      "candidate_oracle": 1685,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 106,
+      "generation_gap": 1,
+      "lumbar": 789,
+      "lumbar_to_sacrum": 68,
+      "native": 1685,
+      "native_den": 1782,
+      "oracle": 1686,
+      "selected_anchor_mm": -45.80274915695189,
+      "selection_gap": 0
+    },
+    "Selected-S1": {
+      "candidate_oracle": 1690,
+      "confident_lumbar_to_sacrum": 50,
+      "edges": 109,
+      "generation_gap": 1,
+      "lumbar": 789,
+      "lumbar_to_sacrum": 68,
+      "native": 1689,
+      "native_den": 1782,
+      "oracle": 1691,
+      "selected_anchor_mm": -45.80274915695189,
+      "selection_gap": 1
+    }
+  },
+  "s1391": {
+    "E3-S0": {
+      "candidate_oracle": 862,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 105,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 30,
+      "native": 3,
+      "native_den": 919,
+      "oracle": 862,
+      "selected_anchor_mm": -76.42425994873045,
+      "selection_gap": 859
+    },
+    "E3-S1": {
+      "candidate_oracle": 876,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 111,
+      "generation_gap": 5,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 30,
+      "native": 4,
+      "native_den": 919,
+      "oracle": 881,
+      "selected_anchor_mm": -76.42425994873045,
+      "selection_gap": 872
+    },
+    "E4-S0": {
+      "candidate_oracle": 888,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 81,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 24,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 888,
+      "selected_anchor_mm": -71.6663833618164,
+      "selection_gap": 886
+    },
+    "E4-S1": {
+      "candidate_oracle": 891,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 91,
+      "generation_gap": 2,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 24,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 893,
+      "selected_anchor_mm": -71.6663833618164,
+      "selection_gap": 889
+    },
+    "JLong-S0": {
+      "candidate_oracle": 916,
+      "confident_lumbar_to_sacrum": 0,
+      "edges": 81,
+      "generation_gap": 1,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 2,
+      "native": 0,
+      "native_den": 919,
+      "oracle": 917,
+      "selected_anchor_mm": -71.33824577331542,
+      "selection_gap": 916
+    },
+    "JLong-S1": {
+      "candidate_oracle": 914,
+      "confident_lumbar_to_sacrum": 0,
+      "edges": 81,
+      "generation_gap": 1,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 2,
+      "native": 0,
+      "native_den": 919,
+      "oracle": 915,
+      "selected_anchor_mm": -71.33824577331542,
+      "selection_gap": 914
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 878,
+      "confident_lumbar_to_sacrum": 17,
+      "edges": 93,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 25,
+      "native": 1,
+      "native_den": 919,
+      "oracle": 878,
+      "selected_anchor_mm": -76.3507038116455,
+      "selection_gap": 877
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 893,
+      "confident_lumbar_to_sacrum": 17,
+      "edges": 98,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 25,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 893,
+      "selected_anchor_mm": -76.3507038116455,
+      "selection_gap": 891
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 879,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 101,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 29,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 879,
+      "selected_anchor_mm": -76.4009796142578,
+      "selection_gap": 877
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 871,
+      "confident_lumbar_to_sacrum": 16,
+      "edges": 105,
+      "generation_gap": 17,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 29,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 888,
+      "selected_anchor_mm": -76.4009796142578,
+      "selection_gap": 869
+    },
+    "Selected-S0": {
+      "candidate_oracle": 888,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 81,
+      "generation_gap": 0,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 24,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 888,
+      "selected_anchor_mm": -71.6663833618164,
+      "selection_gap": 886
+    },
+    "Selected-S1": {
+      "candidate_oracle": 891,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 91,
+      "generation_gap": 2,
+      "lumbar": 0,
+      "lumbar_to_sacrum": 24,
+      "native": 2,
+      "native_den": 919,
+      "oracle": 893,
+      "selected_anchor_mm": -71.6663833618164,
+      "selection_gap": 889
+    }
+  },
+  "s1395": {
+    "E3-S0": {
+      "candidate_oracle": 829,
+      "confident_lumbar_to_sacrum": 33,
+      "edges": 115,
+      "generation_gap": 3,
+      "lumbar": 241,
+      "lumbar_to_sacrum": 49,
+      "native": 804,
+      "native_den": 960,
+      "oracle": 832,
+      "selected_anchor_mm": -40.45367355346679,
+      "selection_gap": 25
+    },
+    "E3-S1": {
+      "candidate_oracle": 799,
+      "confident_lumbar_to_sacrum": 33,
+      "edges": 113,
+      "generation_gap": 46,
+      "lumbar": 240,
+      "lumbar_to_sacrum": 49,
+      "native": 788,
+      "native_den": 960,
+      "oracle": 845,
+      "selected_anchor_mm": -40.45367355346679,
+      "selection_gap": 11
+    },
+    "E4-S0": {
+      "candidate_oracle": 840,
+      "confident_lumbar_to_sacrum": 28,
+      "edges": 110,
+      "generation_gap": 6,
+      "lumbar": 267,
+      "lumbar_to_sacrum": 45,
+      "native": 835,
+      "native_den": 960,
+      "oracle": 846,
+      "selected_anchor_mm": -40.80529623031616,
+      "selection_gap": 5
+    },
+    "E4-S1": {
+      "candidate_oracle": 859,
+      "confident_lumbar_to_sacrum": 28,
+      "edges": 118,
+      "generation_gap": 6,
+      "lumbar": 266,
+      "lumbar_to_sacrum": 45,
+      "native": 839,
+      "native_den": 960,
+      "oracle": 865,
+      "selected_anchor_mm": -40.80529623031616,
+      "selection_gap": 20
+    },
+    "JLong-S0": {
+      "candidate_oracle": 792,
+      "confident_lumbar_to_sacrum": 15,
+      "edges": 93,
+      "generation_gap": 13,
+      "lumbar": 237,
+      "lumbar_to_sacrum": 20,
+      "native": 792,
+      "native_den": 960,
+      "oracle": 805,
+      "selected_anchor_mm": -41.19248428344726,
+      "selection_gap": 0
+    },
+    "JLong-S1": {
+      "candidate_oracle": 858,
+      "confident_lumbar_to_sacrum": 15,
+      "edges": 93,
+      "generation_gap": 14,
+      "lumbar": 261,
+      "lumbar_to_sacrum": 20,
+      "native": 858,
+      "native_den": 960,
+      "oracle": 872,
+      "selected_anchor_mm": -41.19248428344726,
+      "selection_gap": 0
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 817,
+      "confident_lumbar_to_sacrum": 32,
+      "edges": 121,
+      "generation_gap": 23,
+      "lumbar": 251,
+      "lumbar_to_sacrum": 48,
+      "native": 813,
+      "native_den": 960,
+      "oracle": 840,
+      "selected_anchor_mm": -40.42108268737792,
+      "selection_gap": 4
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 824,
+      "confident_lumbar_to_sacrum": 32,
+      "edges": 116,
+      "generation_gap": 28,
+      "lumbar": 252,
+      "lumbar_to_sacrum": 48,
+      "native": 824,
+      "native_den": 960,
+      "oracle": 852,
+      "selected_anchor_mm": -40.42108268737792,
+      "selection_gap": 0
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 811,
+      "confident_lumbar_to_sacrum": 32,
+      "edges": 112,
+      "generation_gap": 29,
+      "lumbar": 250,
+      "lumbar_to_sacrum": 51,
+      "native": 811,
+      "native_den": 960,
+      "oracle": 840,
+      "selected_anchor_mm": -40.41417503356932,
+      "selection_gap": 0
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 825,
+      "confident_lumbar_to_sacrum": 32,
+      "edges": 115,
+      "generation_gap": 35,
+      "lumbar": 257,
+      "lumbar_to_sacrum": 51,
+      "native": 825,
+      "native_den": 960,
+      "oracle": 860,
+      "selected_anchor_mm": -40.41417503356932,
+      "selection_gap": 0
+    },
+    "Selected-S0": {
+      "candidate_oracle": 829,
+      "confident_lumbar_to_sacrum": 33,
+      "edges": 115,
+      "generation_gap": 3,
+      "lumbar": 241,
+      "lumbar_to_sacrum": 49,
+      "native": 804,
+      "native_den": 960,
+      "oracle": 832,
+      "selected_anchor_mm": -40.45367355346679,
+      "selection_gap": 25
+    },
+    "Selected-S1": {
+      "candidate_oracle": 799,
+      "confident_lumbar_to_sacrum": 33,
+      "edges": 113,
+      "generation_gap": 46,
+      "lumbar": 240,
+      "lumbar_to_sacrum": 49,
+      "native": 788,
+      "native_den": 960,
+      "oracle": 845,
+      "selected_anchor_mm": -40.45367355346679,
+      "selection_gap": 11
+    }
+  },
+  "s1405": {
+    "E3-S0": {
+      "candidate_oracle": 781,
+      "confident_lumbar_to_sacrum": 60,
+      "edges": 114,
+      "generation_gap": 460,
+      "lumbar": 239,
+      "lumbar_to_sacrum": 104,
+      "native": 710,
+      "native_den": 1492,
+      "oracle": 1241,
+      "selected_anchor_mm": -41.765238571166975,
+      "selection_gap": 71
+    },
+    "E3-S1": {
+      "candidate_oracle": 730,
+      "confident_lumbar_to_sacrum": 60,
+      "edges": 122,
+      "generation_gap": 549,
+      "lumbar": 239,
+      "lumbar_to_sacrum": 104,
+      "native": 730,
+      "native_den": 1492,
+      "oracle": 1279,
+      "selected_anchor_mm": -41.765238571166975,
+      "selection_gap": 0
+    },
+    "E4-S0": {
+      "candidate_oracle": 899,
+      "confident_lumbar_to_sacrum": 31,
+      "edges": 115,
+      "generation_gap": 423,
+      "lumbar": 302,
+      "lumbar_to_sacrum": 60,
+      "native": 899,
+      "native_den": 1492,
+      "oracle": 1322,
+      "selected_anchor_mm": -46.485414123535136,
+      "selection_gap": 0
+    },
+    "E4-S1": {
+      "candidate_oracle": 891,
+      "confident_lumbar_to_sacrum": 31,
+      "edges": 117,
+      "generation_gap": 452,
+      "lumbar": 258,
+      "lumbar_to_sacrum": 60,
+      "native": 805,
+      "native_den": 1492,
+      "oracle": 1343,
+      "selected_anchor_mm": -46.485414123535136,
+      "selection_gap": 86
+    },
+    "JLong-S0": {
+      "candidate_oracle": 924,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 92,
+      "generation_gap": 461,
+      "lumbar": 232,
+      "lumbar_to_sacrum": 30,
+      "native": 823,
+      "native_den": 1492,
+      "oracle": 1385,
+      "selected_anchor_mm": -46.8638961791992,
+      "selection_gap": 101
+    },
+    "JLong-S1": {
+      "candidate_oracle": 944,
+      "confident_lumbar_to_sacrum": 14,
+      "edges": 88,
+      "generation_gap": 466,
+      "lumbar": 237,
+      "lumbar_to_sacrum": 30,
+      "native": 842,
+      "native_den": 1492,
+      "oracle": 1410,
+      "selected_anchor_mm": -46.8638961791992,
+      "selection_gap": 102
+    },
+    "JointControl-S0": {
+      "candidate_oracle": 818,
+      "confident_lumbar_to_sacrum": 56,
+      "edges": 117,
+      "generation_gap": 477,
+      "lumbar": 232,
+      "lumbar_to_sacrum": 98,
+      "native": 726,
+      "native_den": 1492,
+      "oracle": 1295,
+      "selected_anchor_mm": -41.85554599761963,
+      "selection_gap": 92
+    },
+    "JointControl-S1": {
+      "candidate_oracle": 826,
+      "confident_lumbar_to_sacrum": 56,
+      "edges": 122,
+      "generation_gap": 498,
+      "lumbar": 238,
+      "lumbar_to_sacrum": 98,
+      "native": 739,
+      "native_den": 1492,
+      "oracle": 1324,
+      "selected_anchor_mm": -41.85554599761963,
+      "selection_gap": 87
+    },
+    "JointTarget-S0": {
+      "candidate_oracle": 836,
+      "confident_lumbar_to_sacrum": 62,
+      "edges": 114,
+      "generation_gap": 452,
+      "lumbar": 222,
+      "lumbar_to_sacrum": 101,
+      "native": 711,
+      "native_den": 1492,
+      "oracle": 1288,
+      "selected_anchor_mm": -41.765865135192854,
+      "selection_gap": 125
+    },
+    "JointTarget-S1": {
+      "candidate_oracle": 805,
+      "confident_lumbar_to_sacrum": 62,
+      "edges": 120,
+      "generation_gap": 504,
+      "lumbar": 229,
+      "lumbar_to_sacrum": 101,
+      "native": 725,
+      "native_den": 1492,
+      "oracle": 1309,
+      "selected_anchor_mm": -41.765865135192854,
+      "selection_gap": 80
+    },
+    "Selected-S0": {
+      "candidate_oracle": 899,
+      "confident_lumbar_to_sacrum": 31,
+      "edges": 115,
+      "generation_gap": 423,
+      "lumbar": 302,
+      "lumbar_to_sacrum": 60,
+      "native": 899,
+      "native_den": 1492,
+      "oracle": 1322,
+      "selected_anchor_mm": -46.485414123535136,
+      "selection_gap": 0
+    },
+    "Selected-S1": {
+      "candidate_oracle": 891,
+      "confident_lumbar_to_sacrum": 31,
+      "edges": 117,
+      "generation_gap": 452,
+      "lumbar": 258,
+      "lumbar_to_sacrum": 60,
+      "native": 805,
+      "native_den": 1492,
+      "oracle": 1343,
+      "selected_anchor_mm": -46.485414123535136,
+      "selection_gap": 86
+    }
+  }
+}

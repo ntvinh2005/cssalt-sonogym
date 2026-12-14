@@ -1,0 +1,2027 @@
+{
+  "comparisons": {
+    "E3-S0": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration native efficacy"
+        ],
+        "pass": false
+      }
+    },
+    "E3-S1": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      }
+    },
+    "E4-S0": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration newly catastrophic",
+          "calibration Sacrum protection",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration newly catastrophic",
+          "calibration native efficacy",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      }
+    },
+    "E4-S1": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective newly catastrophic",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective newly catastrophic",
+          "retrospective native efficacy",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      }
+    },
+    "JLong-S0": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      }
+    },
+    "JLong-S1": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective newly catastrophic",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective newly catastrophic",
+          "retrospective native efficacy",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      }
+    },
+    "JointControl-S0": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective native efficacy"
+        ],
+        "pass": false
+      }
+    },
+    "JointControl-S1": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective fixed identity regression",
+          "retrospective shared preservation",
+          "retrospective native efficacy"
+        ],
+        "pass": false
+      }
+    },
+    "JointTarget-S0": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      }
+    },
+    "JointTarget-S1": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "D28 Sacrum protection",
+          "calibration fixed identity regression",
+          "calibration shared preservation",
+          "calibration Sacrum protection",
+          "retrospective shared preservation",
+          "retrospective Sacrum protection"
+        ],
+        "pass": false
+      }
+    },
+    "Selected-S0": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "calibration shared preservation",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 native efficacy",
+          "D28 paired lumbar efficacy",
+          "calibration fixed identity regression",
+          "calibration native efficacy"
+        ],
+        "pass": false
+      }
+    },
+    "Selected-S1": {
+      "E0": {
+        "failures": [
+          "D28 fixed identity regression",
+          "D28 shared preservation",
+          "D28 newly catastrophic",
+          "D28 paired lumbar efficacy",
+          "calibration shared preservation",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 shared preservation",
+          "D28 paired lumbar efficacy",
+          "retrospective shared preservation"
+        ],
+        "pass": false
+      }
+    }
+  },
+  "selected": {
+    "fit_guard": false,
+    "fitting_comparisons": [
+      {
+        "candidate_oracle": 18254,
+        "candidates": 474,
+        "changed_selected_anchors": 15,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 491,
+            "improved_anatomies": 7,
+            "lumbar_ci": [
+              -0.017257110698236974,
+              0.16570234547572538
+            ],
+            "lumbar_delta": 496
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 491,
+            "improved_anatomies": 7,
+            "lumbar_ci": [
+              -0.017257110698236974,
+              0.16570234547572538
+            ],
+            "lumbar_delta": 496
+          },
+          "S1": {
+            "catastrophes": [],
+            "full_delta": -71,
+            "improved_anatomies": 4,
+            "lumbar_ci": [
+              -0.033097032692188895,
+              0.029561784934744956
+            ],
+            "lumbar_delta": -66
+          }
+        },
+        "confident_lumbar_to_sacrum": 161,
+        "confusion": [
+          [
+            9612,
+            107,
+            27,
+            111,
+            0
+          ],
+          [
+            37,
+            2442,
+            110,
+            73,
+            0
+          ],
+          [
+            36,
+            149,
+            7577,
+            267,
+            0
+          ],
+          [
+            424,
+            338,
+            392,
+            48350,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -1336,
+          "full": 491,
+          "lumbar": 496,
+          "native": 1114,
+          "oracle": -149
+        },
+        "edges": 2053,
+        "full": 23598,
+        "full_den": 29065,
+        "generation_gap": 1362,
+        "guard": false,
+        "instance_clusters": 832,
+        "instance_fragmented": 4,
+        "instance_matched_50": 288,
+        "instance_matched_75": 270,
+        "instance_merged": 6,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 83,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 5381,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 451,
+        "mixed": 120,
+        "model": "SemanticControl",
+        "native": 14765,
+        "native_assigned": 18930,
+        "native_ci_vs_replayed_selected": [
+          -0.03137418476371493,
+          0.20671279885419716
+        ],
+        "native_den": 20548,
+        "nodes": 832,
+        "oracle": 19616,
+        "rank_key": [
+          0.5792735231160332,
+          0.7816191089705283,
+          0.7984693447255105
+        ],
+        "raw_anchor_max_shift_mm": 4.180275535583505,
+        "relative_edges_assigned": 496,
+        "relative_edges_correct": 490,
+        "representation_gap": 932,
+        "route": "S0",
+        "routing": {
+          "Sacrum route": 451,
+          "below confidence": 263,
+          "distance rejection": 6,
+          "margin rejection": 92
+        },
+        "sacrum_clustered": 903,
+        "sacrum_to_lumbar": 1154,
+        "scenes": 16,
+        "seconds": 202.30819825269282,
+        "selected_anchor_max_error_increase_mm": 4.180275535583505,
+        "selected_anchor_median_error_mm": 5.09516735076906,
+        "selection_gap": 3489,
+        "semantic": {
+          "SAP": {
+            "f1": 0.816294618822762,
+            "iou": 0.7274057006783321,
+            "precision": 0.7757771969870524,
+            "recall": 0.9197058523202761
+          },
+          "SP": {
+            "f1": 0.9005963909502122,
+            "iou": 0.8419362384144058,
+            "precision": 0.8834248210494366,
+            "recall": 0.9445446296020079
+          },
+          "Sacrum": {
+            "f1": 0.9772025937529804,
+            "iou": 0.9560912737457095,
+            "precision": 0.9790141232881668,
+            "recall": 0.9763085746459335
+          },
+          "TP": {
+            "f1": 0.954618675773993,
+            "iou": 0.9151556016048412,
+            "precision": 0.9363107450418545,
+            "recall": 0.9762400751472227
+          }
+        },
+        "unclustered": 812,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 327,
+            "gained": 818,
+            "preservation": 0.9858484441944,
+            "preserved": 22780
+          },
+          "lumbar": {
+            "damaged": 205,
+            "gained": 701,
+            "preservation": 0.9580348004094166,
+            "preserved": 4680
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 471,
+            "gained": 400,
+            "preservation": 0.9801005534665597,
+            "preserved": 23198
+          },
+          "lumbar": {
+            "damaged": 349,
+            "gained": 283,
+            "preservation": 0.9359280337800624,
+            "preserved": 5098
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 327,
+            "gained": 818,
+            "preservation": 0.9858484441944,
+            "preserved": 22780
+          },
+          "lumbar": {
+            "damaged": 205,
+            "gained": 701,
+            "preservation": 0.9580348004094166,
+            "preserved": 4680
+          }
+        }
+      },
+      {
+        "candidate_oracle": 19529,
+        "candidates": 507,
+        "changed_selected_anchors": 15,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 626,
+            "improved_anatomies": 8,
+            "lumbar_ci": [
+              -0.006050607309300023,
+              0.17862101766918487
+            ],
+            "lumbar_delta": 631
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 626,
+            "improved_anatomies": 8,
+            "lumbar_ci": [
+              -0.006050607309300023,
+              0.17862101766918487
+            ],
+            "lumbar_delta": 631
+          },
+          "S1": {
+            "catastrophes": [],
+            "full_delta": 64,
+            "improved_anatomies": 6,
+            "lumbar_ci": [
+              -0.015728959276912417,
+              0.04156799537990494
+            ],
+            "lumbar_delta": 69
+          }
+        },
+        "confident_lumbar_to_sacrum": 161,
+        "confusion": [
+          [
+            9612,
+            107,
+            27,
+            111,
+            0
+          ],
+          [
+            37,
+            2442,
+            110,
+            73,
+            0
+          ],
+          [
+            36,
+            149,
+            7577,
+            267,
+            0
+          ],
+          [
+            424,
+            338,
+            392,
+            48350,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -61,
+          "full": 626,
+          "lumbar": 631,
+          "native": 1524,
+          "oracle": 85
+        },
+        "edges": 2103,
+        "full": 23733,
+        "full_den": 29065,
+        "generation_gap": 321,
+        "guard": false,
+        "instance_clusters": 856,
+        "instance_fragmented": 4,
+        "instance_matched_50": 288,
+        "instance_matched_75": 276,
+        "instance_merged": 6,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 92,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 5516,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 451,
+        "mixed": 105,
+        "model": "SemanticControl",
+        "native": 15175,
+        "native_assigned": 19363,
+        "native_ci_vs_replayed_selected": [
+          -0.005923269367448472,
+          0.22613251678367782
+        ],
+        "native_den": 20548,
+        "nodes": 856,
+        "oracle": 19850,
+        "rank_key": [
+          0.5948195719033399,
+          0.8108403930906646,
+          0.8041920769129545
+        ],
+        "raw_anchor_max_shift_mm": 4.180275535583505,
+        "relative_edges_assigned": 529,
+        "relative_edges_correct": 516,
+        "representation_gap": 698,
+        "route": "S1",
+        "routing": {
+          "Sacrum route": 451,
+          "below confidence": 41,
+          "distance rejection": 10,
+          "margin rejection": 91
+        },
+        "sacrum_clustered": 1023,
+        "sacrum_to_lumbar": 1154,
+        "scenes": 16,
+        "seconds": 159.3925319928676,
+        "selected_anchor_max_error_increase_mm": 4.180275535583505,
+        "selected_anchor_median_error_mm": 5.09516735076906,
+        "selection_gap": 4354,
+        "semantic": {
+          "SAP": {
+            "f1": 0.816294618822762,
+            "iou": 0.7274057006783321,
+            "precision": 0.7757771969870524,
+            "recall": 0.9197058523202761
+          },
+          "SP": {
+            "f1": 0.9005963909502122,
+            "iou": 0.8419362384144058,
+            "precision": 0.8834248210494366,
+            "recall": 0.9445446296020079
+          },
+          "Sacrum": {
+            "f1": 0.9772025937529804,
+            "iou": 0.9560912737457095,
+            "precision": 0.9790141232881668,
+            "recall": 0.9763085746459335
+          },
+          "TP": {
+            "f1": 0.954618675773993,
+            "iou": 0.9151556016048412,
+            "precision": 0.9363107450418545,
+            "recall": 0.9762400751472227
+          }
+        },
+        "unclustered": 593,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 279,
+            "gained": 905,
+            "preservation": 0.9879257367897174,
+            "preserved": 22828
+          },
+          "lumbar": {
+            "damaged": 157,
+            "gained": 788,
+            "preservation": 0.9678607983623336,
+            "preserved": 4728
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 292,
+            "gained": 356,
+            "preservation": 0.9876631881363809,
+            "preserved": 23377
+          },
+          "lumbar": {
+            "damaged": 170,
+            "gained": 239,
+            "preservation": 0.9687901597209473,
+            "preserved": 5277
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 279,
+            "gained": 905,
+            "preservation": 0.9879257367897174,
+            "preserved": 22828
+          },
+          "lumbar": {
+            "damaged": 157,
+            "gained": 788,
+            "preservation": 0.9678607983623336,
+            "preserved": 4728
+          }
+        }
+      },
+      {
+        "candidate_oracle": 18378,
+        "candidates": 516,
+        "changed_selected_anchors": 16,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 67,
+            "improved_anatomies": 5,
+            "lumbar_ci": [
+              -0.014564219882110872,
+              0.027764638256276907
+            ],
+            "lumbar_delta": 50
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 67,
+            "improved_anatomies": 5,
+            "lumbar_ci": [
+              -0.014564219882110872,
+              0.027764638256276907
+            ],
+            "lumbar_delta": 50
+          },
+          "S1": {
+            "catastrophes": [
+              "s1267"
+            ],
+            "full_delta": -495,
+            "improved_anatomies": 3,
+            "lumbar_ci": [
+              -0.17142232902632362,
+              0.02717547038735328
+            ],
+            "lumbar_delta": -512
+          }
+        },
+        "confident_lumbar_to_sacrum": 174,
+        "confusion": [
+          [
+            9600,
+            105,
+            27,
+            125,
+            0
+          ],
+          [
+            37,
+            2439,
+            109,
+            77,
+            0
+          ],
+          [
+            35,
+            150,
+            7556,
+            288,
+            0
+          ],
+          [
+            415,
+            317,
+            362,
+            48410,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -1212,
+          "full": 67,
+          "lumbar": 50,
+          "native": -60,
+          "oracle": -187
+        },
+        "edges": 2030,
+        "full": 23174,
+        "full_den": 29065,
+        "generation_gap": 1200,
+        "guard": false,
+        "instance_clusters": 825,
+        "instance_fragmented": 4,
+        "instance_matched_50": 287,
+        "instance_matched_75": 270,
+        "instance_merged": 6,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 83,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 4935,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 490,
+        "mixed": 120,
+        "model": "SemanticTarget",
+        "native": 13591,
+        "native_assigned": 18607,
+        "native_ci_vs_replayed_selected": [
+          -0.017400442062305586,
+          0.014169783123791383
+        ],
+        "native_den": 20548,
+        "nodes": 825,
+        "oracle": 19578,
+        "rank_key": [
+          0.536901571760804,
+          0.7392834302770516,
+          0.7842136850133569
+        ],
+        "raw_anchor_max_shift_mm": 4.227839088439943,
+        "relative_edges_assigned": 497,
+        "relative_edges_correct": 492,
+        "representation_gap": 970,
+        "route": "S0",
+        "routing": {
+          "Sacrum route": 490,
+          "below confidence": 260,
+          "distance rejection": 8,
+          "margin rejection": 92
+        },
+        "sacrum_clustered": 840,
+        "sacrum_to_lumbar": 1094,
+        "scenes": 16,
+        "seconds": 186.96183952316642,
+        "selected_anchor_max_error_increase_mm": 4.227839088439943,
+        "selected_anchor_median_error_mm": 5.078377914428728,
+        "selection_gap": 4787,
+        "semantic": {
+          "SAP": {
+            "f1": 0.8188457138882302,
+            "iou": 0.7315254207129851,
+            "precision": 0.7810477221509653,
+            "recall": 0.9187904558005361
+          },
+          "SP": {
+            "f1": 0.9019565501195456,
+            "iou": 0.8431001173972325,
+            "precision": 0.8869368021753996,
+            "recall": 0.9422937759866256
+          },
+          "Sacrum": {
+            "f1": 0.9769649926229098,
+            "iou": 0.9557337301513806,
+            "precision": 0.9772633113601039,
+            "recall": 0.9777235999881742
+          },
+          "TP": {
+            "f1": 0.9545351153612756,
+            "iou": 0.9149782340002929,
+            "precision": 0.9373345823899345,
+            "recall": 0.974931472481006
+          }
+        },
+        "unclustered": 850,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 284,
+            "gained": 351,
+            "preservation": 0.9877093521443718,
+            "preserved": 22823
+          },
+          "lumbar": {
+            "damaged": 171,
+            "gained": 221,
+            "preservation": 0.9649948822927329,
+            "preserved": 4714
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 849,
+            "gained": 354,
+            "preservation": 0.9641302970129706,
+            "preserved": 22820
+          },
+          "lumbar": {
+            "damaged": 736,
+            "gained": 224,
+            "preservation": 0.8648797503212777,
+            "preserved": 4711
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 284,
+            "gained": 351,
+            "preservation": 0.9877093521443718,
+            "preserved": 22823
+          },
+          "lumbar": {
+            "damaged": 171,
+            "gained": 221,
+            "preservation": 0.9649948822927329,
+            "preserved": 4714
+          }
+        }
+      },
+      {
+        "candidate_oracle": 18646,
+        "candidates": 495,
+        "changed_selected_anchors": 16,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 641,
+            "improved_anatomies": 8,
+            "lumbar_ci": [
+              -0.006864424869501476,
+              0.178237751217688
+            ],
+            "lumbar_delta": 624
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 641,
+            "improved_anatomies": 8,
+            "lumbar_ci": [
+              -0.006864424869501476,
+              0.178237751217688
+            ],
+            "lumbar_delta": 624
+          },
+          "S1": {
+            "catastrophes": [],
+            "full_delta": 79,
+            "improved_anatomies": 4,
+            "lumbar_ci": [
+              -0.016701121948875648,
+              0.04099927954085613
+            ],
+            "lumbar_delta": 62
+          }
+        },
+        "confident_lumbar_to_sacrum": 174,
+        "confusion": [
+          [
+            9600,
+            105,
+            27,
+            125,
+            0
+          ],
+          [
+            37,
+            2439,
+            109,
+            77,
+            0
+          ],
+          [
+            35,
+            150,
+            7556,
+            288,
+            0
+          ],
+          [
+            415,
+            317,
+            362,
+            48410,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -944,
+          "full": 641,
+          "lumbar": 624,
+          "native": 1506,
+          "oracle": 39
+        },
+        "edges": 2100,
+        "full": 23748,
+        "full_den": 29065,
+        "generation_gap": 1158,
+        "guard": false,
+        "instance_clusters": 854,
+        "instance_fragmented": 4,
+        "instance_matched_50": 288,
+        "instance_matched_75": 275,
+        "instance_merged": 6,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 91,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 5509,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 490,
+        "mixed": 109,
+        "model": "SemanticTarget",
+        "native": 15157,
+        "native_assigned": 19314,
+        "native_ci_vs_replayed_selected": [
+          -0.007940958139225792,
+          0.22568992182019787
+        ],
+        "native_den": 20548,
+        "nodes": 854,
+        "oracle": 19804,
+        "rank_key": [
+          0.5939866214872831,
+          0.8102349895457569,
+          0.8047120181734507
+        ],
+        "raw_anchor_max_shift_mm": 4.227839088439943,
+        "relative_edges_assigned": 525,
+        "relative_edges_correct": 514,
+        "representation_gap": 744,
+        "route": "S1",
+        "routing": {
+          "Sacrum route": 490,
+          "below confidence": 50,
+          "distance rejection": 8,
+          "margin rejection": 87
+        },
+        "sacrum_clustered": 967,
+        "sacrum_to_lumbar": 1094,
+        "scenes": 16,
+        "seconds": 175.9417840950191,
+        "selected_anchor_max_error_increase_mm": 4.227839088439943,
+        "selected_anchor_median_error_mm": 5.078377914428728,
+        "selection_gap": 3489,
+        "semantic": {
+          "SAP": {
+            "f1": 0.8188457138882302,
+            "iou": 0.7315254207129851,
+            "precision": 0.7810477221509653,
+            "recall": 0.9187904558005361
+          },
+          "SP": {
+            "f1": 0.9019565501195456,
+            "iou": 0.8431001173972325,
+            "precision": 0.8869368021753996,
+            "recall": 0.9422937759866256
+          },
+          "Sacrum": {
+            "f1": 0.9769649926229098,
+            "iou": 0.9557337301513806,
+            "precision": 0.9772633113601039,
+            "recall": 0.9777235999881742
+          },
+          "TP": {
+            "f1": 0.9545351153612756,
+            "iou": 0.9149782340002929,
+            "precision": 0.9373345823899345,
+            "recall": 0.974931472481006
+          }
+        },
+        "unclustered": 635,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 272,
+            "gained": 913,
+            "preservation": 0.9882286752932012,
+            "preserved": 22835
+          },
+          "lumbar": {
+            "damaged": 159,
+            "gained": 783,
+            "preservation": 0.9674513817809621,
+            "preserved": 4726
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 288,
+            "gained": 367,
+            "preservation": 0.9878321855591702,
+            "preserved": 23381
+          },
+          "lumbar": {
+            "damaged": 175,
+            "gained": 237,
+            "preservation": 0.9678722232421516,
+            "preserved": 5272
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 272,
+            "gained": 913,
+            "preservation": 0.9882286752932012,
+            "preserved": 22835
+          },
+          "lumbar": {
+            "damaged": 159,
+            "gained": 783,
+            "preservation": 0.9674513817809621,
+            "preserved": 4726
+          }
+        }
+      },
+      {
+        "candidate_oracle": 18491,
+        "candidates": 474,
+        "changed_selected_anchors": 16,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 666,
+            "improved_anatomies": 7,
+            "lumbar_ci": [
+              -0.012248567673858823,
+              0.18280457667032649
+            ],
+            "lumbar_delta": 622
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 666,
+            "improved_anatomies": 7,
+            "lumbar_ci": [
+              -0.012248567673858823,
+              0.18280457667032649
+            ],
+            "lumbar_delta": 622
+          },
+          "S1": {
+            "catastrophes": [],
+            "full_delta": 104,
+            "improved_anatomies": 6,
+            "lumbar_ci": [
+              -0.0192725670568285,
+              0.03671412693249062
+            ],
+            "lumbar_delta": 60
+          }
+        },
+        "confident_lumbar_to_sacrum": 226,
+        "confusion": [
+          [
+            9632,
+            101,
+            31,
+            93,
+            0
+          ],
+          [
+            35,
+            2458,
+            97,
+            72,
+            0
+          ],
+          [
+            26,
+            157,
+            7476,
+            370,
+            0
+          ],
+          [
+            376,
+            314,
+            319,
+            48495,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -1099,
+          "full": 666,
+          "lumbar": 622,
+          "native": 1379,
+          "oracle": -148
+        },
+        "edges": 2009,
+        "full": 23773,
+        "full_den": 29065,
+        "generation_gap": 1126,
+        "guard": false,
+        "instance_clusters": 818,
+        "instance_fragmented": 2,
+        "instance_matched_50": 286,
+        "instance_matched_75": 274,
+        "instance_merged": 9,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 87,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 5507,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 535,
+        "mixed": 120,
+        "model": "JointControl",
+        "native": 15030,
+        "native_assigned": 19099,
+        "native_ci_vs_replayed_selected": [
+          -0.015143488882781293,
+          0.21924321628505047
+        ],
+        "native_den": 20548,
+        "nodes": 818,
+        "oracle": 19617,
+        "rank_key": [
+          0.5932705713056793,
+          0.8027695376026115,
+          0.8059008883645864
+        ],
+        "raw_anchor_max_shift_mm": 4.230872535705572,
+        "relative_edges_assigned": 491,
+        "relative_edges_correct": 488,
+        "representation_gap": 931,
+        "route": "S0",
+        "routing": {
+          "Sacrum route": 535,
+          "below confidence": 208,
+          "distance and margin": 1,
+          "distance rejection": 5,
+          "margin rejection": 62
+        },
+        "sacrum_clustered": 817,
+        "sacrum_to_lumbar": 1009,
+        "scenes": 16,
+        "seconds": 215.4272195249796,
+        "selected_anchor_max_error_increase_mm": 4.230872535705572,
+        "selected_anchor_median_error_mm": 5.204954719543444,
+        "selection_gap": 3461,
+        "semantic": {
+          "SAP": {
+            "f1": 0.8228903424589133,
+            "iou": 0.7383178282669638,
+            "precision": 0.7857240066558675,
+            "recall": 0.9244157665410269
+          },
+          "SP": {
+            "f1": 0.8974606178948098,
+            "iou": 0.8425094520510553,
+            "precision": 0.890235915212405,
+            "recall": 0.9391476028584937
+          },
+          "Sacrum": {
+            "f1": 0.9741073048416561,
+            "iou": 0.9511752512243579,
+            "precision": 0.9707648324149222,
+            "recall": 0.9797111230000422
+          },
+          "TP": {
+            "f1": 0.9586381604215788,
+            "iou": 0.9224075703461811,
+            "precision": 0.9431723320787343,
+            "recall": 0.9767742149369416
+          }
+        },
+        "unclustered": 811,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 323,
+            "gained": 989,
+            "preservation": 0.9860215519106764,
+            "preserved": 22784
+          },
+          "lumbar": {
+            "damaged": 209,
+            "gained": 831,
+            "preservation": 0.9572159672466735,
+            "preserved": 4676
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 406,
+            "gained": 510,
+            "preservation": 0.9828467615868858,
+            "preserved": 23263
+          },
+          "lumbar": {
+            "damaged": 292,
+            "gained": 352,
+            "preservation": 0.946392509638333,
+            "preserved": 5155
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 323,
+            "gained": 989,
+            "preservation": 0.9860215519106764,
+            "preserved": 22784
+          },
+          "lumbar": {
+            "damaged": 209,
+            "gained": 831,
+            "preservation": 0.9572159672466735,
+            "preserved": 4676
+          }
+        }
+      },
+      {
+        "candidate_oracle": 18608,
+        "candidates": 438,
+        "changed_selected_anchors": 15,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 788,
+            "improved_anatomies": 9,
+            "lumbar_ci": [
+              -0.0060565461191383905,
+              0.20650829225249462
+            ],
+            "lumbar_delta": 744
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 788,
+            "improved_anatomies": 9,
+            "lumbar_ci": [
+              -0.0060565461191383905,
+              0.20650829225249462
+            ],
+            "lumbar_delta": 744
+          },
+          "S1": {
+            "catastrophes": [],
+            "full_delta": 226,
+            "improved_anatomies": 7,
+            "lumbar_ci": [
+              -0.011861164953684234,
+              0.05413103499596635
+            ],
+            "lumbar_delta": 182
+          }
+        },
+        "confident_lumbar_to_sacrum": 226,
+        "confusion": [
+          [
+            9632,
+            101,
+            31,
+            93,
+            0
+          ],
+          [
+            35,
+            2458,
+            97,
+            72,
+            0
+          ],
+          [
+            26,
+            157,
+            7476,
+            370,
+            0
+          ],
+          [
+            376,
+            314,
+            319,
+            48495,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -982,
+          "full": 788,
+          "lumbar": 744,
+          "native": 1648,
+          "oracle": 35
+        },
+        "edges": 2070,
+        "full": 23895,
+        "full_den": 29065,
+        "generation_gap": 1192,
+        "guard": false,
+        "instance_clusters": 838,
+        "instance_fragmented": 1,
+        "instance_matched_50": 288,
+        "instance_matched_75": 281,
+        "instance_merged": 11,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 88,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 5629,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 535,
+        "mixed": 110,
+        "model": "JointControl",
+        "native": 15299,
+        "native_assigned": 19433,
+        "native_ci_vs_replayed_selected": [
+          -0.0041685026907723475,
+          0.24081654595952387
+        ],
+        "native_den": 20548,
+        "nodes": 838,
+        "oracle": 19800,
+        "rank_key": [
+          0.6053293197203604,
+          0.8151599738246923,
+          0.8101419808214383
+        ],
+        "raw_anchor_max_shift_mm": 4.230872535705572,
+        "relative_edges_assigned": 508,
+        "relative_edges_correct": 501,
+        "representation_gap": 748,
+        "route": "S1",
+        "routing": {
+          "Sacrum route": 535,
+          "below confidence": 27,
+          "distance and margin": 1,
+          "distance rejection": 6,
+          "margin rejection": 69
+        },
+        "sacrum_clustered": 907,
+        "sacrum_to_lumbar": 1009,
+        "scenes": 16,
+        "seconds": 154.34425106830895,
+        "selected_anchor_max_error_increase_mm": 4.230872535705572,
+        "selected_anchor_median_error_mm": 5.204954719543444,
+        "selection_gap": 3309,
+        "semantic": {
+          "SAP": {
+            "f1": 0.8228903424589133,
+            "iou": 0.7383178282669638,
+            "precision": 0.7857240066558675,
+            "recall": 0.9244157665410269
+          },
+          "SP": {
+            "f1": 0.8974606178948098,
+            "iou": 0.8425094520510553,
+            "precision": 0.890235915212405,
+            "recall": 0.9391476028584937
+          },
+          "Sacrum": {
+            "f1": 0.9741073048416561,
+            "iou": 0.9511752512243579,
+            "precision": 0.9707648324149222,
+            "recall": 0.9797111230000422
+          },
+          "TP": {
+            "f1": 0.9586381604215788,
+            "iou": 0.9224075703461811,
+            "precision": 0.9431723320787343,
+            "recall": 0.9767742149369416
+          }
+        },
+        "unclustered": 638,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 280,
+            "gained": 1068,
+            "preservation": 0.9878824598606483,
+            "preserved": 22827
+          },
+          "lumbar": {
+            "damaged": 166,
+            "gained": 910,
+            "preservation": 0.9660184237461618,
+            "preserved": 4719
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 298,
+            "gained": 524,
+            "preservation": 0.987409692002197,
+            "preserved": 23371
+          },
+          "lumbar": {
+            "damaged": 184,
+            "gained": 366,
+            "preservation": 0.9662199375803194,
+            "preserved": 5263
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 280,
+            "gained": 1068,
+            "preservation": 0.9878824598606483,
+            "preserved": 22827
+          },
+          "lumbar": {
+            "damaged": 166,
+            "gained": 910,
+            "preservation": 0.9660184237461618,
+            "preserved": 4719
+          }
+        }
+      },
+      {
+        "candidate_oracle": 18642,
+        "candidates": 495,
+        "changed_selected_anchors": 16,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 168,
+            "improved_anatomies": 6,
+            "lumbar_ci": [
+              -0.01575691438965532,
+              0.03631780277905664
+            ],
+            "lumbar_delta": 79
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 168,
+            "improved_anatomies": 6,
+            "lumbar_ci": [
+              -0.01575691438965532,
+              0.03631780277905664
+            ],
+            "lumbar_delta": 79
+          },
+          "S1": {
+            "catastrophes": [
+              "s1267"
+            ],
+            "full_delta": -394,
+            "improved_anatomies": 5,
+            "lumbar_ci": [
+              -0.16936777028985703,
+              0.03142358614556086
+            ],
+            "lumbar_delta": -483
+          }
+        },
+        "confident_lumbar_to_sacrum": 258,
+        "confusion": [
+          [
+            9620,
+            102,
+            32,
+            103,
+            0
+          ],
+          [
+            36,
+            2447,
+            101,
+            78,
+            0
+          ],
+          [
+            28,
+            156,
+            7427,
+            418,
+            0
+          ],
+          [
+            354,
+            283,
+            272,
+            48595,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -948,
+          "full": 168,
+          "lumbar": 79,
+          "native": -92,
+          "oracle": -194
+        },
+        "edges": 1983,
+        "full": 23275,
+        "full_den": 29065,
+        "generation_gap": 929,
+        "guard": false,
+        "instance_clusters": 807,
+        "instance_fragmented": 1,
+        "instance_matched_50": 288,
+        "instance_matched_75": 276,
+        "instance_merged": 8,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 89,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 4964,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 599,
+        "mixed": 108,
+        "model": "JointTarget",
+        "native": 13559,
+        "native_assigned": 18910,
+        "native_ci_vs_replayed_selected": [
+          -0.020993033888200455,
+          0.01265689765082942
+        ],
+        "native_den": 20548,
+        "nodes": 807,
+        "oracle": 19571,
+        "rank_key": [
+          0.537502894336045,
+          0.7316919547170588,
+          0.7876935152920811
+        ],
+        "raw_anchor_max_shift_mm": 4.267679595947264,
+        "relative_edges_assigned": 489,
+        "relative_edges_correct": 478,
+        "representation_gap": 977,
+        "route": "S0",
+        "routing": {
+          "Sacrum route": 599,
+          "below confidence": 218,
+          "distance and margin": 1,
+          "distance rejection": 4,
+          "margin rejection": 47
+        },
+        "sacrum_clustered": 734,
+        "sacrum_to_lumbar": 909,
+        "scenes": 16,
+        "seconds": 185.70455433428288,
+        "selected_anchor_max_error_increase_mm": 4.267679595947264,
+        "selected_anchor_median_error_mm": 5.212812805175766,
+        "selection_gap": 5083,
+        "semantic": {
+          "SAP": {
+            "f1": 0.8248172297385253,
+            "iou": 0.7412252487411444,
+            "precision": 0.7924092260675687,
+            "recall": 0.9206424223527192
+          },
+          "SP": {
+            "f1": 0.8983444991480183,
+            "iou": 0.8419179563323014,
+            "precision": 0.8952233372325575,
+            "recall": 0.9331190820817052
+          },
+          "Sacrum": {
+            "f1": 0.9731553041048733,
+            "iou": 0.9498188029546633,
+            "precision": 0.9674958660738584,
+            "recall": 0.9816395995463849
+          },
+          "TP": {
+            "f1": 0.958889659945648,
+            "iou": 0.9227339060128437,
+            "precision": 0.9449264485807918,
+            "recall": 0.9753222817991518
+          }
+        },
+        "unclustered": 869,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 290,
+            "gained": 458,
+            "preservation": 0.9874496905699571,
+            "preserved": 22817
+          },
+          "lumbar": {
+            "damaged": 196,
+            "gained": 275,
+            "preservation": 0.9598771750255886,
+            "preserved": 4689
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 853,
+            "gained": 459,
+            "preservation": 0.9639612995901813,
+            "preserved": 22816
+          },
+          "lumbar": {
+            "damaged": 759,
+            "gained": 276,
+            "preservation": 0.8606572425188177,
+            "preserved": 4688
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 290,
+            "gained": 458,
+            "preservation": 0.9874496905699571,
+            "preserved": 22817
+          },
+          "lumbar": {
+            "damaged": 196,
+            "gained": 275,
+            "preservation": 0.9598771750255886,
+            "preserved": 4689
+          }
+        }
+      },
+      {
+        "candidate_oracle": 18597,
+        "candidates": 488,
+        "changed_selected_anchors": 16,
+        "comparison": {
+          "E0": {
+            "catastrophes": [],
+            "full_delta": 164,
+            "improved_anatomies": 8,
+            "lumbar_ci": [
+              -0.008673918907364412,
+              0.02667394405750156
+            ],
+            "lumbar_delta": 75
+          },
+          "R2": {
+            "catastrophes": [],
+            "full_delta": 164,
+            "improved_anatomies": 8,
+            "lumbar_ci": [
+              -0.008673918907364412,
+              0.02667394405750156
+            ],
+            "lumbar_delta": 75
+          },
+          "S1": {
+            "catastrophes": [
+              "s1267"
+            ],
+            "full_delta": -398,
+            "improved_anatomies": 4,
+            "lumbar_ci": [
+              -0.16954669054476862,
+              0.02974376926681536
+            ],
+            "lumbar_delta": -487
+          }
+        },
+        "confident_lumbar_to_sacrum": 258,
+        "confusion": [
+          [
+            9620,
+            102,
+            32,
+            103,
+            0
+          ],
+          [
+            36,
+            2447,
+            101,
+            78,
+            0
+          ],
+          [
+            28,
+            156,
+            7427,
+            418,
+            0
+          ],
+          [
+            354,
+            283,
+            272,
+            48595,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "delta": {
+          "candidate_oracle": -993,
+          "full": 164,
+          "lumbar": 75,
+          "native": -25,
+          "oracle": -1
+        },
+        "edges": 2046,
+        "full": 23271,
+        "full_den": 29065,
+        "generation_gap": 1167,
+        "guard": false,
+        "instance_clusters": 830,
+        "instance_fragmented": 1,
+        "instance_matched_50": 289,
+        "instance_matched_75": 279,
+        "instance_merged": 10,
+        "instance_reference": 306,
+        "instance_singletons": 0,
+        "instance_tiny": 90,
+        "lost_raw_anchors": 0,
+        "lost_selected_anchors": 0,
+        "lumbar": 4960,
+        "lumbar_den": 10217,
+        "lumbar_to_sacrum": 599,
+        "mixed": 105,
+        "model": "JointTarget",
+        "native": 13626,
+        "native_assigned": 18991,
+        "native_ci_vs_replayed_selected": [
+          -0.007681102139102909,
+          0.0035246716215590113
+        ],
+        "native_den": 20548,
+        "nodes": 830,
+        "oracle": 19764,
+        "rank_key": [
+          0.5376514411434704,
+          0.7396309450107882,
+          0.7870656175387459
+        ],
+        "raw_anchor_max_shift_mm": 4.267679595947264,
+        "relative_edges_assigned": 499,
+        "relative_edges_correct": 491,
+        "representation_gap": 784,
+        "route": "S1",
+        "routing": {
+          "Sacrum route": 599,
+          "below confidence": 23,
+          "distance and margin": 1,
+          "distance rejection": 6,
+          "margin rejection": 50
+        },
+        "sacrum_clustered": 815,
+        "sacrum_to_lumbar": 909,
+        "scenes": 16,
+        "seconds": 191.96458065137267,
+        "selected_anchor_max_error_increase_mm": 4.267679595947264,
+        "selected_anchor_median_error_mm": 5.202376174926769,
+        "selection_gap": 4971,
+        "semantic": {
+          "SAP": {
+            "f1": 0.8248172297385253,
+            "iou": 0.7412252487411444,
+            "precision": 0.7924092260675687,
+            "recall": 0.9206424223527192
+          },
+          "SP": {
+            "f1": 0.8983444991480183,
+            "iou": 0.8419179563323014,
+            "precision": 0.8952233372325575,
+            "recall": 0.9331190820817052
+          },
+          "Sacrum": {
+            "f1": 0.9731553041048733,
+            "iou": 0.9498188029546633,
+            "precision": 0.9674958660738584,
+            "recall": 0.9816395995463849
+          },
+          "TP": {
+            "f1": 0.958889659945648,
+            "iou": 0.9227339060128437,
+            "precision": 0.9449264485807918,
+            "recall": 0.9753222817991518
+          }
+        },
+        "unclustered": 679,
+        "unique_anatomies": 14,
+        "vs_R0": {
+          "full": {
+            "damaged": 243,
+            "gained": 407,
+            "preservation": 0.9894837062362055,
+            "preserved": 22864
+          },
+          "lumbar": {
+            "damaged": 149,
+            "gained": 224,
+            "preservation": 0.9694984646878199,
+            "preserved": 4736
+          }
+        },
+        "vs_s1": {
+          "full": {
+            "damaged": 864,
+            "gained": 466,
+            "preservation": 0.9634965566775107,
+            "preserved": 22805
+          },
+          "lumbar": {
+            "damaged": 770,
+            "gained": 283,
+            "preservation": 0.8586377822654673,
+            "preserved": 4677
+          }
+        },
+        "vs_same": {
+          "full": {
+            "damaged": 243,
+            "gained": 407,
+            "preservation": 0.9894837062362055,
+            "preserved": 22864
+          },
+          "lumbar": {
+            "damaged": 149,
+            "gained": 224,
+            "preservation": 0.9694984646878199,
+            "preserved": 4736
+          }
+        }
+      }
+    ],
+    "initializer": "E3",
+    "model": "JointControl",
+    "recipe": "12 matched passes at checkpoint 12; best fitting-side actual lumbar/native; compare every trained arm diagnostically",
+    "route": "S1",
+    "scored_training_arms": [
+      "SemanticControl",
+      "SemanticTarget",
+      "JointControl",
+      "JointTarget"
+    ],
+    "trained": true
+  },
+  "separate_official_protocol": "not reopened"
+}

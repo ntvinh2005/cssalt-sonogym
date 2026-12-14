@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[], routingCases=[], numberedRoutingCases=[];
+  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -241,7 +241,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_")) {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-")) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -472,11 +472,51 @@ async function main() {
       await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V25.1 all 176 numbered variants, aligned actor graph, recovery and evaluator switching");
     }
+    if (await read("Boolean(configurations.checkpointRouting)")) {
+      const route=await read("configurations.checkpointRouting");
+      const beforeChecks=loaded.length;
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        await read(`loadCase("${id}","${route.default}"); true`);
+        await wait(`state.data.id==="${id}" && state.data.variant==="${route.default}" && !state.loading`);
+        assert(await read(`(() => {
+          const d=state.data, n=d.vertex.length;
+          return d.vertex.every((v,i)=>v===i) && d.xyz.length===3*n
+            && d.methods.P2.values.length===n && d.representationAudit.recovered.length===n
+            && d.graph.length===6*d.graphDetails.edges.length
+            && d.graphDetails.probability.length===d.graphDetails.edges.length
+            && d.graphDetails.probability.every(x=>x.length===9)
+            && d.checkpointRoute.sha256.length===64;
+        })()`));
+        checkpointCases.push(id);
+      }
+      assert.equal(checkpointCases.length,44);
+      await read(`loadCase("s1372","${route.chosen}"); true`);
+      await wait(`state.data.id==="s1372" && state.data.variant==="${route.chosen}" && !state.loading`);
+      const ids=await read('Array.from($("reconstruction").options).map(o=>o.value).filter(x=>x.startsWith("V26-"))');
+      for(const k of ids){
+        await read(`loadCase("s1372","${k}"); true`);
+        await wait(`state.data.id==="s1372" && state.data.variant==="${k}" && !state.loading`);
+        assert(await read('state.data.methods.P2.values.length===state.data.vertex.length && state.reference===null'));
+      }
+      await read(`loadCase("s1372","${route.chosen}"); true`);
+      await wait(`state.data.id==="s1372" && state.data.variant==="${route.chosen}" && !state.loading`);
+      await read('setStage(3); $("representation-audit").open=true; $("show-graph").checked=true; true');
+      await wait('$("representation-audit-content").textContent.includes("Selected candidate")');
+      assert(!loaded.slice(beforeChecks).some(url=>url.endsWith("-evaluation.js")));
+      await shot("v26-numbered-actor");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Evaluator-only actual / candidate oracle")');
+      assert(loaded.slice(beforeChecks).some(url=>/V26-.*-evaluation\.js$/.test(url)));
+      await shot("v26-reference");
+      await read('flipReference(); true');
+      await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
+      console.log("PASS V26 checkpoint and route switching, measured indexing, actor graph and separate 44-case review");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -485,7 +525,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, requiredVariants.some(k=>k.startsWith("V25_1_")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
+}, requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),

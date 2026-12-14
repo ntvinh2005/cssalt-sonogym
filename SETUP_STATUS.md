@@ -1,5 +1,16 @@
 # Setup status
 
+## 2026-12-14 UTC. Stage 1 Model B V26 checkpoint reassessment and targeted fine-tuning
+
+The locked 44-case study found no advancement against R2 or E0. E4/S1
+reached 14,347/14,797 retrospective cluster-oracle points and emitted
+10,981 correct points. JointTarget/S1 emitted 12,728 retrospective correct
+points, lost 771 D28 fixed lumbar bins and had a new D28 catastrophe
+relative to R2. Retain A2, E0 and R2/G0. Clinical validation remains
+`NOT_ESTABLISHED`.
+
+[Protocol, results and viewer checks](docs/research/PHASE1_MODEL_B_V26_REPORT.md)
+
 ## 2026-12-13 UTC. Stage 1 Model B V25.1 end-to-end routing diagnostic
 
 The independent frozen R2 recipe reproduced D0 on 44 anatomy cases. S1

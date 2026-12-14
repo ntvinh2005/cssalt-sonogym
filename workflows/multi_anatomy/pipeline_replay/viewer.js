@@ -790,7 +790,7 @@ async function updateRepresentationAudit(){
   }
   const truth=state.reference ? data.representationTruth?.arms[key] : null;
   const color=$("representation-color"), previous=color.value;
-  const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering?["Lost strict support"]:[])]:[])];
+  const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering&&Array.isArray(truth.lostMatches)?["Lost strict support"]:[])]:[])];
   if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
     color.replaceChildren(...colors.map(v=>new Option(v,v)));
     if(colors.includes(previous) && color.dataset.variant===data.variant) color.value=previous;
@@ -835,7 +835,7 @@ async function updateRepresentationAudit(){
     add("Recovered measured vertices",record.recovered.reduce((n,v)=>n+v,0));
     if(truth){
       add("Evaluator-only actual / candidate oracle",truth.actual+" / "+truth.candidateOracle+" of "+truth.qualified);
-      add("Evaluator-only lost strict instances",truth.lostMatches.join(", ") || "None");
+      if(Array.isArray(truth.lostMatches)) add("Evaluator-only lost strict instances",truth.lostMatches.join(", ") || "None");
     }
   }
   if(selected){
