@@ -23,7 +23,6 @@ export PATH="$SONOGYM_ENV_PREFIX/bin:$PATH"
 tar -xzf "$out/capture-source.tar.gz" -C "$stage"
 cd "$stage"
 export PYTHONPATH="$PWD/source/spinal_surgery:$PWD/source/spinal_surgery/spinal_surgery/evaluation:$PWD/workflows/two_stage_navigation:$PWD"
-python -m workflows.multi_anatomy.stage1_landmark_v33_capture "$out/../sonogym-v32" "$out/acquisition"
 python - "$out/acquisition/capture_plan.json" "$mode" > "$stage/entries.tsv" <<'PY'
 import json, sys
 from pathlib import Path
