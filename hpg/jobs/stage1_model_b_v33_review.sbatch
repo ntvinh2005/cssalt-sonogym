@@ -26,7 +26,6 @@ case "$action" in
         py -m unittest discover -s tests -p 'test_stage1_landmark*.py' > "$out/verification/regression.log" 2>&1
         py -m unittest discover -s tests -p 'test_stage1_multi*.py' >> "$out/verification/regression.log" 2>&1
         py -m unittest discover -s tests -p 'test_stage1_synchronization.py' >> "$out/verification/regression.log" 2>&1
-        py -m pytest -q tests/test_stage1_landmark_v33.py >> "$out/verification/regression.log" 2>&1
         py -m workflows.multi_anatomy.stage1_landmark_v33_review "$root" "$out" viewer
         "$node" workflows/multi_anatomy/pipeline_replay/check.mjs "$out/review/viewer" > "$out/verification/fusion.log"
         "$node" workflows/multi_anatomy/pipeline_replay/verify_scan.js /apps/chrome/bin/chrome \
