@@ -829,6 +829,19 @@ async function updateRepresentationAudit(){
   if(record.numbering){
     add("Selected candidate",actor.candidateId+" of "+actor.candidateCount+(actor.rank==null ? "" : " · S2 rank "+actor.rank));
     add("P2 decision",actor.reason);
+    if(data.jointAudit){
+      const audit=data.jointAudit;
+      add("S2 top before P2",audit.top);
+      add("S2 score",actor.score==null?"Unavailable":actor.score.toFixed(3));
+      add("Structured landmark",audit.landmarkStatus);
+      if(audit.fallback) add("Archived fallback",audit.fallback);
+      if(audit.trials.length) add("Structural trials",audit.trials.map(t=>"T"+(t.trial+1)+" "+t.admission).join(" · "));
+      for(const [label,k] of [["Signed edge agreement","relative"],["Cross-track agreement","cross_track"],
+                             ["Measured support","support"],["Sacrum compatibility","sacrum"],["Model C support","landmark"]]){
+        const value=actor.actorEvidence?.[k];
+        add(label,value==null?"Unavailable":k==="support"?String(value):value.toFixed(3));
+      }
+    }
     add("Measured Sacrum edge",actor.rawEdge==null?"Unavailable":actor.rawEdge.toFixed(1)+" mm");
     add("Selected Sacrum edge",actor.selectedEdge==null?"Unavailable":actor.selectedEdge.toFixed(1)+" mm"+(actor.selectedSource?" · "+actor.selectedSource:""));
     add("Measured Sacrum regions",actor.regionCount);
@@ -1076,6 +1089,16 @@ function drawCloud() {
       ctx.rect(x,y,size,size);
     }
     ctx.fill();
+  }
+  if(data.jointAudit?.margins.length && stage>=2 && $("show-graph").checked){
+    for(const pair of data.jointAudit.margins){
+      for(const [index,point] of pair.entries()){
+        const [x,y]=project(...point);
+        ctx.fillStyle=index===0?"#78d8ff":"#ffb570";
+        ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill();
+        ctx.fillText(index===0?"L5":"S1",x+6,y-5);
+      }
+    }
   }
   if(data.graph?.length && stage>=2 && $("show-graph").checked){
     ctx.strokeStyle="#b0dfb899";

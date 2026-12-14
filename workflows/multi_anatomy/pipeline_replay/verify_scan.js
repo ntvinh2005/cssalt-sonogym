@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[];
+  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -241,7 +241,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-")) {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-")) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -512,11 +512,43 @@ async function main() {
       await wait('!$("representation-audit-content").textContent.includes("Evaluator-only")');
       console.log("PASS V26 checkpoint and route switching, measured indexing, actor graph and separate 44-case review");
     }
+    if (await read("Boolean(configurations.jointRouting)")) {
+      const joint=await read("configurations.jointRouting");
+      const start=loaded.length;
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        for(const mode of joint.modes){
+          await read(`loadCase("${id}","${mode}"); true`);
+          await wait(`state.data.id==="${id}" && state.data.variant==="${mode}" && !state.loading`);
+          assert(await read(`(() => {
+            const d=state.data, n=d.vertex.length;
+            const membership=d.representations["J-Long"].membership;
+            const ids=new Set(membership);
+            return !state.reference && d.vertex.every((v,i)=>v===i) && d.xyz.length===3*n
+              && membership.length===n && d.graphDetails.edges.every(e=>e.every(i=>ids.has(i)))
+              && d.methods.P2.values.length===n && d.methods.V27RawTop.values.length===n
+              && d.graph.length===6*d.graphDetails.edges.length && Boolean(d.jointAudit);
+          })()`));
+        }
+        jointCases.push(id);
+      }
+      assert.equal(jointCases.length,44);
+      await read(`loadCase("s1372","${joint.default}"); true`);
+      await wait(`state.data.id==="s1372" && state.data.variant==="${joint.default}" && !state.loading`);
+      await read('setStage(3); $("representation-audit").open=true; $("show-graph").checked=true; drawCloud(); true');
+      await wait('$("representation-audit-content").textContent.includes("S2 top before P2")');
+      assert(!loaded.slice(start).some(url=>url.endsWith("-evaluation.js")));
+      await shot("v27-actor");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Evaluator-only actual / candidate oracle")');
+      assert(loaded.slice(start).some(url=>/V27-.*-evaluation\.js$/.test(url)));
+      await shot("v27-evaluator");
+      console.log("PASS V27 all 176 actor graph views, original vertex indices, S2/P2 views and separate evaluator request");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -525,7 +557,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
+}, requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),

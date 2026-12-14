@@ -1,5 +1,15 @@
 # Setup status
 
+## 2026-12-14 UTC. Stage 1 Model B V27 joint anatomical reasoning
+
+On V25.1/S1, the expanded search adds 1,148 candidate-oracle points
+across 44 anatomies, including a 91.78% candidate on s1123. The unchanged
+S2/P2 selector emits five additional native correct points overall and
+zero on D28. The weakest case remains at 0%. No V27 pipeline advances.
+Retain A2, E0 and R2/G0. Clinical validation remains `NOT_ESTABLISHED`.
+
+[Protocol, results and viewer checks](docs/research/PHASE1_MODEL_B_V27_REPORT.md)
+
 ## 2026-12-14 UTC. Stage 1 Model B V26 checkpoint reassessment and targeted fine-tuning
 
 The locked 44-case study found no advancement against R2 or E0. E4/S1

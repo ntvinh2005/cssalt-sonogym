@@ -1,0 +1,96 @@
+{
+  "E4": {
+    "comparisons": {
+      "E0": {
+        "failures": [
+          "D28 shared preservation",
+          "D28 fixed lumbar catastrophe",
+          "D28 fixed regression",
+          "D28 paired lumbar efficacy",
+          "calibration shared preservation",
+          "calibration fixed regression",
+          "retrospective shared preservation",
+          "retrospective fixed lumbar catastrophe",
+          "retrospective fixed regression",
+          "no positive all-44 native minimum",
+          "no positive all-44 native lowest_quartile",
+          "no positive all-44 native above90",
+          "paired native macro efficacy"
+        ],
+        "pass": false
+      },
+      "G0": {
+        "failures": [
+          "D28 paired lumbar efficacy",
+          "no positive all-44 native minimum",
+          "no positive all-44 native lowest_quartile",
+          "no positive all-44 native above90",
+          "paired native macro efficacy"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 shared preservation",
+          "D28 fixed regression",
+          "D28 paired lumbar efficacy",
+          "calibration shared preservation",
+          "calibration fixed regression",
+          "retrospective shared preservation",
+          "retrospective fixed lumbar catastrophe",
+          "retrospective fixed regression",
+          "no positive all-44 native minimum",
+          "no positive all-44 native lowest_quartile",
+          "no positive all-44 native above90",
+          "paired native macro efficacy"
+        ],
+        "pass": false
+      }
+    },
+    "generation_above90_delta": 0,
+    "generation_gain": 26
+  },
+  "Selected": {
+    "comparisons": {
+      "E0": {
+        "failures": [
+          "D28 shared preservation",
+          "D28 fixed lumbar catastrophe",
+          "D28 fixed regression",
+          "D28 paired lumbar efficacy",
+          "calibration shared preservation",
+          "retrospective shared preservation",
+          "no positive all-44 native minimum",
+          "no positive all-44 native lowest_quartile",
+          "no positive all-44 native above90",
+          "paired native macro efficacy"
+        ],
+        "pass": false
+      },
+      "G0": {
+        "failures": [
+          "D28 paired lumbar efficacy",
+          "no positive all-44 native minimum",
+          "no positive all-44 native lowest_quartile",
+          "no positive all-44 native above90",
+          "paired native macro efficacy"
+        ],
+        "pass": false
+      },
+      "R2": {
+        "failures": [
+          "D28 shared preservation",
+          "D28 paired lumbar efficacy",
+          "retrospective shared preservation",
+          "no positive all-44 native minimum",
+          "no positive all-44 native lowest_quartile",
+          "no positive all-44 native above90",
+          "paired native macro efficacy"
+        ],
+        "pass": false
+      }
+    },
+    "generation_above90_delta": 1,
+    "generation_gain": 1148
+  }
+}

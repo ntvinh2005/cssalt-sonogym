@@ -1,0 +1,597 @@
+{
+  "attempts": {
+    "final": {
+      "attempts": 4,
+      "improved": []
+    },
+    "fold-0": {
+      "attempts": 4,
+      "improved": []
+    },
+    "fold-1": {
+      "attempts": 4,
+      "improved": []
+    },
+    "fold-2": {
+      "attempts": 4,
+      "improved": []
+    },
+    "fold-3": {
+      "attempts": 4,
+      "improved": []
+    }
+  },
+  "discriminatory_families": [],
+  "pairs": [
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.7288093316255567,
+      "pairs": 7944,
+      "preference": 0.7288093316255567,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.3012122868203626,
+        -0.0496230060953783
+      ],
+      "family": "relative",
+      "matched_S2": 0.7288093316255567,
+      "pairs": 7944,
+      "preference": 0.5504435188617367,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.2725620242474373,
+        -0.05808468601007289
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.7288093316255567,
+      "pairs": 7944,
+      "preference": 0.5620874607440046,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.2112865764075974,
+        -0.0493192549984439
+      ],
+      "family": "support",
+      "matched_S2": 0.7288093316255567,
+      "pairs": 7944,
+      "preference": 0.5996401406169667,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.21592457161803638,
+        -0.05206901691425041
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.7288093316255567,
+      "pairs": 7944,
+      "preference": 0.5956672060981474,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.33268946872633337,
+        0.0015305745841558765
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.7288093316255567,
+      "pairs": 7944,
+      "preference": 0.5635764848550517,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "all"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.7091249461448212,
+      "pairs": 1495,
+      "preference": 0.7091249461448212,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.34037361007061323,
+        0.052206446206214265
+      ],
+      "family": "relative",
+      "matched_S2": 0.7091249461448212,
+      "pairs": 1495,
+      "preference": 0.5604919303876109,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.26091912841155773,
+        0.08973345940037424
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.7091249461448212,
+      "pairs": 1495,
+      "preference": 0.6173458726717798,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.43416506163839247,
+        -0.053300733679297746
+      ],
+      "family": "support",
+      "matched_S2": 0.7091249461448212,
+      "pairs": 1495,
+      "preference": 0.4530361717259675,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.43423245896233253,
+        -0.053555820337325574
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.7091249461448212,
+      "pairs": 1495,
+      "preference": 0.4529167259543478,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.29973431189180905,
+        0.052980361207187326
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.7091249461448212,
+      "pairs": 1495,
+      "preference": 0.5864193874625477,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "matched"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.6813241763385502,
+      "pairs": 1450,
+      "preference": 0.6813241763385502,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.3235392537246624,
+        0.09256447140266057
+      ],
+      "family": "relative",
+      "matched_S2": 0.6813241763385502,
+      "pairs": 1450,
+      "preference": 0.5682771878680384,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.2186505883967772,
+        0.13049817218201842
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.6813241763385502,
+      "pairs": 1450,
+      "preference": 0.6337052640172879,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.45070065413864824,
+        -0.020417121567332486
+      ],
+      "family": "support",
+      "matched_S2": 0.6813241763385502,
+      "pairs": 1450,
+      "preference": 0.431878537850403,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.45070669504817773,
+        -0.02067699682720774
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.6813241763385502,
+      "pairs": 1450,
+      "preference": 0.43174860022046535,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.35273883051950355,
+        0.08937284052074586
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.6813241763385502,
+      "pairs": 1450,
+      "preference": 0.545886982272204,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "grouping"
+    },
+    {
+      "anatomies": 12,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.5972222222222222,
+      "pairs": 27,
+      "preference": 0.5972222222222222,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 12,
+      "delta_ci": [
+        -0.36111111111111116,
+        0.16944444444444448
+      ],
+      "family": "relative",
+      "matched_S2": 0.5972222222222222,
+      "pairs": 27,
+      "preference": 0.49444444444444446,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 12,
+      "delta_ci": [
+        -0.36111111111111116,
+        0.1527777777777778
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.5972222222222222,
+      "pairs": 27,
+      "preference": 0.4861111111111111,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 12,
+      "delta_ci": [
+        -0.3195138888888889,
+        0.15
+      ],
+      "family": "support",
+      "matched_S2": 0.5972222222222222,
+      "pairs": 27,
+      "preference": 0.5055555555555555,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 12,
+      "delta_ci": [
+        -0.3195138888888889,
+        0.15
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.5972222222222222,
+      "pairs": 27,
+      "preference": 0.5055555555555555,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 12,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.5972222222222222,
+      "pairs": 27,
+      "preference": 0.5972222222222222,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "translation"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.7327781257374085,
+      "pairs": 6957,
+      "preference": 0.7327781257374085,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.3040603396924783,
+        -0.028836402821011718
+      ],
+      "family": "relative",
+      "matched_S2": 0.7327781257374085,
+      "pairs": 6957,
+      "preference": 0.5628783177646844,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.2820380748933646,
+        -0.040390206839596154
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.7327781257374085,
+      "pairs": 6957,
+      "preference": 0.568037749261701,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.2039140872539786,
+        -0.04589503797417814
+      ],
+      "family": "support",
+      "matched_S2": 0.7327781257374085,
+      "pairs": 6957,
+      "preference": 0.6098348468206953,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.20947317489963366,
+        -0.04864831742486315
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.7327781257374085,
+      "pairs": 6957,
+      "preference": 0.6054972602345131,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.349422429654013,
+        0.008005947211013305
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.7327781257374085,
+      "pairs": 6957,
+      "preference": 0.5645517917739921,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "support"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.7307736287057308,
+      "pairs": 1541,
+      "preference": 0.7307736287057308,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.3411888584268615,
+        0.12530873302191756
+      ],
+      "family": "relative",
+      "matched_S2": 0.7307736287057308,
+      "pairs": 1541,
+      "preference": 0.6243935555605247,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.36077378306248276,
+        0.0921055991363613
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.7307736287057308,
+      "pairs": 1541,
+      "preference": 0.5953101628491828,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.2635152752877211,
+        -0.012947227026854977
+      ],
+      "family": "support",
+      "matched_S2": 0.7307736287057308,
+      "pairs": 1541,
+      "preference": 0.5997884518835731,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.2638056378057846,
+        -0.01499346232093512
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.7307736287057308,
+      "pairs": 1541,
+      "preference": 0.5978653749604962,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 13,
+      "delta_ci": [
+        -0.3930671998611174,
+        0.09497461882683936
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.7307736287057308,
+      "pairs": 1541,
+      "preference": 0.5891788775182605,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "severe"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "family": "S2",
+      "matched_S2": 0.7709111862731601,
+      "pairs": 3500,
+      "preference": 0.7709111862731601,
+      "stratum": "threshold_AUROC"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.3369376795816554,
+        0.054958182473480326
+      ],
+      "family": "relative",
+      "matched_S2": 0.7709111862731601,
+      "pairs": 3500,
+      "preference": 0.6244790114353747,
+      "stratum": "threshold_AUROC"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.3059750602735179,
+        0.05697665944293546
+      ],
+      "family": "cross_track",
+      "matched_S2": 0.7709111862731601,
+      "pairs": 3500,
+      "preference": 0.6412662929427998,
+      "stratum": "threshold_AUROC"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.20033498575941994,
+        -0.017690017210571823
+      ],
+      "family": "support",
+      "matched_S2": 0.7709111862731601,
+      "pairs": 3500,
+      "preference": 0.6621326710848,
+      "stratum": "threshold_AUROC"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.20380170761446217,
+        -0.020734811498986813
+      ],
+      "family": "reliable_support",
+      "matched_S2": 0.7709111862731601,
+      "pairs": 3500,
+      "preference": 0.6586097234442053,
+      "stratum": "threshold_AUROC"
+    },
+    {
+      "anatomies": 14,
+      "delta_ci": [
+        -0.38876455443187147,
+        0.0141244008611977
+      ],
+      "family": "sacrum",
+      "matched_S2": 0.7709111862731601,
+      "pairs": 3500,
+      "preference": 0.5848208066745892,
+      "stratum": "threshold_AUROC"
+    },
+    {
+      "anatomies": 0,
+      "delta_ci": null,
+      "family": "landmark",
+      "matched_S2": null,
+      "pairs": 0,
+      "preference": null,
+      "stratum": "threshold_AUROC"
+    }
+  ],
+  "protocol": "b4926447175fe9ddcb4a66c30d25e21ffb97d88becac307d54c35b55961641f3",
+  "reason": "V26 inner actors use the outer V16.2 relation head and frozen S2 trained on those same inner anatomies. No complete split-compatible nested fit/validation inventories exist. Other outer folds include the current held anatomies.",
+  "selector_eligible": false
+}

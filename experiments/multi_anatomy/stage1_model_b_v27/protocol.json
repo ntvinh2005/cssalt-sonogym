@@ -1,0 +1,23 @@
+{
+  "base_revision": "3894c8df949df3c28b968e9143291a9204a3cd30",
+  "primary": "V25.1/D1",
+  "capacity_controls": ["E4", "JLong"],
+  "solve_seconds": 4.0,
+  "oracle_seconds": 8.0,
+  "initial_attempts": 4,
+  "extended_attempts": 6,
+  "extension_min_improved_fitting_anatomies": 2,
+  "anchor_cost_nats": 1.0,
+  "landmark_budget_nats": 0.5,
+  "hard_order_spacing": 1.5,
+  "matched_support": 0.95,
+  "pair_min_utility_gap": 0.02,
+  "minority_tail_fraction": 0.25,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 61,
+  "minimum_pair_anatomies": 6,
+  "minimum_native_macro_gain_ci": 0.0,
+  "minimum_preservation": 0.99,
+  "minimum_fixed_lumbar_gain": 25,
+  "max_selected_anchor_error_increase_mm": 2.0
+}

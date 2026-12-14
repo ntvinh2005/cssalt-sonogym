@@ -154,7 +154,8 @@ def energy(labels, penalties, matrices):
                   for (i, j), m in matrices.items()))
 
 
-def optimize(penalties, matrices, seconds, *, paths=(), removal=None):
+def optimize(penalties, matrices, seconds, *, paths=(), removal=None, unary=None,
+             precedence=(), excluded=(), minimum_assigned=0):
     """Use integral node labels and continuous edge marginals with exact local coupling."""
     started = perf_counter()
     if not penalties:
@@ -179,8 +180,35 @@ def optimize(penalties, matrices, seconds, *, paths=(), removal=None):
     for i in ids:
         constrain(list(range(at[i], at[i]+6)), 1., 1.)
         value[at[i]+UNRESOLVED] = penalties[i]
-    for group in components(ids, matrices):
-        constrain([at[i] for i in group]+[at[i]+UNRESOLVED for i in group], 1., np.inf)
+    if unary is None:
+        # The original relative solver fixes a translation gauge per component.
+        for group in components(ids, matrices):
+            constrain([at[i] for i in group]+[at[i]+UNRESOLVED for i in group], 1., np.inf)
+    else:
+        for i in ids:
+            value[at[i]:at[i]+5] = unary[i]
+    if minimum_assigned:
+        constrain([at[i]+UNRESOLVED for i in ids], 0., len(ids)-minimum_assigned)
+    for i, j in precedence:
+        for slot in range(4):
+            constrain([*range(at[i],at[i]+slot+1),*range(at[j]+slot+1,at[j]+5)], 0., 1.)
+    edge_block = {e:width+36*k for k,e in enumerate(matrices)}
+    for old in excluded:
+        # Each matching support state or resolved edge offset contributes one.
+        # A uniform translation matches every feature of the previous solution.
+        matched = []
+        size = len(ids)
+        for i in ids:
+            if i in old:
+                matched.extend(range(at[i],at[i]+5))
+            else:
+                matched.append(at[i]+UNRESOLVED)
+        for (i,j), block in edge_block.items():
+            if i in old and j in old:
+                delta = old[j]-old[i]
+                matched.extend(block+6*a+a+delta for a in range(5) if 0<=a+delta<5)
+                size += 1
+        constrain(matched, 0., size-1)
     # Edge marginal equations have the six edge entries at +1 and the node entry at -1.
     direct = {(p[0],p[-1]) for p in paths if len(p)==2}
     for path in paths:
@@ -238,6 +266,8 @@ def optimize(penalties, matrices, seconds, *, paths=(), removal=None):
     removed = [e for e, k in switch.items() if result.x[k]>.5]
     cost = float(energy(labels, penalties, matrices)
                  + sum(removal[e]-matrices[e][labels[e[0]],labels[e[1]]] for e in removed))
+    if unary is not None:
+        cost += sum(unary[i][slot] for i, slot in labels.items())
     if result.x is not None and not np.isclose(cost, result.fun, atol=1e-5):
         raise ValueError("Decoded assignment differs from the MILP objective")
     certified = bool(result.status == 0 and result.x is not None)

@@ -1,0 +1,3256 @@
+{
+  "calibration": {
+    "A2": {
+      "checkpoint": "0bc0c3bd8f95e2e6ca1bec69a06e8bf690e09ca17537c5d81313fb4f6761cdee",
+      "dependencies": [
+        "s0010",
+        "s0014",
+        "s0015",
+        "s0058",
+        "s0358",
+        "s0461",
+        "s0513",
+        "s0519",
+        "s0703",
+        "s0720",
+        "s0726",
+        "s0762",
+        "s0763",
+        "s0812",
+        "s0878",
+        "s0970",
+        "s1029",
+        "s1123",
+        "s1267",
+        "s1361",
+        "s1364",
+        "s1373",
+        "s1374",
+        "s1379",
+        "s1391",
+        "s1400",
+        "s1403",
+        "s1405"
+      ],
+      "threshold": 0.45
+    },
+    "Model_B": {
+      "E3": {
+        "clean_inner": [],
+        "direct": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ],
+        "held_overlap": [],
+        "inherited": [],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/final/E3/checkpoint.pt",
+        "sha256": "af0cb711ad94a5e2d787107e24fab23e6006d175c2f157b28432c1cdfc925370",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "E4": {
+        "clean_inner": [],
+        "direct": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ],
+        "held_overlap": [],
+        "inherited": [],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/final/E4/checkpoint.pt",
+        "sha256": "4b6dd1596bad75052ac13c9af42d610a2a84466064dbf2da04bcdddc1f5da1c6",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "JLong": {
+        "clean_inner": [],
+        "direct": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391",
+          "s0014",
+          "s0015",
+          "s1374",
+          "s0703",
+          "s0812",
+          "s0513",
+          "s1364",
+          "s0519",
+          "s0358",
+          "s1123"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0812",
+          "s0878",
+          "s1123",
+          "s1361",
+          "s1364",
+          "s1365",
+          "s1374",
+          "s1391"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-9-20261208/models/J-Long/J1/checkpoint.pt",
+        "sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+        "upstream_A_dependencies": []
+      }
+    },
+    "S2_fit": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "S2_source": "78639bb60f26dc33098e0a43e1fa1e7451f142c47259e018800fdf207a3ad794",
+    "V17_selected": "E3",
+    "archive_Model_A_training": {
+      "F1": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/checkpoint.pt",
+        "dependency": [
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "35f44fce3e50bf9ad146336a3cc61415d6e5ca2593e5d3c27154612c0fa61041",
+        "sessions_by_role": {
+          "calibration": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65"
+      },
+      "F2": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "8ef188639e95f0698bbdc00c55c31e2daa6cb3230f09beda990e8837cd896d0c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b"
+      },
+      "F3": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "50acb5c970a75ee7f97611e8c02fe3db7a3529fbef1b66f5f5412b31f20e793d",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60"
+      },
+      "F4": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "seal": "c58a2f5cb9ed0c8c2508da7898d03268adf0874c3987f4e5ebf6efd370996157",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3"
+      },
+      "F5": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "04d23883af581cb2404bf84bab54179c069f178fd0a51d0978b57b99f28fddfe",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ]
+        },
+        "sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf"
+      },
+      "F6": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361"
+        ],
+        "seal": "480b1f94c4721ff2c735ae526c7d0ec4968e986135202fb4f49c7f646ad1200c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ]
+        },
+        "sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b"
+      },
+      "F7": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "443340d9df7026cdc1855ca80b40298b8e0ab48c05e877d1e63db8a620ea9e5c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb"
+      }
+    },
+    "archived_JLong_in_relation_input_dependencies": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0812",
+      "s0878",
+      "s1123",
+      "s1361",
+      "s1364",
+      "s1365",
+      "s1374",
+      "s1391"
+    ],
+    "held": [
+      "s0885",
+      "s0915",
+      "s0928",
+      "s1206"
+    ],
+    "landmark_route": null,
+    "relation_fit": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "relation_sha256": "b043ca23910cbf44a6f6ff852180de062329c40e5c240549ed71e6427ea83fa1"
+  },
+  "fold-0": {
+    "A2": {
+      "checkpoint": "7d41d5f0c205bb0bb45e2a51161c2b275b9d4aaaa560c36ca2fdb1822624c676",
+      "dependencies": [
+        "s0010",
+        "s0014",
+        "s0058",
+        "s0358",
+        "s0461",
+        "s0513",
+        "s0519",
+        "s0703",
+        "s0726",
+        "s0763",
+        "s0812",
+        "s0878",
+        "s0970",
+        "s1029",
+        "s1123",
+        "s1373",
+        "s1379",
+        "s1391",
+        "s1400",
+        "s1403",
+        "s1405"
+      ],
+      "threshold": 0.53
+    },
+    "Model_B": {
+      "E3": {
+        "clean_inner": [
+          "s0014",
+          "s0763",
+          "s1123",
+          "s1400"
+        ],
+        "direct": [
+          "s0010",
+          "s1391",
+          "s1379",
+          "s1373",
+          "s1029",
+          "s0726",
+          "s0519",
+          "s0461",
+          "s0812",
+          "s0878",
+          "s0513",
+          "s0358",
+          "s1405",
+          "s0058",
+          "s0970",
+          "s0703",
+          "s1403"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0014",
+          "s1123",
+          "s0763",
+          "s1400"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-0/E3/checkpoint.pt",
+        "sha256": "f2f667281ca0ac2d94f8d4c89344a5316573e61ed7cf8336baeaa351694a76ae",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0726",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1373",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "E4": {
+        "clean_inner": [
+          "s0014",
+          "s0763",
+          "s1123",
+          "s1400"
+        ],
+        "direct": [
+          "s0010",
+          "s1391",
+          "s1379",
+          "s1373",
+          "s1029",
+          "s0726",
+          "s0519",
+          "s0461",
+          "s0812",
+          "s0878",
+          "s0513",
+          "s0358",
+          "s1405",
+          "s0058",
+          "s0970",
+          "s0703",
+          "s1403"
+        ],
+        "held_overlap": [
+          "s1361"
+        ],
+        "inherited": [
+          "s0014",
+          "s1123",
+          "s0763",
+          "s1400"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-0/E4/checkpoint.pt",
+        "sha256": "e9af3ba2cd0e134d740d43ef006d9651b73db4e19a233a960c3d1915e2074933",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0726",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1361",
+          "s1373",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "JLong": {
+        "clean_inner": [
+          "s0763",
+          "s1400"
+        ],
+        "direct": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391",
+          "s0014",
+          "s0015",
+          "s1374",
+          "s0703",
+          "s0812",
+          "s0513",
+          "s1364",
+          "s0519",
+          "s0358",
+          "s1123"
+        ],
+        "held_overlap": [
+          "s0015",
+          "s1361",
+          "s1364",
+          "s1374"
+        ],
+        "inherited": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0812",
+          "s0878",
+          "s1123",
+          "s1361",
+          "s1364",
+          "s1365",
+          "s1374",
+          "s1391"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-9-20261208/models/J-Long/J1/checkpoint.pt",
+        "sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+        "upstream_A_dependencies": []
+      }
+    },
+    "S2_fit": [
+      "s0010",
+      "s0014",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0726",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1373",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "S2_source": "2aa0e71044f09814f2c48e8f3ad0e139c53dd97faf78e4d719483aa3304c1dcf",
+    "V17_selected": "E3",
+    "archive_Model_A_training": {
+      "F1": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/checkpoint.pt",
+        "dependency": [
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "35f44fce3e50bf9ad146336a3cc61415d6e5ca2593e5d3c27154612c0fa61041",
+        "sessions_by_role": {
+          "calibration": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65"
+      },
+      "F2": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "8ef188639e95f0698bbdc00c55c31e2daa6cb3230f09beda990e8837cd896d0c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b"
+      },
+      "F3": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "50acb5c970a75ee7f97611e8c02fe3db7a3529fbef1b66f5f5412b31f20e793d",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60"
+      },
+      "F4": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "seal": "c58a2f5cb9ed0c8c2508da7898d03268adf0874c3987f4e5ebf6efd370996157",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3"
+      },
+      "F5": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "04d23883af581cb2404bf84bab54179c069f178fd0a51d0978b57b99f28fddfe",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ]
+        },
+        "sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf"
+      },
+      "F6": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361"
+        ],
+        "seal": "480b1f94c4721ff2c735ae526c7d0ec4968e986135202fb4f49c7f646ad1200c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ]
+        },
+        "sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b"
+      },
+      "F7": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "443340d9df7026cdc1855ca80b40298b8e0ab48c05e877d1e63db8a620ea9e5c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb"
+      }
+    },
+    "archived_JLong_in_relation_input_dependencies": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0812",
+      "s0878",
+      "s1123",
+      "s1361",
+      "s1364",
+      "s1365",
+      "s1374",
+      "s1391"
+    ],
+    "held": [
+      "s0015",
+      "s0720",
+      "s0762",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1374"
+    ],
+    "landmark_route": "fold-0",
+    "relation_fit": [
+      "s0010",
+      "s0014",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0726",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1373",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "relation_sha256": "351c849d5137e2f9ee9ce170f72a4add2d02e4eff76b5c4a842c745ece06604d"
+  },
+  "fold-1": {
+    "A2": {
+      "checkpoint": "b1637357da98dc55b1911a801eb548817de52e78255ce2d1293f3667977b53e7",
+      "dependencies": [
+        "s0010",
+        "s0014",
+        "s0015",
+        "s0058",
+        "s0358",
+        "s0513",
+        "s0519",
+        "s0720",
+        "s0726",
+        "s0762",
+        "s0763",
+        "s0812",
+        "s0970",
+        "s1123",
+        "s1267",
+        "s1361",
+        "s1364",
+        "s1373",
+        "s1374",
+        "s1379",
+        "s1405"
+      ],
+      "threshold": 0.25
+    },
+    "Model_B": {
+      "E3": {
+        "clean_inner": [
+          "s0010",
+          "s0762",
+          "s1123",
+          "s1379"
+        ],
+        "direct": [
+          "s0014",
+          "s1361",
+          "s0763",
+          "s0513",
+          "s0519",
+          "s0726",
+          "s0058",
+          "s0720",
+          "s0812",
+          "s1373",
+          "s1374",
+          "s1267",
+          "s0358",
+          "s1364",
+          "s1405",
+          "s0970",
+          "s0015"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0762",
+          "s1379",
+          "s1123",
+          "s0010"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-1/E3/checkpoint.pt",
+        "sha256": "c3b146bd900a0956ea3e5cc846a9a64952e089cc40525972ca41de3860bbd982",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0513",
+          "s0519",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0970",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1405"
+        ]
+      },
+      "E4": {
+        "clean_inner": [
+          "s0010",
+          "s0762",
+          "s1123",
+          "s1379"
+        ],
+        "direct": [
+          "s0014",
+          "s1361",
+          "s0763",
+          "s0513",
+          "s0519",
+          "s0726",
+          "s0058",
+          "s0720",
+          "s0812",
+          "s1373",
+          "s1374",
+          "s1267",
+          "s0358",
+          "s1364",
+          "s1405",
+          "s0970",
+          "s0015"
+        ],
+        "held_overlap": [
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "inherited": [
+          "s0762",
+          "s1379",
+          "s1123",
+          "s0010"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-1/E4/checkpoint.pt",
+        "sha256": "2e008a4717533d612f969b1105336c87b33a6e3f8748674f491766649544f75e",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1405"
+        ]
+      },
+      "JLong": {
+        "clean_inner": [
+          "s0762",
+          "s1379"
+        ],
+        "direct": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391",
+          "s0014",
+          "s0015",
+          "s1374",
+          "s0703",
+          "s0812",
+          "s0513",
+          "s1364",
+          "s0519",
+          "s0358",
+          "s1123"
+        ],
+        "held_overlap": [
+          "s0461",
+          "s0703",
+          "s0878",
+          "s1391"
+        ],
+        "inherited": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0812",
+          "s0878",
+          "s1123",
+          "s1361",
+          "s1364",
+          "s1365",
+          "s1374",
+          "s1391"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-9-20261208/models/J-Long/J1/checkpoint.pt",
+        "sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+        "upstream_A_dependencies": []
+      }
+    },
+    "S2_fit": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0513",
+      "s0519",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0763",
+      "s0812",
+      "s0970",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1405"
+    ],
+    "S2_source": "34b0298e0e34cac0a5e5615dea12b4dd7871167c218ee04e2d98d259971b3286",
+    "V17_selected": "E4",
+    "archive_Model_A_training": {
+      "F1": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/checkpoint.pt",
+        "dependency": [
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "35f44fce3e50bf9ad146336a3cc61415d6e5ca2593e5d3c27154612c0fa61041",
+        "sessions_by_role": {
+          "calibration": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65"
+      },
+      "F2": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "8ef188639e95f0698bbdc00c55c31e2daa6cb3230f09beda990e8837cd896d0c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b"
+      },
+      "F3": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "50acb5c970a75ee7f97611e8c02fe3db7a3529fbef1b66f5f5412b31f20e793d",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60"
+      },
+      "F4": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "seal": "c58a2f5cb9ed0c8c2508da7898d03268adf0874c3987f4e5ebf6efd370996157",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3"
+      },
+      "F5": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "04d23883af581cb2404bf84bab54179c069f178fd0a51d0978b57b99f28fddfe",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ]
+        },
+        "sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf"
+      },
+      "F6": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361"
+        ],
+        "seal": "480b1f94c4721ff2c735ae526c7d0ec4968e986135202fb4f49c7f646ad1200c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ]
+        },
+        "sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b"
+      },
+      "F7": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "443340d9df7026cdc1855ca80b40298b8e0ab48c05e877d1e63db8a620ea9e5c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb"
+      }
+    },
+    "archived_JLong_in_relation_input_dependencies": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0812",
+      "s0878",
+      "s1123",
+      "s1361",
+      "s1364",
+      "s1365",
+      "s1374",
+      "s1391"
+    ],
+    "held": [
+      "s0461",
+      "s0703",
+      "s0878",
+      "s1029",
+      "s1391",
+      "s1400",
+      "s1403"
+    ],
+    "landmark_route": "fold-1",
+    "relation_fit": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0513",
+      "s0519",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0763",
+      "s0812",
+      "s0970",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1405"
+    ],
+    "relation_sha256": "7f262690031b7f3e76ee42d42a43d76a8fb8b329e296022e71b83d0f4a0e0a77"
+  },
+  "fold-2": {
+    "A2": {
+      "checkpoint": "06c4d8293fb1891a5134c20e9298b23cd5fc9512c03070950ebee7bf325da473",
+      "dependencies": [
+        "s0014",
+        "s0015",
+        "s0358",
+        "s0461",
+        "s0703",
+        "s0720",
+        "s0726",
+        "s0762",
+        "s0812",
+        "s0878",
+        "s1029",
+        "s1123",
+        "s1267",
+        "s1361",
+        "s1364",
+        "s1373",
+        "s1374",
+        "s1379",
+        "s1391",
+        "s1400",
+        "s1403"
+      ],
+      "threshold": 0.45
+    },
+    "Model_B": {
+      "E3": {
+        "clean_inner": [
+          "s0358",
+          "s0726",
+          "s1361",
+          "s1374"
+        ],
+        "direct": [
+          "s0461",
+          "s0015",
+          "s0703",
+          "s1400",
+          "s0720",
+          "s1123",
+          "s1379",
+          "s1391",
+          "s1373",
+          "s0878",
+          "s1403",
+          "s0762",
+          "s1364",
+          "s0014",
+          "s1267",
+          "s1029",
+          "s0812"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0358",
+          "s1374",
+          "s1361",
+          "s0726"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-2/E3/checkpoint.pt",
+        "sha256": "b6568801827da420d281644cfa8ee836827d33cf7259aeaf462f5227a7dd23f7",
+        "upstream_A_dependencies": [
+          "s0014",
+          "s0015",
+          "s0358",
+          "s0461",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0812",
+          "s0878",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403"
+        ]
+      },
+      "E4": {
+        "clean_inner": [
+          "s0358",
+          "s0726",
+          "s1361",
+          "s1374"
+        ],
+        "direct": [
+          "s0461",
+          "s0015",
+          "s0703",
+          "s1400",
+          "s0720",
+          "s1123",
+          "s1379",
+          "s1391",
+          "s1373",
+          "s0878",
+          "s1403",
+          "s0762",
+          "s1364",
+          "s0014",
+          "s1267",
+          "s1029",
+          "s0812"
+        ],
+        "held_overlap": [
+          "s0010",
+          "s0058"
+        ],
+        "inherited": [
+          "s0358",
+          "s1374",
+          "s1361",
+          "s0726"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-2/E4/checkpoint.pt",
+        "sha256": "07310891d828e24d854757c95bb17056f03d6503ed93cfd013a38ed32b58448f",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0812",
+          "s0878",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403"
+        ]
+      },
+      "JLong": {
+        "clean_inner": [
+          "s0726"
+        ],
+        "direct": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391",
+          "s0014",
+          "s0015",
+          "s1374",
+          "s0703",
+          "s0812",
+          "s0513",
+          "s1364",
+          "s0519",
+          "s0358",
+          "s1123"
+        ],
+        "held_overlap": [
+          "s0010",
+          "s0058",
+          "s0513",
+          "s0519"
+        ],
+        "inherited": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0812",
+          "s0878",
+          "s1123",
+          "s1361",
+          "s1364",
+          "s1365",
+          "s1374",
+          "s1391"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-9-20261208/models/J-Long/J1/checkpoint.pt",
+        "sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+        "upstream_A_dependencies": []
+      }
+    },
+    "S2_fit": [
+      "s0014",
+      "s0015",
+      "s0358",
+      "s0461",
+      "s0703",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0812",
+      "s0878",
+      "s1029",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403"
+    ],
+    "S2_source": "3db57e9aab64b5a637b83d2a9b40b3c63d9e5d33d9e301e686bbbf897a747309",
+    "V17_selected": "E4",
+    "archive_Model_A_training": {
+      "F1": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/checkpoint.pt",
+        "dependency": [
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "35f44fce3e50bf9ad146336a3cc61415d6e5ca2593e5d3c27154612c0fa61041",
+        "sessions_by_role": {
+          "calibration": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65"
+      },
+      "F2": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "8ef188639e95f0698bbdc00c55c31e2daa6cb3230f09beda990e8837cd896d0c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b"
+      },
+      "F3": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "50acb5c970a75ee7f97611e8c02fe3db7a3529fbef1b66f5f5412b31f20e793d",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60"
+      },
+      "F4": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "seal": "c58a2f5cb9ed0c8c2508da7898d03268adf0874c3987f4e5ebf6efd370996157",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3"
+      },
+      "F5": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "04d23883af581cb2404bf84bab54179c069f178fd0a51d0978b57b99f28fddfe",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ]
+        },
+        "sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf"
+      },
+      "F6": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361"
+        ],
+        "seal": "480b1f94c4721ff2c735ae526c7d0ec4968e986135202fb4f49c7f646ad1200c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ]
+        },
+        "sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b"
+      },
+      "F7": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "443340d9df7026cdc1855ca80b40298b8e0ab48c05e877d1e63db8a620ea9e5c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb"
+      }
+    },
+    "archived_JLong_in_relation_input_dependencies": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0812",
+      "s0878",
+      "s1123",
+      "s1361",
+      "s1364",
+      "s1365",
+      "s1374",
+      "s1391"
+    ],
+    "held": [
+      "s0010",
+      "s0058",
+      "s0513",
+      "s0519",
+      "s0763",
+      "s0970",
+      "s1405"
+    ],
+    "landmark_route": "fold-2",
+    "relation_fit": [
+      "s0014",
+      "s0015",
+      "s0358",
+      "s0461",
+      "s0703",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0812",
+      "s0878",
+      "s1029",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403"
+    ],
+    "relation_sha256": "566e27e1330b46465b74d9bf8f8f7b7c97bc94183abf7535e1711495ca686876"
+  },
+  "fold-3": {
+    "A2": {
+      "checkpoint": "05356b6a5a669f02e231fafbafdc962511fcc3543dafff5343d0a5bce58f572b",
+      "dependencies": [
+        "s0010",
+        "s0015",
+        "s0058",
+        "s0461",
+        "s0513",
+        "s0519",
+        "s0703",
+        "s0720",
+        "s0762",
+        "s0763",
+        "s0878",
+        "s0970",
+        "s1029",
+        "s1267",
+        "s1361",
+        "s1364",
+        "s1374",
+        "s1391",
+        "s1400",
+        "s1403",
+        "s1405"
+      ],
+      "threshold": 0.53
+    },
+    "Model_B": {
+      "E3": {
+        "clean_inner": [
+          "s0513",
+          "s0519",
+          "s0763",
+          "s1267"
+        ],
+        "direct": [
+          "s0010",
+          "s0015",
+          "s0058",
+          "s0461",
+          "s0703",
+          "s0720",
+          "s0762",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1361",
+          "s1364",
+          "s1374",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0519",
+          "s0513",
+          "s0763",
+          "s1267"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-3/E3/checkpoint.pt",
+        "sha256": "e69b6212a564f3e5d0c79a3412718ae36ac2a20fb71e010d8308a4f6e4f1584a",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0015",
+          "s0058",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0762",
+          "s0763",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1374",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "E4": {
+        "clean_inner": [
+          "s0513",
+          "s0519",
+          "s0763",
+          "s1267"
+        ],
+        "direct": [
+          "s0010",
+          "s0015",
+          "s0058",
+          "s0461",
+          "s0703",
+          "s0720",
+          "s0762",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1361",
+          "s1364",
+          "s1374",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0519",
+          "s0513",
+          "s0763",
+          "s1267"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-3/E4/checkpoint.pt",
+        "sha256": "95c17f87d53792e3ce62d741a550ee62b91d9c04413a72de4267e2333d17a15c",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0015",
+          "s0058",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0762",
+          "s0763",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1374",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "JLong": {
+        "clean_inner": [
+          "s0763",
+          "s1267"
+        ],
+        "direct": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391",
+          "s0014",
+          "s0015",
+          "s1374",
+          "s0703",
+          "s0812",
+          "s0513",
+          "s1364",
+          "s0519",
+          "s0358",
+          "s1123"
+        ],
+        "held_overlap": [
+          "s0014",
+          "s0358",
+          "s0812",
+          "s1123"
+        ],
+        "inherited": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0812",
+          "s0878",
+          "s1123",
+          "s1361",
+          "s1364",
+          "s1365",
+          "s1374",
+          "s1391"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-9-20261208/models/J-Long/J1/checkpoint.pt",
+        "sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+        "upstream_A_dependencies": []
+      }
+    },
+    "S2_fit": [
+      "s0010",
+      "s0015",
+      "s0058",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0720",
+      "s0762",
+      "s0763",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1374",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "S2_source": "101344b490b32be992a399a034264a9efdea0a37baec0006a715411dc7d69d49",
+    "V17_selected": "E3",
+    "archive_Model_A_training": {
+      "F1": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/checkpoint.pt",
+        "dependency": [
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "35f44fce3e50bf9ad146336a3cc61415d6e5ca2593e5d3c27154612c0fa61041",
+        "sessions_by_role": {
+          "calibration": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65"
+      },
+      "F2": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "8ef188639e95f0698bbdc00c55c31e2daa6cb3230f09beda990e8837cd896d0c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b"
+      },
+      "F3": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "50acb5c970a75ee7f97611e8c02fe3db7a3529fbef1b66f5f5412b31f20e793d",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60"
+      },
+      "F4": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "seal": "c58a2f5cb9ed0c8c2508da7898d03268adf0874c3987f4e5ebf6efd370996157",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3"
+      },
+      "F5": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "04d23883af581cb2404bf84bab54179c069f178fd0a51d0978b57b99f28fddfe",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ]
+        },
+        "sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf"
+      },
+      "F6": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361"
+        ],
+        "seal": "480b1f94c4721ff2c735ae526c7d0ec4968e986135202fb4f49c7f646ad1200c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ]
+        },
+        "sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b"
+      },
+      "F7": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "443340d9df7026cdc1855ca80b40298b8e0ab48c05e877d1e63db8a620ea9e5c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb"
+      }
+    },
+    "archived_JLong_in_relation_input_dependencies": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0812",
+      "s0878",
+      "s1123",
+      "s1361",
+      "s1364",
+      "s1365",
+      "s1374",
+      "s1391"
+    ],
+    "held": [
+      "s0014",
+      "s0358",
+      "s0726",
+      "s0812",
+      "s1123",
+      "s1373",
+      "s1379"
+    ],
+    "landmark_route": "fold-3",
+    "relation_fit": [
+      "s0010",
+      "s0015",
+      "s0058",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0720",
+      "s0762",
+      "s0763",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1374",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "relation_sha256": "ab540f9cac8024815338180ebbeab0345739bf1e062c85b371d5bc5a530169f3"
+  },
+  "retrospective": {
+    "A2": {
+      "checkpoint": "0bc0c3bd8f95e2e6ca1bec69a06e8bf690e09ca17537c5d81313fb4f6761cdee",
+      "dependencies": [
+        "s0010",
+        "s0014",
+        "s0015",
+        "s0058",
+        "s0358",
+        "s0461",
+        "s0513",
+        "s0519",
+        "s0703",
+        "s0720",
+        "s0726",
+        "s0762",
+        "s0763",
+        "s0812",
+        "s0878",
+        "s0970",
+        "s1029",
+        "s1123",
+        "s1267",
+        "s1361",
+        "s1364",
+        "s1373",
+        "s1374",
+        "s1379",
+        "s1391",
+        "s1400",
+        "s1403",
+        "s1405"
+      ],
+      "threshold": 0.45
+    },
+    "Model_B": {
+      "E3": {
+        "clean_inner": [],
+        "direct": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ],
+        "held_overlap": [],
+        "inherited": [],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/final/E3/checkpoint.pt",
+        "sha256": "af0cb711ad94a5e2d787107e24fab23e6006d175c2f157b28432c1cdfc925370",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "E4": {
+        "clean_inner": [],
+        "direct": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ],
+        "held_overlap": [],
+        "inherited": [],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/final/E4/checkpoint.pt",
+        "sha256": "4b6dd1596bad75052ac13c9af42d610a2a84466064dbf2da04bcdddc1f5da1c6",
+        "upstream_A_dependencies": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0720",
+          "s0726",
+          "s0762",
+          "s0763",
+          "s0812",
+          "s0878",
+          "s0970",
+          "s1029",
+          "s1123",
+          "s1267",
+          "s1361",
+          "s1364",
+          "s1373",
+          "s1374",
+          "s1379",
+          "s1391",
+          "s1400",
+          "s1403",
+          "s1405"
+        ]
+      },
+      "JLong": {
+        "clean_inner": [],
+        "direct": [
+          "s0010",
+          "s0878",
+          "s0461",
+          "s1361",
+          "s0058",
+          "s1391",
+          "s0014",
+          "s0015",
+          "s1374",
+          "s0703",
+          "s0812",
+          "s0513",
+          "s1364",
+          "s0519",
+          "s0358",
+          "s1123"
+        ],
+        "held_overlap": [],
+        "inherited": [
+          "s0010",
+          "s0014",
+          "s0015",
+          "s0058",
+          "s0358",
+          "s0461",
+          "s0513",
+          "s0519",
+          "s0703",
+          "s0812",
+          "s0878",
+          "s1123",
+          "s1361",
+          "s1364",
+          "s1365",
+          "s1374",
+          "s1391"
+        ],
+        "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v13-9-20261208/models/J-Long/J1/checkpoint.pt",
+        "sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+        "upstream_A_dependencies": []
+      }
+    },
+    "S2_fit": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "S2_source": "20e354b4d80434d12c9370ac76783df13ee5ed1f856d57e5f1cc44e64be69e38",
+    "V17_selected": "E3",
+    "archive_Model_A_training": {
+      "F1": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F1/checkpoint.pt",
+        "dependency": [
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "35f44fce3e50bf9ad146336a3cc61415d6e5ca2593e5d3c27154612c0fa61041",
+        "sessions_by_role": {
+          "calibration": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65"
+      },
+      "F2": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F2/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "8ef188639e95f0698bbdc00c55c31e2daa6cb3230f09beda990e8837cd896d0c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b"
+      },
+      "F3": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F3/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "50acb5c970a75ee7f97611e8c02fe3db7a3529fbef1b66f5f5412b31f20e793d",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60"
+      },
+      "F4": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F4/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1391"
+        ],
+        "seal": "c58a2f5cb9ed0c8c2508da7898d03268adf0874c3987f4e5ebf6efd370996157",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3"
+      },
+      "F5": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F5/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "04d23883af581cb2404bf84bab54179c069f178fd0a51d0978b57b99f28fddfe",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s1391"
+          ]
+        },
+        "sha256": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf"
+      },
+      "F6": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F6/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361"
+        ],
+        "seal": "480b1f94c4721ff2c735ae526c7d0ec4968e986135202fb4f49c7f646ad1200c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058"
+          ]
+        },
+        "sha256": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b"
+      },
+      "F7": {
+        "checkpoint": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/model_a/F7/checkpoint.pt",
+        "dependency": [
+          "s0010",
+          "s0058",
+          "s0461",
+          "s0878",
+          "s1361",
+          "s1391"
+        ],
+        "seal": "443340d9df7026cdc1855ca80b40298b8e0ab48c05e877d1e63db8a620ea9e5c",
+        "sessions_by_role": {
+          "calibration": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "fit": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ],
+          "selection": [
+            "s0010",
+            "s0878",
+            "s0461",
+            "s1361",
+            "s0058",
+            "s1391"
+          ]
+        },
+        "sha256": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb"
+      }
+    },
+    "archived_JLong_in_relation_input_dependencies": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0812",
+      "s0878",
+      "s1123",
+      "s1361",
+      "s1364",
+      "s1365",
+      "s1374",
+      "s1391"
+    ],
+    "held": [
+      "s0344",
+      "s0727",
+      "s0912",
+      "s0963",
+      "s0965",
+      "s1233",
+      "s1287",
+      "s1372",
+      "s1383",
+      "s1387",
+      "s1395",
+      "s1404"
+    ],
+    "landmark_route": null,
+    "relation_fit": [
+      "s0010",
+      "s0014",
+      "s0015",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0720",
+      "s0726",
+      "s0762",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1373",
+      "s1374",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ],
+    "relation_sha256": "fafe0db802b06b16112a8bef9d1a35d86f5392603c290f3c6151898e7a61a3b1"
+  }
+}
