@@ -1,0 +1,22 @@
+{
+  "base": "c6ef2ec751be557ad71b2e3b4277ebe2665f1ee3",
+  "outer_fold": "fold-2",
+  "nested_groups": 3,
+  "seed": 330033,
+  "model_a_epochs": 8,
+  "model_a_threshold": 0.50,
+  "model_b_passes": 72,
+  "decoder_factors": [0.75, 1.0, 1.25],
+  "minimum_fit_anatomies": 8,
+  "minimum_validation_anatomies": 4,
+  "paired_utility_minimum": 0.015,
+  "selector_regularization": 0.1,
+  "minimum_predicted_net_gain": 0.01,
+  "maximum_predicted_damage_fraction": 0.01,
+  "preservation": 0.99,
+  "catastrophic": 0.20,
+  "registration_mm": 2.0,
+  "maximum_contact_plane_error_deg": 10.0,
+  "fixed_cohort_scope": "The original fixed bins for the locked outer-held subset of D28. Historical cohorts are untouched.",
+  "model_c": "No inherited Model C checkpoint; explicit measured Sacrum route."
+}
