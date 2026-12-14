@@ -120,6 +120,12 @@ async function loadCase(id,variant) {
       if(data.representationAudit.case!==id) throw new Error("Unexpected numbered routing dataset");
       data.representationAudit.recovered=typed(data.representationAudit.recovered,Uint8Array);
     }
+    if(data.jointIdentity){
+      const j=data.jointIdentity;
+      for(const key of ["probability","distance","uncertainty"]) j[key]=typed(j[key],Float32Array);
+      j.alternatives=typed(j.alternatives,Uint8Array);
+      j.superpoint=typed(j.superpoint,Int32Array);
+    }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
     Object.assign(data,{xyz:typed(data.xyz,Float32Array),vertex:typed(data.vertex,Uint32Array),
@@ -133,7 +139,8 @@ async function loadCase(id,variant) {
     }
     for(const item of Object.values(data.methods)){
       item.values=typed(item.values,Uint8Array);
-      const representation=data.representations[item.representation];
+      if(data.jointIdentity) item.side=typed(item.side,Int8Array);
+    const representation=data.representations[item.representation];
       item.clusters=clusterAssignments(data.xyz,item.values,representation.membership,representation.semantic);
     }
     data.fusion = new SonoFusion(data.rawXYZ,data.rawVoxel,data.rawScore,data.pointCount);
@@ -223,6 +230,10 @@ function flipReference() {
     if(state.data!==data) return;
     if(ref.id!==data.id || ref.variant!==data.payloadVariant) throw new Error("Unexpected reference dataset");
     state.reference=typed(ref.owner,Uint8Array);
+    if(data.jointIdentity && ref.jointIdentity){
+      data.jointIdentityTruth=ref.jointIdentity;
+      for(const entry of Object.values(data.jointIdentityTruth)) entry.error=typed(entry.error,Uint8Array);
+    }
     if(data.representationAudit?.numbering && ref.numberingAudit){
       const q=ref.numberingAudit;
       if(q.case!==data.id) throw new Error("Unexpected numbered routing evaluation");
@@ -752,6 +763,17 @@ function representationColor(i,repr){
   const membership=repr.membership[i];
   const part=repr.semantic[i];
   const truth=state.reference ? data.representationTruth : null;
+  if(data.jointIdentity){
+    const j=data.jointIdentity;
+    if(mode==="Geometric side"){
+      const side=data.methods[state.method].side[i];
+      return ["#79c1ff","#f0b266","#dde8cf"][side]??"#405065";
+    }
+    if(mode==="Superpoints") return groups[j.superpoint[i]%groups.length];
+    if(mode==="Side uncertainty") return Math.abs(j.distance[i])<=j.uncertainty[i] ? "#f0b266" : "#344654";
+    if(mode==="Fixed joint errors" && state.reference)
+      return jointErrorColor(data.jointIdentityTruth?.[state.method]?.error[i]);
+  }
   if(data.representationAudit.routingAudit){
     const arm=data.representationAudit.arms[state.method], base=data.representationAudit.arms.V25S0;
     if(mode==="New admission") return arm.admission[i]&&!base.admission[i] ? "#91da80" : "#344654";
@@ -799,7 +821,8 @@ async function updateRepresentationAudit(){
   if(!panel) return;
   const record=data?.representationAudit;
   panel.hidden=!record;
-  $("routing-vertex-label").hidden=!record?.routingAudit;
+  $("routing-vertex-label").hidden=!record?.routingAudit&&!data?.jointIdentity;
+  $("template-variant-label").hidden=!record?.arms[state.method]?.registration?.length;
   if($("decision-candidate-label")) $("decision-candidate-label").hidden=!data?.decisionAudit;
   if(data?.decisionAudit){
     const audit=data.decisionAudit, input=$("decision-candidate"), stamp=data.id+data.variant;
@@ -826,7 +849,9 @@ async function updateRepresentationAudit(){
   }
   const truth=state.reference ? data.representationTruth?.arms[key] : null;
   const color=$("representation-color"), previous=color.value;
-  const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering&&Array.isArray(truth.lostMatches)?["Lost strict support"]:[])]:[])];
+  const jointColors=data.jointIdentity ? ["Geometric side","Side uncertainty","Superpoints",
+    ...(state.reference ? ["Fixed joint errors"] : [])] : [];
+  const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...jointColors,...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering&&Array.isArray(truth.lostMatches)?["Lost strict support"]:[])]:[])];
   if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
     color.replaceChildren(...colors.map(v=>new Option(v,v)));
     if(colors.includes(previous) && color.dataset.variant===data.variant) color.value=previous;
@@ -846,6 +871,40 @@ async function updateRepresentationAudit(){
     term.textContent=k;value.textContent=v;content.append(term,value);
   }
   add("Measured clusters",ids.length);
+  if(data.jointIdentity){
+    const j=data.jointIdentity, input=$("routing-vertex"), select=$("template-variant");
+    input.max=data.vertex.length-1;
+    const i=Math.min(Number(input.max),Math.max(0,Math.trunc(input.valueAsNumber||0)));
+    add("Local frame",j.frame.source);
+    add("Signed lateral distance",j.distance[i].toFixed(1)+" mm");
+    add("Side uncertainty",Number.isFinite(j.uncertainty[i]) ? j.uncertainty[i].toFixed(1)+" mm" : "Unavailable");
+    const parts=["TP","SAP","SP","Sacrum"];
+    const options=[j.alternatives[2*i],j.alternatives[2*i+1]];
+    add("Semantic alternatives",options.map(k=>parts[k]+" "+j.probability[4*i+k].toFixed(2)).join(" / "));
+    add("Measured superpoint",j.superpoint[i]);
+    add("Landmark evidence",j.landmark);
+    if(actor.registration?.length){
+      const stamp=data.id+data.variant+key;
+      if(select.dataset.view!==stamp){
+        select.dataset.view=stamp;
+        select.replaceChildren(...actor.registration.map(t=>new Option(
+          (t.anchor==null?"Null landmark":"Sacrum "+t.anchor)+(t.mode==null?"":" · C1 mode "+t.mode)
+          +" · "+t.energy.total.toFixed(2)+(t.selected?" · Selected":""),t.id)));
+        select.value=String(actor.registration.find(t=>t.selected).id);
+      }
+      const proposal=actor.registration[Number(select.value)];
+      add("Matched / missing template slots",proposal.slots.filter(x=>x.matched).length+" / "+proposal.slots.filter(x=>!x.matched).length);
+      add("Template decision",actor.reason);
+      add("Assignment energy",["semantic","geometry","topology","anchor","deformation","null"]
+        .map(k=>k+" "+(proposal.energy[k]?.toFixed(2)??"unavailable")).join(" · "));
+    }
+    const q=state.reference ? data.jointIdentityTruth?.[key] : null;
+    if(q){
+      add("Fixed lumbar joint identity",q.joint+" / "+q.denominator);
+      add("Correct part / level / side",[q.part,q.level,q.side].join(" / "));
+      add("Evaluator-only joint unit ceiling",q.jointOracle+" / "+q.denominator);
+    }
+  }
   if(record.routingAudit){
     const input=$("routing-vertex"), routing=record.routingAudit, base=record.arms.V25S0;
     input.max=repr.membership.length-1;
@@ -940,9 +999,13 @@ async function updateRepresentationAudit(){
   drawCloud();
 }
 $("representation-audit")?.addEventListener("toggle",updateRepresentationAudit);
-for(const id of ["representation-color","representation-cluster","routing-vertex"]) $(id)?.addEventListener("change",updateRepresentationAudit);
+for(const id of ["representation-color","representation-cluster","routing-vertex","template-variant"]) $(id)?.addEventListener("change",updateRepresentationAudit);
 
+const jointErrorColor=code=>["#405065","#5ddeac","#ff7384","#ffbd77","#c497f3"][code]??"#405065";
 function colorFor(i,repr,method) {
+  if(state.reference && state.data.jointIdentityTruth && state.stage===3 &&
+      !$("representation-audit").open)
+    return jointErrorColor(state.data.jointIdentityTruth[state.method]?.error[i]);
   if(state.data.representationAudit && state.stage>=2 && state.data.representationAudit.arms[state.method] &&
       (!state.data.representationAudit.numbering || ($("representation-audit").open && $("representation-color").value!=="Numbering")))
     return representationColor(i,repr);
@@ -1144,6 +1207,33 @@ function drawCloud() {
     }
     ctx.fill();
   }
+  if(data.jointIdentity && stage>=2 && $("show-graph").checked){
+    const j=data.jointIdentity, line=(a,b,color)=>{
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.5;
+      const [x,y]=project(...a),[u,v]=project(...b);ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+    };
+    j.frame.points.forEach((p,i)=>{
+      if(i) line(j.frame.points[i-1],p,"#7ceae1");
+      if(i%4===0){
+        line(p,p.map((x,k)=>x+9*j.frame.right[i][k]),"#ffbc78");
+        line(p,p.map((x,k)=>x-9*j.frame.right[i][k]),"#79c1ff");
+      }
+    });
+    const arm=data.representationAudit.arms[state.method], opts=arm?.registration;
+    const variant=opts?.[Number($("template-variant").value)]??opts?.find(t=>t.selected);
+    for(const slot of variant?.slots??[]){
+      const [x,y]=project(...slot.center);
+      ctx.beginPath();ctx.arc(x,y,slot.matched?3.8:2.4,0,2*Math.PI);
+      ctx.strokeStyle="#e2da99";ctx.fillStyle="#e2da99";
+      if(slot.matched) ctx.fill(); else ctx.stroke();
+    }
+    for(const pair of j.margins){
+      pair.forEach((p,i)=>{
+        const [x,y]=project(...p);
+        ctx.fillStyle=i===0?"#78d8ff":"#ffb570";ctx.fillRect(x-2,y-2,4,4);
+      });
+    }
+  }
   if(data.jointAudit?.margins.length && stage>=2 && $("show-graph").checked){
     for(const pair of data.jointAudit.margins){
       for(const [index,point] of pair.entries()){
@@ -1210,6 +1300,8 @@ function setLegend() {
   if(state.stage===0) list=[["#83efd2","Image plane and current-frame points"],["#4e8593","Previously observed points"]];
   else if(state.stage===1) list=[["#83bfd0","Representative point per 1.5 mm voxel"]];
   else if(state.stage===2) list=[["#7ba7ff","Anatomical clusters"],[semantics[3],"Sacrum"],[semantics[4],"Unclustered"]];
+  else if(state.reference && state.data.jointIdentity)
+    list=[["#5ddeac","Jointly correct"],["#ff7384","Level mismatch"],["#ffbd77","Side mismatch"],["#c497f3","Part mismatch"],["#405065","Outside matched fixed support"]];
   else if(state.reference) list=[["#5ddeac","Correct"],["#ff7384","Wrong level"],["#d6c070","Unassigned"],["#405065","Outside evaluation domain"]];
   else list=[...levels.slice(1).map((c,i)=>[c,"L"+(i+1)]),[levels[0],"Unassigned"],[semantics[3],"Sacrum"]];
   $("legend").replaceChildren(...list.map(([color,text])=>{

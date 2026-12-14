@@ -1,0 +1,1125 @@
+{
+  "frames": {
+    "final": "B2",
+    "fold-0": "B2",
+    "fold-1": "B2",
+    "fold-2": "B2",
+    "fold-3": "B2"
+  },
+  "method_lock": "43c92b027507cb233b6927a03d81cde02b22726fa98c1a5d91f2b322e0159055",
+  "routes": [
+    {
+      "actor_sha256": "f8f5c83d6351fa764b39e5a438ba8c49b15cc7234c98a8ab8890ac5d23de435e",
+      "fold": "fold-0",
+      "reference": "ec995295b6aa795f5eb9aabda6df243c955711b747adbb60cdae83e8d7b6f59e",
+      "scores": {
+        "A0": {
+          "level": 411,
+          "lumbar": 313,
+          "lumbar_den": 443,
+          "part": 396,
+          "side": 315
+        },
+        "A3": {
+          "level": 342,
+          "lumbar": 340,
+          "lumbar_den": 443,
+          "part": 396,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.4055859912218858,
+              "joint": 92
+            },
+            {
+              "anchor": 1,
+              "energy": 2.1084833509583345,
+              "joint": 340
+            },
+            {
+              "anchor": null,
+              "energy": 2.107064293198576,
+              "joint": 0
+            }
+          ],
+          "side": 401
+        },
+        "A4": {
+          "level": 362,
+          "lumbar": 360,
+          "lumbar_den": 443,
+          "part": 396,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.4276049949425773,
+              "joint": 0
+            },
+            {
+              "anchor": 1,
+              "energy": 2.1199466720253564,
+              "joint": 360
+            },
+            {
+              "anchor": null,
+              "energy": 2.126120940372471,
+              "joint": 0
+            }
+          ],
+          "side": 401
+        },
+        "B1": {
+          "level": 411,
+          "lumbar": 350,
+          "lumbar_den": 443,
+          "part": 396,
+          "side": 356
+        },
+        "B2": {
+          "level": 411,
+          "lumbar": 381,
+          "lumbar_den": 443,
+          "part": 396,
+          "side": 387
+        }
+      },
+      "sid": "s0014"
+    },
+    {
+      "actor_sha256": "0568f8f2621fcadcc7fe80c51d997d2bf7e0a7fefdf020a196dec28929fec6d5",
+      "fold": "fold-0",
+      "reference": "f8dd86400cfc6e9cfbb7e085d5fd5914f5cae1d80158ac7cad4d8c42c516c957",
+      "scores": {
+        "A0": {
+          "level": 12,
+          "lumbar": 4,
+          "lumbar_den": 687,
+          "part": 619,
+          "side": 583
+        },
+        "A3": {
+          "level": 6,
+          "lumbar": 2,
+          "lumbar_den": 687,
+          "part": 619,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.100995604083843,
+              "joint": 2
+            },
+            {
+              "anchor": null,
+              "energy": 2.0481076776050897,
+              "joint": 0
+            }
+          ],
+          "side": 592
+        },
+        "A4": {
+          "level": 6,
+          "lumbar": 2,
+          "lumbar_den": 687,
+          "part": 619,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.116268253830435,
+              "joint": 2
+            },
+            {
+              "anchor": null,
+              "energy": 2.067029562509687,
+              "joint": 0
+            }
+          ],
+          "side": 620
+        },
+        "B1": {
+          "level": 12,
+          "lumbar": 4,
+          "lumbar_den": 687,
+          "part": 619,
+          "side": 620
+        },
+        "B2": {
+          "level": 12,
+          "lumbar": 4,
+          "lumbar_den": 687,
+          "part": 619,
+          "side": 620
+        }
+      },
+      "sid": "s1123"
+    },
+    {
+      "actor_sha256": "98b23754571f8693572784c26a75f942582c2c68672ca72be48c20c11140d183",
+      "fold": "fold-0",
+      "reference": "cfc1a5e140c1c1129ce3ae6ce5869214f9ecd0ef26952c45ec5b636b4acd8362",
+      "scores": {
+        "A0": {
+          "level": 637,
+          "lumbar": 415,
+          "lumbar_den": 656,
+          "part": 629,
+          "side": 421
+        },
+        "A3": {
+          "level": 582,
+          "lumbar": 578,
+          "lumbar_den": 656,
+          "part": 629,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.182494854125618,
+              "joint": 578
+            },
+            {
+              "anchor": null,
+              "energy": 2.1339139422137987,
+              "joint": 0
+            }
+          ],
+          "side": 625
+        },
+        "A4": {
+          "level": 581,
+          "lumbar": 577,
+          "lumbar_den": 656,
+          "part": 629,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.2618170381492706,
+              "joint": 577
+            },
+            {
+              "anchor": null,
+              "energy": 2.2110272459224136,
+              "joint": 0
+            }
+          ],
+          "side": 625
+        },
+        "B1": {
+          "level": 637,
+          "lumbar": 462,
+          "lumbar_den": 656,
+          "part": 629,
+          "side": 463
+        },
+        "B2": {
+          "level": 637,
+          "lumbar": 554,
+          "lumbar_den": 656,
+          "part": 629,
+          "side": 555
+        }
+      },
+      "sid": "s0763"
+    },
+    {
+      "actor_sha256": "3baf069d0a038a62c7d9da695e1f6d1c6447c6cb9717d0ec9349893011bc1b89",
+      "fold": "fold-0",
+      "reference": "b6c29e4e7276b549727f23e6feafef871960548d327f2fc52bb86d1c3b9f7804",
+      "scores": {
+        "A0": {
+          "level": 774,
+          "lumbar": 572,
+          "lumbar_den": 789,
+          "part": 769,
+          "side": 576
+        },
+        "A3": {
+          "level": 756,
+          "lumbar": 756,
+          "lumbar_den": 789,
+          "part": 769,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.8185273225562166,
+              "joint": 756
+            },
+            {
+              "anchor": null,
+              "energy": 1.9842698347687533,
+              "joint": 0
+            }
+          ],
+          "side": 770
+        },
+        "A4": {
+          "level": 756,
+          "lumbar": 756,
+          "lumbar_den": 789,
+          "part": 769,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.8605527910124746,
+              "joint": 756
+            },
+            {
+              "anchor": null,
+              "energy": 2.0115181549343366,
+              "joint": 0
+            }
+          ],
+          "side": 770
+        },
+        "B1": {
+          "level": 774,
+          "lumbar": 762,
+          "lumbar_den": 789,
+          "part": 769,
+          "side": 766
+        },
+        "B2": {
+          "level": 774,
+          "lumbar": 766,
+          "lumbar_den": 789,
+          "part": 769,
+          "side": 770
+        }
+      },
+      "sid": "s1400"
+    },
+    {
+      "actor_sha256": "851d34ecfa9c3ca0faafcf96f6472678aa3324dcbcd59c7a224238f4521f4c75",
+      "fold": "fold-1",
+      "reference": "6ce67d04415e0c4440515494997158ea0091533440a1009f5aed6ebfeaf3e2e6",
+      "scores": {
+        "A0": {
+          "level": 672,
+          "lumbar": 451,
+          "lumbar_den": 760,
+          "part": 700,
+          "side": 518
+        },
+        "A3": {
+          "level": 0,
+          "lumbar": 0,
+          "lumbar_den": 760,
+          "part": 700,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.115853647672866,
+              "joint": 318
+            },
+            {
+              "anchor": null,
+              "energy": 1.9478741654214058,
+              "joint": 0
+            }
+          ],
+          "side": 723
+        },
+        "A4": {
+          "level": 235,
+          "lumbar": 231,
+          "lumbar_den": 760,
+          "part": 700,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.1705464024662997,
+              "joint": 231
+            },
+            {
+              "anchor": null,
+              "energy": 2.036113390606611,
+              "joint": 0
+            }
+          ],
+          "side": 723
+        },
+        "B1": {
+          "level": 672,
+          "lumbar": 646,
+          "lumbar_den": 760,
+          "part": 700,
+          "side": 717
+        },
+        "B2": {
+          "level": 672,
+          "lumbar": 652,
+          "lumbar_den": 760,
+          "part": 700,
+          "side": 723
+        }
+      },
+      "sid": "s0762"
+    },
+    {
+      "actor_sha256": "bea6353eaa3083d5c942c9651f3f62e2836a627e172fa7bc4b86773dca142fd2",
+      "fold": "fold-1",
+      "reference": "b04e36b8408528f740b0ac06900d3a044d887ad1add35f49c765a23d7d351fef",
+      "scores": {
+        "A0": {
+          "level": 2,
+          "lumbar": 1,
+          "lumbar_den": 938,
+          "part": 921,
+          "side": 927
+        },
+        "A3": {
+          "level": 2,
+          "lumbar": 1,
+          "lumbar_den": 938,
+          "part": 921,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.7860595722091053,
+              "joint": 1
+            },
+            {
+              "anchor": null,
+              "energy": 1.792124894822441,
+              "joint": 0
+            }
+          ],
+          "side": 927
+        },
+        "A4": {
+          "level": 2,
+          "lumbar": 1,
+          "lumbar_den": 938,
+          "part": 921,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.7995909610233196,
+              "joint": 1
+            },
+            {
+              "anchor": null,
+              "energy": 2.130271957133825,
+              "joint": 0
+            }
+          ],
+          "side": 927
+        },
+        "B1": {
+          "level": 2,
+          "lumbar": 1,
+          "lumbar_den": 938,
+          "part": 921,
+          "side": 882
+        },
+        "B2": {
+          "level": 2,
+          "lumbar": 1,
+          "lumbar_den": 938,
+          "part": 921,
+          "side": 925
+        }
+      },
+      "sid": "s1379"
+    },
+    {
+      "actor_sha256": "f8e764aa05c8332dd314a4e38a675fb3324100fddf47d68bdbbc45b3565d6d74",
+      "fold": "fold-1",
+      "reference": "f8dd86400cfc6e9cfbb7e085d5fd5914f5cae1d80158ac7cad4d8c42c516c957",
+      "scores": {
+        "A0": {
+          "level": 6,
+          "lumbar": 3,
+          "lumbar_den": 687,
+          "part": 602,
+          "side": 600
+        },
+        "A3": {
+          "level": 0,
+          "lumbar": 0,
+          "lumbar_den": 687,
+          "part": 602,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.315539490484019,
+              "joint": 1
+            },
+            {
+              "anchor": 1,
+              "energy": 2.3796931424598675,
+              "joint": 0
+            },
+            {
+              "anchor": 2,
+              "energy": 2.263272528054769,
+              "joint": 0
+            },
+            {
+              "anchor": null,
+              "energy": 2.2913313873093197,
+              "joint": 0
+            }
+          ],
+          "side": 603
+        },
+        "A4": {
+          "level": 0,
+          "lumbar": 0,
+          "lumbar_den": 687,
+          "part": 602,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.312980497274549,
+              "joint": 1
+            },
+            {
+              "anchor": 1,
+              "energy": 2.4013739312598563,
+              "joint": 0
+            },
+            {
+              "anchor": 2,
+              "energy": 2.2674112095528094,
+              "joint": 0
+            },
+            {
+              "anchor": null,
+              "energy": 2.29110970517796,
+              "joint": 0
+            }
+          ],
+          "side": 603
+        },
+        "B1": {
+          "level": 6,
+          "lumbar": 3,
+          "lumbar_den": 687,
+          "part": 602,
+          "side": 603
+        },
+        "B2": {
+          "level": 6,
+          "lumbar": 3,
+          "lumbar_den": 687,
+          "part": 602,
+          "side": 603
+        }
+      },
+      "sid": "s1123"
+    },
+    {
+      "actor_sha256": "9035af41c9ca3e66ec796a9ea5e22e05f951c93a1847befad334cf6daaeda71b",
+      "fold": "fold-1",
+      "reference": "db7d3568d9d53f72e47d081da9062a1f4a92aa44e750b2f84f334cefbc8dfdfb",
+      "scores": {
+        "A0": {
+          "level": 685,
+          "lumbar": 409,
+          "lumbar_den": 700,
+          "part": 685,
+          "side": 411
+        },
+        "A3": {
+          "level": 683,
+          "lumbar": 683,
+          "lumbar_den": 700,
+          "part": 685,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.9208415652456778,
+              "joint": 683
+            },
+            {
+              "anchor": null,
+              "energy": 2.105356960024385,
+              "joint": 0
+            }
+          ],
+          "side": 687
+        },
+        "A4": {
+          "level": 683,
+          "lumbar": 683,
+          "lumbar_den": 700,
+          "part": 685,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.925473087318429,
+              "joint": 683
+            },
+            {
+              "anchor": null,
+              "energy": 1.973516557165823,
+              "joint": 0
+            }
+          ],
+          "side": 687
+        },
+        "B1": {
+          "level": 685,
+          "lumbar": 674,
+          "lumbar_den": 700,
+          "part": 685,
+          "side": 678
+        },
+        "B2": {
+          "level": 685,
+          "lumbar": 683,
+          "lumbar_den": 700,
+          "part": 685,
+          "side": 687
+        }
+      },
+      "sid": "s0010"
+    },
+    {
+      "actor_sha256": "0ee69a9023d34b786f05ba992ffba82a5d02156ab62c6c4d53c50f1c64f5c0ed",
+      "fold": "fold-2",
+      "reference": "06dd5bc48f95f83bb3c28002c6f670ab47e13d322d213a549a910da1ef1a7566",
+      "scores": {
+        "A0": {
+          "level": 267,
+          "lumbar": 54,
+          "lumbar_den": 332,
+          "part": 310,
+          "side": 54
+        },
+        "A3": {
+          "level": 24,
+          "lumbar": 0,
+          "lumbar_den": 332,
+          "part": 310,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.369510490795805,
+              "joint": 0
+            },
+            {
+              "anchor": null,
+              "energy": 2.469108400919045,
+              "joint": 0
+            }
+          ],
+          "side": 197
+        },
+        "A4": {
+          "level": 24,
+          "lumbar": 0,
+          "lumbar_den": 332,
+          "part": 310,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.372493417426748,
+              "joint": 0
+            },
+            {
+              "anchor": null,
+              "energy": 2.4229123917460047,
+              "joint": 0
+            }
+          ],
+          "side": 197
+        },
+        "B1": {
+          "level": 267,
+          "lumbar": 75,
+          "lumbar_den": 332,
+          "part": 310,
+          "side": 95
+        },
+        "B2": {
+          "level": 267,
+          "lumbar": 75,
+          "lumbar_den": 332,
+          "part": 310,
+          "side": 95
+        }
+      },
+      "sid": "s0358"
+    },
+    {
+      "actor_sha256": "612eb75114fe1af4a13b27fe14958766bd8d39918176abdf854a4435f3a36a59",
+      "fold": "fold-2",
+      "reference": "3da034895aa74bccbcaf61f778af1664fb580772983600a4afd07666830636d9",
+      "scores": {
+        "A0": {
+          "level": 627,
+          "lumbar": 604,
+          "lumbar_den": 713,
+          "part": 632,
+          "side": 623
+        },
+        "A3": {
+          "level": 80,
+          "lumbar": 75,
+          "lumbar_den": 713,
+          "part": 632,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.417832094422952,
+              "joint": 75
+            },
+            {
+              "anchor": null,
+              "energy": 2.299133695641106,
+              "joint": 0
+            }
+          ],
+          "side": 647
+        },
+        "A4": {
+          "level": 70,
+          "lumbar": 64,
+          "lumbar_den": 713,
+          "part": 632,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.4879780654353505,
+              "joint": 64
+            },
+            {
+              "anchor": null,
+              "energy": 2.3488134680324366,
+              "joint": 0
+            }
+          ],
+          "side": 647
+        },
+        "B1": {
+          "level": 627,
+          "lumbar": 615,
+          "lumbar_den": 713,
+          "part": 632,
+          "side": 640
+        },
+        "B2": {
+          "level": 627,
+          "lumbar": 621,
+          "lumbar_den": 713,
+          "part": 632,
+          "side": 647
+        }
+      },
+      "sid": "s1374"
+    },
+    {
+      "actor_sha256": "670fb47f3e211d2921454e1a2162649750c9964f58d34f119df3b66b376c9d27",
+      "fold": "fold-2",
+      "reference": "ed1c5767f3a8cf45319fabad15c64ba5e5147c6a83403b434ab1191f016c7b2e",
+      "scores": {
+        "A0": {
+          "level": 762,
+          "lumbar": 699,
+          "lumbar_den": 817,
+          "part": 760,
+          "side": 720
+        },
+        "A3": {
+          "level": 692,
+          "lumbar": 670,
+          "lumbar_den": 817,
+          "part": 760,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.0911504228132842,
+              "joint": 670
+            },
+            {
+              "anchor": null,
+              "energy": 2.052449206647095,
+              "joint": 0
+            }
+          ],
+          "side": 759
+        },
+        "A4": {
+          "level": 624,
+          "lumbar": 607,
+          "lumbar_den": 817,
+          "part": 760,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.0503708263572995,
+              "joint": 607
+            },
+            {
+              "anchor": null,
+              "energy": 1.9757104628174533,
+              "joint": 0
+            }
+          ],
+          "side": 759
+        },
+        "B1": {
+          "level": 762,
+          "lumbar": 606,
+          "lumbar_den": 817,
+          "part": 760,
+          "side": 622
+        },
+        "B2": {
+          "level": 762,
+          "lumbar": 702,
+          "lumbar_den": 817,
+          "part": 760,
+          "side": 724
+        }
+      },
+      "sid": "s1361"
+    },
+    {
+      "actor_sha256": "863b252a16963f5f9863f707fcbcd51f48c29adae9599eff8b3ecf66a57716a5",
+      "fold": "fold-2",
+      "reference": "b60b80d4413586788da613fa60d7a6bffecae0c957256051128d9e772dd4da76",
+      "scores": {
+        "A0": {
+          "level": 545,
+          "lumbar": 530,
+          "lumbar_den": 569,
+          "part": 552,
+          "side": 538
+        },
+        "A3": {
+          "level": 537,
+          "lumbar": 536,
+          "lumbar_den": 569,
+          "part": 552,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.9332372302200524,
+              "joint": 536
+            },
+            {
+              "anchor": null,
+              "energy": 1.9446345620977146,
+              "joint": 0
+            }
+          ],
+          "side": 553
+        },
+        "A4": {
+          "level": 515,
+          "lumbar": 514,
+          "lumbar_den": 569,
+          "part": 552,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.024738612627483,
+              "joint": 514
+            },
+            {
+              "anchor": null,
+              "energy": 2.0597672491177828,
+              "joint": 0
+            }
+          ],
+          "side": 553
+        },
+        "B1": {
+          "level": 545,
+          "lumbar": 542,
+          "lumbar_den": 569,
+          "part": 552,
+          "side": 551
+        },
+        "B2": {
+          "level": 545,
+          "lumbar": 544,
+          "lumbar_den": 569,
+          "part": 552,
+          "side": 553
+        }
+      },
+      "sid": "s0726"
+    },
+    {
+      "actor_sha256": "918f6c71da461c59d79e0d9b093bf7ce3e022b4af1440196ebeb682bdb008d57",
+      "fold": "fold-3",
+      "reference": "a3cd7f2296a783710b826c6ebf517fb028bac24208dee4ec9bfe19fc5de7eba7",
+      "scores": {
+        "A0": {
+          "level": 646,
+          "lumbar": 347,
+          "lumbar_den": 672,
+          "part": 646,
+          "side": 353
+        },
+        "A3": {
+          "level": 1,
+          "lumbar": 0,
+          "lumbar_den": 672,
+          "part": 646,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.270485238491572,
+              "joint": 443
+            },
+            {
+              "anchor": 1,
+              "energy": 2.0517482555526616,
+              "joint": 0
+            },
+            {
+              "anchor": null,
+              "energy": 2.0947829106205744,
+              "joint": 0
+            }
+          ],
+          "side": 651
+        },
+        "A4": {
+          "level": 1,
+          "lumbar": 0,
+          "lumbar_den": 672,
+          "part": 646,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.260760788987232,
+              "joint": 443
+            },
+            {
+              "anchor": 1,
+              "energy": 2.0591809997888726,
+              "joint": 0
+            },
+            {
+              "anchor": null,
+              "energy": 2.1410800222553172,
+              "joint": 0
+            }
+          ],
+          "side": 651
+        },
+        "B1": {
+          "level": 646,
+          "lumbar": 635,
+          "lumbar_den": 672,
+          "part": 646,
+          "side": 644
+        },
+        "B2": {
+          "level": 646,
+          "lumbar": 642,
+          "lumbar_den": 672,
+          "part": 646,
+          "side": 651
+        }
+      },
+      "sid": "s0519"
+    },
+    {
+      "actor_sha256": "77a284e4add7931665b44343f7f0dfebf782cd4a0c8c7e84098087d2e8e47443",
+      "fold": "fold-3",
+      "reference": "91f89f052db979b1db09e3ec00c76d1941edb9ad3b9f78f7d0800dc529582551",
+      "scores": {
+        "A0": {
+          "level": 87,
+          "lumbar": 85,
+          "lumbar_den": 93,
+          "part": 91,
+          "side": 88
+        },
+        "A3": {
+          "level": 87,
+          "lumbar": 87,
+          "lumbar_den": 93,
+          "part": 91,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.461742685644277,
+              "joint": 87
+            },
+            {
+              "anchor": null,
+              "energy": 2.4564730038682985,
+              "joint": 0
+            }
+          ],
+          "side": 91
+        },
+        "A4": {
+          "level": 87,
+          "lumbar": 87,
+          "lumbar_den": 93,
+          "part": 91,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.5241004844615573,
+              "joint": 87
+            },
+            {
+              "anchor": null,
+              "energy": 2.395492029056197,
+              "joint": 0
+            }
+          ],
+          "side": 91
+        },
+        "B1": {
+          "level": 87,
+          "lumbar": 83,
+          "lumbar_den": 93,
+          "part": 91,
+          "side": 87
+        },
+        "B2": {
+          "level": 87,
+          "lumbar": 87,
+          "lumbar_den": 93,
+          "part": 91,
+          "side": 91
+        }
+      },
+      "sid": "s0513"
+    },
+    {
+      "actor_sha256": "22708e560f2e2214e706619d8177e6393ae8e5675e1633d6d01fe5a1181eb214",
+      "fold": "fold-3",
+      "reference": "cfc1a5e140c1c1129ce3ae6ce5869214f9ecd0ef26952c45ec5b636b4acd8362",
+      "scores": {
+        "A0": {
+          "level": 637,
+          "lumbar": 419,
+          "lumbar_den": 656,
+          "part": 630,
+          "side": 428
+        },
+        "A3": {
+          "level": 631,
+          "lumbar": 625,
+          "lumbar_den": 656,
+          "part": 630,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.7017151437180298,
+              "joint": 625
+            },
+            {
+              "anchor": null,
+              "energy": 1.5914926140281798,
+              "joint": 0
+            }
+          ],
+          "side": 637
+        },
+        "A4": {
+          "level": 612,
+          "lumbar": 606,
+          "lumbar_den": 656,
+          "part": 630,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.759234553812122,
+              "joint": 606
+            },
+            {
+              "anchor": null,
+              "energy": 1.6563613807524313,
+              "joint": 0
+            }
+          ],
+          "side": 637
+        },
+        "B1": {
+          "level": 637,
+          "lumbar": 625,
+          "lumbar_den": 656,
+          "part": 630,
+          "side": 637
+        },
+        "B2": {
+          "level": 637,
+          "lumbar": 625,
+          "lumbar_den": 656,
+          "part": 630,
+          "side": 637
+        }
+      },
+      "sid": "s0763"
+    },
+    {
+      "actor_sha256": "de523394df6c91cdbdd6fe31d6bf47c55c35d0d89116abf0525790e6375a6e97",
+      "fold": "fold-3",
+      "reference": "78d8ca6aa9bc513112fdd01586c28419c3c47540286e4df1ab6eb491b7d36799",
+      "scores": {
+        "A0": {
+          "level": 627,
+          "lumbar": 541,
+          "lumbar_den": 705,
+          "part": 681,
+          "side": 601
+        },
+        "A3": {
+          "level": 0,
+          "lumbar": 0,
+          "lumbar_den": 705,
+          "part": 681,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 1.7650766523291446,
+              "joint": 675
+            },
+            {
+              "anchor": null,
+              "energy": 1.6163153659416984,
+              "joint": 0
+            }
+          ],
+          "side": 684
+        },
+        "A4": {
+          "level": 0,
+          "lumbar": 0,
+          "lumbar_den": 705,
+          "part": 681,
+          "registration_diagnostics": [
+            {
+              "anchor": 0,
+              "energy": 2.0285764969432956,
+              "joint": 538
+            },
+            {
+              "anchor": null,
+              "energy": 1.7366694771043696,
+              "joint": 0
+            }
+          ],
+          "side": 684
+        },
+        "B1": {
+          "level": 627,
+          "lumbar": 623,
+          "lumbar_den": 705,
+          "part": 681,
+          "side": 682
+        },
+        "B2": {
+          "level": 627,
+          "lumbar": 624,
+          "lumbar_den": 705,
+          "part": 681,
+          "side": 684
+        }
+      },
+      "sid": "s1267"
+    }
+  ],
+  "unique_inner": 14
+}

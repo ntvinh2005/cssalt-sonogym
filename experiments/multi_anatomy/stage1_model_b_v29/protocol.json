@@ -1,0 +1,14 @@
+{
+  "reference_revision": "0944a276bf16bf0536b72e4fd0b1c1457e2de738",
+  "denominators": {"D28": 17592, "calibration": 2998, "retrospective": 7548},
+  "baseline_lumbar": {"E0": 19679, "R2": 18870, "V27": 19276, "JLong-V28": 17792},
+  "cohorts": ["D28", "calibration", "retrospective"],
+  "experimental_models": ["Selected", "JLong"],
+  "fixed_tolerance_mm": 2.0,
+  "partition": {"link_mm": 4.0, "min_points": 8, "minimum_split_fraction": 0.18, "max_parent_pieces": 3, "embedding_radius": 0.3, "alternative_minimum": 0.22, "alternative_ratio": 0.55, "neighbor_margin_mm": 1.5},
+  "frame": {"min_sp_points": 20, "maximum_slope": 0.24, "huber_mm": 4.0, "floor_mm": 3.0, "bilateral_range_mm": [18, 95], "pair_axial_mm": 7.0, "pair_depth_mm": 12.0, "curvature_penalty": 18.0},
+  "prior": {"minimum_measured_points": 8, "minimum_slot_anatomies": 4, "scale_floor_mm": [4, 4, 5], "sacrum_minimum_confidence": 0.8},
+  "solve": {"iterations": 5, "initializations": 4, "seconds": 1.0, "axial_scale": [0.85, 1.15], "transverse_scale": [0.85, 1.15], "spacing_change_mm": 3.0, "translation_mm": 10.0, "null_cost": 2.7, "anchor_limit": 2.0, "edge_cost": 0.45, "anchor_cost": 0.65, "absolute_margin": 0.14, "replacement_margin": 0.20},
+  "promotion": {"minimum_gain": 25, "minimum_improved_anatomies": 2, "preservation": 0.99, "historical_max_joint_loss": 0, "catastrophe_threshold_percent": 20, "strong_case_threshold_percent": 75, "strong_case_max_loss_pp": 2, "max_anchor_error_increase_mm": 2},
+  "bootstrap": {"draws": 10000, "seed": 29}
+}

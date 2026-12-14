@@ -1,0 +1,156 @@
+{
+  "JLong": {
+    "A1": {
+      "criteria": {
+        "above_E0": true,
+        "full_and_lumbar_preservation": false,
+        "historical": true,
+        "joint_gain": true,
+        "lower_tail": true,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": true,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A2": {
+      "criteria": {
+        "above_E0": true,
+        "full_and_lumbar_preservation": false,
+        "historical": true,
+        "joint_gain": true,
+        "lower_tail": true,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": true,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A3": {
+      "criteria": {
+        "above_E0": false,
+        "full_and_lumbar_preservation": false,
+        "historical": false,
+        "joint_gain": false,
+        "lower_tail": false,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": false,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A4": {
+      "criteria": {
+        "above_E0": false,
+        "full_and_lumbar_preservation": false,
+        "historical": false,
+        "joint_gain": false,
+        "lower_tail": false,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": false,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A4G": {
+      "criteria": {
+        "above_E0": false,
+        "full_and_lumbar_preservation": false,
+        "historical": false,
+        "joint_gain": false,
+        "lower_tail": false,
+        "multiple_anatomies": false,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": true,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    }
+  },
+  "Selected": {
+    "A1": {
+      "criteria": {
+        "above_E0": true,
+        "full_and_lumbar_preservation": false,
+        "historical": true,
+        "joint_gain": true,
+        "lower_tail": true,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": true,
+        "sacrum_anchor": true,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A2": {
+      "criteria": {
+        "above_E0": true,
+        "full_and_lumbar_preservation": false,
+        "historical": true,
+        "joint_gain": true,
+        "lower_tail": true,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": true,
+        "sacrum_anchor": true,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A3": {
+      "criteria": {
+        "above_E0": false,
+        "full_and_lumbar_preservation": false,
+        "historical": false,
+        "joint_gain": false,
+        "lower_tail": false,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": false,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A4": {
+      "criteria": {
+        "above_E0": false,
+        "full_and_lumbar_preservation": false,
+        "historical": false,
+        "joint_gain": false,
+        "lower_tail": false,
+        "multiple_anatomies": true,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": false,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    },
+    "A4G": {
+      "criteria": {
+        "above_E0": false,
+        "full_and_lumbar_preservation": false,
+        "historical": true,
+        "joint_gain": false,
+        "lower_tail": false,
+        "multiple_anatomies": false,
+        "positive_paired_lower_bound": false,
+        "sacrum_anchor": true,
+        "strong_cases": false,
+        "zero_catastrophes": false
+      },
+      "end_to_end": false
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "files": {
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v29/checkout/workflows/multi_anatomy/stage1_landmark_v29.py": "a5000f01b48274c496c437e49d56e2c7ffd9b17aa4b4b58dbaefc10f1dd36d84",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v29/checkout/workflows/multi_anatomy/stage1_landmark_v29_data.py": "cfe3908eaa8a4cf1952e18abd98ac60b9808975dc83fdac46d317c0494e14a4b",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v29/checkout/workflows/multi_anatomy/stage1_landmark_v29_geometry.py": "6a09d6d1f577137daebffb6cbb113b86eb7c5d8dc4c3d75378e090b7d851b323",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v29/checkout/workflows/multi_anatomy/stage1_landmark_v29_metrics.py": "55589e72afc49937cd6d7dc89d73dc78eb3c4ba4be7fd9848ecf322190e799c5",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v29/checkout/workflows/multi_anatomy/stage1_landmark_v29_prior.py": "de64599437177f0385f45ff6d2fc56b8d68446d0cb9593affdd71ba42512a7f3",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v29/checkout/workflows/multi_anatomy/stage1_landmark_v29_template.py": "f3d4f0067c078b1a1194e3837db13a4b1fe2f0579be3945a98d95452f817f8f5",
+    "experiments/multi_anatomy/stage1_model_b_v29/protocol.json": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc"
+  },
+  "protocol": {
+    "baseline_lumbar": {
+      "E0": 19679,
+      "JLong-V28": 17792,
+      "R2": 18870,
+      "V27": 19276
+    },
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 29
+    },
+    "cohorts": [
+      "D28",
+      "calibration",
+      "retrospective"
+    ],
+    "denominators": {
+      "D28": 17592,
+      "calibration": 2998,
+      "retrospective": 7548
+    },
+    "experimental_models": [
+      "Selected",
+      "JLong"
+    ],
+    "fixed_tolerance_mm": 2.0,
+    "frame": {
+      "bilateral_range_mm": [
+        18,
+        95
+      ],
+      "curvature_penalty": 18.0,
+      "floor_mm": 3.0,
+      "huber_mm": 4.0,
+      "maximum_slope": 0.24,
+      "min_sp_points": 20,
+      "pair_axial_mm": 7.0,
+      "pair_depth_mm": 12.0
+    },
+    "partition": {
+      "alternative_minimum": 0.22,
+      "alternative_ratio": 0.55,
+      "embedding_radius": 0.3,
+      "link_mm": 4.0,
+      "max_parent_pieces": 3,
+      "min_points": 8,
+      "minimum_split_fraction": 0.18,
+      "neighbor_margin_mm": 1.5
+    },
+    "prior": {
+      "minimum_measured_points": 8,
+      "minimum_slot_anatomies": 4,
+      "sacrum_minimum_confidence": 0.8,
+      "scale_floor_mm": [
+        4,
+        4,
+        5
+      ]
+    },
+    "promotion": {
+      "catastrophe_threshold_percent": 20,
+      "historical_max_joint_loss": 0,
+      "max_anchor_error_increase_mm": 2,
+      "minimum_gain": 25,
+      "minimum_improved_anatomies": 2,
+      "preservation": 0.99,
+      "strong_case_max_loss_pp": 2,
+      "strong_case_threshold_percent": 75
+    },
+    "reference_revision": "0944a276bf16bf0536b72e4fd0b1c1457e2de738",
+    "solve": {
+      "absolute_margin": 0.14,
+      "anchor_cost": 0.65,
+      "anchor_limit": 2.0,
+      "axial_scale": [
+        0.85,
+        1.15
+      ],
+      "edge_cost": 0.45,
+      "initializations": 4,
+      "iterations": 5,
+      "null_cost": 2.7,
+      "replacement_margin": 0.2,
+      "seconds": 1.0,
+      "spacing_change_mm": 3.0,
+      "translation_mm": 10.0,
+      "transverse_scale": [
+        0.85,
+        1.15
+      ]
+    }
+  }
+}
