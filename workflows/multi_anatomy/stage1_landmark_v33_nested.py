@@ -2,7 +2,6 @@
 
 import argparse
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -57,6 +56,19 @@ def prepare(root, out):
     return plan
 
 
+class PublicImages:
+    """Inference sees normalized frames and the independently registered poses."""
+
+    def __init__(self, sample):
+        self.images = sample.images
+        keys = ("frame", "lane", "image_sha256", "origin", "basis")
+        self.rays = {key: sample.rays[key] for key in keys}
+
+    def batch(self, index):
+        images = torch.from_numpy(np.asarray(self.images[index], dtype=np.float32))
+        return images.cuda(), None
+
+
 def model_a(root, out):
     torch.set_num_threads(1)
     plan = prepare(root, out)
@@ -80,8 +92,7 @@ def model_a(root, out):
                 sample = Sample(data, sid, dataset)
             # Public pose/hash fields only. No ray target or archived model
             # output reaches projection or actor reconstruction.
-            keys = ("frame", "lane", "image_sha256", "origin", "basis")
-            inputs[sid] = SimpleNamespace(images=sample.images, rays={k: sample.rays[k] for k in keys})
+            inputs[sid] = PublicImages(sample)
         inference(path, route_name, "A2", trained, inputs)
         torch.cuda.empty_cache()
 
