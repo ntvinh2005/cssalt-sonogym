@@ -742,6 +742,12 @@ def main() -> int:
                 scan_action_rows, len(home_trajectory), args.raster_stop_epoch, raster_receipts,
             ))
             scan_action_steps = len(scan_action_rows)
+            if raster.get("direct_pose_targets"):
+                if not args.synchronized_pose:
+                    raise ValueError("Direct poses require the verified calibration route")
+                from workflows.multi_anatomy.stage1_landmark_v33_render import render_direct
+
+                summary["direct_pose"] = render_direct(unwrapped, raster, raw_volume, output_dir, write_jsonl)
         else:
             frame_sequence = 1
             z_start = int(scan["start_z_index"])

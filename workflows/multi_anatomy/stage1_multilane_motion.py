@@ -22,6 +22,16 @@ def transit(start, stop):
 
 
 
+
+def staged_rotation(position, start_angle, target_angle, maximum_step_deg):
+    """Interpolate in the native bounded yaw coordinate without wrapping."""
+    if not 0 < maximum_step_deg <= 30:
+        raise ValueError("Rotation steps must be positive and at most 30 degrees")
+    delta = target_angle - start_angle
+    count = max(1, int(np.ceil(abs(delta) / np.deg2rad(maximum_step_deg))))
+    return [np.r_[position, angle] for angle in np.linspace(start_angle, target_angle, count + 1)[1:]]
+
+
 def segment_supported(start, stop, origin, mask):
     a, b = np.asarray(start)[:2], np.asarray(stop)[:2]
     n = max(2, int(np.ceil(np.linalg.norm(b-a)*2)))
@@ -84,6 +94,7 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
     frame = 1
     current_lane = None
     extra = int(raster.get("recovery_extra_indices", 0))
+    rotation_step = raster.get("guarded_rotation_step_deg")
     for point in raster["waypoints"]:
         lane = point["lane"]
         if current_lane != lane:
@@ -107,12 +118,13 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
             continue
         start = realized(env.unwrapped)
         target = np.asarray(point["target"], dtype=float)
-        route = transit(start, target)
+        translation_target = np.r_[target[:2], start[2]] if rotation_step else target
+        route = transit(start, translation_target)
         # The proposed motion stays inside the frozen support mask. The native
         # controller still checks every executed action and the acquired contact.
         recovery = False
         if not segment_supported(start, target, origin, mask):
-            route = contact_detour(start, target, origin, mask, extra) if extra else None
+            route = contact_detour(start, translation_target, origin, mask, extra) if extra else None
             if route is None:
                 receipt["failure"] = "STATIC_TRANSIT_CONTACT_UNSUPPORTED"
                 if extra:
@@ -123,20 +135,27 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
         receipt["dispatch_action_index"] = len(action_rows)
         try:
             history = []
-            for waypoint in route:
-                if recovery and not segment_supported(realized(env.unwrapped), waypoint, origin, mask):
+            stages = [(waypoint, False) for waypoint in route]
+            if rotation_step and abs(target[2] - start[2]) > 1e-6:
+                stages.extend((waypoint, True) for waypoint in staged_rotation(
+                    target[:2], start[2], target[2], rotation_step))
+            for waypoint, rotating in stages:
+                if (recovery or rotating) and not segment_supported(realized(env.unwrapped), waypoint, origin, mask):
                     raise RuntimeError("waypoint command failed: realigned detour would leave contact support")
                 remaining = budget - home_actions - len(action_rows)
                 if remaining <= 0:
                     raise RuntimeError("ACTION_BUDGET")
                 distinct_index = len(action_rows)
                 try:
-                    history.extend(move(env, waypoint, maximum_steps=min(raster["waypoint_action_limit"], remaining),
+                    history.extend(move(env, waypoint, maximum_steps=min(raster["rotation_action_limit"] if rotating
+                                                          else raster["waypoint_action_limit"], remaining),
                                         action_rows=action_rows, phase=point["direction"], frame_sequence=frame,
-                                        **({"require_contact": True} if recovery else {})))
+                                        **({"require_contact": True} if recovery or rotating else {})))
                 finally:
                     for action in action_rows[distinct_index:]:
                         action.update(lane_id=lane, raster_waypoint_id=point["id"])
+                        if rotation_step:
+                            action["motion_stage"] = "rotation" if rotating else "translation"
             state = dict(history[-1])
             receipt["achieved_workspace_pose_index"] = realized(env.unwrapped).tolist()
             receipt["tracking_position_error_mm"] = state["waypoint_position_error_mm"]
