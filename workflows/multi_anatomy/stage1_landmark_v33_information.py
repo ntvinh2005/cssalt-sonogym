@@ -94,25 +94,32 @@ def patch_features(image, row, col):
     return context.reshape(len(row), 36).astype(np.float32)
 
 
-def hits(images, frames, rules):
+def hits(images, frames, rules, predictions=None, threshold=None):
     xyz, ids, cols, rows, score, context = [], [], [], [], [], []
     for r in frames:
         f = r["frame"]
         image = images[f]
-        depth, signal, qualified = cortical_peaks(image, rules)
-        keep = np.flatnonzero(qualified.any(axis=0))
-        if not len(keep):
-            continue
-        # No reference depth is used. The first qualified measured return
-        # is a fixed public detector for both view families.
-        at = qualified[:, keep].argmax(axis=0)
-        row = depth[at]
+        if predictions is None:
+            depth, signal, qualified = cortical_peaks(image, rules)
+            keep = np.flatnonzero(qualified.any(axis=0))
+            if not len(keep):
+                continue
+            # No reference depth is used. The first qualified measured return
+            # is a fixed public detector for both view families.
+            at = qualified[:, keep].argmax(axis=0)
+            row, strength = depth[at], signal[at, keep]
+        else:
+            depth, signal, none = (a[f] for a in predictions)
+            keep = np.flatnonzero((signal >= threshold) & (signal > none))
+            if not len(keep):
+                continue
+            row, strength = depth[keep], signal[keep]
         rot, origin = np.asarray(r["image_rotation"]), np.asarray(r["image_origin_mm"])
         xyz.append(origin + ((keep - image.shape[1]//2)*.5)[:, None]*rot[:, 0] + (row*.5)[:, None]*rot[:, 2])
         ids.append(np.full(len(row), f))
         rows.append(row)
         cols.append(keep)
-        score.append(signal[at, keep])
+        score.append(strength)
         context.append(patch_features(image, row, keep))
     if not xyz:
         return {"xyz": np.empty((0, 3)), "frame": np.empty(0, int), "row": np.empty(0, int),
@@ -199,8 +206,8 @@ def baseline_context(source, raw, samples):
     return result
 
 
-def case_data(root, out, plan, case, role, rules):
-    table = out / "full" / case / "direct"
+def case_data(root, out, plan, case, role, rules, net=None, source_capture=None):
+    table = (source_capture or out) / "full" / case / "direct"
     manifest = table / "public/direct_poses.jsonl"
     rows = jsonl(manifest)
     poses = {(r["pair"], r["arm"]): r for r in rows}
@@ -209,14 +216,33 @@ def case_data(root, out, plan, case, role, rules):
     images = npz(table / "public/direct_ultrasound.npz")["ultrasound"]
     public = [r for r in rows if r["pair"] in good]
     source = {**plan["cases"][case], "anatomy": case}
-    raw = {arm: hits(images, [r for r in public if r["arm"] == arm], rules) for arm in FORMS[2:4]}
+    if net:
+        from .stage1_learned_surface import normalize
+        from .stage1_model_a_v2 import columns
+        from .stage1_model_a_v3 import configuration
+
+        normalized = normalize(images).numpy().astype(np.float16).astype(np.float32)
+        class VirtualImages:
+            def batch(self, ix):
+                import torch
+                return torch.from_numpy(normalized[ix]), None
+
+        model, seal, actor_root = net
+        prediction = columns(model, VirtualImages(), np.arange(len(images)), configuration())
+        minimum = seal["threshold"]
+    else:
+        prediction = minimum = None
+    raw = {arm: hits(images, [r for r in public if r["arm"] == arm], rules, prediction, minimum)
+           for arm in FORMS[2:4]}
     pub_sha = emit(out / "actor_observations" / f"{case}.npz",
                    **{f"{arm}_{key}": values for arm, a in raw.items() for key, values in a.items()})
     receipt(out / "actor_observations" / f"{case}.json", {"arrays": pub_sha, "role": role,
                "images": file_sha256(table/"public/direct_ultrasound.npz"), "poses": file_sha256(manifest),
-               "matched_budget": len(good), "measurement": "first qualified public echo per image ray"})
+               "matched_budget": len(good),
+               "measurement": "split-local scratch MA3" if net else "first qualified public echo per image ray",
+               "checkpoint": seal["checkpoint"] if net else None})
     truth, ref_sha = reference(root / V17, case)
-    a2 = root / V3 / "reconstruction/A2" / case
+    a2 = (actor_root if net else root / V3) / "reconstruction/A2" / case
     original, fused, _ = measured(a2)
     distance, matched = cKDTree(fused["xyz_mm"]).query(truth["xyz"])
     truth_seen = distance <= MATCH_MM
@@ -302,14 +328,37 @@ def fitted_values(train, test, task, feature, out=None):
     return scores, None if scores else "No validation anatomy had both classes on matched support"
 
 
-def run(root, out):
+def model_a(net_root):
+    import torch
+    from .stage1_model_a_v2 import model_for
+
+    torch.set_num_threads(2)
+    route = net_root / "outer"
+    checkpoint = route/"fits/outer/A2/checkpoint.pt"
+    seal = sealed(checkpoint.with_name("seal.json"))
+    from .stage1_landmark_v6_data import check
+
+    check(checkpoint, seal["checkpoint"])
+    model = model_for("MA3").eval()
+    model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
+    return model, seal, route
+
+
+def run(root, out, detector=None):
     entries = sealed(out / "capture_plan.json")["entries"]
     roles = {r["case"]: r["role"] for r in entries if r["arm"] == "direct"}
     acquisition_summary(out, roles)
     plan = sealed(root / V17 / "plan.json")
     rules = read_json(Path(read_json(RASTER)["echo_rule_source"]))
+    source = out
+    net = model_a(detector) if detector else None
+    if net:
+        fit = set(net[1]["split"]["fit"])
+        if any((role == "fit") != (sid in fit) for sid, role in roles.items()):
+            raise ValueError("Pilot evaluation role overlaps scratch MA3 training")
+        out = source / "learned_readout"
     for sid, role in roles.items():
-        case_data(root, out, plan, sid, role, rules)
+        case_data(root, out, plan, sid, role, rules, net, source)
         print("Qualified registered pilot", sid, role, flush=True)
     matched = {sid: npz(out/"matched_support"/f"{sid}.npz") for sid in roles
                if (out/"matched_support"/f"{sid}.npz").exists()}
@@ -337,5 +386,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--learned-readout", type=Path)
     args = p.parse_args()
-    run(args.root, args.out)
+    run(args.root, args.out, args.learned_readout)

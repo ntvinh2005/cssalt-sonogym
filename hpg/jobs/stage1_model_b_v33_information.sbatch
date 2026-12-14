@@ -24,6 +24,10 @@ python="$runtime/envs/sonogym/bin/python"
 for action in "$@"; do
     if [[ "$action" == information ]]; then
         "$python" -m workflows.multi_anatomy.stage1_landmark_v33_information "$root" "$out/acquisition"
+    elif [[ "$action" == learned ]]; then
+        "$python" -m workflows.multi_anatomy.stage1_landmark_v33_information "$root" "$out/acquisition" --learned-readout "$out/nested"
+    elif [[ "$action" == evaluate ]]; then
+        "$python" -m workflows.multi_anatomy.stage1_landmark_v33_evaluate "$root" "$out"
     elif [[ "$action" == assets || "$action" == training ]]; then
         "$python" -m workflows.multi_anatomy.stage1_landmark_v33_training_data "$root" "$out/dataset" "$out/nested" "$action"
     else

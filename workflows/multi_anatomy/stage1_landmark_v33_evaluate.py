@@ -11,6 +11,8 @@ from .stage1_landmark_v6_data import check, sealed
 from .stage1_landmark_v17_data import V3, measured
 from .stage1_landmark_v19_evaluate import write_csv
 from .stage1_landmark_v29_evaluate import reference
+from .stage1_landmark_v131_run import ORIGINAL, qualified_anchor
+from .stage1_landmark_v29_geometry import AXIS
 from .stage1_landmark_v29_metrics import compare_fixed, fields
 from .stage1_landmark_v30_evaluate import fixed_cluster_level
 from .stage1_landmark_v31_evaluate import fixed_index
@@ -32,10 +34,15 @@ def get_anchor(record, card):
     return card["anchors"][aliases[0]] if aliases else None
 
 
-def same_anchor(new, old, tolerance):
+def protected_anchor(new, old, reference_edge, tolerance):
     if not old or not old["valid"]:
         return True
-    return (new is not None and new["valid"] and abs(new["s"]-old["s"]) <= tolerance)
+    if new is None or not new["valid"]:
+        return False
+    if not reference_edge["valid"]:
+        return new["s"] == old["s"]
+    return (abs(new["s"]-reference_edge["s"]) <= abs(old["s"]-reference_edge["s"])+tolerance)
+
 
 
 def modes(root, out, nested, scene, record, cfg):
@@ -58,6 +65,9 @@ def modes(root, out, nested, scene, record, cfg):
         old_fields = fields(a["part"], a["levels"][0], a["side"])
         earlier, _, _, _, _, correct = compare_fixed(old_index, old_fields, truth)
         priors[mode] = (correct, earlier, seal["records"][0]["anchor"])
+        if mode == "E0-original":
+            reference_edge = qualified_anchor(a["xyz_mm"]*AXIS,
+                {"sacrum": truth["E0_reference_part"] == 3}, read_json(ORIGINAL))
     result = []
     for z, rec in enumerate(card["candidates"]):
         anchor = get_anchor(rec, card)
@@ -65,7 +75,7 @@ def modes(root, out, nested, scene, record, cfg):
         for mode, (old, old_seen, old_anchor) in priors.items():
             v[mode] = {
                 **scores_against(masks[z], seen, old, old_seen, lum),
-                "anchor_ok": same_anchor(anchor, old_anchor, cfg["anchor_loss_mm"]),
+                "anchor_ok": protected_anchor(anchor, old_anchor, reference_edge, cfg["anchor_loss_mm"]),
                 "old_lumbar": int((old & lum).sum()), "old_full": int(old.sum()),
             }
         base = capacity["info"][z]

@@ -99,7 +99,7 @@ def fitting_evidence(pred, raw, ref):
     good = {NAME: qualified_owners(pred, rec["rows"], ref)}
     centers = central_geometry(x, ref)
     return ({NAME: rec}, {"centers": centers, "owners": good,
-                         "counts": {NAME: level_counts(pred, ref)},
+                         "counts": {NAME: {str(i): hist for i, hist in level_counts(pred, ref).items()}},
                          "reference_edge": qualified_anchor(x, ref, config()[1]),
                          "qualified_targets": int((ref["lumbar"] & np.isin(ref["part"], range(3))).sum())})
 
