@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "E2": {
+      "adjacent": 224,
+      "adjacent_correct": 219,
+      "correct": 537,
+      "edges": 2127,
+      "qualified": 552,
+      "same": 326,
+      "same_correct": 318
+    },
+    "geometry": {
+      "adjacent": 224,
+      "adjacent_correct": 210,
+      "correct": 517,
+      "edges": 2127,
+      "qualified": 552,
+      "same": 326,
+      "same_correct": 305
+    },
+    "observation": {
+      "adjacent": 224,
+      "adjacent_correct": 215,
+      "correct": 516,
+      "edges": 2127,
+      "qualified": 552,
+      "same": 326,
+      "same_correct": 299
+    }
+  },
+  "paired_increments": {
+    "vs_E2": [
+      -0.05665375580171676,
+      0.007980646108512256
+    ],
+    "vs_geometry": [
+      -0.011165562696599714,
+      0.02121376167854379
+    ]
+  },
+  "positive_lower_limits_required": true,
+  "supported": false,
+  "unique_inner": 14
+}

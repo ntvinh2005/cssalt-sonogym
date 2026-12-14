@@ -125,6 +125,12 @@ async function loadCase(id,variant) {
       for(const key of ["probability","distance","uncertainty"]) j[key]=typed(j[key],Float32Array);
       j.alternatives=typed(j.alternatives,Uint8Array);
       j.superpoint=typed(j.superpoint,Int32Array);
+      if(j.observation){
+        const o=j.observation;
+        for(const key of ["repeats","ptr","frames"]) o[key]=typed(o[key],Uint32Array);
+        o.lanes=typed(o.lanes,Uint16Array);
+        for(const key of ["diversity","rms"]) o[key]=typed(o[key],Float32Array);
+      }
       if(j.sideRecovery){
         for(const k of Object.keys(j.sideRecovery.restored))
           j.sideRecovery.restored[k]=typed(j.sideRecovery.restored[k],Uint8Array);
@@ -165,7 +171,7 @@ async function loadCase(id,variant) {
     state.reference=null;
     state.buffers=new Map();
     if(data.representationAudit && !data.representationAudit.numbering && state.stage===3) state.stage=2;
-    state.method=data.representationAudit?.numbering ? "P2" : data.representationAudit ? (data.representationSheet==="routing" ? "V25S0" : "V24R2") : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
+    state.method=data.methods[data.defaultMethod] ? data.defaultMethod : data.representationAudit?.numbering ? "P2" : data.representationAudit ? (data.representationSheet==="routing" ? "V25S0" : "V24R2") : data.correspondenceActor ? "V23T5" : data.propagationActor ? "V22P6" : data.methods.E5 ? "E5" : data.methods.S6 ? "S6" : data.methods.F5 ? "F5" : (data.methods.P2 ? "P2" : "A1");
     state.selectedCluster=null;
     $("method").replaceChildren(...Object.keys(methodLabels).filter(k=>data.methods[k]).map(k=>{
       return Object.assign(document.createElement("option"),{value:k,textContent:methodLabels[k][0]});
@@ -776,6 +782,9 @@ function representationColor(i,repr){
     const j=data.jointIdentity;
     if(mode==="Restored side points" && data.jointIdentity.sideRecovery)
       return data.jointIdentity.sideRecovery.restored[state.method][i] ? "#95deff" : "#344654";
+    if(mode==="Observation lanes" && j.observation){
+      return ["#344654","#79c1ff","#77d4ab","#f0b266"][Math.min(3,j.observation.lanes[i])];
+    }
     if(mode==="Geometric side"){
       const side=data.methods[state.method].side[i];
       return ["#79c1ff","#f0b266","#dde8cf"][side]??"#405065";
@@ -874,6 +883,7 @@ async function updateRepresentationAudit(){
   const color=$("representation-color"), previous=color.value;
   const jointColors=data.jointIdentity ? ["Geometric side","Side uncertainty",
     data.jointIdentity.sideRecovery ? "Restored side points" : "Superpoints",
+    ...(data.jointIdentity.observation ? ["Observation lanes"] : []),
     ...(state.reference ? ["Fixed joint errors"] : [])] : [];
   const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...jointColors,...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering&&Array.isArray(truth.lostMatches)?["Lost strict support"]:[])]:[])];
   if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
@@ -917,6 +927,17 @@ async function updateRepresentationAudit(){
       }
     } else add("Measured superpoint",j.superpoint[i]);
     add("Landmark evidence",j.landmark);
+    if(j.observation){
+      const o=j.observation;
+      const frames=[...new Set(o.frames.subarray(o.ptr[i],o.ptr[i+1]))];
+      add("Registered echo hits",o.repeats[i]+" hits · "+o.lanes[i]+" lanes");
+      add("Observed frame IDs",frames.length ? frames.slice(0,10).join(", ")+(frames.length>10?" …":"") : "Unavailable");
+      add("Raw-to-fused RMS",o.rms[i].toFixed(2)+" mm");
+      add("View-direction diversity",o.diversity[i].toFixed(2));
+      for(const [k,path] of o.sequence.entries()){
+        add("Sweep "+(k+1)+" · lane "+path.lane,path.nodes.map(([node,level])=>"C"+node+" → L"+level).join(" · "));
+      }
+    }
     if(actor.registration?.length){
       const stamp=data.id+data.variant+key;
       if(select.dataset.view!==stamp){
@@ -1008,8 +1029,6 @@ async function updateRepresentationAudit(){
     const q=truth.clusters[cluster.value];
     if(q) add("Evaluator-only cluster loss",q.oracle_loss+" · "+q.counts.map((n,i)=>"L"+(i+1)+" "+n).join(" · "));
   }
-  const e=(data.representationPlots??={});
-  e[actor.embedding]??=typed(record.features[actor.embedding],Float32Array);
   const conf=(data.representationConfidence??={});
   conf[actor.embedding]??=typed(record.confidence[actor.embedding],Float32Array);
   if(selected){
@@ -1017,9 +1036,14 @@ async function updateRepresentationAudit(){
     for(let i=0;i<repr.membership.length;i++) if(repr.membership[i]===Number(cluster.value)) sum+=conf[actor.embedding][i];
     add("Mean semantic confidence",(sum/selected.count).toFixed(3));
   }
+  const canvas=$("representation-embedding");
+  const feature=record.features[actor.embedding];
+  canvas.hidden=!feature;
+  if(!feature) return;
+  const e=(data.representationPlots??={});
+  e[actor.embedding]??=typed(feature,Float32Array);
   add("Embedding view","Two case-local axes");
-  const canvas=$("representation-embedding"), ctx=canvas.getContext("2d");
-  const xy=e[actor.embedding];
+  const ctx=canvas.getContext("2d"), xy=e[actor.embedding];
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
   for(let i=0;i<xy.length;i+=2){x0=Math.min(x0,xy[i]);x1=Math.max(x1,xy[i]);y0=Math.min(y0,xy[i+1]);y1=Math.max(y1,xy[i+1]);}
   ctx.fillStyle="#101923";ctx.fillRect(0,0,canvas.width,canvas.height);

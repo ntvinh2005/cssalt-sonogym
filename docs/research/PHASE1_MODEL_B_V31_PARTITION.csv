@@ -1,0 +1,7 @@
+fold,sid,arm,proposals,delta_fixed_cluster,delta_matched_50,delta_matched_75,delta_fragmented,delta_clusters,delta_tiny
+fold-2,s0358,B1-12,1,0,0,0,0,1,0
+fold-2,s0358,B2-12,1,0,0,0,0,1,0
+fold-2,s0358,B2-6,1,0,0,0,0,1,0
+fold-3,s0763,B0-12,1,0,0,0,0,1,0
+fold-3,s1267,B1-12,1,0,0,0,0,1,0
+fold-3,s1267,B1-6,1,0,0,0,0,1,0

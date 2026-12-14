@@ -1,0 +1,68 @@
+{
+  "eligible": false,
+  "fold_count": 4,
+  "inner": {
+    "B1-12": {
+      "ci": [
+        -0.19837927274050188,
+        0.012666518870047112
+      ],
+      "fixed_cluster_delta": -54,
+      "macro_delta": -0.0642131893280199,
+      "pass": false,
+      "preservation": {
+        "full": 0.9658629744569109,
+        "lumbar": 0.8867407300533834
+      }
+    },
+    "B1-6": {
+      "ci": [
+        -0.2224866987347489,
+        0.002589776742258085
+      ],
+      "fixed_cluster_delta": 17,
+      "macro_delta": -0.08282229667112705,
+      "pass": false,
+      "preservation": {
+        "full": 0.9628789687276199,
+        "lumbar": 0.8764968979945174
+      }
+    },
+    "B2-12": {
+      "ci": [
+        -0.1950184910963663,
+        0.012784947218276783
+      ],
+      "fixed_cluster_delta": -16,
+      "macro_delta": -0.0615302624841275,
+      "pass": false,
+      "preservation": {
+        "full": 0.9661414816583115,
+        "lumbar": 0.8886163612754292
+      }
+    },
+    "B2-6": {
+      "ci": [
+        -0.2186651429567594,
+        0.00875105153238591
+      ],
+      "fixed_cluster_delta": 35,
+      "macro_delta": -0.0779846724029933,
+      "pass": false,
+      "preservation": {
+        "full": 0.9649080926235378,
+        "lumbar": 0.8828451882845189
+      }
+    }
+  },
+  "instance_refinement": false,
+  "observation_gate": "04253c4d3e6f653d0d82bd368db42ab9902206e48b081ee8a161bf27970b2217",
+  "pass": 12,
+  "protocol": "05f7f1f387bb5461e6654f0b381faba1e0c6813f2bac79ae53c4d99571d24530",
+  "reason": "Best inner joint accuracy after eligibility ordering. Failed gates permit diagnostic evaluation only.",
+  "relation_verifier": false,
+  "representation": "B2",
+  "sequence": false,
+  "side_policy": "S1",
+  "unique_inner_anatomies": 14
+}

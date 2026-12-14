@@ -1,0 +1,5 @@
+sid,candidate_a,candidate_b,joint_delta,S2_preference,sequence_preference
+s1391,11,14,324,1.0,1.0
+s0970,10,13,-307,-1.0,1.0
+s0970,11,16,-161,-1.0,1.0
+s0726,23,25,131,1.0,-1.0

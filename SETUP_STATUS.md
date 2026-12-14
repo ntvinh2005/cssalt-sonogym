@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-14 UTC. Stage 1 Model B V31 observation-aware anatomical reasoning
+
+The official R2/G0 side transfer adds 3,225 fixed lumbar joint bins with
+zero damage on that route, reaching 22,337/28,138. The trained B2 actor
+reaches 21,652/28,138 and fails preservation. The registered feature probes
+and relative verifier fail their fitting gates. The best actual comparator
+remains V30 E0 with legacy side fill at 23,220/28,138. Retain A2, archived E0
+and official R2/G0. Phase 1 remains open. Clinical validation remains
+`NOT_ESTABLISHED`.
+
+[Fixed-domain results and reproducibility evidence](docs/research/PHASE1_MODEL_B_V31_REPORT.md)
+
 ## 2026-12-14 UTC. Stage 1 Model B V28 reliable anatomical decisions
 
 J-Long/S1 clears the 90% cluster ceiling on 44/44 development cases. Four

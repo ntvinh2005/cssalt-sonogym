@@ -1,0 +1,45 @@
+sid,cohort,status,ambiguous,qualified_paths,segments,wrong_gap_proxies,sacrum_segments,comparable_pairs,owned_path_nodes,correct_path_nodes,qualified_start_nodes,true_L5_start_nodes,wrong_gap_joint_available
+s0015,D28,accepted landmark,True,0,16,0,16,0,0,0,0,0,1
+s0720,D28,accepted landmark,False,4,21,0,15,0,15,15,3,3,1
+s0762,D28,accepted landmark,False,4,18,0,11,0,13,6,4,4,1
+s1267,D28,accepted landmark,False,4,20,0,20,0,16,16,4,4,1
+s1361,D28,accepted landmark,False,4,26,0,23,0,14,14,4,4,1
+s1364,D28,accepted landmark,False,4,17,2,16,0,20,20,4,4,1
+s1374,D28,accepted landmark,True,0,18,0,14,0,0,0,0,0,1
+s0461,D28,accepted landmark,False,4,25,0,16,0,16,16,4,4,1
+s0703,D28,competing separated modes,True,0,32,0,21,0,0,0,0,0,2
+s0878,D28,accepted landmark,False,0,35,0,24,0,0,0,0,0,1
+s1029,D28,no multi-lane consistent cluster,False,0,14,0,11,0,0,0,0,0,0
+s1391,D28,accepted landmark,False,3,15,0,9,1,7,7,3,3,0
+s1400,D28,accepted landmark,False,4,20,0,20,0,20,20,4,4,1
+s1403,D28,accepted landmark,True,0,28,0,28,0,0,0,0,0,1
+s0010,D28,accepted landmark,False,4,15,0,12,0,19,19,4,4,1
+s0058,D28,accepted landmark,False,0,20,0,6,0,0,0,0,0,1
+s0513,D28,insufficient accepted detections,False,0,29,0,24,0,0,0,0,0,0
+s0519,D28,competing separated modes,True,0,17,0,15,0,0,0,0,0,3
+s0763,D28,accepted landmark,False,4,18,0,12,0,19,19,4,4,1
+s0970,D28,accepted landmark,False,4,27,0,22,2,20,20,4,4,1
+s1405,D28,accepted landmark,True,0,28,0,27,0,0,0,0,0,1
+s0014,D28,competing separated modes,False,4,23,1,20,0,12,12,4,4,2
+s0358,D28,accepted landmark,False,4,15,0,13,0,14,10,4,4,1
+s0726,D28,accepted landmark,False,4,30,0,27,1,18,18,4,4,1
+s0812,D28,accepted landmark,False,4,22,0,20,0,16,16,4,4,1
+s1123,D28,insufficient accepted detections,False,0,16,0,13,0,0,0,0,0,0
+s1373,D28,accepted landmark,False,4,22,0,15,0,14,14,3,3,1
+s1379,D28,accepted landmark,False,0,18,0,15,0,0,0,0,0,1
+s0344,retrospective,no eligible frozen detector route,True,0,27,0,24,0,0,0,0,0,0
+s0727,retrospective,no eligible frozen detector route,True,0,20,0,16,0,0,0,0,0,0
+s0885,calibration,no eligible frozen detector route,True,0,30,0,10,0,0,0,0,0,0
+s0912,retrospective,no eligible frozen detector route,True,0,21,0,17,0,0,0,0,0,0
+s0915,calibration,no eligible frozen detector route,True,0,20,0,19,0,0,0,0,0,0
+s0928,calibration,no eligible frozen detector route,True,0,20,0,17,0,0,0,0,0,0
+s0963,retrospective,no eligible frozen detector route,True,0,26,0,21,0,0,0,0,0,0
+s0965,retrospective,no eligible frozen detector route,True,0,28,0,26,0,0,0,0,0,0
+s1206,calibration,no eligible frozen detector route,True,0,17,0,16,0,0,0,0,0,0
+s1233,retrospective,no eligible frozen detector route,True,0,24,0,19,0,0,0,0,0,0
+s1287,retrospective,no eligible frozen detector route,True,0,29,0,18,0,0,0,0,0,0
+s1372,retrospective,no eligible frozen detector route,True,0,24,0,21,0,0,0,0,0,0
+s1383,retrospective,no eligible frozen detector route,True,0,29,0,25,0,0,0,0,0,0
+s1387,retrospective,no eligible frozen detector route,True,0,21,0,21,0,0,0,0,0,0
+s1395,retrospective,no eligible frozen detector route,True,0,17,0,14,0,0,0,0,0,0
+s1404,retrospective,no eligible frozen detector route,True,0,18,0,18,0,0,0,0,0,0

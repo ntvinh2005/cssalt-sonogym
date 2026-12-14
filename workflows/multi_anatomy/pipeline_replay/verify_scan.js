@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[], decisionCases=[], jointIdentityCases=[], sideRecoveryCases=[];
+  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[], decisionCases=[], jointIdentityCases=[], sideRecoveryCases=[], observationCases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -242,7 +242,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-") && !variant.startsWith("V28-") && !variant.startsWith("V29-") && !variant.startsWith("V30-")) {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-") && !variant.startsWith("V28-") && !variant.startsWith("V29-") && !variant.startsWith("V30-") && !variant.startsWith("V31-")) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -651,11 +651,42 @@ async function main() {
       await shot("v30-evaluator");
       console.log("PASS V30 all 132 reconstruction views, unchanged numbering, fill-only side, graph switches and separate reference");
     }
+    if(await read("Boolean(configurations.observationRouting)")){
+      const initial=loaded.length;
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        const modes=await read(`configurations.cases["${id}"].filter(k=>k.startsWith("V31-"))`);
+        assert(modes.includes("V31-A2")&&modes.includes("V31-Trained")&&modes.includes("V31-Official"));
+        for(const mode of modes){
+          await read(`loadCase("${id}","${mode}"); true`);
+          await wait(`state.data.id==="${id}" && state.data.variant==="${mode}" && !state.loading`);
+          assert(await read(`(() => {
+            const d=state.data,n=d.vertex.length,j=d.jointIdentity,o=j.observation;
+            return !state.reference && !d.jointIdentityTruth && d.vertex.every((v,i)=>v===i) &&
+              d.xyz.length===3*n && Object.values(d.methods).every(m=>m.values.length===n&&m.side.length===n) &&
+              (d.variant==="V31-Official" ? !o : o.ptr.length===n+1&&o.ptr[n]===o.frames.length &&
+                o.repeats.every((v,i)=>o.ptr[i+1]-o.ptr[i]===v)&&o.lanes.length===n&&o.rms.length===n);
+          })()`));
+        }
+        observationCases.push(id);
+      }
+      assert.equal(observationCases.length,44);
+      assert(!loaded.slice(initial).some(url=>/V31-.*-evaluation\.js$/.test(url)));
+      await read('loadCase("s1391","V31-A2"); true');
+      await wait('state.data.id==="s1391" && state.data.variant==="V31-A2" && !state.loading');
+      await read('setStage(3); $("method").value="V31Fill"; $("method").dispatchEvent(new Event("change")); $("representation-audit").open=true; true');
+      await wait('$("representation-audit-content").textContent.includes("Registered echo hits")');
+      await shot("v31-registered-observations");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Fixed lumbar joint identity")');
+      assert(loaded.slice(initial).some(url=>/V31-A2-evaluation\.js$/.test(url)));
+      await shot("v31-evaluator");
+      console.log("PASS V31 on all 44 cases, registered echo support and separate evaluator loading");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases,decisionCases,jointIdentityCases,sideRecoveryCases},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases,decisionCases,jointIdentityCases,sideRecoveryCases,observationCases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -664,7 +695,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, requiredVariants.some(k=>k.startsWith("V30-")) ? 600000 : requiredVariants.some(k=>k.startsWith("V28-")||k.startsWith("V29-")) ? 440000 : requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
+}, requiredVariants.some(k=>k.startsWith("V31-")) ? 730000 : requiredVariants.some(k=>k.startsWith("V30-")) ? 600000 : requiredVariants.some(k=>k.startsWith("V28-")||k.startsWith("V29-")) ? 440000 : requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),
