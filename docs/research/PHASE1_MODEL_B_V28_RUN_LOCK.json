@@ -1,0 +1,19 @@
+{
+  "capacity_code": {
+    "experiments/multi_anatomy/stage1_model_b_v27/protocol.json": "f4a1f42ced0060b5fce2024b67d1fa03f0577930c12ba80b2d203dd0cb793fe2",
+    "experiments/multi_anatomy/stage1_model_b_v28/protocol.json": "dded3599a87f4fdd7c3a94af4532109ce0c01873cff7b24aff7911d40c80802c",
+    "workflows/multi_anatomy/stage1_landmark_v160_graph.py": "74ecbecfddd4944a39bbdd755705e3a4e86a6811ae371299452eced02db8bd77",
+    "workflows/multi_anatomy/stage1_landmark_v164_actor.py": "0088e5bc61e3c1b4eb8170905a7e6284a0d3c4001c68665d4bc39d3dc6854c69",
+    "workflows/multi_anatomy/stage1_landmark_v27.py": "ce9aff721f31157fb15a09d107cdee2f8d6d9a8ffe73961a45963ed48464f394",
+    "workflows/multi_anatomy/stage1_landmark_v27_evaluate.py": "2771d9aaeeed461297ba6018d68d22baf5ccc94841c371e7403cd62e11d0f550",
+    "workflows/multi_anatomy/stage1_landmark_v27_solver.py": "eb8c4076468f32cc033ab05f4424c7427224b1dadb71793f97edfb0a90319e27",
+    "workflows/multi_anatomy/stage1_landmark_v28_capacity.py": "2f242aa201b155f359db14725edcf4b99ce2fd2d5ce9ea7ebfefa4fcdab72668"
+  },
+  "fixed_budget": 4,
+  "sources": {
+    "sonogym-v26": "fba9104bd6e051bae8383674068bbea1b69f814f707cd1ca9a2f3da810310ed8",
+    "sonogym-v27": "6cd1a062ae7eb79386e259792b67f400bf1ccb71a6eb25b50e6d98073dafa36b"
+  },
+  "v27_method": "91396af49ae34a1aeba9d3ba908d58736cec0a994092edffba5d20c6435db7ea",
+  "v27_protocol": "f4a1f42ced0060b5fce2024b67d1fa03f0577930c12ba80b2d203dd0cb793fe2"
+}

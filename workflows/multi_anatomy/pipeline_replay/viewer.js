@@ -231,6 +231,10 @@ function flipReference() {
       q.lostMask=typed(q.lostMask,Uint8Array);
       data.representationTruth=q;
     }
+    if(data.decisionAudit && state.method==="V28Preview"){
+      const q=data.representationTruth;
+      q.arms.V28Preview={...q.arms.P2,actual:q.decisionUtility[data.previewId??data.decisionAudit.selected]};
+    }
     setStage(data.representationAudit && !data.representationAudit.numbering ? 2 : 3);
     updateIdentityAudit();
     updateFactorAudit();
@@ -768,12 +772,44 @@ function representationColor(i,repr){
   return part===3 ? semantics[3] : membership<0 ? semantics[4] : groups[membership%groups.length];
 }
 
+function previewDecisionCandidate(id){
+  const d=state.data, item=d?.decisionAudit?.candidates[id];
+  if(!item) return;
+  d.previewId=item.id;
+  const method=d.methods.V28Preview, r=d.representations[method.representation];
+  method.values=Uint8Array.from(r.membership,k=>item.levels[k]??0);
+  method.anchor=item.anchor;
+  method.measuredAssigned=method.values.reduce((n,v)=>n+Number(v>0),0);
+  method.clusters=clusterAssignments(d.xyz,method.values,r.membership,r.semantic);
+  Object.assign(d.representationAudit.arms.V28Preview,
+    {candidateId:item.id,rank:item.rank,score:item.score,reason:item.p2Reason});
+  if(d.representationTruth){
+    const reference=d.representationTruth;
+    reference.arms.V28Preview={...reference.arms.P2,actual:reference.decisionUtility[item.id]};
+  }
+  state.method="V28Preview";
+  $("method").value=state.method;
+  state.buffers=new Map();
+  state.selectedCluster=null;
+  update(true);
+  updateRepresentationAudit();
+}
 async function updateRepresentationAudit(){
   const data=state.data,panel=$("representation-audit");
   if(!panel) return;
   const record=data?.representationAudit;
   panel.hidden=!record;
   $("routing-vertex-label").hidden=!record?.routingAudit;
+  if($("decision-candidate-label")) $("decision-candidate-label").hidden=!data?.decisionAudit;
+  if(data?.decisionAudit){
+    const audit=data.decisionAudit, input=$("decision-candidate"), stamp=data.id+data.variant;
+    if(input.dataset.view!==stamp){
+      input.dataset.view=stamp;
+      input.replaceChildren(...Object.values(audit.candidates).map(c=>new Option(
+        "#"+c.id+(c.rank==null?"":" · S2 rank "+c.rank),c.id)));
+    }
+    input.value=String(state.method==="V28Preview" ? data.previewId??audit.selected : audit.selected);
+  }
   if(!record || !panel.open) return;
   const key=state.method, method=data.methods[key], actor=record.arms[key];
   if(!actor) return;
@@ -829,6 +865,24 @@ async function updateRepresentationAudit(){
   if(record.numbering){
     add("Selected candidate",actor.candidateId+" of "+actor.candidateCount+(actor.rank==null ? "" : " · S2 rank "+actor.rank));
     add("P2 decision",actor.reason);
+    if(data.decisionAudit){
+      const audit=data.decisionAudit, c=audit.candidates[actor.candidateId];
+      add("Emitted candidate","#"+audit.selected);
+      if(key==="V28Preview") add("Map shown","Candidate preview");
+      add("Provenance families",c.families.join(" / "));
+      add("Filled / reassigned / removed",Object.values(c.support).join(" / "));
+      if(c.gates.S2_comparison!=null) add("A1 comparison score",c.gates.S2_comparison.toFixed(3));
+      if(c.gates.anchor_status!=null) add("P2 anchor comparison",c.gates.anchor_status);
+      const names={positive_S2:"Positive S2 difference",S2_margin:"Required S2 margin",
+        reassignment_penalty:"After reassignment penalty",multiple_families:"Provenance families",
+        absolute_anchor:"Absolute anchor improvement",relative_edges:"Relative edges"};
+      for(const [k,pass] of Object.entries(c.gates.conditions??{}))
+        add(names[k],pass==null?"Unavailable":pass?"Pass":"Fail");
+      if(audit.guard)
+        add("D1 decision",audit.guard.accepted?"Accepted":audit.guard.failed.join(" · ").replaceAll("_"," "));
+      const correct=state.reference?data.representationTruth?.decisionUtility?.[c.id]:null;
+      if(correct!=null) add("Evaluator-only candidate correct",correct);
+    }
     if(data.jointAudit){
       const audit=data.jointAudit;
       add("S2 top before P2",audit.top);
@@ -1248,6 +1302,7 @@ $("search").addEventListener("input",catalogList);
 $("reconstruction").addEventListener("change",e=>state.data && loadCase(state.data.id,e.target.value));
 $("show-graph").addEventListener("change",drawCloud);
 $("show-additions").addEventListener("change",drawCloud);
+$("decision-candidate")?.addEventListener("change",e=>previewDecisionCandidate(e.target.value));
 $("method").addEventListener("change",e=>{state.method=e.target.value;state.selectedCluster=null;update(true);updateRepresentationAudit();});
 $("reference").addEventListener("click",flipReference);
 $("timeline").addEventListener("input",e=>seek(Number(e.target.value)));

@@ -1,0 +1,76 @@
+{
+  "E4": {
+    "D1_pass": false,
+    "D2_D3": "ineligible",
+    "R2_E0_failing_cohorts": {
+      "E0": [
+        "D28",
+        "calibration",
+        "retrospective"
+      ],
+      "R2": [
+        "D28",
+        "calibration",
+        "retrospective"
+      ]
+    },
+    "failures": [
+      "no gain in all44 pooled",
+      "no gain in all44 macro",
+      "no gain in all44 minimum",
+      "no gain in all44 lowest_quartile",
+      "no gain in all44 above90",
+      "native macro paired bound"
+    ],
+    "raw_anchor_geometry": "unchanged"
+  },
+  "JLong": {
+    "D1_pass": false,
+    "D2_D3": "ineligible",
+    "R2_E0_failing_cohorts": {
+      "E0": [
+        "D28",
+        "calibration",
+        "retrospective"
+      ],
+      "R2": [
+        "D28",
+        "calibration",
+        "retrospective"
+      ]
+    },
+    "failures": [
+      "no gain in all44 pooled",
+      "no gain in all44 macro",
+      "no gain in all44 minimum",
+      "no gain in all44 lowest_quartile",
+      "no gain in all44 above90",
+      "native macro paired bound"
+    ],
+    "raw_anchor_geometry": "unchanged"
+  },
+  "Selected": {
+    "D1_pass": false,
+    "D2_D3": "ineligible",
+    "R2_E0_failing_cohorts": {
+      "E0": [
+        "D28",
+        "calibration",
+        "retrospective"
+      ],
+      "R2": [
+        "D28",
+        "retrospective"
+      ]
+    },
+    "failures": [
+      "no gain in all44 pooled",
+      "no gain in all44 macro",
+      "no gain in all44 minimum",
+      "no gain in all44 lowest_quartile",
+      "no gain in all44 above90",
+      "native macro paired bound"
+    ],
+    "raw_anchor_geometry": "unchanged"
+  }
+}

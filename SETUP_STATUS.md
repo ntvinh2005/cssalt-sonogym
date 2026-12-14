@@ -1,5 +1,15 @@
 # Setup status
 
+## 2026-12-14 UTC. Stage 1 Model B V28 reliable anatomical decisions
+
+J-Long/S1 clears the 90% cluster ceiling on 44/44 development cases. Four
+frozen V27 solves add 131 candidate-oracle points and expand the count of
+cases with candidates above 90% from 36 to 37. The emitted count reaches
+34/44. D1 changes zero decisions across the three representations.
+Retain A2, E0 and R2/G0. Clinical validation remains `NOT_ESTABLISHED`.
+
+[Protocol, results and viewer checks](docs/research/PHASE1_MODEL_B_V28_REPORT.md)
+
 ## 2026-12-14 UTC. Stage 1 Model B V27 joint anatomical reasoning
 
 On V25.1/S1, the expanded search adds 1,148 candidate-oracle points

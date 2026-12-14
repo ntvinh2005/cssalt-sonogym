@@ -1,0 +1,19 @@
+{
+  "reference": "2e24c6aff704401b10a1818aa5f9a245d21051d7",
+  "v27_attempts": 4,
+  "pair_min_native_gap": 0.02,
+  "support_jaccard": 0.95,
+  "low_margin_fraction": 0.5,
+  "min_edge_witnesses": 3,
+  "small_cluster_vertices": 6,
+  "landmark_min_margin": 0.25,
+  "pair_bootstrap_draws": 10000,
+  "pair_bootstrap_seed": 61,
+  "minimum_preservation": 0.99,
+  "max_anchor_error_increase_mm": 2.0,
+  "max_historical_regression": 0,
+  "lower_quartile_fraction": 0.25,
+  "minimum_bootstrap_lower_bound": 0.0,
+  "D1": "Test the unchanged S2 top against D0. Require an S2 advantage, no removed assignments, matched support, strictly affirmative unambiguous L5/S1 group evidence, and nonnegative signed-edge agreement under removal of the largest favorable edge and each sole-lane dependency. Preserve D0 on failed or unavailable evidence.",
+  "D2_D3": "Ineligible without disjoint, split-compatible nested training and validation inventories. No new learned or calibrated parameters."
+}

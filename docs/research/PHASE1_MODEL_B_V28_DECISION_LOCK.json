@@ -1,0 +1,10 @@
+{
+  "code": {
+    "experiments/multi_anatomy/stage1_model_b_v28/protocol.json": "dded3599a87f4fdd7c3a94af4532109ce0c01873cff7b24aff7911d40c80802c",
+    "workflows/multi_anatomy/stage1_landmark_v28_decisions.py": "389844ff8e1cc4fdc285941be8a03edf057e7c2932defc25db1da8d0aa28e466",
+    "workflows/multi_anatomy/stage1_landmark_v28_evaluate.py": "9d9749250189a00b6b85ec3c5e353039f570f56739baf0d63021de2c9cc75636",
+    "workflows/multi_anatomy/stage1_landmark_v28_evidence.py": "e824a538aae215843b7672e9ff572d0d0ed2bac1024882d9db0d4a39d95396bf"
+  },
+  "learned_selector": false,
+  "run": "19bc25a2d07f263f4a1d1a74a994d9eae4a27213ac5b9726a4b083aa818097c9"
+}
