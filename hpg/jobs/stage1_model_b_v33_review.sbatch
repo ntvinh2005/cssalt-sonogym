@@ -31,6 +31,7 @@ case "$action" in
         "$node" workflows/multi_anatomy/pipeline_replay/verify_scan.js /apps/chrome/bin/chrome \
             "$root/stage1-pipeline-replay-bmode-20261211/before" "$out/review/viewer" "$out/verification" V32-E0 ;;
     package)
+        py -m workflows.multi_anatomy.stage1_landmark_v33_release "$out" docs/research
         py -m workflows.multi_anatomy.stage1_landmark_v33_review "$root" "$out" package ;;
     *) exit 2 ;;
 esac
