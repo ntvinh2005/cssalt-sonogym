@@ -73,7 +73,9 @@ def run(out, docs):
                        **{f"B_{k}": v for k,v in model_b.get("exposure",{}).get("D1",{}).items()}})
     write_csv(docs/f"{PREFIX}LINEAGE.csv", routes)
     for case in sealed(out/"acquisition/capture_plan.json")["entries"]:
-        paths.add(f"acquisition/full/{case['case']}/{case['arm']}/summary.json")
+        capture = f"acquisition/full/{case['case']}/{case['arm']}"
+        paths.add(f"{capture}/summary.json")
+        paths.update(str(f.relative_to(out)) for f in (out/capture/"public").iterdir() if f.is_file())
         if case["arm"] == "rotation":
             paths.add(f"acquisition/full/{case['case']}/rotation/raster_commands.jsonl")
     if (out/"nested/results-held.json").exists():

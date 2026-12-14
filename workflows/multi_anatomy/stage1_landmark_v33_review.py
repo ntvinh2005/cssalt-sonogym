@@ -223,7 +223,8 @@ if __name__ == "__main__":
         viewer(args.root, args.out)
     else:
         package(args.out, RELEASE, PROTOCOL, "PHASE1_MODEL_B_V33*",
-                extra=("release_receipts", "dataset", "acquisition/actor_observations", "acquisition/probes",
-                       "acquisition/learned_readout/probes", "nested/decisions", "nested/selector_features",
+                extra=("release_receipts", "dataset", "acquisition/actor_observations", "acquisition/evaluator_observations",
+                       "acquisition/probes", "acquisition/learned_readout/actor_observations",
+                       "acquisition/learned_readout/evaluator_observations", "acquisition/learned_readout/probes", "nested/decisions", "nested/selector_features",
                        "nested/selector_targets", "nested/outer/actors", "nested/nested-0/actors",
                        "nested/nested-1/actors", "nested/nested-2/actors"))
