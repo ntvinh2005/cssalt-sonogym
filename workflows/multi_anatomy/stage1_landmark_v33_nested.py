@@ -99,14 +99,20 @@ def model_a(root, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("prepare", "model-a"))
+    parser.add_argument("action", choices=("prepare", "model-a", "candidates", "selector"))
     parser.add_argument("root", type=Path)
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
     if args.action == "prepare":
         prepare(args.root, args.out)
-    else:
+    elif args.action == "model-a":
         model_a(args.root, args.out)
+    elif args.action == "candidates":
+        from .stage1_landmark_v33_candidates import fit_and_generate
+        fit_and_generate(args.root, args.out, prepare(args.root, args.out), read_json(PROTOCOL))
+    else:
+        from .stage1_landmark_v33_selector import run
+        run(args.root, args.out, prepare(args.root, args.out), read_json(PROTOCOL))
 
 
 if __name__ == "__main__":
