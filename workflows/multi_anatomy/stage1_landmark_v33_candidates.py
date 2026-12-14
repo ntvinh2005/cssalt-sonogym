@@ -16,8 +16,8 @@ from .stage1_landmark_v13_evaluate import maps
 from .stage1_landmark_v131_run import qualified_anchor
 from .stage1_landmark_v134b_priors import central_geometry, level_counts, overview, per_arm, qualified_owners
 from .stage1_landmark_v134b_rules import Numbering
-from .stage1_landmark_v135a_rank import scale_for
-from .stage1_landmark_v138_run import config, fitting_head
+from .stage1_landmark_v135a_rank import altered, differences, fit as fit_ranker, scale_for, with_utilities
+from .stage1_landmark_v138_run import config
 from .stage1_landmark_v161_graph import topology
 from .stage1_landmark_v162_relation import LEARNED, design, fit as fit_signed_edges
 from .stage1_landmark_v164_actor import P1A, P2, point_labels, point_signature
@@ -108,10 +108,18 @@ def graph_parameters(records, cfg):
     graph_cfg = read_json(FORMS / "stage1_model_b_v16_1/protocol.json")
     solver_cfg = read_json(FORMS / "stage1_model_b_v16_0/protocol.json")
     priors = per_arm(records, NAME, overview(records), config()[0])
-    graphs, pools = {}, {}
+    graphs, pools, preferences, pair_sources = {}, {}, {}, {}
     for sid, (actor, ref) in records.items():
         n = Numbering(actor[NAME], priors, *config())
         pools[sid] = n.verification_pool()
+        natural = with_utilities(pools[sid], ref, NAME)
+        pairs = differences(natural, cap=96)
+        pair_sources[sid] = {"natural": len(pairs), "controlled": 0}
+        if not len(pairs):
+            controls = with_utilities(altered(n, pools[sid]), ref, NAME)
+            pairs = differences(natural, controls, cap=96)
+            pair_sources[sid]["controlled"] = len(pairs)
+        preferences[sid] = {"real": [pairs]}
         spacing = n.prior["spacing"]
         edge = set(topology(n.by_id, spacing, graph_cfg, solver_cfg, "E2"))
         owner = ref["owners"][NAME]
@@ -121,7 +129,8 @@ def graph_parameters(records, cfg):
             truth = np.array([owner[j]-owner[i]+4 for i, j in eligible], dtype=int)
             graphs[sid] = (f, b, g, truth, np.array([x in edge for x in eligible]))
         n.clear()
-    rank = fitting_head(records, pools, cfg["selector_regularization"], NAME)
+    rank = fit_ranker(preferences, cfg["selector_regularization"], 0.)
+    rank["pair_sources"] = pair_sources
     setup = {"prior": priors, "head": rank, "policy": [.25, "cautious"],
              "margin_unit": scale_for(pools.values(), rank)}
     edge_model = fit_signed_edges(graphs, .05, .3)
