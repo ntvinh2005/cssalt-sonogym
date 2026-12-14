@@ -28,10 +28,18 @@ V32 = Path("experiments/multi_anatomy/stage1_model_b_v32/protocol.json")
 
 
 def get_anchor(record, card):
-    if record["identity"] == 0:
+    if record["identity"] == card["P2"]:
         return card["numbering"]["anchor"]
-    aliases = [p["anchor"] for p in record["provenance"] if p.get("anchor") is not None]
-    return card["anchors"][aliases[0]] if aliases else None
+    raw = record.get("raw_index")
+    if raw is None:
+        return None
+    order = {"A1": 0, "H2": 1, "H3": 2}
+    provenance = sorted((p for c in card["candidates"] for p in c["provenance"] if "position" in p),
+                        key=lambda p: (order[p["family"]], p["position"]))
+    alias = provenance[raw]
+    if alias not in record["provenance"]:
+        raise ValueError("Ranked alias does not belong to the completed candidate")
+    return card["anchors"][alias["anchor"]]
 
 
 def protected_anchor(new, old, reference_edge, tolerance):
