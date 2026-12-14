@@ -46,14 +46,15 @@ def sample_semantic(owners, sim_affine, subregion, inv_subregion):
     return labels
 
 
-def owner_labels(r2, processed, volume, semantic, metadata, raster, cfg):
+def owner_labels(r2, processed, volume, semantic, metadata, raster, cfg, *, raw_label_path=None):
     rotation = np.asarray(metadata["native_to_base_rotation"], float)
     origin = np.asarray(metadata["native_to_base_translation_mm"], float)
     native = (r2["xyz_mm"]-origin) @ rotation / SPACING
     owner = np.floor(native).astype(int)
     valid = ((owner >= 0) & (owner < volume.shape)).all(axis=1)
     owner = np.clip(owner, 0, np.array(volume.shape)-1)
-    with np.load(raster / "privileged/raw_labels.npz", allow_pickle=False) as z:
+    archive = raw_label_path if raw_label_path is not None else raster / "privileged/raw_labels.npz"
+    with np.load(archive, allow_pickle=False) as z:
         raw = z["raw_labels"]
         plane = raw[r2["frame"],r2["pixel_row"],r2["pixel_col"]]
     if not np.array_equal(plane, r2["level"]):
