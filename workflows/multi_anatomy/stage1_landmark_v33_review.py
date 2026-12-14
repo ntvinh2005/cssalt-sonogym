@@ -144,6 +144,7 @@ def decision_layer(root, out, folder, sid):
                "graph": packed(edges, "<f4"), "graphDetails": {"edges": card["edges"],
                                                               "probability": card["probabilities"]["learned"]},
                "representationAudit": {"case": sid, "arms": panels, "numbering": True,
+                   "recovered": packed(np.zeros(len(xyz), dtype=np.uint8), "u1"),
                    "features": {rep: packed(feature_plot(pred["embedding"]), "<f4")},
                    "confidence": {rep: packed(probability.max(1), "<f4")}},
                "jointIdentity": {"frame": card["frame"], "frameVariant": "B2", "probability": packed(probability, "<f4"),

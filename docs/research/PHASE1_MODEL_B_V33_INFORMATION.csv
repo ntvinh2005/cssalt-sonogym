@@ -1,0 +1,16 @@
+task,features,validation_anatomies,mean_auc,mean_balanced_accuracy,limitation
+TP-SAP,geometry,0,,,Missing one fitted class
+TP-SAP,original,0,,,Missing one fitted class
+TP-SAP,same-plane,0,,,Missing one fitted class
+TP-SAP,complementary,0,,,Missing one fitted class
+TP-SAP,shuffled,0,,,Missing one fitted class
+lumbar-Sacrum,geometry,0,,,Missing one fitted class
+lumbar-Sacrum,original,0,,,Missing one fitted class
+lumbar-Sacrum,same-plane,0,,,Missing one fitted class
+lumbar-Sacrum,complementary,0,,,Missing one fitted class
+lumbar-Sacrum,shuffled,0,,,Missing one fitted class
+same-vertebra,geometry,0,,,Missing one fitted class
+same-vertebra,original,0,,,Missing one fitted class
+same-vertebra,same-plane,0,,,Missing one fitted class
+same-vertebra,complementary,0,,,Missing one fitted class
+same-vertebra,shuffled,0,,,Missing one fitted class

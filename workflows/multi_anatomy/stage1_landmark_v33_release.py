@@ -49,8 +49,8 @@ def copy_receipt(source, output):
         copy2(stamp, output.with_suffix(".sha256"))
 
 
-def run(out, docs):
-    dest = out/"release_receipts"
+def run(out, docs, receipts=None):
+    dest = receipts or out/"release_receipts"
     dest.mkdir(parents=True, exist_ok=True)
     docs.mkdir(parents=True, exist_ok=True)
     plan = sealed(out/"nested/plan.json")
@@ -86,7 +86,11 @@ def run(out, docs):
         write_csv(docs/f"{PREFIX}COHORT.csv", rows)
     for tag, relative in PUBLISHED.items():
         if (out/relative).exists():
-            copy2(out/relative, docs/f"{PREFIX}{tag}.csv")
+            (docs/f"{PREFIX}{tag}.csv").write_text((out/relative).read_text())
+    for tag in ("LINEAGE", "COHORT"):
+        table = docs/f"{PREFIX}{tag}.csv"
+        if table.exists():
+            table.write_text(table.read_text())
     audit = {}
     for file in sorted(paths):
         source = out/file
@@ -100,5 +104,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("docs", type=Path)
+    parser.add_argument("--receipts", type=Path)
     args = parser.parse_args()
-    run(args.out, args.docs)
+    run(args.out, args.docs, args.receipts)

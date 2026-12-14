@@ -1,5 +1,21 @@
 # Setup status
 
+## 2026-12-14 UTC. Stage 1 Model B V33 information foundation
+
+The guarded robot acquires 14/16 transverse frames within the calibrated
+plane tolerance. Complementary virtual views add midline and bilateral
+support without improving discrimination over matched same-plane additions.
+The verified hard dataset has 442 points on 17 fitting anatomies and falls
+below the targeted Model B gate. Two joint selectors trained on genuinely
+nested candidate inventories. Unrestricted pairwise improves local held
+accuracy by 188 bins and fails the lumbar preservation gate. The validated
+safeguard retains the nested incumbent. Candidate capacity remains
+26,091/28,138 and V30 E0 + S1 remains the actual research comparator at
+23,220/28,138. Retain A2, archived E0 and official R2/G0. Phase 1 remains open.
+Clinical validation remains `NOT_ESTABLISHED`.
+
+[Report, datasets and Pipeline Replay](docs/research/PHASE1_MODEL_B_V33_REPORT.md)
+
 ## 2026-12-14 UTC. Stage 1 Model B V32 Operation 95
 
 The unrestricted whole-map candidate oracle reaches 26,091/28,138. The
