@@ -1,7 +1,6 @@
 """Measure registered echo information on fixed anatomy and matched scan budgets."""
 
 import argparse
-from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,7 +12,7 @@ from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
 from run_stage1_confirmation import file_sha256, read_json
 from .stage1_landmark_v5_data import BONE_CODES, owner_labels, side_labels, anatomy_geometry
-from .stage1_landmark_v6_data import sealed, V5CFG
+from .stage1_landmark_v6_data import V5CFG, check, sealed
 from .stage1_landmark_v17_data import measured, V3
 from .stage1_landmark_v19_evaluate import write_csv
 from .stage1_landmark_v29_evaluate import reference
@@ -42,6 +41,7 @@ def acquisition_summary(out, cases):
     for sid in cases:
         path = out / "full" / sid
         d = jsonl(path / "direct/public/direct_poses.jsonl")
+        images = npz(path / "direct/public/direct_ultrasound.npz")["ultrasound"]
         rows = jsonl(path / "rotation/raster_commands.jsonl")
         frames = {r["frame_sequence"]: r for r in jsonl(path / "rotation/public/frames.jsonl")}
         matched = {(r["pair"], r["arm"]): r for r in d}
@@ -50,7 +50,9 @@ def acquisition_summary(out, cases):
             angle_deg = angle(peer["image_rotation"], r["image_rotation"]) if r["valid"] and peer["valid"] else None
             direct.append({"case": sid, "pair": r["pair"], "arm": r["arm"], "view": r["view"],
                            "valid": r["valid"], "angle_deg": angle_deg,
-                           "registration_error_mm": r.get("registration_error_mm")})
+                           "registration_error_mm": r.get("registration_error_mm"),
+                           "same_pixels": bool(np.array_equal(images[peer["frame"]], images[r["frame"]]))
+                           if r["valid"] and peer["valid"] else None})
         for r in rows:
             comparison = angle_deg = None
             if r["valid"]:
@@ -72,6 +74,10 @@ def acquisition_summary(out, cases):
     t = [x for x in rot if x["nominal_deg"] == 90]
     virtual = [x for x in direct if x["arm"] == "complementary" and x["view"] == "transverse"]
     receipt(out / "engineering.json", {
+        "virtual_render_control_equal": sum(r["same_pixels"] for r in direct
+                                           if r["arm"] == "complementary" and r["view"] == "transition"
+                                           and r["same_pixels"] is not None),
+        "virtual_transverse_same_pixels": sum(r["same_pixels"] for r in virtual if r["same_pixels"] is not None),
         "direct_transverse": {"planned": len(virtual), "valid": sum(r["valid"] for r in virtual),
                               "valid_within_tolerance": sum(r["angle_deg"] is not None and r["angle_deg"] >= 80
                                                             for r in virtual)},
@@ -243,7 +249,7 @@ def case_data(root, out, plan, case, role, rules, net=None, source_capture=None)
                "checkpoint": seal["checkpoint"] if net else None})
     truth, ref_sha = reference(root / V17, case)
     a2 = (actor_root if net else root / V3) / "reconstruction/A2" / case
-    original, fused, _ = measured(a2)
+    _, fused, _ = measured(a2)
     distance, matched = cKDTree(fused["xyz_mm"]).query(truth["xyz"])
     truth_seen = distance <= MATCH_MM
     arm_records, data = {}, {}
@@ -259,8 +265,17 @@ def case_data(root, out, plan, case, role, rules, net=None, source_capture=None)
             n_take = match = np.zeros(len(truth["part"]), bool)
         d, nearest = cKDTree(cloud["xyz"]).query(truth["xyz"])
         arm_records[arm] = (d <= MATCH_MM, nearest)
+        owned_frames = cloud["frame"][valid]
+        frames_midline, frames_bilateral, sacral_frames = 0, 0, 0
+        for fid in np.unique(owned_frames):
+            at = owned_frames == fid
+            label, side = annotations["label"][at], annotations["side"][at]
+            frames_midline += np.any(label == 2)
+            frames_bilateral += (np.any((label < 2) & (side == 0)) and np.any((label < 2) & (side == 1)))
+            sacral_frames += np.any(label == 3)
         receipt(out / "evaluator_observations" / case / f"{arm}.json",
-               {"funnel": funnel, "verified_return_rays": len(valid), "physical_first_echo_bin": int(n_take.sum()),
+               {"funnel": funnel, "midline_frames": frames_midline, "bilateral_frames": frames_bilateral,
+                "sacrum_supported_frames": sacral_frames, "verified_return_rays": len(valid), "physical_first_echo_bin": int(n_take.sum()),
                 "newly_seen_fixed_bins": int((~truth_seen & n_take).sum()),
                 "reobserved_fixed_bins": int((truth_seen & n_take).sum()),
                 "observed_correct_part_bins": int(match.sum()), "reference": ref_sha, "actor": pub_sha,
@@ -273,8 +288,8 @@ def case_data(root, out, plan, case, role, rules, net=None, source_capture=None)
     # All variants use identical bins and exactly the same label/readout targets.
     samples, old, _, _ = source_context(a2, matched[i])
     baseline = baseline_context(source, old, samples)
-    xyz = truth["xyz"][i]
-    geometry = fused["xyz_mm"][matched[i]] - np.median(fused["xyz_mm"], axis=0)
+    xyz = fused["xyz_mm"][matched[i]]
+    geometry = xyz - np.median(fused["xyz_mm"], axis=0)
     geo = np.column_stack((geometry/30., abs(geometry[:, 1])/30.))
     same = raw["same-plane"]["patch"][arm_records["same-plane"][1][i]]
     complementary = raw["complementary"]["patch"][arm_records["complementary"][1][i]]
@@ -336,8 +351,6 @@ def model_a(net_root):
     route = net_root / "outer"
     checkpoint = route/"fits/outer/A2/checkpoint.pt"
     seal = sealed(checkpoint.with_name("seal.json"))
-    from .stage1_landmark_v6_data import check
-
     check(checkpoint, seal["checkpoint"])
     model = model_for("MA3").eval()
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))

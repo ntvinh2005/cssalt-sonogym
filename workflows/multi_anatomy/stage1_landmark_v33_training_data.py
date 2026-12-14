@@ -83,6 +83,10 @@ def scene(root, out, nested, plan, source, sid, route):
     np.testing.assert_array_equal(p["raw_to_fused"], index)
     q, trusted, support = supervision_for(root, sid, raw, cloud, index, source)
     strata = semantic_strata(p["xyz_mm"], p["probability"], q)
+    prob = p["probability"]
+    top = np.argsort(-prob, axis=1, kind="stable")[:, :2]
+    suspected = ((top < 2).all(1) & (abs(prob[:, 0]-prob[:, 1]) <= .18)) | (prob[:, 3] >= .90)
+    unknown = int((suspected & (q["part"] < 0)).sum())
     candidates = strata != ""
     choose = candidates & trusted
     rays = npz(root/V3/"supervision"/sid/"rays.npz")
@@ -108,9 +112,11 @@ def scene(root, out, nested, plan, source, sid, route):
             witness_b.append(pair[1])
     v_multi = np.asarray(multi, dtype=int)
     direct_pose_support = np.zeros(len(v), bool)
-    supplemental = out.parent/"acquisition/evaluator_observations"/sid/"complementary.npz"
-    if supplemental.exists():
-        artifact = out.parent/"acquisition/actor_observations"/f"{sid}.npz"
+    for acq in (out.parent/"acquisition", out.parent/"acquisition/learned_readout"):
+        supplemental = acq/"evaluator_observations"/sid/"complementary.npz"
+        if not supplemental.exists():
+            continue
+        artifact = acq/"actor_observations"/f"{sid}.npz"
         prove = sealed(artifact.with_suffix(".json"))
         if prove["role"] != "fit":
             raise ValueError("Pilot validation frames cannot enter the fitting data")
@@ -120,8 +126,8 @@ def scene(root, out, nested, plan, source, sid, route):
         if len(xyz) and len(v):
             d,j = cKDTree(xyz).query(p["xyz_mm"][v])
             owner = np.where(q["part"][v] == 3, 25, 32-q["owner"][v])
-            direct_pose_support = ((d <= 1.) & (data["part"][j] == q["part"][v])
-                                   & (data["level"][j] == owner))
+            direct_pose_support |= ((d <= 1.) & (data["part"][j] == q["part"][v])
+                                    & (data["level"][j] == owner))
     inst = q["truth"]
     target = q["part"]
     near = sorted(cKDTree(p["xyz_mm"]).query_pairs(12))
@@ -144,6 +150,7 @@ def scene(root, out, nested, plan, source, sid, route):
                   adjacent_negative_pairs=np.column_stack((ii[negative], jj[negative])))
     instances = len(np.unique(inst[v][inst[v] >= 0]))
     summary = {"case": sid, "route": route, "initial_hard": int(candidates.sum()),
+               "unknown_ownership_in_potential_strata": unknown,
                "failed_provenance_or_boundary": int((candidates & ~trusted).sum()),
                "failed_registration": int((choose & ~eligible).sum()),
                "verified_hard_semantic": len(v), "verified_distinct_instances": instances,

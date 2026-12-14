@@ -90,6 +90,47 @@ def modes(root, out, nested, scene, record, cfg):
     return {"components": base, "map_rows": result, "cluster": fixed_cluster}
 
 
+
+def actual_preservation(out, scenes, held, maps):
+    summary, raw, delta = {}, [], {}
+    rows = {s["case"]: s for s in scenes}
+    decisions = {}
+    for sid in held:
+        path = out/"nested/decisions"/f"{sid}.json"
+        if path.exists():
+            decisions[sid] = sealed(path)["decisions"]
+    if set(decisions) != held:
+        return
+    for sid, chosen in decisions.items():
+        for method, index in chosen.items():
+            row = next(r for r in maps if r["case"] == sid and r["id"] == index)
+            for baseline, p in row["preserve"].items():
+                s = rows[sid]
+                for scope in ("full", "lumbar"):
+                    raw.append({"case": sid, "method": method, "baseline": baseline, "scope": scope,
+                                **p[scope], "anchor_ok": p["anchor_ok"], "actual_lumbar": row["lumbar"],
+                                "baseline_lumbar": p["old_lumbar"], "denominator": s["den"]})
+                delta.setdefault((method, baseline), []).append((row["lumbar"]-p["old_lumbar"])/s["den"])
+    write_csv(out/"nested"/"actual-preservation.csv", raw)
+    rng = np.random.default_rng(330033)
+    for method, baseline in delta:
+        pair = delta[method, baseline]
+        draw = np.asarray(pair)[rng.integers(len(pair), size=(2000, len(pair)))].mean(1)
+        stats = {}
+        for scope in ("full", "lumbar"):
+            eligible = [r for r in raw if (r["method"], r["baseline"], r["scope"]) == (method, baseline, scope)]
+            totals = {k: sum(r[k] for r in eligible) for k in
+                      ("prior_shared", "lost_shared", "lost_off_support", "old_supported", "new_supported", "new", "lost")}
+            totals["shared_preservation"] = 1-totals["lost_shared"]/max(1, totals["prior_shared"])
+            stats[scope] = totals
+        summary[f"{method} vs {baseline}"] = {"scopes": stats, "delta_macro": float(np.mean(pair)),
+              "paired_ci_95": np.quantile(draw, [.025, .975]),
+              "anchor_preserved_cases": sum(r["anchor_ok"] for r in eligible),
+              "new_catastrophes": sum(5*r["baseline_lumbar"] >= r["denominator"] >
+                                      5*r["actual_lumbar"] for r in eligible)}
+    receipt(out/"nested"/"actual_preservation.json", summary)
+
+
 def gather_capacity(root, out, nested, actors):
     v32 = out.parent/"sonogym-v32"
     cfg = read_json(V32)
@@ -118,6 +159,7 @@ def gather_capacity(root, out, nested, actors):
         name = "+".join(group)
         constraints[name] = {"all": preservation_oracle(scenes, group, cfg),
                              "held_subset": preservation_oracle(sc, group, cfg)}
+    actual_preservation(out, scenes, held, maps)
     write_csv(out/"nested"/"capacity-expanded.csv", after)
     write_csv(out/"nested"/"capacity-nested-maps.csv", maps)
     receipt(out/"nested"/"capacity.json", {"scope": summary, "constraints": constraints,
