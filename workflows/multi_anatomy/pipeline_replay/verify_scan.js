@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[], decisionCases=[], jointIdentityCases=[];
+  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[], decisionCases=[], jointIdentityCases=[], sideRecoveryCases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -242,7 +242,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-") && !variant.startsWith("V28-") && !variant.startsWith("V29-")) {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-") && !variant.startsWith("V28-") && !variant.startsWith("V29-") && !variant.startsWith("V30-")) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -616,11 +616,46 @@ async function main() {
       await shot("v29-evaluator-template");
       console.log("PASS V29 all 88 reconstruction views, six joint-identity maps per view, measured alignment and separate fixed-domain evaluator overlay");
     }
+    if(await read("Boolean(configurations.sideRecoveryRouting)")){
+      const audit=await read("configurations.sideRecoveryRouting");
+      const initial=loaded.length;
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        for(const mode of audit.modes){
+          await read(`loadCase("${id}","${mode}"); true`);
+          await wait(`state.data.id==="${id}" && state.data.variant==="${mode}" && !state.loading`);
+          assert(await read(`(() => {
+            const d=state.data,n=d.vertex.length,j=d.jointIdentity.sideRecovery, base=d.methods.P2;
+            return !state.reference && !d.jointIdentityTruth && !d.perfectSideGraph && !j.graphs.G1 &&
+              d.vertex.every((v,i)=>v===i) && d.xyz.length===3*n &&
+              configurations.sideRecoveryRouting.methods.every(k=>{
+                const m=d.methods[k],repr=d.representations[m.representation];
+                return m.values.length===n && m.side.length===n && j.restored[k].length===n &&
+                  repr.membership.length===n && base.values.every((x,i)=>m.values[i]===x) &&
+                  (k==="P2" || d.methods.V30S0.side.every((x,i)=>x<0||m.side[i]===x));
+              }) && Object.values(j.graphs).every(g=>g.segments.length===6*g.edges.length);
+          })()`));
+        }
+        sideRecoveryCases.push(id);
+      }
+      assert.equal(sideRecoveryCases.length,44);
+      assert(!loaded.slice(initial).some(url=>/V30-.*-evaluation\.js$/.test(url)));
+      await read(`loadCase("s1364","${audit.default}"); true`);
+      await wait(`state.data.id==="s1364" && state.data.variant==="${audit.default}" && !state.loading`);
+      await read('setStage(3); $("method").value="V30S1"; $("method").dispatchEvent(new Event("change")); $("representation-audit").open=true; $("show-graph").checked=true; drawCloud(); true');
+      await wait('$("representation-audit-content").textContent.includes("Restored side points") && $("evidence-graph").options.length===3');
+      await read('$("representation-color").value="Restored side points"; $("representation-color").dispatchEvent(new Event("change")); $("evidence-graph").value="G3"; $("evidence-graph").dispatchEvent(new Event("change")); true');
+      await shot("v30-actor-recovery");
+      await read('flipReference(); true');
+      await wait('$("evidence-graph").options.length===4 && $("representation-audit-content").textContent.includes("Fixed lumbar joint identity")');
+      assert(loaded.slice(initial).some(url=>/V30-.*-evaluation\.js$/.test(url)));
+      await shot("v30-evaluator");
+      console.log("PASS V30 all 132 reconstruction views, unchanged numbering, fill-only side, graph switches and separate reference");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases,decisionCases,jointIdentityCases},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases,decisionCases,jointIdentityCases,sideRecoveryCases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -629,7 +664,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, requiredVariants.some(k=>k.startsWith("V28-")||k.startsWith("V29-")) ? 440000 : requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
+}, requiredVariants.some(k=>k.startsWith("V30-")) ? 600000 : requiredVariants.some(k=>k.startsWith("V28-")||k.startsWith("V29-")) ? 440000 : requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),

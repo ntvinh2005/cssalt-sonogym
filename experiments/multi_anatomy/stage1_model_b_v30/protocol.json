@@ -1,0 +1,17 @@
+{
+  "revision": "4a4fe32efb04baba335487616749b328c5064e35",
+  "models": ["Selected", "JLong", "E0"],
+  "cohorts": ["D28", "calibration", "retrospective"],
+  "fixed_den": 28138,
+  "fixed_tolerance_mm": 2,
+  "fallback": {"neighbor_mm": 6, "minimum_neighbors": 3, "minimum_signed_mm": 1, "nearest_support_limit_mm": 30},
+  "graph": {"minimum_cluster_vertices": 6, "minimum_owner_purity": 0.8, "side_consensus": 0.75,
+            "minimum_fitting_anatomies": 6, "minimum_paired_lower": 0, "minimum_coverage_ratio": 1.0},
+  "anchor": {"valid_boundary_agreement_mm": 8, "observed_L5_band_mm": 12},
+  "primary_recovery": "S1",
+  "bootstrap_seed": 30,
+  "bootstrap_draws": 10000,
+  "promotion": {"minimum_pooled_gain": 25, "minimum_improved_anatomies": 2, "minimum_preservation": 0.99,
+    "minimum_lumbar_bins": 22511, "catastrophe": 0.20, "maximum_historical_loss": 0,
+    "strong_case_threshold": 0.75, "maximum_strong_case_loss": 0.02}
+}

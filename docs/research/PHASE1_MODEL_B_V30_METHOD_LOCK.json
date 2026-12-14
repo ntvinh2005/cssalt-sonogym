@@ -1,0 +1,60 @@
+{
+  "protocol": {
+    "anchor": {
+      "observed_L5_band_mm": 12,
+      "valid_boundary_agreement_mm": 8
+    },
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 30,
+    "cohorts": [
+      "D28",
+      "calibration",
+      "retrospective"
+    ],
+    "fallback": {
+      "minimum_neighbors": 3,
+      "minimum_signed_mm": 1,
+      "nearest_support_limit_mm": 30,
+      "neighbor_mm": 6
+    },
+    "fixed_den": 28138,
+    "fixed_tolerance_mm": 2,
+    "graph": {
+      "minimum_cluster_vertices": 6,
+      "minimum_coverage_ratio": 1.0,
+      "minimum_fitting_anatomies": 6,
+      "minimum_owner_purity": 0.8,
+      "minimum_paired_lower": 0,
+      "side_consensus": 0.75
+    },
+    "models": [
+      "Selected",
+      "JLong",
+      "E0"
+    ],
+    "primary_recovery": "S1",
+    "promotion": {
+      "catastrophe": 0.2,
+      "maximum_historical_loss": 0,
+      "maximum_strong_case_loss": 0.02,
+      "minimum_improved_anatomies": 2,
+      "minimum_lumbar_bins": 22511,
+      "minimum_pooled_gain": 25,
+      "minimum_preservation": 0.99,
+      "strong_case_threshold": 0.75
+    },
+    "revision": "4a4fe32efb04baba335487616749b328c5064e35"
+  },
+  "sources": {
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v30/checkout/workflows/multi_anatomy/stage1_landmark_v30.py": "8d8ea163d552974588d97894831d0a70189a174336517ff50e59d0dc459ca0cd",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v30/checkout/workflows/multi_anatomy/stage1_landmark_v30_evaluate.py": "a316594de50ed535d729724876938f892288d807032402a4a382a82e7beedf18",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v30/checkout/workflows/multi_anatomy/stage1_landmark_v30_fit.py": "7ee2f745d5082532b7df492b4bd171678605c1afdcb2ef185bd58075e2c9cb15",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v30/checkout/workflows/multi_anatomy/stage1_landmark_v30_generate.py": "5bf7f095f290d6f861ee99b1ba2fffd51ab1e83754fa615401fd668fc3de660e",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v30/checkout/workflows/multi_anatomy/stage1_landmark_v30_graph.py": "6e92b39f74643dd8af41cbe30901ddebf82cfe075ad049448b6ffcb82115930d",
+    "/orange/lampotan/shared/vinhnguyen1/sonogym-v30/checkout/workflows/multi_anatomy/stage1_landmark_v30_oracles.py": "2e2578d170430d98c027bad0a6e35a53983c9810a4a245ee0da7916e408ac7e9",
+    "experiments/multi_anatomy/stage1_model_b_v29/protocol.json": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc",
+    "experiments/multi_anatomy/stage1_model_b_v30/protocol.json": "b84ae8cdb63ef777c97ef2f672816caaeb02163ccf6426b55cb6092bb72f6022"
+  },
+  "v29_lock": "43c92b027507cb233b6927a03d81cde02b22726fa98c1a5d91f2b322e0159055",
+  "v29_selection": "ef8abc715f0375a368fdd8b8d6ef3c953389a8d08f5f536d532dce4df142308e"
+}

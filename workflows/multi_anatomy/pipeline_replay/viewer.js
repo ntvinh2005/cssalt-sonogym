@@ -125,6 +125,11 @@ async function loadCase(id,variant) {
       for(const key of ["probability","distance","uncertainty"]) j[key]=typed(j[key],Float32Array);
       j.alternatives=typed(j.alternatives,Uint8Array);
       j.superpoint=typed(j.superpoint,Int32Array);
+      if(j.sideRecovery){
+        for(const k of Object.keys(j.sideRecovery.restored))
+          j.sideRecovery.restored[k]=typed(j.sideRecovery.restored[k],Uint8Array);
+        for(const g of Object.values(j.sideRecovery.graphs)) g.segments=typed(g.segments,Float32Array);
+      }
     }
     if (data.graph) data.graph=typed(data.graph,Float32Array);
     data.referenceFile=selected ? entry+"-evaluation.js" : "cases/"+id+"/evaluation.js";
@@ -232,6 +237,10 @@ function flipReference() {
     state.reference=typed(ref.owner,Uint8Array);
     if(data.jointIdentity && ref.jointIdentity){
       data.jointIdentityTruth=ref.jointIdentity;
+      if(ref.sideRecovery?.G1){
+        data.perfectSideGraph=ref.sideRecovery.G1;
+        data.perfectSideGraph.segments=typed(data.perfectSideGraph.segments,Float32Array);
+      }
       for(const entry of Object.values(data.jointIdentityTruth)) entry.error=typed(entry.error,Uint8Array);
     }
     if(data.representationAudit?.numbering && ref.numberingAudit){
@@ -765,6 +774,8 @@ function representationColor(i,repr){
   const truth=state.reference ? data.representationTruth : null;
   if(data.jointIdentity){
     const j=data.jointIdentity;
+    if(mode==="Restored side points" && data.jointIdentity.sideRecovery)
+      return data.jointIdentity.sideRecovery.restored[state.method][i] ? "#95deff" : "#344654";
     if(mode==="Geometric side"){
       const side=data.methods[state.method].side[i];
       return ["#79c1ff","#f0b266","#dde8cf"][side]??"#405065";
@@ -823,6 +834,18 @@ async function updateRepresentationAudit(){
   panel.hidden=!record;
   $("routing-vertex-label").hidden=!record?.routingAudit&&!data?.jointIdentity;
   $("template-variant-label").hidden=!record?.arms[state.method]?.registration?.length;
+  const sideGraph=sideRecoveryGraph(data);
+  const sideGraphSelect=$("evidence-graph");
+  const measuredGraphs=Object.keys(data?.jointIdentity?.sideRecovery?.graphs??{});
+  const graphChoices=[...measuredGraphs,...(state.reference && data?.perfectSideGraph ? ["G1"] : [])];
+  $("evidence-graph-label").hidden=!measuredGraphs.length;
+  if([...sideGraphSelect.options].map(o=>o.value).join()!==graphChoices.join()){
+    const current=sideGraphSelect.value;
+    const labels={G0:"G0 · Archived graph",G1:"G1 · Perfect side (reference)",G2:"G2 · Geometric side",
+                  G3:"G3 · Local coordinates"};
+    sideGraphSelect.replaceChildren(...graphChoices.map(k=>new Option(labels[k],k)));
+    if(graphChoices.includes(current)) sideGraphSelect.value=current;
+  }
   if($("decision-candidate-label")) $("decision-candidate-label").hidden=!data?.decisionAudit;
   if(data?.decisionAudit){
     const audit=data.decisionAudit, input=$("decision-candidate"), stamp=data.id+data.variant;
@@ -849,7 +872,8 @@ async function updateRepresentationAudit(){
   }
   const truth=state.reference ? data.representationTruth?.arms[key] : null;
   const color=$("representation-color"), previous=color.value;
-  const jointColors=data.jointIdentity ? ["Geometric side","Side uncertainty","Superpoints",
+  const jointColors=data.jointIdentity ? ["Geometric side","Side uncertainty",
+    data.jointIdentity.sideRecovery ? "Restored side points" : "Superpoints",
     ...(state.reference ? ["Fixed joint errors"] : [])] : [];
   const colors=[...(record.numbering?["Numbering","Recovered support"]:[]),"Clusters","Semantic","Unclustered",...jointColors,...(record.routingAudit?["New admission","Context recovery","Confidence rejection","Uncertain region","Sacrum changes"]:[]),...(truth?["Mixed levels","Qualified ownership",...(record.numbering&&Array.isArray(truth.lostMatches)?["Lost strict support"]:[])]:[])];
   if([...color.options].map(o=>o.value).join(",")!==colors.join(",")){
@@ -881,7 +905,17 @@ async function updateRepresentationAudit(){
     const parts=["TP","SAP","SP","Sacrum"];
     const options=[j.alternatives[2*i],j.alternatives[2*i+1]];
     add("Semantic alternatives",options.map(k=>parts[k]+" "+j.probability[4*i+k].toFixed(2)).join(" / "));
-    add("Measured superpoint",j.superpoint[i]);
+    if(j.sideRecovery){
+      const restored=j.sideRecovery.restored[key];
+      add("Restored side points",restored.reduce((n,b)=>n+b,0));
+      add("Selected vertex side",["Left","Right","Midline"][method.side[i]]??"Unresolved");
+      if(sideGraph){
+        add("Anatomical track",sideGraph.tracks[cluster.value]??"Unresolved");
+        const s=sideGraph.positions[cluster.value];
+        add("Axial track location",s==null?"Unavailable":s.toFixed(1)+" mm");
+        add("Graph edges",sideGraph.edges.length);
+      }
+    } else add("Measured superpoint",j.superpoint[i]);
     add("Landmark evidence",j.landmark);
     if(actor.registration?.length){
       const stamp=data.id+data.variant+key;
@@ -999,7 +1033,7 @@ async function updateRepresentationAudit(){
   drawCloud();
 }
 $("representation-audit")?.addEventListener("toggle",updateRepresentationAudit);
-for(const id of ["representation-color","representation-cluster","routing-vertex","template-variant"]) $(id)?.addEventListener("change",updateRepresentationAudit);
+for(const id of ["representation-color","representation-cluster","routing-vertex","template-variant","evidence-graph"]) $(id)?.addEventListener("change",updateRepresentationAudit);
 
 const jointErrorColor=code=>["#405065","#5ddeac","#ff7384","#ffbd77","#c497f3"][code]??"#405065";
 function colorFor(i,repr,method) {
@@ -1150,6 +1184,14 @@ function drawClusterLabels(ctx,project,method,box) {
   ctx.globalAlpha=1;
 }
 
+function sideRecoveryGraph(data) {
+  const g=data?.jointIdentity?.sideRecovery?.graphs;
+  if(!g || !Object.keys(g).length) return null;
+  const key=$("evidence-graph").value;
+  if(key==="G1" && state.reference && data.perfectSideGraph) return data.perfectSideGraph;
+  return g[key]??g.G0;
+}
+
 function drawCloud() {
   if(!state.data) return;
   const {data,frame,stage,camera}=state;
@@ -1244,13 +1286,14 @@ function drawCloud() {
       }
     }
   }
-  if(data.graph?.length && stage>=2 && $("show-graph").checked){
+  const graph=sideRecoveryGraph(data)?.segments??data.graph;
+  if(graph?.length && stage>=2 && $("show-graph").checked){
     ctx.strokeStyle="#b0dfb899";
     ctx.lineWidth=1;
     ctx.beginPath();
-    for(let i=0;i<data.graph.length;i+=6){
-      const [x0,y0]=project(data.graph[i],data.graph[i+1],data.graph[i+2]);
-      const [x1,y1]=project(data.graph[i+3],data.graph[i+4],data.graph[i+5]);
+    for(let i=0;i<graph.length;i+=6){
+      const [x0,y0]=project(graph[i],graph[i+1],graph[i+2]);
+      const [x1,y1]=project(graph[i+3],graph[i+4],graph[i+5]);
       ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
     }
     ctx.stroke();

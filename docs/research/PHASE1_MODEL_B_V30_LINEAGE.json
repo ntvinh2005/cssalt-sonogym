@@ -1,0 +1,4556 @@
+{
+  "sources": {
+    "Selected": {
+      "s0344": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "f420ee2b033ac774d4886739f87125b7c85d7efffdb373435ff0284ee9f1f7a8",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0344",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0344.json",
+          "trace_hash": "673600562e66a27eb7e8d5484f0db3bc04927b7a55b00c787644e8420cf045a8"
+        },
+        "model_C": null,
+        "reference_sha256": "6468b8dcc80b6f6f6de4fe5bbc8503a6beb6a28621d90b844f4411a87bac7eb1",
+        "official_R2_G0": "f943ea318a5fc6a8a6b3868cc8ec5aed01f71d39366ad23eece9ab5cdfbda0fb",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0727": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "35f7fb8151bd695c955c568d66804e98444b57cf7fb683263667deede5d8e635",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0727",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0727.json",
+          "trace_hash": "55a6c315fa9a69973331c72406804cb8ea4a0bba0f4ced59e0260330468feb5f"
+        },
+        "model_C": null,
+        "reference_sha256": "d0c366414db23630200c2db27269625a275938ae341aa4a92d86a830a5b739b7",
+        "official_R2_G0": "46bfecc0f99fb3e2879b77895bc883244c2344f056f51a1f1af2ca772d39ca87",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0885": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "3246cac69b78051b261d5def2d7d6f0bbeaf059314194a73cd28cdba21ed3821",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0885",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0885.json",
+          "trace_hash": "59827356d8f2fdcf4d7ee4b4f95424605e49eca8f574d332d0c4d45806c7f8e7"
+        },
+        "model_C": null,
+        "reference_sha256": "3bd5bbcfa51267e1c205a48f663e4627cfbee1156365c46b248193de4f6369f0",
+        "official_R2_G0": "9a09daf1e8effe6ff595e8ea85bc7df3054facd2cccabdd315087a3a8c28e051",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0912": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "d0f7f01b9c0f88dc499aca51e974788be4f2c9433a4d96662b0079d8c54d3d3e",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0912",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0912.json",
+          "trace_hash": "d0780e1f40ea6e6fc749939aac041a2459fb2ce5e52f5a125d81ab09118d7dfd"
+        },
+        "model_C": null,
+        "reference_sha256": "860215ba892f17c74cd9b49b92d1ad81f8fc22fc68d3ea67120f2b025a01991a",
+        "official_R2_G0": "914f820ed03107702d7e908eaaac1f7659f59464e15d11429934f91cd7883bf4",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0915": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "ecce075df11e76068ff77c516a265779ee7539fc661693c0bb2480170cc6e6d0",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0915",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0915.json",
+          "trace_hash": "53a82374081f12bdc5968b21fa8561b457980930acf5445e85af37d5e819be6a"
+        },
+        "model_C": null,
+        "reference_sha256": "3caf59a4a3d5e79c19b9f1cf33f20c09bac9be545e3dc00d0e59614a97dfc6be",
+        "official_R2_G0": "ec6b4cb2a1b214ac70e3bc10ec0c675608b39782f9cc806d3013c19d02f9e83b",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0928": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "2c8113d17031f31370267401ee7f4d3b6b1acb2c89b74635131ef1cdc7231275",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0928",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0928.json",
+          "trace_hash": "beefff25ac6b39e555518d03d74a56e367737abed5f42c75e3331196c15a9984"
+        },
+        "model_C": null,
+        "reference_sha256": "a98606d2643994a420368c3094de12830320c9b17753141a3bfea9c514f96ae8",
+        "official_R2_G0": "b0399b9c0a76870b6d0d46a936312c4019d6380c633933baeb03129a5517fa76",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0963": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "c23e7e6bacb28a840424525b83394444d169df1486ca069ff393181de11d9d46",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0963",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0963.json",
+          "trace_hash": "170075c3913229666e38f39a36dd1e7c18e74d64c84f32b27cb3aaa1ff12cc4a"
+        },
+        "model_C": null,
+        "reference_sha256": "eba270a5495908c1c7735f937810017ccd40b7c5c42569b2e82f87aab5138bd5",
+        "official_R2_G0": "ae04ca7763dc98cec955ba1eeaf0f45f670a7936c7a1f6575811069af5b8d0af",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0965": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "802745eff3bd6c59841f5f6bbf4dc5763e6ba79d1776cbd76bb76ce0a0b5cc2c",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0965",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s0965.json",
+          "trace_hash": "f76e5265f73ca37540912e07e65f3505b0f2487cee7c05c101852e0e1046eb84"
+        },
+        "model_C": null,
+        "reference_sha256": "4feda42b40751c1d7f24d0bbd67adcedf09b3b5852144e1f1d8ceb886e8d9f73",
+        "official_R2_G0": "ac0d588222942f81e779bf4e68a22a98fa380c6e219419942c9faa52209b6821",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1206": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "f17d49fbd7853c492b6084fb9e0505e49de49233bd9f2e1578130064bf30458a",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1206",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1206.json",
+          "trace_hash": "5fb3bb80550e07f63faa3e3cd9ee61234f9d00f58a19fd2144a314899d648e3e"
+        },
+        "model_C": null,
+        "reference_sha256": "79ed89b0f9b7c87c5f5766ab65f1cdfe1296f1760c3d798b8ddd6578265e9e31",
+        "official_R2_G0": "55c060dee550648ef4e42f597f9ac6886e94faa0e41a3c29c0e2b697d99fb012",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1233": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "6fc4f1cbaec67111c76b23b6b6122f302a6fa5b762146474aa370c3f5ed7f2c1",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1233",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1233.json",
+          "trace_hash": "a57a67eea1c1cc82daebd3e2daf3728a95cfa932392157c930ee0bde38fe8a42"
+        },
+        "model_C": null,
+        "reference_sha256": "dd569f1153855bc4cb53c63c1b4b8cf6a4e25f9df2c43b74e125396ea79e88ed",
+        "official_R2_G0": "b79f5414327360837d880842d5e8002ac33f8b691f99e45516eb5161267a9cf9",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1287": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "62bbc0ae6726d31e36514dfcdc3126f43a0c9ba4c3cd3c6ed0ddeba3f77c7b6f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1287",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1287.json",
+          "trace_hash": "a401772e15fb53ebcca474abf1b768de209b04e89cb2eda521781de81aa8e328"
+        },
+        "model_C": null,
+        "reference_sha256": "8ccdf3f961c7b1e2442627e3d833fbfbdc33f1cd607a994c71b4efb4708f38f5",
+        "official_R2_G0": "dd744fff6eadd9160c7c4e23a49facd145887c2f571b07d70847fdb76ada358c",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1372": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "a59cf8bba6f7f9f02a33369090542b35315f539d2fc79fdf114fc8b98df99d1f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1372",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1372.json",
+          "trace_hash": "e65564350139381ac83178ed863b000b72dcc9f001e1785414c4ebb37ae91e5e"
+        },
+        "model_C": null,
+        "reference_sha256": "2601c30e46b2d754419599688bee48c860735ec6ef808f4f151c0fc3c2cebc8b",
+        "official_R2_G0": "8550560e2a17e8fda4135f26a66526c885eaa0381c292c8d669af2d361807a3b",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1383": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "f781cef69adc20c9344087131019e09460c8fa3544901c7c6942fa2a57939697",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1383",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1383.json",
+          "trace_hash": "5e4c6281e41ff7048e41434f587cee74edfec8b409e3c4c0016dc96a69e45a6d"
+        },
+        "model_C": null,
+        "reference_sha256": "732baf336243e985b2172e66ae98677a92133ee7464d4dd4c91f592601f43584",
+        "official_R2_G0": "5fa829320dcc8d40e6c10f44e48869bbc18cea9036b1698fcf1d5be93235cd3f",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1387": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "32255f32604ac4d72c1c6e5cc1ec716e4c5ca22e5c190dfbf13b60cd5c399f56",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1387",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1387.json",
+          "trace_hash": "a5b72ef4ae9e9476ff6ab0decb1cbb27201c9bb4d6fd9e040cb0eddae206999e"
+        },
+        "model_C": null,
+        "reference_sha256": "a312d0aec3bbde95313985e6dae3f2113c2a3fe2863d9a6738598e658a6f97d8",
+        "official_R2_G0": "1352fb0c189e11930e97ccb73cb5f8195e0189868e3da4f037383bf898659116",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1395": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "797716be60920565dece787c1a0b0b856d5efac06c525ad71fe2eec9b0c1e974",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1395",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1395.json",
+          "trace_hash": "d9359a20685589ebab20b5526bacceae844d85f4c7b51dc623dee2e30fa320f2"
+        },
+        "model_C": null,
+        "reference_sha256": "3bd16a091bb3dc38399280b60cea7d1bb03550f2ae2abb453511420c2b8ed5fe",
+        "official_R2_G0": "66e0540b409498df007b58b20c31adc11f7bce8d6cd0df067e29f175d49a5093",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1404": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "ee4cdc52c72ea6a24099635c66d78c744eb5efd317b3186033ec86cf0ac472f4",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1404",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/final/s1404.json",
+          "trace_hash": "ae4dce03205e5cc970f7188a20e8327b2f78fb888ec319f16f195d17a2263c35"
+        },
+        "model_C": null,
+        "reference_sha256": "3d7792a5bc7af461a6f7f7298d31af70497ee4b7e4d972901bbd79b7adf7b77c",
+        "official_R2_G0": "89d71380b1fd469d3a79f59baf63540d749e76cae55d1f52a0a025db1ab9a74f",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0015": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "536fef214106506444e56e31199508aa25ea5076616be68c36e1c21b07131ce9",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0015",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s0015.json",
+          "trace_hash": "c8e95cfec870d427fb2cea3e06d2f633b919740c04b9e276fa5dd5dbdba8bc09"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "22cca41191d0f2a1a5c6c4e10ae4ccf5f2c47bac6688875bd6aee83e710868d2",
+        "official_R2_G0": "e55a8b75744e8564a022e9eb0924c2e471610feba2dd7628824e3c514c267f4e",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s0720": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "fdcf0b0e55acf3cc22752ec85a4059d7ff14761843587d15edc8c7d524a2fcd7",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0720",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s0720.json",
+          "trace_hash": "1ead3b1b112bbeb255139e9113f138dace6f2b082a27293700f5abf577b1262b"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "02f1c6a46f4afd3cda213f62291920e5c3b59db8445dfe02f55fdf137e2df280",
+        "official_R2_G0": "3a450e24dae548e02ed02c7f7de7bce0084e2e110fb35db45642bd1c3aa483b2",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s0762": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "a69b8389387c50365c41ec177c3e4bca2732d2a533a8e27504d49b5f6b307c0e",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0762",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s0762.json",
+          "trace_hash": "62e0c44fb4c88bd1a0823f3add6a900f049874c23c4717a964507d16ceb84906"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "6ce67d04415e0c4440515494997158ea0091533440a1009f5aed6ebfeaf3e2e6",
+        "official_R2_G0": "6aabe3efa994f7e51000e4108167bda932941c35acbec3c2ca33743bc132f0fe",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1267": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "f2a08e789873c75e70e4d8e7004d7d8a2b49797288acfed6c2c6f43a64d20a1f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1267",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s1267.json",
+          "trace_hash": "1a47e7a9937b1bfebf43b9390b73306fcd0daefbf8a33fb4194537d65cd32325"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "78d8ca6aa9bc513112fdd01586c28419c3c47540286e4df1ab6eb491b7d36799",
+        "official_R2_G0": "bf2861df7aab9ee0fdf59f152a1f809b79d17bf6619a63f3eb56286562f0d729",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1361": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "bdd87e3e44471ac7383f16d47473840451e6e36e228cb14964bae650e07a4c2e",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1361",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s1361.json",
+          "trace_hash": "586b1a28d2996aa85b4c3503805c5e73704352cfbd23f6995cb899ae6a8de6c6"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "ed1c5767f3a8cf45319fabad15c64ba5e5147c6a83403b434ab1191f016c7b2e",
+        "official_R2_G0": "b182231e1613e5b9faa8cfc7f6fcccf85f80596953b9de06c7156850ee594056",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1364": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "ad3a300d7496b386ea3289de53260761447c339b0890bfa6aaa80033d7248746",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1364",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s1364.json",
+          "trace_hash": "c2de1c48b5016b8d4008d8c4fc32c2cf5e0ae3ed4a910e78fefe997fc0ade829"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "3714352c953668ef5303d8cfc40638ef9de148e37c2847d8ad96ec8dbeed40d3",
+        "official_R2_G0": "917b074d7650c47669d0c6e67deae3a861b7faff432cb80e02fb0c91dcfa0025",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1374": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "a9dc0c79d23a072a2c6545cb481e0c71769b3e85869cf96cb759e02e1116d3c7",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1374",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-0/s1374.json",
+          "trace_hash": "c0e34f56067bf110462fd096260ef81ee05c5f29d4a67a8e347ee3750d95afb4"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "3da034895aa74bccbcaf61f778af1664fb580772983600a4afd07666830636d9",
+        "official_R2_G0": "d3e2c6a81c15c7f45b3d80a2a8ec3bb6477b42de521fbb5acbfecffcff083666",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s0461": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "c179bd62c8871506cd57c8cc0c3140ab66e3a12c7b12797af3857087fcb4e547",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0461",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s0461.json",
+          "trace_hash": "4f35db68e3a0516d9f725f12aa63c8781e215fa42cfec3246957236f69de205f"
+        },
+        "model_C": {
+          "original_prediction_seal": "4452959168d1da8eca72c5727d4ee95e3df3fc81ee0380800e3a5e5a377526b5",
+          "v21_actor": "a14c87aafddf39de9af914b4d3b0727d8d321f27bd45ae9c323ea335fe610dbe"
+        },
+        "reference_sha256": "dcebba7aa74674a34dbae505eacd421d8d32f8c1381e75687e93bd17f840697d",
+        "official_R2_G0": "010477c1d2557a5dfd1b595c80f77237826e1114d05d65ea8f2f9d5b3320adfb",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s0703": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "f329d550f87c64fe2334561544211a1c8d794d156caf7c618a1106acb64d39bd",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0703",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s0703.json",
+          "trace_hash": "f24f9df24f2afb1fc29128243e1d1e34f0a8750585252096461729fbdf572630"
+        },
+        "model_C": {
+          "original_prediction_seal": "63f4d8d6b96b9ce97cc6ed4c20919d68d0fea10fe5e0ceded0d438b3af1916c8",
+          "v21_actor": "065bdbead599a454b6787601e2c56eb71993f367f222ea8bdb922709818b68a2"
+        },
+        "reference_sha256": "cf62ba62b0f42e783d3aa4edce06ee6e68b3914fa2492b59b4c53de36e2f1c33",
+        "official_R2_G0": "2b986b35ff1bc6767fd07cdd56d341f0d9bf8d7da966706f724514bc5923e1f5",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s0878": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "8362e0292c012b43c5d569178aa985366b73e166265f632f676019605e9dbaab",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0878",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s0878.json",
+          "trace_hash": "7c084a895423ac8697678498bcb872026d2a38c787d3e3e94c83d16d954aef2d"
+        },
+        "model_C": {
+          "original_prediction_seal": "5922abc588b3853aa230c0f7b4e384228b28b0035a1ab307084332667dce0e7e",
+          "v21_actor": "6f580e61f06d04a666e223fb4ba7f76b5c371d68df82b1fe08ea72b6083484b5"
+        },
+        "reference_sha256": "924fb002be893ee775487336deadbf8dff3c623a3b2c50aedf6e7d1699c15193",
+        "official_R2_G0": "0651086113e6d9e2db7f4a1495ea86205d9ce17dd8b8082c58a5a0af6947ccbb",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1029": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "0c107cfa93e1cb8cecdfa85359f2d3038d972e5f1600fa15a21e495f1c2f6eaa",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1029",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s1029.json",
+          "trace_hash": "0613d6e1f27d0eb47912b3e0a47c137f9a6644a902438783529b016fc36afc06"
+        },
+        "model_C": {
+          "original_prediction_seal": "7fdc67b629e6900f7bd19e5a7c04c2c613319969409ab6ba801eec710457b78f",
+          "v21_actor": "3abad3c45749b5f3ef8b9a0c05270c0a940d09a26a35a1572d0ea1e148e0232e"
+        },
+        "reference_sha256": "6daf01226c72065bd91935457063391194aa930cab3b65bfa02cadc299d8b861",
+        "official_R2_G0": "088f358ea6856c88506cd2f4701273fc37f0933cdeaa9bc80fa06ebceb4f38be",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1391": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "db951ddf32f8e8d284fe143ff77b27155b2354175af8ffbc88f2dca39c58452d",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1391",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s1391.json",
+          "trace_hash": "fc51e141054a37b592e5dadae3891cd94ec9eb3b32dcf94936248465de14f877"
+        },
+        "model_C": {
+          "original_prediction_seal": "228ec12859e2b38e242e637d7c0b1d0d557c36d39e3bcfbe0a22be461897a94f",
+          "v21_actor": "79c824f80a184a289775c0e074beac209ff1a4d82b00eaab0652b2539d25f212"
+        },
+        "reference_sha256": "a4287449c29d8e3a7da75b517148517cb8c3a48139c022236469f847f815a419",
+        "official_R2_G0": "a9707580f9802081d69149a5d1e9f2f80ca57436b3adf546142e7ce99f178ae5",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1400": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "b1526eeb19ec79c969fa74f02974b46c56aa632cb3818f6a4accdfd883dfc52b",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1400",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s1400.json",
+          "trace_hash": "9a54756712416d48a676d26e94dc113daf4f802663f118b108b5d770fd401127"
+        },
+        "model_C": {
+          "original_prediction_seal": "9b33278454bc6658805cc3c3d8d0e01efcc16d422aa44131e07390762911e6b7",
+          "v21_actor": "824cebea180269a8c7d97476d3699a8bebbbb87728da41ce6f2418b056f102f3"
+        },
+        "reference_sha256": "b6c29e4e7276b549727f23e6feafef871960548d327f2fc52bb86d1c3b9f7804",
+        "official_R2_G0": "e0c0a191c1bcc3f9ef3184cc050139622094c3815d3bd00c2c174492525f0d1a",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1403": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "0c6c1d63d281fed1c5167ebcdf228528d5ec3db132f82003bf029cd8c7c5d588",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1403",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-1/s1403.json",
+          "trace_hash": "2640ce9b600be75d30543ecd80b868050f76a4ae665b8db93c6a42a7c66bac3b"
+        },
+        "model_C": {
+          "original_prediction_seal": "ba814d1a8b5bd70d14697d56946fd971c3edca7bf29266e23e1a6de7b2cf77ea",
+          "v21_actor": "c619473d1c579a5ff1e89a16aeb6c113acaf146180ade3cdadefb882ba983b68"
+        },
+        "reference_sha256": "640d4773d084f26cba5a2f9449262fc096fde2639ac063584fcaeba536152849",
+        "official_R2_G0": "871c45bf8d3eb04d1bae547eeaf6cf1c8e1c9c8e7aea81758f3b4c9a70111c71",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s0010": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "ce123276a88c990207580033b3a01cc1b1e1884e775cc63127fff87ade52b361",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0010",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s0010.json",
+          "trace_hash": "795472f6639fbf532ee40ce5af7050fd57fe478ec35c6ee34e6e7d56df7f82e6"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "db7d3568d9d53f72e47d081da9062a1f4a92aa44e750b2f84f334cefbc8dfdfb",
+        "official_R2_G0": "fe30d322d9a7742cd8403581619e31a1c30068840d43700d8755303988548f84",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0058": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "1aa0ebd89fe8db31c808f3fd11629c3520fb678d721df718a80cde36a19b33bc",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0058",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s0058.json",
+          "trace_hash": "b55fcf8ee3db171de7c0f201e0c52691b47883af9eacd1b9b60c3033cd69d7bd"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "057b5f21028286d6eea9564414b5abba625757b511947353c251bc989cdd2d36",
+        "official_R2_G0": "b4f51a4e0989f9697fd2dbca9a401511d794b26b699080dd628713a618685595",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0513": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "685bf623a49136af852eb7a7c3c22f18eccc531758a2bfbf7c47e9a8b10bac26",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0513",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s0513.json",
+          "trace_hash": "0f9faaae430fb1f04806c55ed08b4f272a84c8890ec40232f39a82c0bfe6e42d"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "91f89f052db979b1db09e3ec00c76d1941edb9ad3b9f78f7d0800dc529582551",
+        "official_R2_G0": "12fc3cbe14207a4dad8d9a4682bb643944286c2cbe751cd8706e43e5a4053e9c",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0519": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "e01cdb8ee34e7a7a691e2b765383212b40aad8601582aeda20e60e9e978c16d1",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0519",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s0519.json",
+          "trace_hash": "94e5d8181565ae703a9634eba9a2e8085cc06afc5ea6b4e0506879bd75b31750"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "a3cd7f2296a783710b826c6ebf517fb028bac24208dee4ec9bfe19fc5de7eba7",
+        "official_R2_G0": "9d7f4bfa46ab7a8efea80803b77682a033a4a539f7a1318b7b7e0391240508f5",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0763": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "56e0d48a5017fc7c2836ada0c651a5a2c432c4a7bf1c633af566637b50ab29e7",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0763",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s0763.json",
+          "trace_hash": "440ea4db0c9896b4423c72241aa523db74427950f33c181ce1cfdb66c17ffed4"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "cfc1a5e140c1c1129ce3ae6ce5869214f9ecd0ef26952c45ec5b636b4acd8362",
+        "official_R2_G0": "013b656fe83f8a9692fcc80ce331094796ad91759e113410633e6d337a251d85",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0970": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "f112077193a78b081572dbe0608948d0698f26808014ffbe754298ce3aecada2",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0970",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s0970.json",
+          "trace_hash": "5809d6b90ac7c437809c07d269223f6fedb9fa1fe2b0b444a68ab4202929ea19"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "1c801e56270ba209c817fcbad9e531afd08f85d0936f08fc8ffd1888d3af55d9",
+        "official_R2_G0": "47b64bb29d1f3d3fa33f1d0c799a4f499fbfadd9720336718173c4d0614c7fd8",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s1405": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "791db66d566d4c9a8db0e98f8e52749dff245c228759045509bf4f06c12029c8",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1405",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-2/s1405.json",
+          "trace_hash": "275bf69433e8bbb08a2f128cf9228cd1a13bf63484c76761ba3cd335c83744ff"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "26d241dd24a4215acf1a23b4620b5eb853ab3aef64c6f2f8b16c6a37a7b91126",
+        "official_R2_G0": "65db6736327808e51bbbedd3e77212e49e4fd16a8b3cce5dc56630b4e4c8c95b",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0014": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "4f9aeecd531daffad10831ee27fc4d5229063c49e017d6cfba03245aff4add08",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0014",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s0014.json",
+          "trace_hash": "3d438eaeeddd66bad9f3b14be6c8de91c72a6cb21222a371dd671aa16f73760f"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "ec995295b6aa795f5eb9aabda6df243c955711b747adbb60cdae83e8d7b6f59e",
+        "official_R2_G0": "eabe028d1bb26cca180f66720f65852b4fc4249a79c4dbb2caafe07b389647be",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s0358": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "81db9d8006de6a5dabce2c15398019fa51272eb8a9bb00c9d4794aeb49aefd5f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0358",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s0358.json",
+          "trace_hash": "53aba34e909764343ee11966726ca32aa791e1333bed0195fa6bef577039f9dd"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "06dd5bc48f95f83bb3c28002c6f670ab47e13d322d213a549a910da1ef1a7566",
+        "official_R2_G0": "566e1958b1f301d733b6665a161302bc507e009ce798e873f338b43e95cdba2d",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s0726": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "141342063bf87010cb1dc1275e6106e9723946a42b75aebda52c84662e31d833",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0726",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s0726.json",
+          "trace_hash": "83f4aa4bcf9300f9aa6de89309e102cebf411b305aeaa90777e545d7224a61b1"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "b60b80d4413586788da613fa60d7a6bffecae0c957256051128d9e772dd4da76",
+        "official_R2_G0": "db73b63aeb063b70bfa27076d65e08575aaef7d9b464451c9e3c6743e69272f4",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s0812": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "3f427c51b3bfc57e87ae57298a6ce0c6e99e8f720d5ddb7e702d461b98dfbe35",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s0812",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s0812.json",
+          "trace_hash": "39dfb6a2e7cb91294818ac914f3f0b38a458a67f4db78fee735cd3aa2083620f"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "f345c8128a3a7d02ac5dad4d536c0fb193d04e422f85d00c729871e49b74f56a",
+        "official_R2_G0": "1537201f33d5863468ac19cfc99452e2370f85eef6fcc6a6f508be8d5c1a57cb",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s1123": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "fd516034f6f427b8059db048a78c4d8c0c6bf6a4aa75fcd87f37ab1d2440be80",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1123",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s1123.json",
+          "trace_hash": "369bd13daa9187d2a020ff174b26bdcd229a0336a1ff1474355e484a3592c310"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "f8dd86400cfc6e9cfbb7e085d5fd5914f5cae1d80158ac7cad4d8c42c516c957",
+        "official_R2_G0": "4a7e5c448a4d698371805087f4569cc82c403d304df000092e122cd430d23fdc",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s1373": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "27e2b5c742a6d80f6967f194f62ec448d3c562819a83a1e43d09ff5b8a55b6be",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1373",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s1373.json",
+          "trace_hash": "6e21e1f9d4352ecee665048862c99b14b50728c51ed44140f12355cc5ba984c4"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "9659f5e1d1599338f04dc73121fd50a2dda64ebf99bb1890aefd5ddbc3d7e7f7",
+        "official_R2_G0": "3ab72a639edef1a33a1eb7eba398c2788272d101016377dd57ed97a248ac6bb3",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s1379": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "79fdee6bd6f2e6ae9de25ecf35e38e7c8e26f416e421af53abc64381f38bb8ca",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v25-1/actor/D1/s1379",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/Selected/fold-3/s1379.json",
+          "trace_hash": "3693f12d5f830285ad7810085eabfe19c1db4cff0697801244d778113fee70d2"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "b04e36b8408528f740b0ac06900d3a044d887ad1add35f49c765a23d7d351fef",
+        "official_R2_G0": "4f98f35f4894585c1f62e15025aca2d609e57f318e3982ad4ce7a714feffc73f",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      }
+    },
+    "JLong": {
+      "s0344": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "4564855773d02fc9ddcbb8e7fcc5ca084157a9f430278a360969d354fa8392f5",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0344",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0344.json",
+          "trace_hash": "4242ab4bdd6187d12f8439d53873b4bdaff2ed148855c74a286a48dabdb59238"
+        },
+        "model_C": null,
+        "reference_sha256": "6468b8dcc80b6f6f6de4fe5bbc8503a6beb6a28621d90b844f4411a87bac7eb1",
+        "official_R2_G0": "f943ea318a5fc6a8a6b3868cc8ec5aed01f71d39366ad23eece9ab5cdfbda0fb",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0727": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "5dfff61571d031b02e0767a86217b79db85be475a2425ee2a4a0a4103f587370",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0727",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0727.json",
+          "trace_hash": "bdee2f98e9b276aa5142a699da95b6698936ac66f4cec00402bd3963d34410d4"
+        },
+        "model_C": null,
+        "reference_sha256": "d0c366414db23630200c2db27269625a275938ae341aa4a92d86a830a5b739b7",
+        "official_R2_G0": "46bfecc0f99fb3e2879b77895bc883244c2344f056f51a1f1af2ca772d39ca87",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0885": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "b3b372ad2dac4eecda3d54a82df827bf1620b36338bf8fc36de4dc3e79a6b3f6",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0885",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0885.json",
+          "trace_hash": "648917f7cc8a7f54e5da4047a329fc4900d587d90cdaa8f29e11f8ed73280c99"
+        },
+        "model_C": null,
+        "reference_sha256": "3bd5bbcfa51267e1c205a48f663e4627cfbee1156365c46b248193de4f6369f0",
+        "official_R2_G0": "9a09daf1e8effe6ff595e8ea85bc7df3054facd2cccabdd315087a3a8c28e051",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0912": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "d417d951163b989996e5c2ef25ceaed4f6ef308933d8fd617b71bf386edd957e",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0912",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0912.json",
+          "trace_hash": "484c8b5ae842599cc3a89d5c66c6281e4ea3743096d101e7227e78a2d1d8d6f1"
+        },
+        "model_C": null,
+        "reference_sha256": "860215ba892f17c74cd9b49b92d1ad81f8fc22fc68d3ea67120f2b025a01991a",
+        "official_R2_G0": "914f820ed03107702d7e908eaaac1f7659f59464e15d11429934f91cd7883bf4",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0915": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "77ca82f369c7e20b53c9e5e423ee6d4d26c62838059e49dcaa89d4c8c0a40fa1",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0915",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0915.json",
+          "trace_hash": "4ead8234f7851d8e44b926c6fb1c44595a2afa09dfab98815b442242c66b5b66"
+        },
+        "model_C": null,
+        "reference_sha256": "3caf59a4a3d5e79c19b9f1cf33f20c09bac9be545e3dc00d0e59614a97dfc6be",
+        "official_R2_G0": "ec6b4cb2a1b214ac70e3bc10ec0c675608b39782f9cc806d3013c19d02f9e83b",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0928": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "ff34778cf8240fef27ea75d86cbbaaf73cef1b601e0a3f1a1a85e61e87af64b1",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0928",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0928.json",
+          "trace_hash": "28ed0e8365bc4019f7a5bcdad748507dbbd04ee541308d527d59ffc19e22fb63"
+        },
+        "model_C": null,
+        "reference_sha256": "a98606d2643994a420368c3094de12830320c9b17753141a3bfea9c514f96ae8",
+        "official_R2_G0": "b0399b9c0a76870b6d0d46a936312c4019d6380c633933baeb03129a5517fa76",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0963": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "8ff2de052ffb87429b079f0f634c31ba49517f8858b42013f7f27b252c54566d",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0963",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0963.json",
+          "trace_hash": "9407118a93a837b4f1a8207c922dda4de221d69531f24857efa5dcfa7062896a"
+        },
+        "model_C": null,
+        "reference_sha256": "eba270a5495908c1c7735f937810017ccd40b7c5c42569b2e82f87aab5138bd5",
+        "official_R2_G0": "ae04ca7763dc98cec955ba1eeaf0f45f670a7936c7a1f6575811069af5b8d0af",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0965": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "6a2d84ffd31b3bcb5584fb00f4a7008504a6dea72381203d7ca94b7d8574d032",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s0965",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s0965.json",
+          "trace_hash": "e527fcc6c9e75c0f94e7f6eb0cc93788b61b8da97f14257917a9fc3632071098"
+        },
+        "model_C": null,
+        "reference_sha256": "4feda42b40751c1d7f24d0bbd67adcedf09b3b5852144e1f1d8ceb886e8d9f73",
+        "official_R2_G0": "ac0d588222942f81e779bf4e68a22a98fa380c6e219419942c9faa52209b6821",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1206": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "90c8bf5bea159efbb30efb5a12b85691f20d0304501249fb8718e9f2b0ba6690",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1206",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1206.json",
+          "trace_hash": "7418879251825607037be2042ec7f50d0067115dc4c92bee1c9cae6a097ff4ac"
+        },
+        "model_C": null,
+        "reference_sha256": "79ed89b0f9b7c87c5f5766ab65f1cdfe1296f1760c3d798b8ddd6578265e9e31",
+        "official_R2_G0": "55c060dee550648ef4e42f597f9ac6886e94faa0e41a3c29c0e2b697d99fb012",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1233": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "5cff47936542a93fef5afc49939a01d59060025e1ce185fe02476ff8da73a70d",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1233",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1233.json",
+          "trace_hash": "a14cf6c671a49a3f5d5509617427008f651ef0bd233b7823cd7870f0cbb7c2ca"
+        },
+        "model_C": null,
+        "reference_sha256": "dd569f1153855bc4cb53c63c1b4b8cf6a4e25f9df2c43b74e125396ea79e88ed",
+        "official_R2_G0": "b79f5414327360837d880842d5e8002ac33f8b691f99e45516eb5161267a9cf9",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1287": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "b94de5444e3e3584bb20cd1fc2a68676cea59a59c6741e7ed12420700546ae9f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1287",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1287.json",
+          "trace_hash": "06b05491b9d15203717fe5ad31b135d5b4a3386194efb321169698043b4b6309"
+        },
+        "model_C": null,
+        "reference_sha256": "8ccdf3f961c7b1e2442627e3d833fbfbdc33f1cd607a994c71b4efb4708f38f5",
+        "official_R2_G0": "dd744fff6eadd9160c7c4e23a49facd145887c2f571b07d70847fdb76ada358c",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1372": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "df1ee863a7473032e5c706ed4df4dd875a9bfa6057075e6be98e5a7492e2ee00",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1372",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1372.json",
+          "trace_hash": "1b5be1ae42f0c4b06b56d4da357ce52c1f7b94982e5b6d74fc7f03738c4cdad0"
+        },
+        "model_C": null,
+        "reference_sha256": "2601c30e46b2d754419599688bee48c860735ec6ef808f4f151c0fc3c2cebc8b",
+        "official_R2_G0": "8550560e2a17e8fda4135f26a66526c885eaa0381c292c8d669af2d361807a3b",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1383": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "3629490587d18a8a952d071b9d75aef7483a70a36971857a81a457b7d20fe15b",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1383",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1383.json",
+          "trace_hash": "86cdcda572ecc87c6dfc961be06074e78d3cf032d3c4f17ef25fdee236a4799d"
+        },
+        "model_C": null,
+        "reference_sha256": "732baf336243e985b2172e66ae98677a92133ee7464d4dd4c91f592601f43584",
+        "official_R2_G0": "5fa829320dcc8d40e6c10f44e48869bbc18cea9036b1698fcf1d5be93235cd3f",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1387": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "d2973b5a3a3ce0205673035b5168f1386610eb080917f1b462ab3837d34806c9",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1387",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1387.json",
+          "trace_hash": "3c71ead7edcb4edebb086dd466bcb64b0f90e1b1979fcd2fa515e4fa1720eaa5"
+        },
+        "model_C": null,
+        "reference_sha256": "a312d0aec3bbde95313985e6dae3f2113c2a3fe2863d9a6738598e658a6f97d8",
+        "official_R2_G0": "1352fb0c189e11930e97ccb73cb5f8195e0189868e3da4f037383bf898659116",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1395": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "36861621e7d946a3bb24543e2aee41b5490684276f38bd294cdb79e156076525",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1395",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1395.json",
+          "trace_hash": "d55543bf513cf70dc476af06358442dce10f053022aeb92cddcfe304a9bff9e7"
+        },
+        "model_C": null,
+        "reference_sha256": "3bd16a091bb3dc38399280b60cea7d1bb03550f2ae2abb453511420c2b8ed5fe",
+        "official_R2_G0": "66e0540b409498df007b58b20c31adc11f7bce8d6cd0df067e29f175d49a5093",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s1404": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "2dbaa30054a91c5994c91f327ac9f46bbcf536075698ba0050fa6f5d8302b70e",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/final/JLong/S1/s1404",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/final/s1404.json",
+          "trace_hash": "3caa9cd1e050f40921eb6789fb65ba69781deb20d25396e899d190d7a8ba698d"
+        },
+        "model_C": null,
+        "reference_sha256": "3d7792a5bc7af461a6f7f7298d31af70497ee4b7e4d972901bbd79b7adf7b77c",
+        "official_R2_G0": "89d71380b1fd469d3a79f59baf63540d749e76cae55d1f52a0a025db1ab9a74f",
+        "prior": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+      },
+      "s0015": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "629a7f982641410b3c947fe80e26051bf63e1543d8474e8f7b9ebe6812c7aba4",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s0015",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s0015.json",
+          "trace_hash": "befdea4a4e49eace863057f7284b910887d57af5ea78f2db285f226e96bf7631"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "22cca41191d0f2a1a5c6c4e10ae4ccf5f2c47bac6688875bd6aee83e710868d2",
+        "official_R2_G0": "e55a8b75744e8564a022e9eb0924c2e471610feba2dd7628824e3c514c267f4e",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s0720": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "80ca37ba203466cbebf1fcd289b88cd5e121590f3c122fe1615fbebfac8f4bb6",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s0720",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s0720.json",
+          "trace_hash": "c3be275f232e5531eea89f8cf96c46871cb4fe6979d7c2bdfc90e065b920d600"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "02f1c6a46f4afd3cda213f62291920e5c3b59db8445dfe02f55fdf137e2df280",
+        "official_R2_G0": "3a450e24dae548e02ed02c7f7de7bce0084e2e110fb35db45642bd1c3aa483b2",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s0762": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "676dcf47e0f1540d890cd91ddae4de5742411a877a1fed23b651e978b364e28f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s0762",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s0762.json",
+          "trace_hash": "15bf64b27205956e57504e6e66b3767164e2870b61f51e86fab06efabf73bdba"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "6ce67d04415e0c4440515494997158ea0091533440a1009f5aed6ebfeaf3e2e6",
+        "official_R2_G0": "6aabe3efa994f7e51000e4108167bda932941c35acbec3c2ca33743bc132f0fe",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1267": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "569305508fdf42f670a97ef28371b22236c6945156d66e9615ba178668fcd681",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s1267",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s1267.json",
+          "trace_hash": "f617103722c0b4c737afe9836e91de69696a636402ed0e3c32bf61dc1bd27024"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "78d8ca6aa9bc513112fdd01586c28419c3c47540286e4df1ab6eb491b7d36799",
+        "official_R2_G0": "bf2861df7aab9ee0fdf59f152a1f809b79d17bf6619a63f3eb56286562f0d729",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1361": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "d24b20a3407a1777e9d48547e17e688066b83849e79003c98fec060a41c19838",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s1361",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s1361.json",
+          "trace_hash": "13fae46c1b8ae881779ef07383288eea80b222629e3f7375898001599fdb3303"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "ed1c5767f3a8cf45319fabad15c64ba5e5147c6a83403b434ab1191f016c7b2e",
+        "official_R2_G0": "b182231e1613e5b9faa8cfc7f6fcccf85f80596953b9de06c7156850ee594056",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1364": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "5180cb57c71b3288c6b9ab5378490a465b8a33b1c893147229d34a2bd0c4f17d",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s1364",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s1364.json",
+          "trace_hash": "d4ac904123fbd88584c8569991546827d6528faa1234acd90df721a45322b8e2"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "3714352c953668ef5303d8cfc40638ef9de148e37c2847d8ad96ec8dbeed40d3",
+        "official_R2_G0": "917b074d7650c47669d0c6e67deae3a861b7faff432cb80e02fb0c91dcfa0025",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s1374": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "964f60c6d0106688e9413102f36ef20673dd65e54041f2ef3d05a3d241efd2a2",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-0/JLong/S1/s1374",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-0/s1374.json",
+          "trace_hash": "89429d909186e8b75ce3814215f9463efea87f679d677be97ed2939387e2e9d9"
+        },
+        "model_C": {
+          "calibration": [
+            "s0014",
+            "s0763",
+            "s1123",
+            "s1400"
+          ],
+          "checkpoint_manifest": "de5059ac914de069dcf0cee7efba7e1773fd46784905e10a746ad480b8823b71",
+          "train": [
+            "s0010",
+            "s0058",
+            "s0358",
+            "s0461",
+            "s0513",
+            "s0519",
+            "s0703",
+            "s0726",
+            "s0812",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "3da034895aa74bccbcaf61f778af1664fb580772983600a4afd07666830636d9",
+        "official_R2_G0": "d3e2c6a81c15c7f45b3d80a2a8ec3bb6477b42de521fbb5acbfecffcff083666",
+        "prior": "8934debf4696d75b6ab5f2ef6a944ebf64442664a3e194f185c06b5c346dba47"
+      },
+      "s0461": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "4f723408c65521149f854f7652fa6c9db897677208da04a7012dd6e123122fbc",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s0461",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s0461.json",
+          "trace_hash": "3a8af9056a6fa73446ac63d5fa8b13170fe48683a285b3f16551634adafa9dee"
+        },
+        "model_C": {
+          "original_prediction_seal": "4452959168d1da8eca72c5727d4ee95e3df3fc81ee0380800e3a5e5a377526b5",
+          "v21_actor": "a14c87aafddf39de9af914b4d3b0727d8d321f27bd45ae9c323ea335fe610dbe"
+        },
+        "reference_sha256": "dcebba7aa74674a34dbae505eacd421d8d32f8c1381e75687e93bd17f840697d",
+        "official_R2_G0": "010477c1d2557a5dfd1b595c80f77237826e1114d05d65ea8f2f9d5b3320adfb",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s0703": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "e86cdd3673c4548372cecb3115d78e83ac21349df7f0b653ea9b9c1b56dab151",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s0703",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s0703.json",
+          "trace_hash": "6cc7143b908c7308e3b28ba5d28d5a748e6a51835cd8b0e67a3a866ae80f7eb7"
+        },
+        "model_C": {
+          "original_prediction_seal": "63f4d8d6b96b9ce97cc6ed4c20919d68d0fea10fe5e0ceded0d438b3af1916c8",
+          "v21_actor": "065bdbead599a454b6787601e2c56eb71993f367f222ea8bdb922709818b68a2"
+        },
+        "reference_sha256": "cf62ba62b0f42e783d3aa4edce06ee6e68b3914fa2492b59b4c53de36e2f1c33",
+        "official_R2_G0": "2b986b35ff1bc6767fd07cdd56d341f0d9bf8d7da966706f724514bc5923e1f5",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s0878": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "52b18b07c509ea114c18ffa120090d075c9e880df52b52f59993bf7f16701cd0",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s0878",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s0878.json",
+          "trace_hash": "bf6635ea30bfdb4b5fe06cbb45a3d86406e581f9b14d839563e893cbd1d9a70f"
+        },
+        "model_C": {
+          "original_prediction_seal": "5922abc588b3853aa230c0f7b4e384228b28b0035a1ab307084332667dce0e7e",
+          "v21_actor": "6f580e61f06d04a666e223fb4ba7f76b5c371d68df82b1fe08ea72b6083484b5"
+        },
+        "reference_sha256": "924fb002be893ee775487336deadbf8dff3c623a3b2c50aedf6e7d1699c15193",
+        "official_R2_G0": "0651086113e6d9e2db7f4a1495ea86205d9ce17dd8b8082c58a5a0af6947ccbb",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1029": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "510819f2111ef46c49c2c5382a930c37fc05faab28834733b2850f04d960fe23",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s1029",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s1029.json",
+          "trace_hash": "3f18bd0588f169dfc529ae0c61e5c256767c995a2161a0cd72d7dba78dcc68d8"
+        },
+        "model_C": {
+          "original_prediction_seal": "7fdc67b629e6900f7bd19e5a7c04c2c613319969409ab6ba801eec710457b78f",
+          "v21_actor": "3abad3c45749b5f3ef8b9a0c05270c0a940d09a26a35a1572d0ea1e148e0232e"
+        },
+        "reference_sha256": "6daf01226c72065bd91935457063391194aa930cab3b65bfa02cadc299d8b861",
+        "official_R2_G0": "088f358ea6856c88506cd2f4701273fc37f0933cdeaa9bc80fa06ebceb4f38be",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1391": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "6fbc4c7878f34782f279a18a626c95739a4a6f9ff1f78839f92115b45dd23f77",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s1391",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s1391.json",
+          "trace_hash": "8ebbf0cc3543de8193c78e776355f8f0ef49f3534380376fd87de7ab3ef2dc76"
+        },
+        "model_C": {
+          "original_prediction_seal": "228ec12859e2b38e242e637d7c0b1d0d557c36d39e3bcfbe0a22be461897a94f",
+          "v21_actor": "79c824f80a184a289775c0e074beac209ff1a4d82b00eaab0652b2539d25f212"
+        },
+        "reference_sha256": "a4287449c29d8e3a7da75b517148517cb8c3a48139c022236469f847f815a419",
+        "official_R2_G0": "a9707580f9802081d69149a5d1e9f2f80ca57436b3adf546142e7ce99f178ae5",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1400": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "8fcc0079db70ad362ee87267f0c34bd3c4acf79a2841ac4ec38b8d8cba232e06",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s1400",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s1400.json",
+          "trace_hash": "c38e2366edcf14a5a2bfa4925e02c0870dda8e7cdd8e0d1a7cc98f6c771de0af"
+        },
+        "model_C": {
+          "original_prediction_seal": "9b33278454bc6658805cc3c3d8d0e01efcc16d422aa44131e07390762911e6b7",
+          "v21_actor": "824cebea180269a8c7d97476d3699a8bebbbb87728da41ce6f2418b056f102f3"
+        },
+        "reference_sha256": "b6c29e4e7276b549727f23e6feafef871960548d327f2fc52bb86d1c3b9f7804",
+        "official_R2_G0": "e0c0a191c1bcc3f9ef3184cc050139622094c3815d3bd00c2c174492525f0d1a",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s1403": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "c61cd490f833d53a645c58179de54f380c7f8786473482e1630140d0ae3e4e26",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-1/JLong/S1/s1403",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-1/s1403.json",
+          "trace_hash": "e963d086356786c7d565b7c363bcd8e34681f05b50c63a911e6c1f6a535e72db"
+        },
+        "model_C": {
+          "original_prediction_seal": "ba814d1a8b5bd70d14697d56946fd971c3edca7bf29266e23e1a6de7b2cf77ea",
+          "v21_actor": "c619473d1c579a5ff1e89a16aeb6c113acaf146180ade3cdadefb882ba983b68"
+        },
+        "reference_sha256": "640d4773d084f26cba5a2f9449262fc096fde2639ac063584fcaeba536152849",
+        "official_R2_G0": "871c45bf8d3eb04d1bae547eeaf6cf1c8e1c9c8e7aea81758f3b4c9a70111c71",
+        "prior": "671c1bd5c0c5189449a81527329acb6ed27fc14f1e148f40fcbf1c0649794112"
+      },
+      "s0010": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "7961e5e038493bf764d97590b71d8fc03b0c69057658386f02f806b3c507e017",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s0010",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s0010.json",
+          "trace_hash": "4644d5b477098a8efd63fb2e7d09a9958f9c0e5b8eaf2b31ac5d02567322dec9"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "db7d3568d9d53f72e47d081da9062a1f4a92aa44e750b2f84f334cefbc8dfdfb",
+        "official_R2_G0": "fe30d322d9a7742cd8403581619e31a1c30068840d43700d8755303988548f84",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0058": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "abcec55746e8af9badb64a08cad26cce29be81bcb3c65c875858c2ee61f74db2",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s0058",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s0058.json",
+          "trace_hash": "d2117155faa2051ee144896834e47236643309f0e20c03a77f72a1dffd5fde17"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "057b5f21028286d6eea9564414b5abba625757b511947353c251bc989cdd2d36",
+        "official_R2_G0": "b4f51a4e0989f9697fd2dbca9a401511d794b26b699080dd628713a618685595",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0513": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "6f440fd3af3f0af865752d1a238d591e992a7e951d4c3adf217c672788259080",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s0513",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s0513.json",
+          "trace_hash": "a290ecbc7aa8037aa6f57b7e0a41082493a180b59cd7bf2ca848c736b82a8526"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "91f89f052db979b1db09e3ec00c76d1941edb9ad3b9f78f7d0800dc529582551",
+        "official_R2_G0": "12fc3cbe14207a4dad8d9a4682bb643944286c2cbe751cd8706e43e5a4053e9c",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0519": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "98523ddd3e06c16f5fe5f8b05dd16ac2989366f9f73d496727356ca33fa6676b",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s0519",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s0519.json",
+          "trace_hash": "669f6ceb30edd5740a468760704341fc9b82a98e33851e08f1668607c942c9b8"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "a3cd7f2296a783710b826c6ebf517fb028bac24208dee4ec9bfe19fc5de7eba7",
+        "official_R2_G0": "9d7f4bfa46ab7a8efea80803b77682a033a4a539f7a1318b7b7e0391240508f5",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0763": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "bf3fdaa4aa0f0b32ac77559bb823ab567c12a38820b4322c39cd0ee4e049ecfb",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s0763",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s0763.json",
+          "trace_hash": "a55770707831cf1843caab57941c99488512e8533541510b96ef8769935604f5"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "cfc1a5e140c1c1129ce3ae6ce5869214f9ecd0ef26952c45ec5b636b4acd8362",
+        "official_R2_G0": "013b656fe83f8a9692fcc80ce331094796ad91759e113410633e6d337a251d85",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0970": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "8511105679edbcf0c63574da7d3051879f7f4bf0c015151236b081421b054e9d",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s0970",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s0970.json",
+          "trace_hash": "54a418bc3f1dd12b37a2e687c2047bad4809818a250e2aadc24aa1cc800427f0"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "1c801e56270ba209c817fcbad9e531afd08f85d0936f08fc8ffd1888d3af55d9",
+        "official_R2_G0": "47b64bb29d1f3d3fa33f1d0c799a4f499fbfadd9720336718173c4d0614c7fd8",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s1405": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "cefa9829a7d2eca02cd7708f8e2a7701f740f2d17e6fe0abe0258ec9626a7a88",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-2/JLong/S1/s1405",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-2/s1405.json",
+          "trace_hash": "196826b93fbb903f47209af196862ca6264bbe126493949bc56d668bbf833895"
+        },
+        "model_C": {
+          "calibration": [
+            "s0358",
+            "s0726",
+            "s1361",
+            "s1374"
+          ],
+          "checkpoint_manifest": "7ce8edfdbf9defa2334f7d4a50c17983e68c6a4a3aa5bbfad002b331e93fb30d",
+          "train": [
+            "s0014",
+            "s0015",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0812",
+            "s0878",
+            "s1029",
+            "s1123",
+            "s1267",
+            "s1364",
+            "s1373",
+            "s1379",
+            "s1391",
+            "s1400",
+            "s1403"
+          ]
+        },
+        "reference_sha256": "26d241dd24a4215acf1a23b4620b5eb853ab3aef64c6f2f8b16c6a37a7b91126",
+        "official_R2_G0": "65db6736327808e51bbbedd3e77212e49e4fd16a8b3cce5dc56630b4e4c8c95b",
+        "prior": "148ffd5c9849f89fc304c5d727931b2316df55923dea503c5bc6cbeab4e085b6"
+      },
+      "s0014": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "7a5daf6cb324e84d2cd576a68ced1336388364aa70e116f0f7f4b6f1d4a22914",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s0014",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s0014.json",
+          "trace_hash": "2e960976d02807bb7e094987fafb1726ccbf469883cb4be9515e14674b8ef0e8"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "ec995295b6aa795f5eb9aabda6df243c955711b747adbb60cdae83e8d7b6f59e",
+        "official_R2_G0": "eabe028d1bb26cca180f66720f65852b4fc4249a79c4dbb2caafe07b389647be",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s0358": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "7f5ae3426791ae5265ff5b294adb52a89d072ddfdd69ea90036a9ef126ff913c",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s0358",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s0358.json",
+          "trace_hash": "2f7f511ec9d8765bd7c739be72a33ae056317ccadf15a0627e3397d69670b5ba"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "06dd5bc48f95f83bb3c28002c6f670ab47e13d322d213a549a910da1ef1a7566",
+        "official_R2_G0": "566e1958b1f301d733b6665a161302bc507e009ce798e873f338b43e95cdba2d",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s0726": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "19b784fb6bcf38e0aebb3db57bbb4cd7b7d30bce4b382b01362af9a7ffd15f7d",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s0726",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s0726.json",
+          "trace_hash": "ccfcfc7aaceba31ffbfa0287eeb60e419880934e448e7b70384080919c0f7761"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "b60b80d4413586788da613fa60d7a6bffecae0c957256051128d9e772dd4da76",
+        "official_R2_G0": "db73b63aeb063b70bfa27076d65e08575aaef7d9b464451c9e3c6743e69272f4",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s0812": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "48943d5e8f00e59bdebfd7b877f60b1f24d11bfb370e0b9de89640e303bee5b6",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s0812",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s0812.json",
+          "trace_hash": "005e551c5b16410bb0c522ae53420367b8b38dd4761108b89698b2265b797fc9"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "f345c8128a3a7d02ac5dad4d536c0fb193d04e422f85d00c729871e49b74f56a",
+        "official_R2_G0": "1537201f33d5863468ac19cfc99452e2370f85eef6fcc6a6f508be8d5c1a57cb",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s1123": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "1053d773fd52ed62cf1a248e5a84c33edbe7bf6edc444ca63a83efd04f06693e",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s1123",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s1123.json",
+          "trace_hash": "3178a402d2901025c4c0556696be54ee8dd21193d471a48a42838ff3e9ae119e"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "f8dd86400cfc6e9cfbb7e085d5fd5914f5cae1d80158ac7cad4d8c42c516c957",
+        "official_R2_G0": "4a7e5c448a4d698371805087f4569cc82c403d304df000092e122cd430d23fdc",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s1373": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "87b4e33f64cf0586d989c44393507266d007186b804b04c08b07883004f3c447",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s1373",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s1373.json",
+          "trace_hash": "bce9a1ce9b901ffb6c2cdbcd7d190a783c9dbba960651e2dd81cf6b67ad9d87e"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "9659f5e1d1599338f04dc73121fd50a2dda64ebf99bb1890aefd5ddbc3d7e7f7",
+        "official_R2_G0": "3ab72a639edef1a33a1eb7eba398c2788272d101016377dd57ed97a248ac6bb3",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      },
+      "s1379": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "06fdd48d330dd4e13c1ce64d20c50cac2a27d53fc4ee56735b1ea23fa800e18f",
+          "source": "/orange/lampotan/shared/vinhnguyen1/sonogym-v26/held/actor/fold-3/JLong/S1/s1379",
+          "trace": "/orange/lampotan/shared/vinhnguyen1/sonogym-v28/traces/held/JLong/fold-3/s1379.json",
+          "trace_hash": "e7aa2bbe1f6442495ccff974bd1f15ec98275fcf451783756dc503e7603eddf2"
+        },
+        "model_C": {
+          "calibration": [
+            "s0513",
+            "s0519",
+            "s0763",
+            "s1267"
+          ],
+          "checkpoint_manifest": "3fc21f0c5ca7842fcd64aec15c34c429f5aa2b896f3bfabc10c18d9204a1c2bc",
+          "train": [
+            "s0010",
+            "s0015",
+            "s0058",
+            "s0461",
+            "s0703",
+            "s0720",
+            "s0762",
+            "s0878",
+            "s0970",
+            "s1029",
+            "s1361",
+            "s1364",
+            "s1374",
+            "s1391",
+            "s1400",
+            "s1403",
+            "s1405"
+          ]
+        },
+        "reference_sha256": "b04e36b8408528f740b0ac06900d3a044d887ad1add35f49c765a23d7d351fef",
+        "official_R2_G0": "4f98f35f4894585c1f62e15025aca2d609e57f318e3982ad4ce7a714feffc73f",
+        "prior": "764ed236a0567907e28076606738e2d5a8f272440d166f6b5aebd62ec2f9a858"
+      }
+    },
+    "E0": {
+      "s0344": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "b36296186f66b91239fea92c4f87d6a420665ab5bd2c6f6992843aab736e4996",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0344"
+        },
+        "model_C": null,
+        "reference_sha256": "6468b8dcc80b6f6f6de4fe5bbc8503a6beb6a28621d90b844f4411a87bac7eb1",
+        "official_R2_G0": "f943ea318a5fc6a8a6b3868cc8ec5aed01f71d39366ad23eece9ab5cdfbda0fb",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0727": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "c4db67140de20d61f274edb8f642b84459e4a9d625018095ec99e21882ce8783",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0727"
+        },
+        "model_C": null,
+        "reference_sha256": "d0c366414db23630200c2db27269625a275938ae341aa4a92d86a830a5b739b7",
+        "official_R2_G0": "46bfecc0f99fb3e2879b77895bc883244c2344f056f51a1f1af2ca772d39ca87",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0885": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "2059311dfcbdebff7a866787f8620f3928697d00cb8b33ad70017f4b51b3b1c9",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0885"
+        },
+        "model_C": null,
+        "reference_sha256": "3bd5bbcfa51267e1c205a48f663e4627cfbee1156365c46b248193de4f6369f0",
+        "official_R2_G0": "9a09daf1e8effe6ff595e8ea85bc7df3054facd2cccabdd315087a3a8c28e051",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0912": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "9896c2e744cb609e4e2aa4da052ea427d1c3e2bb1adb84e1952a80dce409134e",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0912"
+        },
+        "model_C": null,
+        "reference_sha256": "860215ba892f17c74cd9b49b92d1ad81f8fc22fc68d3ea67120f2b025a01991a",
+        "official_R2_G0": "914f820ed03107702d7e908eaaac1f7659f59464e15d11429934f91cd7883bf4",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0915": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "ceea3915f9e008804bb770d6c113ab96c2821822a2826d916a6808aec4431596",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0915"
+        },
+        "model_C": null,
+        "reference_sha256": "3caf59a4a3d5e79c19b9f1cf33f20c09bac9be545e3dc00d0e59614a97dfc6be",
+        "official_R2_G0": "ec6b4cb2a1b214ac70e3bc10ec0c675608b39782f9cc806d3013c19d02f9e83b",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0928": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "15ec8088b6f890114240502e45ca3563dd456dc3abe98fdbee5678324f58ec99",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0928"
+        },
+        "model_C": null,
+        "reference_sha256": "a98606d2643994a420368c3094de12830320c9b17753141a3bfea9c514f96ae8",
+        "official_R2_G0": "b0399b9c0a76870b6d0d46a936312c4019d6380c633933baeb03129a5517fa76",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0963": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "eb6018a70154b8be02849bc5681633efe1a34666c6432b73b049ed26b057ca34",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0963"
+        },
+        "model_C": null,
+        "reference_sha256": "eba270a5495908c1c7735f937810017ccd40b7c5c42569b2e82f87aab5138bd5",
+        "official_R2_G0": "ae04ca7763dc98cec955ba1eeaf0f45f670a7936c7a1f6575811069af5b8d0af",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0965": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "bad1eb151cfa4899ff1c52bbcea28d903b497516d462af4aa0c713655a1bd9b1",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0965"
+        },
+        "model_C": null,
+        "reference_sha256": "4feda42b40751c1d7f24d0bbd67adcedf09b3b5852144e1f1d8ceb886e8d9f73",
+        "official_R2_G0": "ac0d588222942f81e779bf4e68a22a98fa380c6e219419942c9faa52209b6821",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1206": {
+        "fold": "final",
+        "cohort": "calibration",
+        "upstream": {
+          "actor_hash": "2f7d8ccf938d9893a7ed7ab683e4173b79113e6ba9206d486396cb05a8f62d4c",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1206"
+        },
+        "model_C": null,
+        "reference_sha256": "79ed89b0f9b7c87c5f5766ab65f1cdfe1296f1760c3d798b8ddd6578265e9e31",
+        "official_R2_G0": "55c060dee550648ef4e42f597f9ac6886e94faa0e41a3c29c0e2b697d99fb012",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1233": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "9c8cf0dce41380f3168738a853d2044e82fd975d3596b56072b1018e803b43a5",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1233"
+        },
+        "model_C": null,
+        "reference_sha256": "dd569f1153855bc4cb53c63c1b4b8cf6a4e25f9df2c43b74e125396ea79e88ed",
+        "official_R2_G0": "b79f5414327360837d880842d5e8002ac33f8b691f99e45516eb5161267a9cf9",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1287": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "87127db795a01a9210b97c5a06ac313d59eee77c2fbf539945a683256dff68c1",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1287"
+        },
+        "model_C": null,
+        "reference_sha256": "8ccdf3f961c7b1e2442627e3d833fbfbdc33f1cd607a994c71b4efb4708f38f5",
+        "official_R2_G0": "dd744fff6eadd9160c7c4e23a49facd145887c2f571b07d70847fdb76ada358c",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1372": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "1e5de1e0302dc819b27542f5f160df0bde89ab104f2396e0de45870464859d33",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1372"
+        },
+        "model_C": null,
+        "reference_sha256": "2601c30e46b2d754419599688bee48c860735ec6ef808f4f151c0fc3c2cebc8b",
+        "official_R2_G0": "8550560e2a17e8fda4135f26a66526c885eaa0381c292c8d669af2d361807a3b",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1383": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "0ad11ab3cfc804ac3a3216d31752b007a461188b1aac64aa6d8de73ff77ce693",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1383"
+        },
+        "model_C": null,
+        "reference_sha256": "732baf336243e985b2172e66ae98677a92133ee7464d4dd4c91f592601f43584",
+        "official_R2_G0": "5fa829320dcc8d40e6c10f44e48869bbc18cea9036b1698fcf1d5be93235cd3f",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1387": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "f7210ad566e5d768f0a49887938b43265c42e8586fd24d60b10305b0ea055893",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1387"
+        },
+        "model_C": null,
+        "reference_sha256": "a312d0aec3bbde95313985e6dae3f2113c2a3fe2863d9a6738598e658a6f97d8",
+        "official_R2_G0": "1352fb0c189e11930e97ccb73cb5f8195e0189868e3da4f037383bf898659116",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1395": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "55e2f993763bfcec718236e0bbfb5510417d3fcd20dbfa07192f24e4f4dccb3b",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1395"
+        },
+        "model_C": null,
+        "reference_sha256": "3bd16a091bb3dc38399280b60cea7d1bb03550f2ae2abb453511420c2b8ed5fe",
+        "official_R2_G0": "66e0540b409498df007b58b20c31adc11f7bce8d6cd0df067e29f175d49a5093",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s1404": {
+        "fold": "final",
+        "cohort": "retrospective",
+        "upstream": {
+          "actor_hash": "69b156fcbaf8d0fb8846d30f45676d6cf92709b904d13f361e0803d28b2125a7",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1404"
+        },
+        "model_C": null,
+        "reference_sha256": "3d7792a5bc7af461a6f7f7298d31af70497ee4b7e4d972901bbd79b7adf7b77c",
+        "official_R2_G0": "89d71380b1fd469d3a79f59baf63540d749e76cae55d1f52a0a025db1ab9a74f",
+        "prior": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+      },
+      "s0015": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "da19c8fcf74b892558d26be8ea95c6c9e4845a5c8b2c1871fc4bab35cf394445",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0015"
+        },
+        "model_C": null,
+        "reference_sha256": "22cca41191d0f2a1a5c6c4e10ae4ccf5f2c47bac6688875bd6aee83e710868d2",
+        "official_R2_G0": "e55a8b75744e8564a022e9eb0924c2e471610feba2dd7628824e3c514c267f4e",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s0720": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "591ed5593b06810be250c6e0a216e1cf9a228683fc2e315940fa8f6497466150",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0720"
+        },
+        "model_C": null,
+        "reference_sha256": "02f1c6a46f4afd3cda213f62291920e5c3b59db8445dfe02f55fdf137e2df280",
+        "official_R2_G0": "3a450e24dae548e02ed02c7f7de7bce0084e2e110fb35db45642bd1c3aa483b2",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s0762": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "bf27fa20c91ee7515f6b2dfc6216e604cc80ddda59cc735a1b9854eb0399b572",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0762"
+        },
+        "model_C": null,
+        "reference_sha256": "6ce67d04415e0c4440515494997158ea0091533440a1009f5aed6ebfeaf3e2e6",
+        "official_R2_G0": "6aabe3efa994f7e51000e4108167bda932941c35acbec3c2ca33743bc132f0fe",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s1267": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "9054dc2d61514bad8817c35b6546ef87907cd482164c56b9f0a32d958da15dca",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1267"
+        },
+        "model_C": null,
+        "reference_sha256": "78d8ca6aa9bc513112fdd01586c28419c3c47540286e4df1ab6eb491b7d36799",
+        "official_R2_G0": "bf2861df7aab9ee0fdf59f152a1f809b79d17bf6619a63f3eb56286562f0d729",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s1361": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "ab9b3001c44d2362a7f2fd3a6f32b66fb456ac3aa9edd5964151cfd885f746a4",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1361"
+        },
+        "model_C": null,
+        "reference_sha256": "ed1c5767f3a8cf45319fabad15c64ba5e5147c6a83403b434ab1191f016c7b2e",
+        "official_R2_G0": "b182231e1613e5b9faa8cfc7f6fcccf85f80596953b9de06c7156850ee594056",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s1364": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "f22787412c107ea9a197260bc194d7e78574fcb363c9a90032dfa1c84d1edf66",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1364"
+        },
+        "model_C": null,
+        "reference_sha256": "3714352c953668ef5303d8cfc40638ef9de148e37c2847d8ad96ec8dbeed40d3",
+        "official_R2_G0": "917b074d7650c47669d0c6e67deae3a861b7faff432cb80e02fb0c91dcfa0025",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s1374": {
+        "fold": "fold-0",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "338cd12ad9889dcad28fad5bfcda0722a21d7e2928ee096958ec69d5487be3f0",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1374"
+        },
+        "model_C": null,
+        "reference_sha256": "3da034895aa74bccbcaf61f778af1664fb580772983600a4afd07666830636d9",
+        "official_R2_G0": "d3e2c6a81c15c7f45b3d80a2a8ec3bb6477b42de521fbb5acbfecffcff083666",
+        "prior": "ce730f086ac5c041b3f168ae781b288bed0db7fb3c904b3aff085e7702f25a08"
+      },
+      "s0461": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "4b5094dc641aa4da33209c9561bd8b053e9c6c26c04d6946c57c9fff4a963d05",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0461"
+        },
+        "model_C": null,
+        "reference_sha256": "dcebba7aa74674a34dbae505eacd421d8d32f8c1381e75687e93bd17f840697d",
+        "official_R2_G0": "010477c1d2557a5dfd1b595c80f77237826e1114d05d65ea8f2f9d5b3320adfb",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s0703": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "02a596fd1ef20d19d0440636b338a53d74b327e6881e5a1ea6b0e0fef003b698",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0703"
+        },
+        "model_C": null,
+        "reference_sha256": "cf62ba62b0f42e783d3aa4edce06ee6e68b3914fa2492b59b4c53de36e2f1c33",
+        "official_R2_G0": "2b986b35ff1bc6767fd07cdd56d341f0d9bf8d7da966706f724514bc5923e1f5",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s0878": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "02e2aa00369d5abb346b4160f072ccdbdb656537e6b89da872380739aa5c76ca",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0878"
+        },
+        "model_C": null,
+        "reference_sha256": "924fb002be893ee775487336deadbf8dff3c623a3b2c50aedf6e7d1699c15193",
+        "official_R2_G0": "0651086113e6d9e2db7f4a1495ea86205d9ce17dd8b8082c58a5a0af6947ccbb",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s1029": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "85977a4b660eea182cf13db9f780be8e3c27371ba0b70ecd0ed08eb775c9aa95",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1029"
+        },
+        "model_C": null,
+        "reference_sha256": "6daf01226c72065bd91935457063391194aa930cab3b65bfa02cadc299d8b861",
+        "official_R2_G0": "088f358ea6856c88506cd2f4701273fc37f0933cdeaa9bc80fa06ebceb4f38be",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s1391": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "fdd8bcfee0ebf4299abf8abc84d1091f2e4068dcf3f7eea55ec1cf76c12823c7",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1391"
+        },
+        "model_C": null,
+        "reference_sha256": "a4287449c29d8e3a7da75b517148517cb8c3a48139c022236469f847f815a419",
+        "official_R2_G0": "a9707580f9802081d69149a5d1e9f2f80ca57436b3adf546142e7ce99f178ae5",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s1400": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "eb11b88d17b3e83db11641d8d8bd0dbd52336b471317f4d972e11d759348c12f",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1400"
+        },
+        "model_C": null,
+        "reference_sha256": "b6c29e4e7276b549727f23e6feafef871960548d327f2fc52bb86d1c3b9f7804",
+        "official_R2_G0": "e0c0a191c1bcc3f9ef3184cc050139622094c3815d3bd00c2c174492525f0d1a",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s1403": {
+        "fold": "fold-1",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "3ec2889e0396d8fc7c770f439c1b9d9cbbaacd2cbd7460c5c1cc0b427b4581bc",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1403"
+        },
+        "model_C": null,
+        "reference_sha256": "640d4773d084f26cba5a2f9449262fc096fde2639ac063584fcaeba536152849",
+        "official_R2_G0": "871c45bf8d3eb04d1bae547eeaf6cf1c8e1c9c8e7aea81758f3b4c9a70111c71",
+        "prior": "e535bf0b6a95bf079f6c9bf95627bd650ba7805a749a83360deb5d29088068ef"
+      },
+      "s0010": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "0c4d7ea7ef22dafb8545599e6174d99f9ff4364d1f72536b0fbb659abc678742",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0010"
+        },
+        "model_C": null,
+        "reference_sha256": "db7d3568d9d53f72e47d081da9062a1f4a92aa44e750b2f84f334cefbc8dfdfb",
+        "official_R2_G0": "fe30d322d9a7742cd8403581619e31a1c30068840d43700d8755303988548f84",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s0058": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "d6f52a80d72a25f69afdf8d1544e356625edae6340c54399533703283731564b",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0058"
+        },
+        "model_C": null,
+        "reference_sha256": "057b5f21028286d6eea9564414b5abba625757b511947353c251bc989cdd2d36",
+        "official_R2_G0": "b4f51a4e0989f9697fd2dbca9a401511d794b26b699080dd628713a618685595",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s0513": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "804187702324e9e9d76a151b81235a19588bfd3a863e72fa57282f07bc00c55a",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0513"
+        },
+        "model_C": null,
+        "reference_sha256": "91f89f052db979b1db09e3ec00c76d1941edb9ad3b9f78f7d0800dc529582551",
+        "official_R2_G0": "12fc3cbe14207a4dad8d9a4682bb643944286c2cbe751cd8706e43e5a4053e9c",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s0519": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "5240ec5695ae9ffd9350cce87e46996f3a4af1d1668d3ef072935944c3dc4fe2",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0519"
+        },
+        "model_C": null,
+        "reference_sha256": "a3cd7f2296a783710b826c6ebf517fb028bac24208dee4ec9bfe19fc5de7eba7",
+        "official_R2_G0": "9d7f4bfa46ab7a8efea80803b77682a033a4a539f7a1318b7b7e0391240508f5",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s0763": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "464a607c726c2072b123848fd7fc4a77f21d657004edf9a1b65f71ac432ad4d5",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0763"
+        },
+        "model_C": null,
+        "reference_sha256": "cfc1a5e140c1c1129ce3ae6ce5869214f9ecd0ef26952c45ec5b636b4acd8362",
+        "official_R2_G0": "013b656fe83f8a9692fcc80ce331094796ad91759e113410633e6d337a251d85",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s0970": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "5ac594f4ece130786474bdc14e6bf13db61319936f82810939dc900c6cf7af0b",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0970"
+        },
+        "model_C": null,
+        "reference_sha256": "1c801e56270ba209c817fcbad9e531afd08f85d0936f08fc8ffd1888d3af55d9",
+        "official_R2_G0": "47b64bb29d1f3d3fa33f1d0c799a4f499fbfadd9720336718173c4d0614c7fd8",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s1405": {
+        "fold": "fold-2",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "b77f9f0f2cd47f4a669e48d18b26fc0a070b32a36ad36f43a7756e6ff5cac357",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1405"
+        },
+        "model_C": null,
+        "reference_sha256": "26d241dd24a4215acf1a23b4620b5eb853ab3aef64c6f2f8b16c6a37a7b91126",
+        "official_R2_G0": "65db6736327808e51bbbedd3e77212e49e4fd16a8b3cce5dc56630b4e4c8c95b",
+        "prior": "142ac4d830bb57a7fa8d798c91d883430f3e3a3dd3c6e787a6cb1ca406700a0d"
+      },
+      "s0014": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "fdc9c9d4f904d4270235b9888ec399e2e30e22d8cf5da0086336b5f3720fec95",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0014"
+        },
+        "model_C": null,
+        "reference_sha256": "ec995295b6aa795f5eb9aabda6df243c955711b747adbb60cdae83e8d7b6f59e",
+        "official_R2_G0": "eabe028d1bb26cca180f66720f65852b4fc4249a79c4dbb2caafe07b389647be",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      },
+      "s0358": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "79d9c8cd4de92b6808dcd7d4350f1f23767f8246a12fa1abf61dd7d04ae14114",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0358"
+        },
+        "model_C": null,
+        "reference_sha256": "06dd5bc48f95f83bb3c28002c6f670ab47e13d322d213a549a910da1ef1a7566",
+        "official_R2_G0": "566e1958b1f301d733b6665a161302bc507e009ce798e873f338b43e95cdba2d",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      },
+      "s0726": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "f5ef4c301090a4d1cf690ba1c0cb0737bb34e3dfe7dc029d0057417676680a89",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0726"
+        },
+        "model_C": null,
+        "reference_sha256": "b60b80d4413586788da613fa60d7a6bffecae0c957256051128d9e772dd4da76",
+        "official_R2_G0": "db73b63aeb063b70bfa27076d65e08575aaef7d9b464451c9e3c6743e69272f4",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      },
+      "s0812": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "7b2086bb31cace28c2b708adeb6c7e0cab3437895fa2b4aae87dd7724f7d6828",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s0812"
+        },
+        "model_C": null,
+        "reference_sha256": "f345c8128a3a7d02ac5dad4d536c0fb193d04e422f85d00c729871e49b74f56a",
+        "official_R2_G0": "1537201f33d5863468ac19cfc99452e2370f85eef6fcc6a6f508be8d5c1a57cb",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      },
+      "s1123": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "4febc567adc1e8d1ed159e51f10721b40fb3c12c33fb63d14a9d42bb3bf5ffa0",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1123"
+        },
+        "model_C": null,
+        "reference_sha256": "f8dd86400cfc6e9cfbb7e085d5fd5914f5cae1d80158ac7cad4d8c42c516c957",
+        "official_R2_G0": "4a7e5c448a4d698371805087f4569cc82c403d304df000092e122cd430d23fdc",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      },
+      "s1373": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "bc3ed8d889e78cb1cd0ef395c64cd0b75d40bf60069184804652dc80020539dd",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1373"
+        },
+        "model_C": null,
+        "reference_sha256": "9659f5e1d1599338f04dc73121fd50a2dda64ebf99bb1890aefd5ddbc3d7e7f7",
+        "official_R2_G0": "3ab72a639edef1a33a1eb7eba398c2788272d101016377dd57ed97a248ac6bb3",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      },
+      "s1379": {
+        "fold": "fold-3",
+        "cohort": "D28",
+        "upstream": {
+          "actor_hash": "fcac6db70639acbe93e5b1da9ff746e105ac769cecd7d65c89fadfc3f7990fbf",
+          "source": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-a-v3-20261211/pipeline/E0/s1379"
+        },
+        "model_C": null,
+        "reference_sha256": "b04e36b8408528f740b0ac06900d3a044d887ad1add35f49c765a23d7d351fef",
+        "official_R2_G0": "4f98f35f4894585c1f62e15025aca2d609e57f318e3982ad4ce7a714feffc73f",
+        "prior": "b3222362b6437e8dc1e51db80703795219ed50631f24dc1bd57ffe9c0bcfca7e"
+      }
+    }
+  },
+  "E0_fitting_offsets": {
+    "final": {
+      "bilateral_center_offsets": {
+        "0": [
+          10.122307704534144,
+          -29.935221751318746
+        ],
+        "1": [
+          21.18348541202232,
+          -24.314726200735453
+        ]
+      },
+      "fitting": [
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0010",
+          "cloud_sha256": "5ccc96603289b857d4e32e394b510c4bf1885048d85faac7837d79c9bbecc39c",
+          "inherited_A_fit": [
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65",
+          "sid": "s0010",
+          "target_sha256": "92a1e340fe92e2a212a47d660c03799e734d4a7eaa638e4777e15765e4832569"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0014",
+          "cloud_sha256": "aaeefa45403c9d464db342e8cc13c2a94662387541c83c1880991180d3259fa4",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0014",
+          "target_sha256": "2ebcdbea87e2d8bf45c8622fdf35e8ba500f890b20fa9c71d06d0194aadcafb1"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0015",
+          "cloud_sha256": "35a3f05b70fa637de41c89a8cbe0b05fc827670e86fc00cbfb7d9fb4e2b159a9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0015",
+          "target_sha256": "b552b8687b47f27fe6b286845912afcba70be881b45b041da87c80e0030080c3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0058",
+          "cloud_sha256": "0490ca5c3215aeb7b74f728423a836e6db117ae4cad97849477c1a1d6a3cf714",
+          "inherited_A_fit": [
+            "s0010",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf",
+          "sid": "s0058",
+          "target_sha256": "2cb6f08f72fa63be1d58475aeb1f63416e4c52c147498ddd2f0c31eca35a16d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0358/actor/s0358",
+          "cloud_sha256": "0c6135eadd0a41e042b1fdabf286a5a6d0a3eedc514dd8cd41701ca98247a137",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0358",
+          "target_sha256": "8ff5a08f29c7bb41919a03b16c0d5984ea8a08d528307faf7f18ffae5f6a6d88"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0461",
+          "cloud_sha256": "82475893047cb611e628a0ac47be25ab476e9d7464a8ced86154bada78a5905d",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60",
+          "sid": "s0461",
+          "target_sha256": "7ac1b5f454b874e0243ce1477e1bc69436b4cddc31be9ec5bc945fd4650696b3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0513/actor/s0513",
+          "cloud_sha256": "2169539d639f26084b6a43c46cd3fa7eb9c921154d55cfa4c206e161dcc42d70",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0513",
+          "target_sha256": "f7a71feb9dfd9674eea471db971b965ac6483334a2ef1188ed6b95e5418e8df6"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0519/actor/s0519",
+          "cloud_sha256": "c8c947cb16c388f951c92a8875f619e099a9f7ba3ab04aef2f38a48d5322fa33",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0519",
+          "target_sha256": "d1bfc01523f829351dccbcc4fa711db55be4e5b64c6da8019d5ac177ac9ca46a"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0703/actor/s0703",
+          "cloud_sha256": "c59aa15f922ee25aa23af848601ff16b056531513ac7db1de241ae8e200031ba",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0703",
+          "target_sha256": "497635f130c6f54255eee7c154809830962fda32a057adaf3892600756695373"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0720/actor/s0720",
+          "cloud_sha256": "c0007622bfe0c4b6b95da9a70a3079ca845d8a33d8864d78b780f6919308ffb1",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0720",
+          "target_sha256": "b885d98cb1ed9b623ee025fd12bd158487deb404547c88ce5541f2320aacb179"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0726/actor/s0726",
+          "cloud_sha256": "c375203d9289f503985f14632a510276bd7b752ab1bb04de831f535619d807dd",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0726",
+          "target_sha256": "415b59fcddfb73a329f283c5585c954504e3f08084caffdc1d5e45a541085fff"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0762/actor/s0762",
+          "cloud_sha256": "905d07b1daadaba09a37ebc284f51ee45750f63ff724c5a7d5e709fb314b83f4",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0762",
+          "target_sha256": "ff5d79b136ef25df3c6e93d8126a92df90177a23f7ff06615e92db29794a83cb"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0763/actor/s0763",
+          "cloud_sha256": "c5f0f90e658e9078e99db25793e5616ecfa723795227d5bb9eeaf1e6e9cd9c6a",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0763",
+          "target_sha256": "5496936c1704a51266b398c11db7a93c5d4b0a9b9a96d93e6077d2aeedb70738"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0812/actor/s0812",
+          "cloud_sha256": "aa655a03275b43d55aedcd39fb97d2b5a147e622460b5db272175dfea3df50d9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0812",
+          "target_sha256": "a576e77278df52fa31b4068f4e9e4f788dff91ae59c6d5ca2b5fc32ace65aad7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0878",
+          "cloud_sha256": "87d7539cbda5a701fdc4f7aae3bff512dc23f4c19e4cbe1d9eaf5c990daf2a56",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b",
+          "sid": "s0878",
+          "target_sha256": "2d96c1221f8bb38efa35aaa1b23518ed949e75229e1e730038b8937f39273668"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0970/actor/s0970",
+          "cloud_sha256": "ef36002b073069a364521ca713826496e7bb3fad563f402a1447cfb083367934",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0970",
+          "target_sha256": "2149b46869c497cf5f5dfef5c9620a9cdd355eb95619cd34921d9886741e59d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1029/actor/s1029",
+          "cloud_sha256": "c4f6a6e3f80c3ab47dfdfe2b1624264dfd825b12fad92f4defb0360acaff10bb",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1029",
+          "target_sha256": "9513b44ca62d145268b23600e734a47fc9473fc3f51edb26c32cb4799b302da7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1123/actor/s1123",
+          "cloud_sha256": "339c01394eb73de49a37a4bbd82c70522693906619ffba1c190cc0efc581ebb7",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1123",
+          "target_sha256": "628dd0ed13ffa045f75e4c4b554685c001d772afe62e5c69fef2a061f1073780"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1267/actor/s1267",
+          "cloud_sha256": "02b311b7edce3410fb47e482eafa9471a63383207fa15fbb4b927d4d4b3f8977",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1267",
+          "target_sha256": "75fff0c310584a776857703f27fc4ffd4676d1c4c5640359d13f8b9e9ba63ceb"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1361",
+          "cloud_sha256": "b7dc0c52cdb0d2bc1cd29be04e9cbb1a3a82f16fab0c661c1c1eb42dd32c3699",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1391"
+          ],
+          "inherited_model_a": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3",
+          "sid": "s1361",
+          "target_sha256": "c946a2ca361f7b866735c8e31f626a484d1a8d91257fc9eef4dc6e8f86bf41d2"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1364/actor/s1364",
+          "cloud_sha256": "ba0c89726a34350478f90a998435141fbc0b020a54d269235465cf563dda1260",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1364",
+          "target_sha256": "0113edc6b9319ef01c8e42630db21c1cee662735987a82533974edcafa656159"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1373/actor/s1373",
+          "cloud_sha256": "8c766787878efee3e69590d8dcd44425344dd0dee1012ba558709bd0ce150193",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1373",
+          "target_sha256": "440b0a8db539a3cf758e03cc707c3c38a350732d8350f731ed55325f4bb78877"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1374/actor/s1374",
+          "cloud_sha256": "f7d034212247449c8f09de756e55bdfba726dc845bb862d20649c232e1da735b",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1374",
+          "target_sha256": "1e3680997ccef36d92bda591a63f1b52a84d27a1c749c7705603ace678819a5c"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1379/actor/s1379",
+          "cloud_sha256": "efb67b414c4d0e276f69e45521120bf77dd816a52ad6eed541ca178baf7e6ce0",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1379",
+          "target_sha256": "52fcc946b16a2bcbf21d4abc22ec1e79e811b257d75efb6a56617ea380e4da16"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1391",
+          "cloud_sha256": "7e66db7787b84cdc8fe5748834fb9286978a268614e55c22f9f8f20f87e6ec94",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361"
+          ],
+          "inherited_model_a": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b",
+          "sid": "s1391",
+          "target_sha256": "50c6c4d7c7ef73b0b50f9efce4141d1f032483e0fb36843f802a648993b85584"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1400/actor/s1400",
+          "cloud_sha256": "b93c208778dfd42f1f11b2b84975bfea8c4ef5d2893e434fa1a51048343da46a",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1400",
+          "target_sha256": "3e052fef772d494eb31826c0b5a060619396fe8d2c6b62a39272c437b8d100f7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1403/actor/s1403",
+          "cloud_sha256": "ebcc5b1d350fbbb11eefe3dd142b77a6915caab4883559a7fdfe24aef227b557",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1403",
+          "target_sha256": "e283a9956fc31a62c86fe55cb7f108722199eb39bae7d0f9b8d395ca2a8bdfa2"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1405/actor/s1405",
+          "cloud_sha256": "373396491984c07a338833e7612ea861a9ca7aee6ab3b1e706862b4110025424",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1405",
+          "target_sha256": "d3ee338b6ac616d90fc7f5eff987b27365cd6a7be908bf723fc7f65da03c6654"
+        }
+      ],
+      "frame_rule": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc",
+      "held": [
+        "s0344",
+        "s0727",
+        "s0885",
+        "s0912",
+        "s0915",
+        "s0928",
+        "s0963",
+        "s0965",
+        "s1206",
+        "s1233",
+        "s1287",
+        "s1372",
+        "s1383",
+        "s1387",
+        "s1395",
+        "s1404"
+      ],
+      "inner": [],
+      "part_support": {
+        "0": 23,
+        "1": 24
+      },
+      "route": "final",
+      "source_plan": "daab42b7af12f98f222d94ac667a9d03cc26def12209ed7ca25ba36b3fb73629"
+    },
+    "fold-0": {
+      "bilateral_center_offsets": {
+        "0": [
+          8.727873992304907,
+          -30.315477387141506
+        ],
+        "1": [
+          19.513866592889947,
+          -24.348901130258177
+        ]
+      },
+      "fitting": [
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0010",
+          "cloud_sha256": "5ccc96603289b857d4e32e394b510c4bf1885048d85faac7837d79c9bbecc39c",
+          "inherited_A_fit": [
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65",
+          "sid": "s0010",
+          "target_sha256": "92a1e340fe92e2a212a47d660c03799e734d4a7eaa638e4777e15765e4832569"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1391",
+          "cloud_sha256": "7e66db7787b84cdc8fe5748834fb9286978a268614e55c22f9f8f20f87e6ec94",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361"
+          ],
+          "inherited_model_a": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b",
+          "sid": "s1391",
+          "target_sha256": "50c6c4d7c7ef73b0b50f9efce4141d1f032483e0fb36843f802a648993b85584"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1379/actor/s1379",
+          "cloud_sha256": "efb67b414c4d0e276f69e45521120bf77dd816a52ad6eed541ca178baf7e6ce0",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1379",
+          "target_sha256": "52fcc946b16a2bcbf21d4abc22ec1e79e811b257d75efb6a56617ea380e4da16"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1373/actor/s1373",
+          "cloud_sha256": "8c766787878efee3e69590d8dcd44425344dd0dee1012ba558709bd0ce150193",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1373",
+          "target_sha256": "440b0a8db539a3cf758e03cc707c3c38a350732d8350f731ed55325f4bb78877"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1029/actor/s1029",
+          "cloud_sha256": "c4f6a6e3f80c3ab47dfdfe2b1624264dfd825b12fad92f4defb0360acaff10bb",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1029",
+          "target_sha256": "9513b44ca62d145268b23600e734a47fc9473fc3f51edb26c32cb4799b302da7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0726/actor/s0726",
+          "cloud_sha256": "c375203d9289f503985f14632a510276bd7b752ab1bb04de831f535619d807dd",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0726",
+          "target_sha256": "415b59fcddfb73a329f283c5585c954504e3f08084caffdc1d5e45a541085fff"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0519/actor/s0519",
+          "cloud_sha256": "c8c947cb16c388f951c92a8875f619e099a9f7ba3ab04aef2f38a48d5322fa33",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0519",
+          "target_sha256": "d1bfc01523f829351dccbcc4fa711db55be4e5b64c6da8019d5ac177ac9ca46a"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0461",
+          "cloud_sha256": "82475893047cb611e628a0ac47be25ab476e9d7464a8ced86154bada78a5905d",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60",
+          "sid": "s0461",
+          "target_sha256": "7ac1b5f454b874e0243ce1477e1bc69436b4cddc31be9ec5bc945fd4650696b3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0812/actor/s0812",
+          "cloud_sha256": "aa655a03275b43d55aedcd39fb97d2b5a147e622460b5db272175dfea3df50d9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0812",
+          "target_sha256": "a576e77278df52fa31b4068f4e9e4f788dff91ae59c6d5ca2b5fc32ace65aad7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0878",
+          "cloud_sha256": "87d7539cbda5a701fdc4f7aae3bff512dc23f4c19e4cbe1d9eaf5c990daf2a56",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b",
+          "sid": "s0878",
+          "target_sha256": "2d96c1221f8bb38efa35aaa1b23518ed949e75229e1e730038b8937f39273668"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0513/actor/s0513",
+          "cloud_sha256": "2169539d639f26084b6a43c46cd3fa7eb9c921154d55cfa4c206e161dcc42d70",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0513",
+          "target_sha256": "f7a71feb9dfd9674eea471db971b965ac6483334a2ef1188ed6b95e5418e8df6"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0358/actor/s0358",
+          "cloud_sha256": "0c6135eadd0a41e042b1fdabf286a5a6d0a3eedc514dd8cd41701ca98247a137",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0358",
+          "target_sha256": "8ff5a08f29c7bb41919a03b16c0d5984ea8a08d528307faf7f18ffae5f6a6d88"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1405/actor/s1405",
+          "cloud_sha256": "373396491984c07a338833e7612ea861a9ca7aee6ab3b1e706862b4110025424",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1405",
+          "target_sha256": "d3ee338b6ac616d90fc7f5eff987b27365cd6a7be908bf723fc7f65da03c6654"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0058",
+          "cloud_sha256": "0490ca5c3215aeb7b74f728423a836e6db117ae4cad97849477c1a1d6a3cf714",
+          "inherited_A_fit": [
+            "s0010",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf",
+          "sid": "s0058",
+          "target_sha256": "2cb6f08f72fa63be1d58475aeb1f63416e4c52c147498ddd2f0c31eca35a16d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0970/actor/s0970",
+          "cloud_sha256": "ef36002b073069a364521ca713826496e7bb3fad563f402a1447cfb083367934",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0970",
+          "target_sha256": "2149b46869c497cf5f5dfef5c9620a9cdd355eb95619cd34921d9886741e59d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0703/actor/s0703",
+          "cloud_sha256": "c59aa15f922ee25aa23af848601ff16b056531513ac7db1de241ae8e200031ba",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0703",
+          "target_sha256": "497635f130c6f54255eee7c154809830962fda32a057adaf3892600756695373"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1403/actor/s1403",
+          "cloud_sha256": "ebcc5b1d350fbbb11eefe3dd142b77a6915caab4883559a7fdfe24aef227b557",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1403",
+          "target_sha256": "e283a9956fc31a62c86fe55cb7f108722199eb39bae7d0f9b8d395ca2a8bdfa2"
+        }
+      ],
+      "frame_rule": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc",
+      "held": [
+        "s0015",
+        "s0720",
+        "s0762",
+        "s1267",
+        "s1361",
+        "s1364",
+        "s1374"
+      ],
+      "inner": [
+        "s0014",
+        "s1123",
+        "s0763",
+        "s1400"
+      ],
+      "part_support": {
+        "0": 13,
+        "1": 13
+      },
+      "route": "fold-0",
+      "source_plan": "daab42b7af12f98f222d94ac667a9d03cc26def12209ed7ca25ba36b3fb73629"
+    },
+    "fold-1": {
+      "bilateral_center_offsets": {
+        "0": [
+          9.54393200826098,
+          -29.73867084532273
+        ],
+        "1": [
+          21.322293012542822,
+          -24.28055127121273
+        ]
+      },
+      "fitting": [
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0014",
+          "cloud_sha256": "aaeefa45403c9d464db342e8cc13c2a94662387541c83c1880991180d3259fa4",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0014",
+          "target_sha256": "2ebcdbea87e2d8bf45c8622fdf35e8ba500f890b20fa9c71d06d0194aadcafb1"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1361",
+          "cloud_sha256": "b7dc0c52cdb0d2bc1cd29be04e9cbb1a3a82f16fab0c661c1c1eb42dd32c3699",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1391"
+          ],
+          "inherited_model_a": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3",
+          "sid": "s1361",
+          "target_sha256": "c946a2ca361f7b866735c8e31f626a484d1a8d91257fc9eef4dc6e8f86bf41d2"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0763/actor/s0763",
+          "cloud_sha256": "c5f0f90e658e9078e99db25793e5616ecfa723795227d5bb9eeaf1e6e9cd9c6a",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0763",
+          "target_sha256": "5496936c1704a51266b398c11db7a93c5d4b0a9b9a96d93e6077d2aeedb70738"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0513/actor/s0513",
+          "cloud_sha256": "2169539d639f26084b6a43c46cd3fa7eb9c921154d55cfa4c206e161dcc42d70",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0513",
+          "target_sha256": "f7a71feb9dfd9674eea471db971b965ac6483334a2ef1188ed6b95e5418e8df6"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0519/actor/s0519",
+          "cloud_sha256": "c8c947cb16c388f951c92a8875f619e099a9f7ba3ab04aef2f38a48d5322fa33",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0519",
+          "target_sha256": "d1bfc01523f829351dccbcc4fa711db55be4e5b64c6da8019d5ac177ac9ca46a"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0726/actor/s0726",
+          "cloud_sha256": "c375203d9289f503985f14632a510276bd7b752ab1bb04de831f535619d807dd",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0726",
+          "target_sha256": "415b59fcddfb73a329f283c5585c954504e3f08084caffdc1d5e45a541085fff"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0058",
+          "cloud_sha256": "0490ca5c3215aeb7b74f728423a836e6db117ae4cad97849477c1a1d6a3cf714",
+          "inherited_A_fit": [
+            "s0010",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf",
+          "sid": "s0058",
+          "target_sha256": "2cb6f08f72fa63be1d58475aeb1f63416e4c52c147498ddd2f0c31eca35a16d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0720/actor/s0720",
+          "cloud_sha256": "c0007622bfe0c4b6b95da9a70a3079ca845d8a33d8864d78b780f6919308ffb1",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0720",
+          "target_sha256": "b885d98cb1ed9b623ee025fd12bd158487deb404547c88ce5541f2320aacb179"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0812/actor/s0812",
+          "cloud_sha256": "aa655a03275b43d55aedcd39fb97d2b5a147e622460b5db272175dfea3df50d9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0812",
+          "target_sha256": "a576e77278df52fa31b4068f4e9e4f788dff91ae59c6d5ca2b5fc32ace65aad7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1373/actor/s1373",
+          "cloud_sha256": "8c766787878efee3e69590d8dcd44425344dd0dee1012ba558709bd0ce150193",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1373",
+          "target_sha256": "440b0a8db539a3cf758e03cc707c3c38a350732d8350f731ed55325f4bb78877"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1374/actor/s1374",
+          "cloud_sha256": "f7d034212247449c8f09de756e55bdfba726dc845bb862d20649c232e1da735b",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1374",
+          "target_sha256": "1e3680997ccef36d92bda591a63f1b52a84d27a1c749c7705603ace678819a5c"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1267/actor/s1267",
+          "cloud_sha256": "02b311b7edce3410fb47e482eafa9471a63383207fa15fbb4b927d4d4b3f8977",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1267",
+          "target_sha256": "75fff0c310584a776857703f27fc4ffd4676d1c4c5640359d13f8b9e9ba63ceb"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0358/actor/s0358",
+          "cloud_sha256": "0c6135eadd0a41e042b1fdabf286a5a6d0a3eedc514dd8cd41701ca98247a137",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0358",
+          "target_sha256": "8ff5a08f29c7bb41919a03b16c0d5984ea8a08d528307faf7f18ffae5f6a6d88"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1364/actor/s1364",
+          "cloud_sha256": "ba0c89726a34350478f90a998435141fbc0b020a54d269235465cf563dda1260",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1364",
+          "target_sha256": "0113edc6b9319ef01c8e42630db21c1cee662735987a82533974edcafa656159"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1405/actor/s1405",
+          "cloud_sha256": "373396491984c07a338833e7612ea861a9ca7aee6ab3b1e706862b4110025424",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1405",
+          "target_sha256": "d3ee338b6ac616d90fc7f5eff987b27365cd6a7be908bf723fc7f65da03c6654"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0970/actor/s0970",
+          "cloud_sha256": "ef36002b073069a364521ca713826496e7bb3fad563f402a1447cfb083367934",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0970",
+          "target_sha256": "2149b46869c497cf5f5dfef5c9620a9cdd355eb95619cd34921d9886741e59d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0015",
+          "cloud_sha256": "35a3f05b70fa637de41c89a8cbe0b05fc827670e86fc00cbfb7d9fb4e2b159a9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0015",
+          "target_sha256": "b552b8687b47f27fe6b286845912afcba70be881b45b041da87c80e0030080c3"
+        }
+      ],
+      "frame_rule": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc",
+      "held": [
+        "s0461",
+        "s0703",
+        "s0878",
+        "s1029",
+        "s1391",
+        "s1400",
+        "s1403"
+      ],
+      "inner": [
+        "s0762",
+        "s1379",
+        "s1123",
+        "s0010"
+      ],
+      "part_support": {
+        "0": 15,
+        "1": 15
+      },
+      "route": "fold-1",
+      "source_plan": "daab42b7af12f98f222d94ac667a9d03cc26def12209ed7ca25ba36b3fb73629"
+    },
+    "fold-2": {
+      "bilateral_center_offsets": {
+        "0": [
+          10.226690926294507,
+          -30.597489640025515
+        ],
+        "1": [
+          21.881485829346083,
+          -24.28055127121273
+        ]
+      },
+      "fitting": [
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0461",
+          "cloud_sha256": "82475893047cb611e628a0ac47be25ab476e9d7464a8ced86154bada78a5905d",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60",
+          "sid": "s0461",
+          "target_sha256": "7ac1b5f454b874e0243ce1477e1bc69436b4cddc31be9ec5bc945fd4650696b3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0015",
+          "cloud_sha256": "35a3f05b70fa637de41c89a8cbe0b05fc827670e86fc00cbfb7d9fb4e2b159a9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0015",
+          "target_sha256": "b552b8687b47f27fe6b286845912afcba70be881b45b041da87c80e0030080c3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0703/actor/s0703",
+          "cloud_sha256": "c59aa15f922ee25aa23af848601ff16b056531513ac7db1de241ae8e200031ba",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0703",
+          "target_sha256": "497635f130c6f54255eee7c154809830962fda32a057adaf3892600756695373"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1400/actor/s1400",
+          "cloud_sha256": "b93c208778dfd42f1f11b2b84975bfea8c4ef5d2893e434fa1a51048343da46a",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1400",
+          "target_sha256": "3e052fef772d494eb31826c0b5a060619396fe8d2c6b62a39272c437b8d100f7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0720/actor/s0720",
+          "cloud_sha256": "c0007622bfe0c4b6b95da9a70a3079ca845d8a33d8864d78b780f6919308ffb1",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0720",
+          "target_sha256": "b885d98cb1ed9b623ee025fd12bd158487deb404547c88ce5541f2320aacb179"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1123/actor/s1123",
+          "cloud_sha256": "339c01394eb73de49a37a4bbd82c70522693906619ffba1c190cc0efc581ebb7",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1123",
+          "target_sha256": "628dd0ed13ffa045f75e4c4b554685c001d772afe62e5c69fef2a061f1073780"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1379/actor/s1379",
+          "cloud_sha256": "efb67b414c4d0e276f69e45521120bf77dd816a52ad6eed541ca178baf7e6ce0",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1379",
+          "target_sha256": "52fcc946b16a2bcbf21d4abc22ec1e79e811b257d75efb6a56617ea380e4da16"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1391",
+          "cloud_sha256": "7e66db7787b84cdc8fe5748834fb9286978a268614e55c22f9f8f20f87e6ec94",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361"
+          ],
+          "inherited_model_a": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b",
+          "sid": "s1391",
+          "target_sha256": "50c6c4d7c7ef73b0b50f9efce4141d1f032483e0fb36843f802a648993b85584"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1373/actor/s1373",
+          "cloud_sha256": "8c766787878efee3e69590d8dcd44425344dd0dee1012ba558709bd0ce150193",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1373",
+          "target_sha256": "440b0a8db539a3cf758e03cc707c3c38a350732d8350f731ed55325f4bb78877"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0878",
+          "cloud_sha256": "87d7539cbda5a701fdc4f7aae3bff512dc23f4c19e4cbe1d9eaf5c990daf2a56",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b",
+          "sid": "s0878",
+          "target_sha256": "2d96c1221f8bb38efa35aaa1b23518ed949e75229e1e730038b8937f39273668"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1403/actor/s1403",
+          "cloud_sha256": "ebcc5b1d350fbbb11eefe3dd142b77a6915caab4883559a7fdfe24aef227b557",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1403",
+          "target_sha256": "e283a9956fc31a62c86fe55cb7f108722199eb39bae7d0f9b8d395ca2a8bdfa2"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0762/actor/s0762",
+          "cloud_sha256": "905d07b1daadaba09a37ebc284f51ee45750f63ff724c5a7d5e709fb314b83f4",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0762",
+          "target_sha256": "ff5d79b136ef25df3c6e93d8126a92df90177a23f7ff06615e92db29794a83cb"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1364/actor/s1364",
+          "cloud_sha256": "ba0c89726a34350478f90a998435141fbc0b020a54d269235465cf563dda1260",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1364",
+          "target_sha256": "0113edc6b9319ef01c8e42630db21c1cee662735987a82533974edcafa656159"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0014",
+          "cloud_sha256": "aaeefa45403c9d464db342e8cc13c2a94662387541c83c1880991180d3259fa4",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0014",
+          "target_sha256": "2ebcdbea87e2d8bf45c8622fdf35e8ba500f890b20fa9c71d06d0194aadcafb1"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1267/actor/s1267",
+          "cloud_sha256": "02b311b7edce3410fb47e482eafa9471a63383207fa15fbb4b927d4d4b3f8977",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1267",
+          "target_sha256": "75fff0c310584a776857703f27fc4ffd4676d1c4c5640359d13f8b9e9ba63ceb"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1029/actor/s1029",
+          "cloud_sha256": "c4f6a6e3f80c3ab47dfdfe2b1624264dfd825b12fad92f4defb0360acaff10bb",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1029",
+          "target_sha256": "9513b44ca62d145268b23600e734a47fc9473fc3f51edb26c32cb4799b302da7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0812/actor/s0812",
+          "cloud_sha256": "aa655a03275b43d55aedcd39fb97d2b5a147e622460b5db272175dfea3df50d9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0812",
+          "target_sha256": "a576e77278df52fa31b4068f4e9e4f788dff91ae59c6d5ca2b5fc32ace65aad7"
+        }
+      ],
+      "frame_rule": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc",
+      "held": [
+        "s0010",
+        "s0058",
+        "s0513",
+        "s0519",
+        "s0763",
+        "s0970",
+        "s1405"
+      ],
+      "inner": [
+        "s0358",
+        "s1374",
+        "s1361",
+        "s0726"
+      ],
+      "part_support": {
+        "0": 14,
+        "1": 15
+      },
+      "route": "fold-2",
+      "source_plan": "daab42b7af12f98f222d94ac667a9d03cc26def12209ed7ca25ba36b3fb73629"
+    },
+    "fold-3": {
+      "bilateral_center_offsets": {
+        "0": [
+          10.33107414805487,
+          -30.879501892909527
+        ],
+        "1": [
+          18.278323111143347,
+          -25.352526741897428
+        ]
+      },
+      "fitting": [
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0010",
+          "cloud_sha256": "5ccc96603289b857d4e32e394b510c4bf1885048d85faac7837d79c9bbecc39c",
+          "inherited_A_fit": [
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "5e1f9307a7ad3b06878b2d94f378e7d6f7aff96562515367f35b638489fc5b65",
+          "sid": "s0010",
+          "target_sha256": "92a1e340fe92e2a212a47d660c03799e734d4a7eaa638e4777e15765e4832569"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v8-1-20261206/dataset/actor/s0015",
+          "cloud_sha256": "35a3f05b70fa637de41c89a8cbe0b05fc827670e86fc00cbfb7d9fb4e2b159a9",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0015",
+          "target_sha256": "b552b8687b47f27fe6b286845912afcba70be881b45b041da87c80e0030080c3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0058",
+          "cloud_sha256": "0490ca5c3215aeb7b74f728423a836e6db117ae4cad97849477c1a1d6a3cf714",
+          "inherited_A_fit": [
+            "s0010",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "96bc9b319c5f48d8c004bfbe18b07209df6652d947b1d2ef99c8997c6189fccf",
+          "sid": "s0058",
+          "target_sha256": "2cb6f08f72fa63be1d58475aeb1f63416e4c52c147498ddd2f0c31eca35a16d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0461",
+          "cloud_sha256": "82475893047cb611e628a0ac47be25ab476e9d7464a8ced86154bada78a5905d",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "1158444a15d7e8c94cba5fd3266670ceda07149505274b6b5a61059d8a631d60",
+          "sid": "s0461",
+          "target_sha256": "7ac1b5f454b874e0243ce1477e1bc69436b4cddc31be9ec5bc945fd4650696b3"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0703/actor/s0703",
+          "cloud_sha256": "c59aa15f922ee25aa23af848601ff16b056531513ac7db1de241ae8e200031ba",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0703",
+          "target_sha256": "497635f130c6f54255eee7c154809830962fda32a057adaf3892600756695373"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0720/actor/s0720",
+          "cloud_sha256": "c0007622bfe0c4b6b95da9a70a3079ca845d8a33d8864d78b780f6919308ffb1",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0720",
+          "target_sha256": "b885d98cb1ed9b623ee025fd12bd158487deb404547c88ce5541f2320aacb179"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0762/actor/s0762",
+          "cloud_sha256": "905d07b1daadaba09a37ebc284f51ee45750f63ff724c5a7d5e709fb314b83f4",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0762",
+          "target_sha256": "ff5d79b136ef25df3c6e93d8126a92df90177a23f7ff06615e92db29794a83cb"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s0878",
+          "cloud_sha256": "87d7539cbda5a701fdc4f7aae3bff512dc23f4c19e4cbe1d9eaf5c990daf2a56",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "f4a81f8c21c5f59974b5228370900feab5430b7ce660bca18c4145232813db6b",
+          "sid": "s0878",
+          "target_sha256": "2d96c1221f8bb38efa35aaa1b23518ed949e75229e1e730038b8937f39273668"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s0970/actor/s0970",
+          "cloud_sha256": "ef36002b073069a364521ca713826496e7bb3fad563f402a1447cfb083367934",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s0970",
+          "target_sha256": "2149b46869c497cf5f5dfef5c9620a9cdd355eb95619cd34921d9886741e59d8"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1029/actor/s1029",
+          "cloud_sha256": "c4f6a6e3f80c3ab47dfdfe2b1624264dfd825b12fad92f4defb0360acaff10bb",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1029",
+          "target_sha256": "9513b44ca62d145268b23600e734a47fc9473fc3f51edb26c32cb4799b302da7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1361",
+          "cloud_sha256": "b7dc0c52cdb0d2bc1cd29be04e9cbb1a3a82f16fab0c661c1c1eb42dd32c3699",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1391"
+          ],
+          "inherited_model_a": "37ec54dc15279ed90e1efb8f7220006f457c97abfca14e99e42c7e86f58379f3",
+          "sid": "s1361",
+          "target_sha256": "c946a2ca361f7b866735c8e31f626a484d1a8d91257fc9eef4dc6e8f86bf41d2"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1364/actor/s1364",
+          "cloud_sha256": "ba0c89726a34350478f90a998435141fbc0b020a54d269235465cf563dda1260",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1364",
+          "target_sha256": "0113edc6b9319ef01c8e42630db21c1cee662735987a82533974edcafa656159"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1374/actor/s1374",
+          "cloud_sha256": "f7d034212247449c8f09de756e55bdfba726dc845bb862d20649c232e1da735b",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1374",
+          "target_sha256": "1e3680997ccef36d92bda591a63f1b52a84d27a1c749c7705603ace678819a5c"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-3d-landmark-detection-20261204/actor/s1391",
+          "cloud_sha256": "7e66db7787b84cdc8fe5748834fb9286978a268614e55c22f9f8f20f87e6ec94",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361"
+          ],
+          "inherited_model_a": "386530d04fc8ac7babcc28c6e3cc0923be037e0cd620b8f968a7713aa455475b",
+          "sid": "s1391",
+          "target_sha256": "50c6c4d7c7ef73b0b50f9efce4141d1f032483e0fb36843f802a648993b85584"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1400/actor/s1400",
+          "cloud_sha256": "b93c208778dfd42f1f11b2b84975bfea8c4ef5d2893e434fa1a51048343da46a",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1400",
+          "target_sha256": "3e052fef772d494eb31826c0b5a060619396fe8d2c6b62a39272c437b8d100f7"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1403/actor/s1403",
+          "cloud_sha256": "ebcc5b1d350fbbb11eefe3dd142b77a6915caab4883559a7fdfe24aef227b557",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1403",
+          "target_sha256": "e283a9956fc31a62c86fe55cb7f108722199eb39bae7d0f9b8d395ca2a8bdfa2"
+        },
+        {
+          "cloud": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v10-1-20261207/cases/s1405/actor/s1405",
+          "cloud_sha256": "373396491984c07a338833e7612ea861a9ca7aee6ab3b1e706862b4110025424",
+          "inherited_A_fit": [
+            "s0010",
+            "s0058",
+            "s0461",
+            "s0878",
+            "s1361",
+            "s1391"
+          ],
+          "inherited_model_a": "d496f3c393c5a1603faf08053dc0022c68590d8db0450b11f3937ad36771d7bb",
+          "sid": "s1405",
+          "target_sha256": "d3ee338b6ac616d90fc7f5eff987b27365cd6a7be908bf723fc7f65da03c6654"
+        }
+      ],
+      "frame_rule": "db4f3d2ab77b417d5b26f0cbd25de94b5e5a005ab02fd237a79f9df97358c2fc",
+      "held": [
+        "s0014",
+        "s0358",
+        "s0726",
+        "s0812",
+        "s1123",
+        "s1373",
+        "s1379"
+      ],
+      "inner": [
+        "s0519",
+        "s0513",
+        "s0763",
+        "s1267"
+      ],
+      "part_support": {
+        "0": 15,
+        "1": 15
+      },
+      "route": "fold-3",
+      "source_plan": "daab42b7af12f98f222d94ac667a9d03cc26def12209ed7ca25ba36b3fb73629"
+    }
+  },
+  "V29": "43c92b027507cb233b6927a03d81cde02b22726fa98c1a5d91f2b322e0159055",
+  "V29_frame_selection": "ef8abc715f0375a368fdd8b8d6ef3c953389a8d08f5f536d532dce4df142308e",
+  "inherited": {
+    "v26": "fba9104bd6e051bae8383674068bbea1b69f814f707cd1ca9a2f3da810310ed8",
+    "v27": "6cd1a062ae7eb79386e259792b67f400bf1ccb71a6eb25b50e6d98073dafa36b"
+  }
+}

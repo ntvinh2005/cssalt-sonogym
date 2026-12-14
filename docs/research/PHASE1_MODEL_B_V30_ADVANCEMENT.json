@@ -1,0 +1,164 @@
+[
+  {
+    "arm": "S0",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": false,
+      "history": true,
+      "minimum_joint": false,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": false,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "Selected",
+    "promotion": false
+  },
+  {
+    "arm": "S1",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": true,
+      "history": true,
+      "minimum_joint": true,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": false,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "Selected",
+    "promotion": false
+  },
+  {
+    "arm": "S2",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": false,
+      "history": true,
+      "minimum_joint": true,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": false,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "Selected",
+    "promotion": false
+  },
+  {
+    "arm": "S0",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": false,
+      "history": true,
+      "minimum_joint": false,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": false,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "JLong",
+    "promotion": false
+  },
+  {
+    "arm": "S1",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": true,
+      "history": true,
+      "minimum_joint": false,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": false,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "JLong",
+    "promotion": false
+  },
+  {
+    "arm": "S2",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": true,
+      "history": true,
+      "minimum_joint": false,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": false,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "JLong",
+    "promotion": false
+  },
+  {
+    "arm": "S0",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": false,
+      "history": true,
+      "minimum_joint": true,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": true,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "E0",
+    "promotion": false
+  },
+  {
+    "arm": "S1",
+    "checks": {
+      "E0_both_scopes": true,
+      "arm_local_both_scopes": true,
+      "history": true,
+      "minimum_joint": true,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": true,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "E0",
+    "promotion": false
+  },
+  {
+    "arm": "S2",
+    "checks": {
+      "E0_both_scopes": false,
+      "arm_local_both_scopes": false,
+      "history": true,
+      "minimum_joint": true,
+      "multiple_beneficiaries": true,
+      "no_new_catastrophes": true,
+      "no_strong_case_damage": false,
+      "official_both_scopes": false,
+      "paired_gain": true,
+      "sacrum_and_anchor": true,
+      "tail": true
+    },
+    "model": "E0",
+    "promotion": false
+  }
+]
