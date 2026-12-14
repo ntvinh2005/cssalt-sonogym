@@ -1,0 +1,8 @@
+step,perfect_level,fixed_cluster,candidate,candidate_cases_above_90,whole_records
+E0 archive,25877,25462,24408,29,1189
+V31 scope,26748,26394,25927,35,6484
+Official restored,26748,26420,26073,35,15204
+Fixed membership local repair,26748,26420,26085,35,15284
++ bounded semantic regrouping,26750,26422,26088,35,16573
++ readmission,26750,26422,26091,35,17853
++ connected repair,26750,26450,26091,35,19133

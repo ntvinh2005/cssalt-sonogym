@@ -1,0 +1,17 @@
+case,role,arm,planned,captured,capture_status,registered,correspondence_gain,joint_measured_echo_witness_gain,frames,vertices,home_difference_mm,normal_span_deg,previously_measured_reobserved,transition_frames,transverse_target_frames,articular_target_frames,matched_waypoints,matched_correspondence_gain,matched_previously_measured_reobserved
+s0703,fit,raster,48,48,PASSED,True,0,,48,1324,0.0,10.779734384844096,120,16,16,16,30,0,86
+s0703,fit,complementary,48,30,PARTIAL,True,0,,30,1227,0.0,36.05152079039536,97,16,0,14,30,0,105
+s0720,fit,raster,48,46,PARTIAL,True,0,,46,549,0.0,11.078261186126962,57,16,15,15,29,0,24
+s0720,fit,complementary,48,29,PARTIAL,True,0,,29,501,0.0,33.237963923519864,53,16,0,13,29,0,55
+s1267,fit,raster,48,48,PASSED,True,0,,48,1438,0.0,18.54388173215769,132,16,16,16,30,0,77
+s1267,fit,complementary,48,30,PARTIAL,True,0,,30,1263,0.0,34.54418066929931,88,16,0,14,30,0,92
+s1373,fit,raster,48,42,PARTIAL,True,0,,42,1084,0.0,10.145820318067507,127,15,13,14,27,0,104
+s1373,fit,complementary,48,29,PARTIAL,True,0,,29,895,0.0,32.858644769341645,77,15,0,14,27,0,68
+s1403,fit,raster,48,48,PASSED,True,0,,48,1545,0.0,17.587220711184344,176,16,16,16,29,0,114
+s1403,fit,complementary,48,29,PARTIAL,True,0,,29,1154,0.0,36.898488284971776,73,16,0,13,29,0,74
+s0358,inner,raster,48,43,PARTIAL,True,0,,43,1226,0.0,26.3433638791765,37,15,15,13,27,0,26
+s0358,inner,complementary,48,29,PARTIAL,True,0,,29,1357,0.0,36.73781969005607,76,15,0,14,27,0,68
+s0726,inner,raster,48,42,PARTIAL,True,0,,42,943,0.0,24.085839702074733,75,13,13,16,27,0,68
+s0726,inner,complementary,48,27,PARTIAL,True,0,,27,845,0.0,34.182403777095885,98,13,0,14,27,0,103
+s1374,inner,raster,48,47,PARTIAL,True,0,,47,1161,0.0,10.650525311651693,129,16,15,16,30,0,74
+s1374,inner,complementary,48,30,PARTIAL,True,0,,30,1089,0.0,32.95920421860299,84,16,0,14,30,0,85

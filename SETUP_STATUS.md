@@ -1,5 +1,19 @@
 # Setup status
 
+## 2026-12-14 UTC. Stage 1 Model B V32 Operation 95
+
+The unrestricted whole-map candidate oracle reaches 26,091/28,138. The
+E0 + S1 preservation-constrained oracle reaches 25,243. Simultaneous
+preservation against all three comparators is infeasible in the verified
+inventory. The final actor retains exact E0 + S1 at 23,220/28,138.
+The eight-case acquisition pilot reobserves more previously covered bins
+on matched waypoints but adds zero fixed correspondences and accepts no
+transverse pose. Selector and Model B training gates remain closed.
+Retain A2, archived E0, V30 E0 + S1 and official R2/G0. Phase 1 remains
+open. Clinical validation remains NOT_ESTABLISHED.
+
+[Protocol, outcomes and Pipeline Replay](docs/research/PHASE1_MODEL_B_V32_REPORT.md)
+
 ## 2026-12-14 UTC. Stage 1 Model B V31 observation-aware anatomical reasoning
 
 The official R2/G0 side transfer adds 3,225 fixed lumbar joint bins with

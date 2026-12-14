@@ -174,7 +174,7 @@ async function main() {
   await change("overlay",true);
   await shot("before-s0513-native-overlay");
 
-  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[], decisionCases=[], jointIdentityCases=[], sideRecoveryCases=[], observationCases=[];
+  const rows=[], routingCases=[], numberedRoutingCases=[], checkpointCases=[], jointCases=[], decisionCases=[], jointIdentityCases=[], sideRecoveryCases=[], observationCases=[], operation95Cases=[];
   for (const [id,ratio] of Object.entries(sample)) {
     const frame=await open(after,id,ratio);
     const warped=await live();
@@ -242,7 +242,7 @@ async function main() {
       assert.equal(await read("state.frame"),frame);
       assert.equal(await read("state.reference===null"),true);
       assert.equal(await read('state.data.xyz.length===3*state.data.vertex.length && state.data.methods[state.method].values.length===state.data.vertex.length'),true);
-      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-") && !variant.startsWith("V28-") && !variant.startsWith("V29-") && !variant.startsWith("V30-") && !variant.startsWith("V31-")) {
+      if (requiredVariants.includes(variant) && !["V24","V25"].includes(variant) && !variant.startsWith("V25_1_") && !variant.startsWith("V26-") && !variant.startsWith("V27-") && !variant.startsWith("V28-") && !variant.startsWith("V29-") && !variant.startsWith("V30-") && !variant.startsWith("V31-") && !variant.startsWith("V32-")) {
         await read('setStage(3); $("show-graph").checked=true; drawCloud(); true');
         assert.equal(await read('state.data.graph.length===6*state.data.graphDetails.edges.length'),true);
         assert.equal(await read('state.data.graphDetails.probability.every(row=>row.length===9)'),true);
@@ -682,11 +682,42 @@ async function main() {
       await shot("v31-evaluator");
       console.log("PASS V31 on all 44 cases, registered echo support and separate evaluator loading");
     }
+    if(await read("Boolean(configurations.v32Routing)")){
+      const audit=await read("configurations.v32Routing");
+      const initial=loaded.length;
+      for(const id of await read("Object.keys(configurations.cases).sort()")){
+        for(const mode of audit.modes){
+          await read(`loadCase("${id}","${mode}"); true`);
+          await wait(`state.data.id==="${id}" && state.data.variant==="${mode}" && !state.loading`);
+          assert(await read(`(() => {
+            const d=state.data,n=d.vertex.length,j=d.jointIdentity;
+            return !state.reference && !d.jointIdentityTruth && state.method==="V32Emit" &&
+              d.vertex.every((v,i)=>v===i) && d.xyz.length===3*n &&
+              Object.entries(d.methods).every(([k,m])=>m.values.length===n && m.side.length===n &&
+                d.representations[m.representation].membership.length===n &&
+                j.sideRecovery.restored[k].length===n && d.representationAudit.arms[k].repairEvidence);
+          })()`));
+        }
+        operation95Cases.push(id);
+      }
+      assert.equal(operation95Cases.length,44);
+      assert(!loaded.slice(initial).some(url=>/V32-.*-evaluation\.js$/.test(url)));
+      await read('loadCase("s1372","V32-Repair"); true');
+      await wait('state.data.id==="s1372" && state.data.variant==="V32-Repair" && !state.loading');
+      await read('setStage(3); $("representation-audit").open=true; true');
+      await wait('$("representation-audit-content").textContent.includes("Readmitted measured vertices")');
+      await shot("v32-actor");
+      await read('flipReference(); true');
+      await wait('$("representation-audit-content").textContent.includes("Fixed lumbar joint identity")');
+      assert(loaded.slice(initial).some(url=>/V32-Repair-evaluation\.js$/.test(url)));
+      await shot("v32-evaluator");
+      console.log("PASS V32 132 whole-map views on all 44 anatomies and separate reference loading");
+    }
     console.log("PASS reconstruction comparison modes, separate evaluation layers and per-cloud vertex alignment");
   }
   assert.equal(errors.length,0,JSON.stringify(errors));
   fs.writeFileSync(path.join(evidence,"browser-audit.json"),JSON.stringify({
-    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases,decisionCases,jointIdentityCases,sideRecoveryCases,observationCases},null,2)+"\n");
+    previous,previousImageHeight:contentHeight,cases:rows,mobile,paused,routingCases,numberedRoutingCases,checkpointCases,jointCases,decisionCases,jointIdentityCases,sideRecoveryCases,observationCases,operation95Cases},null,2)+"\n");
   console.log("PASS five recorded cases, native atlas pixel equality, physical ticks, top/middle/bottom echo-overlay grid,"
     +" 44-case catalog, desktop DPR 1, mobile DPR 2, playback, scrub, mode and case switches.");
 }
@@ -695,7 +726,7 @@ const timer=setTimeout(() => {
   console.error("Browser smoke test timed out");
   chrome.kill();
   process.exit(1);
-}, requiredVariants.some(k=>k.startsWith("V31-")) ? 730000 : requiredVariants.some(k=>k.startsWith("V30-")) ? 600000 : requiredVariants.some(k=>k.startsWith("V28-")||k.startsWith("V29-")) ? 440000 : requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
+}, requiredVariants.some(k=>k.startsWith("V32-")) ? 860000 : requiredVariants.some(k=>k.startsWith("V31-")) ? 730000 : requiredVariants.some(k=>k.startsWith("V30-")) ? 600000 : requiredVariants.some(k=>k.startsWith("V28-")||k.startsWith("V29-")) ? 440000 : requiredVariants.some(k=>k.startsWith("V27-")) ? 360000 : requiredVariants.some(k=>k.startsWith("V25_1_")||k.startsWith("V26-")) ? 240000 : requiredVariants.includes("V25") ? 150000 : 75000);
 main().catch(error => {console.error(error);process.exitCode=1;}).finally(async () => {
   clearTimeout(timer);
   await Promise.race([command("Browser.close",{},false).catch(() => {}),

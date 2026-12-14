@@ -905,6 +905,13 @@ async function updateRepresentationAudit(){
     term.textContent=k;value.textContent=v;content.append(term,value);
   }
   add("Measured clusters",ids.length);
+  if(actor.repairEvidence){
+    const q=actor.repairEvidence;
+    add("Readmitted measured vertices",q.readmitted);
+    add("Semantic changes",q.semantic_changes);
+    add("Splits / merges",q.splits+" / "+q.merges);
+    add("Local level changes",q.local_assignments);
+  }
   if(data.jointIdentity){
     const j=data.jointIdentity, input=$("routing-vertex"), select=$("template-variant");
     input.max=data.vertex.length-1;
