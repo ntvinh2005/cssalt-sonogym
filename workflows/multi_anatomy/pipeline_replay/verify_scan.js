@@ -225,8 +225,12 @@ async function verifyV34() {
   await wait('!$("v34-qualified").hidden && $("v34-qualified").textContent.includes("Evaluator event")');
   assert(loaded.some(url=>/v34-frames\/s0726\/robot\/evaluator\.js$/.test(url)));
   await position(false);
-  await wait('document.documentElement.clientWidth===390');
-  assert(await read('$("v34-counting").getBoundingClientRect().width<=390'));
+  await wait('window.innerWidth===390 && window.matchMedia("(max-width:550px)").matches');
+  assert(await read(`(() => {
+    const dialog = $("v34-counting");
+    const r = dialog.getBoundingClientRect();
+    return r.left >= 0 && r.right <= window.innerWidth && dialog.scrollWidth <= dialog.clientWidth + 1;
+  })()`));
   await shot("v34-mobile-counting");
   fs.writeFileSync(path.join(evidence,"v34-browser-audit.json"),JSON.stringify({
     acquisitionAnatomies:cases, alignedFrame:10, mobileWidth:390, evaluatorLoadsOnRequest:true,
