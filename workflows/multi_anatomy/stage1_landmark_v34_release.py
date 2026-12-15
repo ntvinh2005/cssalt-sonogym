@@ -5,11 +5,11 @@ from collections import Counter
 import csv
 import json
 from pathlib import Path
-from shutil import copyfile
 
 import numpy as np
 
-from .stage1_landmark_v6_data import sealed
+from .stage1_landmark_v6_data import check,sealed
+from .stage1_landmark_v33_capture import jsonl
 from run_stage1_confirmation import file_sha256
 from .stage1_landmark_v19_evaluate import write_csv
 from .stage1_landmark_v34_counting import GAP,sequential,spatial
@@ -209,10 +209,72 @@ def checkpoints(out):
         rows.append(dict(model=card["arm"],sha256=digest,parameters=card["parameters"],job=card["job"],
                          runtime_s=card["seconds"],updates=card["updates"],
                          exposure=card["exposure"],unique_centers=card["unique_centers"]))
+    frozen=set()
+    for path in sorted((out/"integration").glob("*-C1.json")):
+        card=sealed(path)
+        digest=card["checkpoint"]
+        if digest not in frozen:
+            rows.append(dict(model="Archived C1 replica",sha256=digest,parameters=None,updates=None,
+                             exposure=None,unique_centers=None))
+            frozen.add(digest)
     selector=out/"nested/selector.json"
     if selector.exists():
         rows.append(dict(model="V34 nested selector",sha256=file_sha256(selector),parameters=None,
                          updates=None,exposure=None,unique_centers=None))
+    return rows
+
+
+def hard_diversity(out):
+    rows=[]
+    for path in sorted((out/"targeted/supervision").glob("s[0-9]*.npz")):
+        case=path.stem
+        card=sealed(path.with_suffix(".json"))
+        check(path,card["arrays"])
+        values=npz(path)
+        poses_path=out/"targeted/acquisition/full"/case/"direct/public/direct_poses.jsonl"
+        check(poses_path,card["verified_pose_manifest"])
+        pose={r["frame"]:r for r in jsonl(poses_path) if r["valid"]}
+        voxel=np.rint(values["xyz"]/1.5).astype(int)
+        _,unique=np.unique(np.column_stack((voxel,values["instance"])),axis=0,return_inverse=True)
+        pairs=values["adjacent_negative_pairs"]
+        unique_pairs=np.unique(np.sort(unique[pairs],axis=1),axis=0)
+        instance_pairs=np.unique(np.sort(values["instance"][pairs],axis=1),axis=0)
+        witnessed=0
+        for site in np.unique(unique):
+            frames=np.unique(values["frame"][unique==site])
+            if len(frames)<2:
+                continue
+            directions=np.asarray([pose[i]["image_rotation"] for i in frames])[:,:,1]
+            if np.any(abs(directions@directions.T)<np.cos(np.deg2rad(20.))):
+                witnessed+=1
+        rows.append(dict(case=case,distinct_qualified_surface_instance_bins=len(np.unique(unique)),
+                         distinct_verified_hard_bins=len(np.unique(unique[values["hard"]])),
+                         observed_anonymous_instances=len(np.unique(values["instance"])),
+                         unique_adjacent_instance_pairs=len(instance_pairs),
+                         unique_adjacent_physical_pairs=len(unique_pairs),
+                         same_surface_bins_with_distinct_verified_planes=witnessed))
+    return rows
+
+
+def nested_lineage(out):
+    root=out/"nested"
+    if not(root/"selector.json").exists():
+        return []
+    plan=sealed(root/"plan.json")
+    rows=[]
+    for route,split in plan["routes"].items():
+        folder=root/route
+        lock=sealed(folder/"candidate_seal.json")
+        for sid,digest in sorted(lock["actors"].items()):
+            actor=sealed(folder/"actors"/sid/"actor.json")
+            if sid in split["fit"] or set(plan["roles"]["held"]) & set(split["fit"]):
+                raise ValueError("The published nested lineage includes excluded anatomy")
+            role=next(role for role in ("fit","inner","held") if sid in plan["roles"][role])
+            rows.append(dict(case=sid,role=role,route=route,upstream_fitting="|".join(split["fit"]),
+                             exact_excluded_case=True,all_outer_held_excluded=True,
+                             model_b=actor["model_b"],reconstruction=actor["cloud"],
+                             graph_fit=lock["priors"],original_actor=actor["source_actor"],
+                             v34_actor=digest,model_c=actor["model_c"]))
     return rows
 
 
@@ -221,14 +283,16 @@ def run(out,destination):
     for src,dst in SUFFIXES.items():
         path=out/src
         if path.exists():
-            copyfile(path,destination/f"PHASE1_MODEL_B_V34_{dst}.csv")
+            (destination/f"PHASE1_MODEL_B_V34_{dst}.csv").write_text(path.read_text())
     compiled={"MODEL_C3":model_c(out),"PRESERVATION":benchmark_preservation(out),
               "CONSTRAINED_ORACLE":constraints(out),"COUNTING_ORACLES":oracle_receipt(out/"observations"),
               "PAIRED_OBSERVATIONS":paired_views(out/"observations"),
-              "SEQ_SENSITIVITY":sensitivity(out),"CHECKPOINTS":checkpoints(out)}
+              "SEQ_SENSITIVITY":sensitivity(out),"CHECKPOINTS":checkpoints(out),"NESTED_LINEAGE":nested_lineage(out),"HARD_DIVERSITY":hard_diversity(out)}
     for key,table in compiled.items():
         if table:
-            write_csv(destination/f"PHASE1_MODEL_B_V34_{key}.csv",table)
+            path=destination/f"PHASE1_MODEL_B_V34_{key}.csv"
+            write_csv(path,table)
+            path.write_text(path.read_text())
     receipt(destination/"PHASE1_MODEL_B_V34_PAIRED_ANATOMY_BOOTSTRAP.json",paired_interval(out))
 
 
