@@ -42,6 +42,18 @@ class SpatialCountingTest(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "requires the SonoGym model runtime")
 class SpatialModelTest(unittest.TestCase):
+    def test_matched_models_consume_normalized_image_dtype(self):
+        import torch
+        from workflows.multi_anatomy.stage1_landmark_v34_c3 import C3, image_input
+        inputs = image_input(np.arange(150*200).reshape(1,200,150))
+        self.assertEqual(inputs.dtype,np.float32)
+        batch = torch.from_numpy(np.repeat(inputs[None,:,None],5,axis=1))
+        relative = torch.zeros((1,4,12))
+        mask = torch.zeros((1,4),dtype=torch.bool)
+        for mode in ("C3-SLIDE","C3-Pose","C3-Spatial"):
+            with torch.inference_mode():
+                self.assertEqual(C3(mode)(batch,relative,mask).shape,(1,3))
+
     def test_relative_pose_context_is_global_frame_invariant(self):
         from workflows.multi_anatomy.stage1_landmark_v34_c3 import spatial_context
         pts = np.array([[0,0,0],[2,1,0],[5,1,3],[2,-4,0]], dtype=float)

@@ -28,7 +28,7 @@ def spatial_context(position, rotations, valid, k=4, radius_mm=24):
 
 def image_input(images):
     arr = np.asarray(images, dtype=np.float32)
-    low, high = np.quantile(arr.reshape(len(arr), -1), [.05, .95], axis=1)
+    low, high = np.quantile(arr.reshape(len(arr), -1), [.05, .95], axis=1).astype(np.float32)
     return np.clip((arr-low[:, None, None])/(high-low).clip(1e-6)[:, None, None], 0., 1.)
 
 
