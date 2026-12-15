@@ -378,14 +378,21 @@ def main():
                 from .stage1_landmark_v26 import targets
 
                 cloud = Path(actor["reconstruction_dir"])
-                target, target_card = targets(v17, fold, case, "D1", cloud)
                 check(cloud / "A_fused.npz", sealed(cloud / "actor.json")["files"]["A_fused.npz"])
                 with np.load(actor_path.with_name("prediction.npz"), allow_pickle=False) as prediction:
-                    np.testing.assert_array_equal(prediction["vertex_index"], target["vertex_index"])
                     np.testing.assert_array_equal(prediction["xyz_mm"], npz(cloud / "A_fused.npz")["xyz_mm"])
+                    if role == "inner":
+                        target, target_card = targets(v17, fold, case, "D1", cloud)
+                        payload_hash = target_card["sha256"]
+                    else:
+                        fixed, payload_hash = reference(v17, case)
+                        np.testing.assert_array_equal(fixed_index(prediction["xyz_mm"], fixed), fixed["E3_fixed_index"])
+                        target = {k: fixed[f"E3_reference_{v}"] for k, v in (("part", "part"), ("owner", "level"), ("side", "side"))}
+                        target["vertex_index"] = fixed["E3_vertex_index"]
+                    np.testing.assert_array_equal(prediction["vertex_index"], target["vertex_index"])
                 ownership, _ = qualified_nodes(actor, target["part"], target["owner"], target["side"], cfg["qualification"])
                 pairs.extend(frozen_pairs(actor_path.parent, actor, ownership, case, f"E3_{role}", "E3 qualified native ownership"))
-                checkpoints[case] = {"prediction_sha256": actor["sha256"], "actor_sha256": stamp["actor_sha256"], "target_sha256": target_card["sha256"]}
+                checkpoints[case] = {"prediction_sha256": actor["sha256"], "actor_sha256": stamp["actor_sha256"], "target_sha256": payload_hash}
     write_csv(a.out / "pairs.csv", pairs)
     write_csv(a.out / "frozen_pair_summary.csv", pairing_summary(pairs))
     write_csv(a.out / "per_anatomy.csv", rows)
