@@ -1,0 +1,17 @@
+case,view,matched,sacrum,gap,bone,unknown,qualified_gap_events
+s0358,longitudinal,68,15,0,27,26,0
+s0358,transverse,68,16,7,15,30,4
+s0703,longitudinal,64,18,0,15,31,0
+s0703,transverse,64,19,7,13,25,4
+s0720,longitudinal,78,21,0,18,39,0
+s0720,transverse,78,20,0,36,22,0
+s0726,longitudinal,61,15,3,16,27,2
+s0726,transverse,61,16,17,23,5,4
+s1267,longitudinal,72,12,3,27,30,1
+s1267,transverse,72,13,14,39,6,5
+s1373,longitudinal,53,9,2,29,13,2
+s1373,transverse,53,9,12,21,11,3
+s1374,longitudinal,69,12,1,27,29,1
+s1374,transverse,69,14,16,27,12,4
+s1403,longitudinal,67,15,4,21,27,4
+s1403,transverse,67,15,14,35,3,4

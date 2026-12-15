@@ -1,0 +1,4 @@
+case,den,baseline,actor,gained,damaged,linked_groups,chosen,qualified_L5S1_frames,C1_true_positive,C1_false_positive,C3_true_positive,C3_false_positive
+s0358,332,285,285,0,0,0,,3,0,0,0,1
+s0726,569,524,524,0,0,0,,2,0,0,0,0
+s1374,713,572,572,0,0,0,,4,0,0,0,0

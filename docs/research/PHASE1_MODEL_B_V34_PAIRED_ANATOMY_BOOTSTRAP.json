@@ -1,0 +1,16 @@
+{
+  "declined_anatomies": 0,
+  "improved_anatomies": 1,
+  "macro_delta": 0.001460838296437802,
+  "macro_delta_95_percentile": [
+    0.0,
+    0.004382514889313406
+  ],
+  "pooled_delta": 0.0018480346861894947,
+  "pooled_delta_95_percentile": [
+    0.0,
+    0.005850672878755902
+  ],
+  "replicates": 10000,
+  "seed": 3401
+}

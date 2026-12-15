@@ -1,0 +1,7 @@
+comparator,domain,prior_shared,lost_shared,lost_off_support,new,lost,preservation,newly_catastrophic,anchor_protected
+E0-S1,full,75923,0,0,52,0,1.0,0,44
+E0-S1,lumbar,23220,0,0,52,0,1.0,0,44
+E0-original,full,72382,0,0,3593,0,1.0,0,44
+E0-original,lumbar,19679,0,0,3593,0,1.0,0,44
+Official-original,full,72288,1146,0,4833,1146,0.9841467463479415,0,37
+Official-original,lumbar,19112,586,0,4746,586,0.9693386354123064,0,37

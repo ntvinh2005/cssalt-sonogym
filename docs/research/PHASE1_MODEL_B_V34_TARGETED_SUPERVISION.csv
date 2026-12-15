@@ -1,0 +1,9 @@
+case,requests,valid,qualified,hard_before_dedup,verified_new_hard,old_qualified,combined_unique_hard,qualified_instances_lower_bound,raw_adjacent_negative_pairs,eligible
+s0703,39,39,1687,24,17,41,51,7,0,False
+s0720,18,18,329,5,2,8,8,3,0,False
+s0762,21,21,1105,41,19,45,61,8,0,False
+s0812,12,12,722,5,3,62,53,4,0,False
+s1029,15,15,222,0,0,9,7,1,0,False
+s1123,9,9,481,1,1,5,6,2,0,False
+s1267,27,27,936,15,8,20,24,3,0,False
+s1364,18,18,840,28,13,29,38,5,820,False

@@ -1,0 +1,3 @@
+case,source_sha256,prepared,used_in_training,prepared_geometry,planned_samples,usable_static,subregion_qualification,preparation_sha256,seconds
+s0477,f91ede7ead2a3b342a9e7733490c4910a9ea3e8c834595f049976a49deeb20b2,True,False,"[243, 243, 404]",915,915,CT crop prepared; measured echo and TP/SAP/SP ownership not qualified.,e7c4822ca9a7afdcbe12a8fc54a7894a1b9128aa7c93a5ddfa550d1ab189cc40,32.39892240986228
+s0859,bc7f224a80a90efaf6658da8e775521373bdc519b1d99004d29dbc09d896c413,True,False,"[241, 241, 450]",915,915,CT crop prepared; measured echo and TP/SAP/SP ownership not qualified.,0bad1b6ce0800875ec6f1303bee55e210bc4f48fbf210f7d517696fba4590f7e,40.00933161564171

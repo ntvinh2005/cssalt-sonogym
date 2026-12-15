@@ -1,0 +1,5 @@
+comparator,status,maximum_correct,dual_bound,repair_choices,same,cross,emitted
+E0-S1,optimal,25356,25356.0,5,5,0,0
+E0-S1+E0-original+Official-original,infeasible,,,0,0,0,0
+E0-original,optimal,25142,25142.0,6,5,0,1
+Official-original,optimal,25401,25401.0,2,2,0,0
