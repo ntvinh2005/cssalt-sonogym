@@ -18,6 +18,7 @@ from .stage1_landmark_v29_review import overlay
 from .stage1_landmark_v31_evaluate import fixed_index
 from .stage1_landmark_v33_nested import V17
 from .stage1_landmark_v33_review import image_png
+from .stage1_landmark_v34_counting import sequential, spatial
 from .stage1_landmark_v34_repair import read_map
 from .stage1_landmark_v81_data import json_value,receipt
 from .stage1_landmark_v92_evaluate import npz
@@ -82,6 +83,18 @@ def add_repairs(root,out,viewer,config):
                     config["methods"][key] = [label,"V34"]
                     options[key] = {**options["V34-Baseline"],"side":packed(side[arm],"i1")}
                     displayed[key] = (old_levels,side[arm],{"kind":label,"groups":[]})
+        integrated = out/"integration"/f"{case}-actor.npz"
+        if integrated.exists():
+            recorded=sealed(integrated.with_suffix(".json"))
+            check(integrated,recorded["arrays"])
+            result=npz(integrated)
+            np.testing.assert_array_equal(result["xyz"],z["xyz_mm"])
+            np.testing.assert_array_equal(result["part"],z["part"])
+            np.testing.assert_array_equal(result["side"],z["side"])
+            key="V34-C3-Supported"
+            config["methods"][key]=["C3-supported pilot decision","V34"]
+            options[key]={**options["V34-Baseline"],"values":packed(result["level"],"u1")}
+            displayed[key]=(result["level"],z["side"],{"kind":"Measured C3 support","groups":[]})
         panels = base["representationAudit"]["arms"]
         panels = {"V34-Baseline":panels["V32Emit"]}
         restored = z["levels"][0] != old_levels
@@ -152,11 +165,15 @@ def scans(out,viewer):
             check(pred,rec["probabilities"])
             if rec["observation"]!=card["observations"]:
                 raise ValueError("Attempted to display predictions on different measured frames")
-            # Prediction logits and counting are actor outputs. The evaluator
-            # copy supplies the same observed-track trace without its labels.
-            d=sealed(pred.with_name("native-evaluator.json"))
-            models[models_dir]=dict(predictions=npz(pred)["probability"].round(5).tolist(),
-                                    tracks=d["tracks"],assignments=d["individual_assignments"])
+            prediction=npz(pred)["probability"]
+            cfg=json.loads(PROTOCOL.read_text())
+            events=np.where(prediction.max(1)>=cfg["c3"]["event_confidence"],prediction.argmax(1),-1)
+            if models_dir=="C3-SLIDE":
+                count,tracks=sequential(events),[]
+            else:
+                count,tracks=spatial(events,-data["position"][:,0],valid=data["valid"],
+                         merge_mm=cfg["pilot"]["merge_mm"],maximum_gap_mm=cfg["pilot"]["max_sweep_discontinuity_mm"])
+            models[models_dir]=dict(predictions=prediction.round(5).tolist(),tracks=tracks,assignments=count.tolist())
         output.setdefault(case,{})[arm]=dict(frames=poses,evaluation=str(evaluator.relative_to(viewer)),models=models)
     return output
 
@@ -193,6 +210,36 @@ def viewer(root,out):
         "configuration":file_sha256(dst/"configurations.js")})
 
 
+def acquisition_receipts(out):
+    """Copy achieved workflow receipts while keeping raw reference anatomy off the review export."""
+    dst=out/"release_receipts"
+    for run in (out/"acquisition",out/"targeted/acquisition"):
+        plan=run/"capture_plan.json"
+        if not plan.exists():
+            continue
+        stamp=sealed(plan)
+        label="pilot" if run==out/"acquisition" else "fitting_virtual"
+        dest=dst/label
+        dest.mkdir(parents=True,exist_ok=True)
+        receipt(dest/"capture_plan.json",stamp)
+        for entry in stamp["entries"]:
+            phase="preflight" if entry["case"] in stamp["preflight_cases"] else "full"
+            path=run/phase/entry["case"]/entry["arm"]
+            target=dest/entry["case"]/entry["arm"]
+            target.mkdir(parents=True,exist_ok=True)
+            for name in ("raster_commands.jsonl","summary.json","exit_code.txt"):
+                if (path/name).is_file():
+                    copy2(path/name,target/name)
+    assets=out/"asset-preparation"
+    if assets.exists():
+        target=dst/"fitting_assets"
+        target.mkdir(parents=True,exist_ok=True)
+        for name in ("prepared_assets.csv","unresolved_ownership_audit.csv",
+                     "assets.json","ownership_audit.json","fit_asset_partition.json"):
+            if (assets/name).exists():
+                copy2(assets/name,target/name)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
@@ -202,6 +249,7 @@ def main():
     if p.action=="viewer":
         viewer(p.root,p.out)
     else:
+        acquisition_receipts(p.out)
         package(p.out,RELEASE,PROTOCOL,"PHASE1_MODEL_B_V34*",extra=("repair","side","observations","c3",
                 "nested","integration","targeted/supervision","release_receipts"))
 
