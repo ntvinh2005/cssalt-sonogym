@@ -1,7 +1,10 @@
 """Restore bilateral geometry, H3 and V27 in the verified V33 nested stacks."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import json
+import multiprocessing
+import os
 from pathlib import Path
 
 import numpy as np
@@ -133,22 +136,37 @@ def create_case(folder, sid, card, data, graph_fit, old, cfg):
 def prepare(old,out,cfg,plan):
     previous = candidates(old,plan)
     receipt(out/"plan.json",plan)
-    for route, split in plan["routes"].items():
-        root = old/route
-        folder = out/route
-        graph_file = root/"graph.json"
-        graph = sealed(graph_file)
-        if graph["fit"]!=split["fit"]:
-            raise ValueError("A held anatomy entered anatomical graph fitting")
-        receipt(folder/"graph.json",graph)
-        saved = {}
-        for sid in split["targets"]:
-            card,data,_,key = previous[sid]
-            if key!=route or sid in split["fit"]:
-                raise ValueError(f"Wrong nested source for {sid}")
-            saved[sid] = create_case(folder,sid,card,data,graph,root,cfg)
-        receipt(folder/"candidate_seal.json",dict(fit=split["fit"],actors=saved,
-                                                 priors=file_sha256(folder/"graph.json")))
+    workers = min(int(os.environ.get("SLURM_CPUS_PER_TASK", "1")),4)
+    with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context("spawn")) as pool:
+        routes = {}
+        for route, split in plan["routes"].items():
+            root = old/route
+            folder = out/route
+            graph_file = root/"graph.json"
+            graph = sealed(graph_file)
+            if graph["fit"]!=split["fit"]:
+                raise ValueError("A held anatomy entered anatomical graph fitting")
+            receipt(folder/"graph.json",graph)
+            saved, jobs = {}, {}
+            for sid in split["targets"]:
+                card,data,digest,key = previous[sid]
+                if key!=route or sid in split["fit"]:
+                    raise ValueError(f"Wrong nested source for {sid}")
+                actor = folder/"actors"/sid/"actor.json"
+                if actor.with_suffix(".sha256").exists():
+                    finished = sealed(actor)
+                    if finished["source_actor"]!=digest:
+                        raise ValueError("Cannot resume a different upstream actor")
+                    check(actor.with_name("maps.npz"),finished["maps"])
+                    saved[sid] = file_sha256(actor)
+                    continue
+                jobs[sid] = pool.submit(create_case,folder,sid,card,data,graph,root,cfg)
+            routes[route]=(split,folder,saved,jobs)
+        for split,folder,saved,jobs in routes.values():
+            for sid,job in jobs.items():
+                saved[sid] = job.result()
+            receipt(folder/"candidate_seal.json",dict(fit=split["fit"],actors=saved,
+                                                     priors=file_sha256(folder/"graph.json")))
 
 
 def compare(root,old,out,plan):
