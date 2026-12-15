@@ -72,6 +72,8 @@ def fit_distribution(path, records, c4):
 
 
 def filtered_prob(p, bias, temperature):
+    if temperature == 1. and not np.any(bias):
+        return p
     return softmax(np.log(np.maximum(p,1e-10))/temperature + bias,axis=1)
 
 
@@ -204,7 +206,7 @@ def utility(rows):
 def run(root, work, out, cfg, c4):
     from .pre_v36_run import csv_output
     path=work/"sonogym-v35"
-    records=sealed(path/"dataset.json")["records"]
+    records=sealed(path/"dataset/dataset.json")["records"]
     hashes=[]
     actual,draws=fit_distribution(path,records,c4)
     sampler=draws/draws.sum()
@@ -254,7 +256,7 @@ def run(root, work, out, cfg, c4):
                            validation_measure=candidates.get(choice))
     receipt(out/"B_policy_lock.json",dict(policies=locked,fit_observations=actual,
               effective_training_draws=draws,selection_domain="direct validation anatomy LOO",
-              executed_sweeps="Same policy transfer. Robot LOO descriptive only.", data=file_sha256(path/"dataset.json")))
+              executed_sweeps="Same policy transfer. Robot LOO descriptive only.", data=file_sha256(path/"dataset/dataset.json")))
     locked=sealed(out/"B_policy_lock.json")["policies"]
     # Delay opening the held inventory and labels until the method is sealed.
     held=[Scan(path,r,ARMS,hashes) for r in records if r["role"]=="held"]
