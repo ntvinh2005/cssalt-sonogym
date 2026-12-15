@@ -201,6 +201,49 @@ async function verifyV33(){
   }
 }
 
+async function verifyV35() {
+  await open(after,"s0519",.4);
+  await read('$("v35-open").click(); true');
+  await wait('$("v35-events").open && $("v35-image").complete && $("v35-image").naturalWidth===150');
+  const cases = await read('Object.keys(window.SONO_V35_INDEX)');
+  assert(cases.includes("s0519"));
+  assert.equal(loaded.some(url=>/v35\/.+\/evaluator\.js$/.test(url)),false);
+  const modes=await read('[...$("v35-domain").options].map(e=>e.value)');
+  assert(modes.includes("direct"));
+  if (modes.includes("sweep")){
+    await read('$("v35-domain").value="sweep"; $("v35-domain").dispatchEvent(new Event("change")); true');
+    await wait('$("v35-image").src.includes("/s0519/sweep/") && $("v35-image").naturalWidth===150');
+  }
+  await read('$("v35-frame").value="10"; $("v35-frame").dispatchEvent(new Event("input")); true');
+  await wait('$("v35-image").src.endsWith("/10.png") && $("v35-image").naturalWidth===150 && $("v35-pose").textContent.includes("relative rotation")');
+  await shot("v35-actor");
+  await read('$("v35-reference").click(); true');
+  await wait('!$("v35-evaluator").hidden && $("v35-evaluator").textContent.includes("Evaluator event")');
+  assert(loaded.some(url=>/v35\/s0519\/.+\/evaluator\.js$/.test(url)));
+  await position(false);
+  await wait('window.innerWidth===390 && window.matchMedia("(max-width:550px)").matches');
+  const layout = await read(`(() => {
+    const dialog=$("v35-events"), {left,right}=dialog.getBoundingClientRect();
+    return {left,right,viewport:window.innerWidth,scroll:dialog.scrollWidth,client:dialog.clientWidth};
+  })()`);
+  assert(layout.left>=0 && layout.right<=layout.viewport && layout.scroll<=layout.client+1,JSON.stringify(layout));
+  await shot("v35-mobile-evaluation");
+  const mapAvailable=await read('Boolean(window.SONO_V35_INDEX.s0519 && $("v35-map"))');
+  if (mapAvailable){
+    await read('$("v35-map").click(); true');
+    await wait('state.data.variant==="V35-Repair" && $("method").value.endsWith("-safeguarded")');
+    assert.equal(loaded.some(url=>/V35-Repair-evaluation\.js$/.test(url)),false);
+    await read('flipReference(); true');
+    await wait('Boolean(state.reference)');
+    assert(loaded.some(url=>/V35-Repair-evaluation\.js$/.test(url)));
+  }
+  fs.writeFileSync(path.join(evidence,"v35-browser-audit.json"),JSON.stringify({
+    acquisitionAnatomies:cases,acquisitionModes:modes,alignedFrame:10,evaluatorLoadsOnRequest:true,
+    repairActor:mapAvailable,repairEvaluator:mapAvailable,mobileLayout:layout,scriptErrors:errors.length
+  },null,2)+"\n");
+  console.log("PASS V35 registered frames, actor repair, on-demand evaluator, and mobile Chromium");
+}
+
 async function verifyV34() {
   await open(after,"s0058",.48);
   await read('loadCase("s0058","V34-Repair"); true');
@@ -248,6 +291,11 @@ async function main() {
   await command("Runtime.enable");
   await command("Network.enable");
   await position(true);
+  if(process.env.SONOGYM_V35_ONLY==="1"){
+    await verifyV35();
+    assert.equal(errors.length,0,JSON.stringify(errors));
+    return;
+  }
   if(process.env.SONOGYM_V34_ONLY==="1"){
     await verifyV34();
     assert.equal(errors.length,0,JSON.stringify(errors));

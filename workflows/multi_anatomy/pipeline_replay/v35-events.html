@@ -1,0 +1,47 @@
+<dialog id="v35-events" aria-labelledby="v35-title">
+  <form method="dialog"><button>Close</button></form>
+  <h2 id="v35-title">Registered anatomical events</h2>
+  <div class="v35-controls">
+    <label>Anatomy <select id="v35-case"></select></label>
+    <label>Acquisition <select id="v35-domain"></select></label>
+    <label><input type="checkbox" id="v35-reference"> Evaluator evidence</label>
+  </div>
+  <label>Frame <input id="v35-frame" min="0" max="0" value="0" type="range"><output id="v35-index"></output></label>
+  <div class="v35-detail">
+    <figure><div class="v35-image">
+      <img width="150" height="200" id="v35-image" alt="Registered B-mode ultrasound">
+      <canvas width="150" height="200" id="v35-overlay" aria-label="Evaluator gap marks" hidden></canvas>
+    </div><figcaption id="v35-event"></figcaption></figure>
+    <div>
+      <canvas id="v35-path" width="450" height="160" aria-label="Calibrated ultrasound trajectory and gap tracks"></canvas>
+      <p id="v35-pose"></p>
+      <p id="v35-track"></p>
+      <p id="v35-links"></p>
+      <p id="v35-evaluator" hidden></p>
+      <button type="button" id="v35-map">Open measured anatomical map</button>
+    </div>
+  </div>
+</dialog>
+<style>
+#v35-events { width:min(810px,calc(100vw - 30px)); max-height:90vh; padding:1rem; }
+.v35-controls { display:flex; flex-wrap:wrap; gap:.65rem; }
+#v35-events label { display:inline-flex; gap:.4rem; align-items:center; }
+.v35-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem; padding-top:.8rem; }
+.v35-detail figure { margin:0; min-width:0; }
+.v35-detail > div { min-width:0; }
+.v35-image { position:relative; width:min(100%,225px); }
+.v35-image img { width:100%; height:auto; display:block; }
+.v35-image canvas { position:absolute; inset:0; width:100%; height:100%; }
+#v35-path { width:100%; height:auto; display:block; border:1px solid #526777; border-radius:6px; }
+#v35-map { white-space:normal; max-width:100%; text-align:left; }
+@media (max-width:550px) {
+  .v35-detail { grid-template-columns:minmax(0,1fr); }
+  .v35-controls { display:grid; grid-template-columns:minmax(0,1fr); }
+  #v35-events .v35-controls label:not(:last-child) {
+    display:grid; grid-template-columns:5.5rem minmax(0,1fr);
+  }
+  .v35-controls select { width:100%; min-width:0; text-overflow:ellipsis; }
+}
+</style>
+<script defer src="v35-index.js"></script>
+<script defer src="v35-events.js"></script>
