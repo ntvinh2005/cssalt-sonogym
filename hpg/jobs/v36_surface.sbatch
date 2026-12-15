@@ -22,6 +22,9 @@ module=workflows.multi_anatomy.v36_surface
 if [[ "$4" == coverage ]]; then
     module=workflows.multi_anatomy.v36_surface_coverage
     set -- "$1" "$2" "$3" "$5"
+elif [[ "$4" == nested ]]; then
+    module=workflows.multi_anatomy.v36_surface_evaluate
+    set -- "$1" "$2" "$3" "$5" --nested-controls
 elif [[ "$4" == adjudicate ]]; then
     module=workflows.multi_anatomy.v36_surface_evaluate
     set -- "$1" "$2" "$3" "$5"

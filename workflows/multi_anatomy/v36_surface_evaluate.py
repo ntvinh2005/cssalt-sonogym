@@ -253,7 +253,8 @@ def run(root,work,out,cfg,actor_dir=None):
         matched=[r for r in qualified if r["in_matched"]]
         e2_matches={r[k] for r in mb if r["route"]==route and r["scope"]=="E2-matched" for k in ("same","adjacent")}
         e2_matched=[r for r in qualified if r["pair"] in e2_matches]
-        for subset,items in (("all",qualified),("matched",matched),("E2-matched",e2_matched)):
+        common_e2=[r for r in qualified if r["e2"] is not None and r["B1_score"] is not None]
+        for subset,items in (("all",qualified),("matched",matched),("E2-matched",e2_matched),("E2-common",common_e2)):
             for arm in ARMS:
                 z=binary(items,arm)
                 comparisons.append(dict(route=route,subset=subset,arm=arm,**z))
@@ -280,7 +281,7 @@ def run(root,work,out,cfg,actor_dir=None):
                 for arm in ARMS:
                     groups.append(dict(route=route,subset=subset,group_by="part_pair",group=part,arm=arm,**binary(sub,arm)))
         for lo,hi in ((0,.15),(.15,.5),(.5,.85),(.85,1.000001)):
-            sub=[r for r in e2_matched if lo<=r["e2"]<hi]
+            sub=[r for r in common_e2 if lo<=r["e2"]<hi]
             for arm in ("B0","B1_ablation","B1"):
                 conditional.append(dict(route=route,e2_band=f"{lo}-{hi}",arm=arm,**binary(sub,arm)))
         for case in sorted({r["case"] for r in rows}):
@@ -318,6 +319,7 @@ if __name__=="__main__":
     for k in ("root","work","result"):
         p.add_argument(k,type=Path)
     p.add_argument("revision")
+    p.add_argument("--nested-controls",action="store_true")
     a=p.parse_args()
     start=perf_counter()
     q=json.loads(PROTOCOL.read_text())
@@ -326,6 +328,12 @@ if __name__=="__main__":
              ownership_min_coverage=None)
     src=a.result/"full"
     out=a.result/"published_distinct"
+    if a.nested_controls:
+        from .v36_surface_consistency import shared_paths
+        intermediate=a.result/"nested_controls"
+        shared_paths(src,intermediate)
+        src=intermediate
+        out=a.result/"final"
     run(a.root,a.work,out,q,src)
     receipt(out/"execution.json",dict(revision=a.revision,job=os.getenv("SLURM_JOB_ID"),seconds=perf_counter()-start,
             source_scores=file_sha256(src/"actor_seal.json"),scheme="V30 native qualified witnesses, distinct reference identities and measured-size representative",
