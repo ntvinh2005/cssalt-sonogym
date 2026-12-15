@@ -1,0 +1,311 @@
+{
+  "E3": {
+    "clean_inner": [
+      "s0014",
+      "s0763",
+      "s1123",
+      "s1400"
+    ],
+    "direct": [
+      "s0010",
+      "s1391",
+      "s1379",
+      "s1373",
+      "s1029",
+      "s0726",
+      "s0519",
+      "s0461",
+      "s0812",
+      "s0878",
+      "s0513",
+      "s0358",
+      "s1405",
+      "s0058",
+      "s0970",
+      "s0703",
+      "s1403"
+    ],
+    "held_overlap": [],
+    "inherited": [
+      "s0014",
+      "s1123",
+      "s0763",
+      "s1400"
+    ],
+    "path": "/blue/lampotan/share/vinhnguyen1/cssalt-sonogym/artifacts/stage1-model-b-v17-20261211/fits/fold-0/E3/checkpoint.pt",
+    "sha256": "f2f667281ca0ac2d94f8d4c89344a5316573e61ed7cf8336baeaa351694a76ae",
+    "upstream_A_dependencies": [
+      "s0010",
+      "s0014",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0726",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1373",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ]
+  },
+  "arms": {
+    "B0": {
+      "checkpoint_sha256": null,
+      "executed_exposure": {},
+      "inner_mean_f1": 0.7,
+      "inner_mean_pq": 0.46030392001706,
+      "selected_exposure": {},
+      "selected_step": 0,
+      "threshold": 0.0,
+      "updates": 0
+    },
+    "B1": {
+      "checkpoint_sha256": null,
+      "executed_exposure": {},
+      "inner_mean_f1": 0.45476190476190476,
+      "inner_mean_pq": 0.2729656867616052,
+      "selected_exposure": {},
+      "selected_step": 0,
+      "threshold": 16.0,
+      "updates": 0
+    },
+    "B2": {
+      "checkpoint_sha256": "b283c311ee2b7ac70c03e18ae10c611c5c1735083b08bee440a21af13227d7c8",
+      "executed_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 46954,
+        "unique_directed_positive_pairs": 48493,
+        "unique_observations": 34010
+      },
+      "inner_mean_f1": 0.5023310023310024,
+      "inner_mean_pq": 0.3288411772709736,
+      "selected_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 46954,
+        "unique_directed_positive_pairs": 48493,
+        "unique_observations": 34010
+      },
+      "selected_step": 500,
+      "threshold": 0.75,
+      "updates": 500
+    },
+    "B3": {
+      "checkpoint_sha256": "f32383f81d288430ba5ae1d5138b35371aee03429acbce2a2ced3508b54d27fe",
+      "executed_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "inner_mean_f1": 0.33333333333333337,
+      "inner_mean_pq": 0.2143524308965355,
+      "selected_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 22877
+      },
+      "selected_step": 250,
+      "threshold": 16.0,
+      "updates": 500
+    },
+    "B3_geometry": {
+      "checkpoint_sha256": "4546a8503ad137bcb9c24a794250b8f483740ab0b06660c6b52b461b8876ead6",
+      "executed_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "inner_mean_f1": 0.33392857142857146,
+      "inner_mean_pq": 0.2020755830827824,
+      "selected_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "selected_step": 500,
+      "threshold": 16.0,
+      "updates": 500
+    },
+    "B4": {
+      "checkpoint_sha256": "b52747c41ecc2a3301589aa8d6b1fad97814ba9b96523ba861f07fc685b96a51",
+      "executed_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "inner_mean_f1": 0.4148351648351648,
+      "inner_mean_pq": 0.27088296327540234,
+      "selected_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "selected_step": 500,
+      "threshold": 24.0,
+      "updates": 500
+    },
+    "B4_geometry": {
+      "checkpoint_sha256": "d9a677c131d7cb983689f6c258421a876a131675e6bcf7f5612b790748c09483",
+      "executed_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "inner_mean_f1": 0.4010989010989011,
+      "inner_mean_pq": 0.26565313649421957,
+      "selected_exposure": {
+        "anatomies": 17,
+        "independent_owner_events": 85,
+        "unique_directed_negative_pairs": 0,
+        "unique_directed_positive_pairs": 0,
+        "unique_observations": 34171
+      },
+      "selected_step": 500,
+      "threshold": 24.0,
+      "updates": 500
+    }
+  },
+  "center": [
+    0.5682264268398285,
+    "family_balanced_mm"
+  ],
+  "fixed_offsets_mm": {
+    "0": 0.0,
+    "1": -10.870920181274414,
+    "2": 10.616941452026367
+  },
+  "overfit": {
+    "B2": {
+      "anatomies": 1,
+      "first_8_mean": 0.9612961634993553,
+      "independent_owner_events": 5,
+      "last_8_mean": 0.42646499350667,
+      "unique_directed_negative_pairs": 3444,
+      "unique_directed_positive_pairs": 3654,
+      "unique_observations": 2275
+    },
+    "B3": {
+      "anatomies": 1,
+      "first_8_mean": 0.06442375341430306,
+      "independent_owner_events": 5,
+      "last_8_mean": 0.03740667551755905,
+      "unique_directed_negative_pairs": 0,
+      "unique_directed_positive_pairs": 0,
+      "unique_observations": 2284
+    },
+    "B3_geometry": {
+      "anatomies": 1,
+      "first_8_mean": 0.19521374255418777,
+      "independent_owner_events": 5,
+      "last_8_mean": 0.11058343295007944,
+      "unique_directed_negative_pairs": 0,
+      "unique_directed_positive_pairs": 0,
+      "unique_observations": 2284
+    },
+    "B4": {
+      "anatomies": 1,
+      "first_8_mean": 0.23147105984389782,
+      "independent_owner_events": 5,
+      "last_8_mean": 0.13103790674358606,
+      "unique_directed_negative_pairs": 0,
+      "unique_directed_positive_pairs": 0,
+      "unique_observations": 2284
+    },
+    "B4_geometry": {
+      "anatomies": 1,
+      "first_8_mean": 0.3769637197256088,
+      "independent_owner_events": 5,
+      "last_8_mean": 0.2325696498155594,
+      "unique_directed_negative_pairs": 0,
+      "unique_directed_positive_pairs": 0,
+      "unique_observations": 2284
+    }
+  },
+  "reason": "E3 output uses different measured geometry, part, side and instance labels from V34. The pilot freezes those fields on E3 and does not authorize cross-reconstruction map transfer.",
+  "safeguarded_emission": "Exact V34",
+  "selected": "B0",
+  "split": {
+    "fit": [
+      "s0010",
+      "s1391",
+      "s1379",
+      "s1373",
+      "s1029",
+      "s0726",
+      "s0519",
+      "s0461",
+      "s0812",
+      "s0878",
+      "s0513",
+      "s0358",
+      "s1405",
+      "s0058",
+      "s0970",
+      "s0703",
+      "s1403"
+    ],
+    "held": [
+      "s0015",
+      "s0720",
+      "s0762",
+      "s1267",
+      "s1361",
+      "s1364",
+      "s1374"
+    ],
+    "inner": [
+      "s0014",
+      "s1123",
+      "s0763",
+      "s1400"
+    ],
+    "outer_fit": [
+      "s0010",
+      "s0014",
+      "s0058",
+      "s0358",
+      "s0461",
+      "s0513",
+      "s0519",
+      "s0703",
+      "s0726",
+      "s0763",
+      "s0812",
+      "s0878",
+      "s0970",
+      "s1029",
+      "s1123",
+      "s1373",
+      "s1379",
+      "s1391",
+      "s1400",
+      "s1403",
+      "s1405"
+    ]
+  }
+}
