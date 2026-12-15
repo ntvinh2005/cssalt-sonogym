@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import numpy as np
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 from run_stage1_confirmation import file_sha256, read_json
 from .stage1_landmark_v6_data import check, sealed
@@ -22,6 +23,7 @@ from .stage1_landmark_v31_evaluate import fixed_index
 from .stage1_landmark_v32_oracle import scores_against
 from .stage1_landmark_v34_repair import read_map
 from .stage1_landmark_v81_data import receipt
+from .stage1_landmark_v92_evaluate import npz
 from .stage1_landmark_v151 import load_stage
 from .stage1_landmark_v160_graph import translations
 from .stage1_model_c_v35_evaluate import load_benchmark
@@ -149,7 +151,7 @@ def score_case(root, v17, archive, case, cfg):
     points = {i: np.asarray(n["vertices"], int) for i, n in nodes.items()}
     point_groups, point_nodes = ownership_points(base, native["level"])
     singletons = {i: i for i in point_groups}
-    prior = load_stage(root, card["stage"])[4]
+    prior = load_stage(root, card["stage"])[4]["prior"]
     spacing = prior["prior"]["spacing"]
     anchor = card["numbering"]["anchor"]
     witness, witness_reason = eligible_landmark(base, card, native, owner, nodes, prior, cfg["witness"])
@@ -185,14 +187,70 @@ def score_case(root, v17, archive, case, cfg):
                   "qualified_clusters": len(owner), "total_clusters": len(nodes),
                   "qualified_owner_points": sum(map(len, point_groups.values()))}
         for tag, (correct, matched) in comparators.items():
-            scored.update({f"{tag}_{k}": value for k, value in
-                           ((f"{scope}_{k}", value) for scope, values in
-                            scores_against(joint, seen, correct, matched, lumbar).items() for k, value in values.items())})
+            changes = scores_against(joint, seen, correct, matched, lumbar)
+            for scope, values in changes.items():
+                scored.update({f"{tag}_{scope}_{k}": value for k, value in values.items()})
         rows.append(scored)
         maps[arm] = levels
     receipt_row = {"reference": ref_hash, "V30": baseline_card["sha256"], "V34": cfg["repair_hashes"][case],
                    "E0": archived_card["sha256"], "official": official_card["sha256"], "actor": source["actor_hash"]}
-    return rows, maps, receipt_row, base["vertex"]
+    pairs = frozen_pairs(actor_path.parent, card, owner, case, "E0", "E0 archived native ownership")
+    return rows, maps, receipt_row, base["vertex"], pairs
+
+
+def frozen_pairs(path, actor, owner, case, representation, qualification):
+    archive = path / "prediction.npz"
+    check(archive, actor["sha256"])
+    data = npz(archive)
+    nodes = {i["id"]: i for i in actor["nodes"]}
+    centers = {i: np.median(data["xyz_mm"][nodes[i]["vertices"]], axis=0) for i in owner}
+    embedding = {i: np.median(data["embedding"][nodes[i]["vertices"]], axis=0) for i in owner}
+    probabilities = actor["probabilities"]
+    relation = probabilities["E2_only"] if "E2_only" in probabilities else probabilities["learned"]
+    e2 = {tuple(sorted(link)): p[4] for link, p in zip(actor["edges"], relation, strict=True)}
+    pairs = []
+    for i, j in combinations(sorted(owner), 2):
+        d = abs(owner[i] - owner[j])
+        if d > 1:
+            continue
+        a, b = sorted((nodes[i]["part"], nodes[j]["part"]))
+        if a == b:
+            continue
+        pairs.append({"anatomy": case, "representation": representation, "qualification": qualification,
+                      "a": i, "b": j, "part_pair": f"{a}-{b}", "same": int(d == 0),
+                      "distance_mm": float(np.linalg.norm(centers[i] - centers[j])),
+                      "longitudinal_mm": abs(nodes[i]["s_common"] - nodes[j]["s_common"]),
+                      "embedding_distance": float(np.linalg.norm(embedding[i] - embedding[j])),
+                      "e2_same": e2.get((i, j))})
+    return pairs
+
+
+def pairing_summary(rows):
+    """Report scores within the same pairs and macro-average within-anatomy AUC."""
+    output = []
+    for rep in sorted({r["representation"] for r in rows}):
+        for view in ("all", "E2_support", "E2_unsupported"):
+            data = [r for r in rows if r["representation"] == rep and (view == "all" or
+                    (r["e2_same"] is not None) == (view == "E2_support"))]
+            for key, sign in (("distance_mm", -1), ("longitudinal_mm", -1), ("embedding_distance", -1), ("e2_same", 1)):
+                selected = [r for r in data if r[key] is not None]
+                truth = [r["same"] for r in selected]
+                if len(set(truth)) < 2:
+                    continue
+                scores = [sign * r[key] for r in selected]
+                aucs = []
+                for subject in sorted({r["anatomy"] for r in selected}):
+                    entries = [r for r in selected if r["anatomy"] == subject]
+                    same = [r["same"] for r in entries]
+                    if len(set(same)) == 2:
+                        aucs.append(roc_auc_score(same, [sign * r[key] for r in entries]))
+                output.append({"representation": rep, "view": view, "score": key,
+                               "pairs": len(truth), "same": sum(truth), "adjacent": len(truth) - sum(truth),
+                               "anatomies_both_classes": len(aucs),
+                               "macro_auc": float(np.mean(aucs)) if aucs else None,
+                               "pooled_auc": roc_auc_score(truth, scores),
+                               "pooled_ap": average_precision_score(truth, scores)})
+    return output
 
 
 def stability(xyz, owner, part, side, lane_bits, rng, case):
@@ -296,15 +354,40 @@ def main():
         centers.extend(details)
     write_csv(a.out / "ownership.csv", supervised)
     write_csv(a.out / "target_stability.csv", centers)
-    rows, seals = [], {}
+    rows, seals, pairs = [], {}, []
     (a.out / "maps").mkdir(exist_ok=True)
     for case in cases:
-        metrics, maps, seals[case], vertex = score_case(a.root, v17, a.v34, case, cfg)
+        metrics, maps, seals[case], vertex, case_pairs = score_case(a.root, v17, a.v34, case, cfg)
         rows.extend(metrics)
+        pairs.extend(case_pairs)
         assert fold_for(plan, case) == metrics[0]["fold"]
         p = a.out / "maps" / f"{case}.npz"
         np.savez_compressed(p, vertex=vertex, **maps)
         seals[case]["oracle_maps"] = file_sha256(p)
+    candidate_lineage = {case: plan["cases"][case]["baseline_fit"] for case in split["fit"] + split["inner"] + split["held"]}
+    checkpoints = {}
+    if not a.preflight:
+        for role in ("inner", "held"):
+            for case in split[role]:
+                source = a.v34.parent / "sonogym-v31" / "actors" / role / fold / case / "B0-12.json"
+                stamp = sealed(source)
+                assert stamp["checkpoint"] == fit_card["checkpoint"]
+                actor_path = Path(stamp["actor_source"]) / "actor.json"
+                check(actor_path, stamp["actor_sha256"])
+                actor = sealed(actor_path)
+                from .stage1_landmark_v26 import targets
+
+                cloud = Path(actor["reconstruction_dir"])
+                target, target_card = targets(v17, fold, case, "D1", cloud)
+                check(cloud / "A_fused.npz", sealed(cloud / "actor.json")["files"]["A_fused.npz"])
+                with np.load(actor_path.with_name("prediction.npz"), allow_pickle=False) as prediction:
+                    np.testing.assert_array_equal(prediction["vertex_index"], target["vertex_index"])
+                    np.testing.assert_array_equal(prediction["xyz_mm"], npz(cloud / "A_fused.npz")["xyz_mm"])
+                ownership, _ = qualified_nodes(actor, target["part"], target["owner"], target["side"], cfg["qualification"])
+                pairs.extend(frozen_pairs(actor_path.parent, actor, ownership, case, f"E3_{role}", "E3 qualified native ownership"))
+                checkpoints[case] = {"prediction_sha256": actor["sha256"], "actor_sha256": stamp["actor_sha256"], "target_sha256": target_card["sha256"]}
+    write_csv(a.out / "pairs.csv", pairs)
+    write_csv(a.out / "frozen_pair_summary.csv", pairing_summary(pairs))
     write_csv(a.out / "per_anatomy.csv", rows)
     groups = {arm: [r for r in rows if r["arm"] == arm] for arm in sorted({r["arm"] for r in rows})}
     summary = []
@@ -326,7 +409,10 @@ def main():
             summary.append(row)
     write_csv(a.out / "summary.csv", summary)
     receipt(a.out / "lineage.json", {"protocol": file_sha256(SPEC), "seed": cfg["seed"], "fold": fold, "split": split,
-            "model_a": plan["model_a"][fold], "E3": fit_card, "artifacts": seals, "preflight": a.preflight})
+            "model_a": plan["model_a"][fold], "E3": fit_card, "E3_pair_actors": checkpoints,
+            "E0_model_a_per_case_fit": candidate_lineage,
+            "E0_routes_touching_outer_held": sorted(case for case, ids in candidate_lineage.items() if set(ids) & set(split["held"])),
+            "artifacts": seals, "preflight": a.preflight})
     if not a.preflight:
         actual = {(r["arm"], r["scope"]): r for r in summary}
         assert actual["O0", "All"]["joint"] == 23272 and actual["V30_E0_S1", "All"]["joint"] == 23220
