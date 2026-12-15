@@ -1,0 +1,7 @@
+example,status,case,route,i,j,b1_frames,b1_lanes,b1_intermediate,diagnostic_frames,measured_png,evaluator_png
+same_connection,rendered,s0727,E0,5,31,11,2,3,182 419,examples/same_connection_measured.png,examples/same_connection_evaluator.png
+adjacent_separation,rendered,s1374,E0,6,23,0,0,0,276 277,examples/adjacent_separation_measured.png,examples/adjacent_separation_evaluator.png
+missing_surface,rendered,s0965,E0,0,28,0,0,0,410 409,examples/missing_surface_measured.png,examples/missing_surface_evaluator.png
+false_connection,rendered,s0915,E0,4,27,6,1,3,695 696,examples/false_connection_measured.png,examples/false_connection_evaluator.png
+incremental_example,rendered,s1403,E0,6,18,0,0,0,698 701,examples/incremental_example_measured.png,examples/incremental_example_evaluator.png
+unchanged_example,rendered,s1379,E0,3,19,7,1,3,552 561,examples/unchanged_example_measured.png,examples/unchanged_example_evaluator.png

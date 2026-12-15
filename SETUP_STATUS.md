@@ -1,5 +1,17 @@
 # Setup status
 
+## 2026-12-15. V36-Pilot physical surface connectivity
+
+Registered cortical measurements provide intermediate routes. On 149 same
+and 149 adjacent E0 pairs matched by distance and coverage, B1 connects
+34 and 31 respectively. Precision is 52.31%, recall 22.82%, and LR+ is
+1.10. Frozen embeddings and available E2 evidence are stronger.
+Decision is NO-GO. No acquisition or training ran. V34 retains
+23,272/28,138 fixed lumbar joint bins. Phase 1 remains open, and
+clinical validation remains `NOT_ESTABLISHED`.
+
+[Connectivity pilot report](docs/research/V36_PILOT_SURFACE_CONNECTIVITY_REPORT.md)
+
 ## 2026-12-15. Pre-V36 evidence before training
 
 The frozen candidate audit reproduces 26,095 unrestricted and 25,356

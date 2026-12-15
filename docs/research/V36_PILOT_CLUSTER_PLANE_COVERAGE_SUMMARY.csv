@@ -1,0 +1,127 @@
+case,route,clusters,route_available,clusters_with_echo,multi_lane_clusters,max_reprojection_mm
+s0010,archived longitudinal raster,48,True,48,42,3.415262900125087e-05
+s0010,complementary,48,False,0,0,
+s0010,robot-transverse,48,False,0,0,
+s0014,archived longitudinal raster,50,True,50,45,3.4219395324576154e-05
+s0014,complementary,50,False,0,0,
+s0014,robot-transverse,50,False,0,0,
+s0015,archived longitudinal raster,43,True,43,41,3.4079575008550306e-05
+s0015,complementary,43,False,0,0,
+s0015,robot-transverse,43,False,0,0,
+s0058,archived longitudinal raster,46,True,46,44,3.3997289584268396e-05
+s0058,complementary,46,False,0,0,
+s0058,robot-transverse,46,False,0,0,
+s0344,archived longitudinal raster,37,True,37,37,3.4012137086522613e-05
+s0344,complementary,37,False,0,0,
+s0344,robot-transverse,37,False,0,0,
+s0461,archived longitudinal raster,50,True,50,48,3.4302696365187374e-05
+s0461,complementary,50,False,0,0,
+s0461,robot-transverse,50,False,0,0,
+s0513,archived longitudinal raster,59,True,59,58,3.407145271767082e-05
+s0513,complementary,59,False,0,0,
+s0513,robot-transverse,59,False,0,0,
+s0519,archived longitudinal raster,39,True,39,36,3.408700845417507e-05
+s0519,complementary,39,False,0,0,
+s0519,robot-transverse,39,False,0,0,
+s0703,archived longitudinal raster,46,True,46,44,3.418716856371776e-05
+s0703,complementary,46,True,39,22,0.0
+s0703,robot-transverse,46,True,34,24,0.0
+s0720,archived longitudinal raster,39,True,39,37,3.4053497762999466e-05
+s0720,complementary,39,True,28,6,0.0
+s0720,robot-transverse,39,True,26,5,0.0
+s0726,archived longitudinal raster,41,True,41,34,3.419839327199611e-05
+s0726,complementary,41,True,28,17,0.0
+s0726,robot-transverse,41,True,27,19,0.0
+s0727,archived longitudinal raster,80,True,80,68,3.401359140432882e-05
+s0727,complementary,80,False,0,0,
+s0727,robot-transverse,80,False,0,0,
+s0762,archived longitudinal raster,45,True,45,45,3.391518610859128e-05
+s0762,complementary,45,False,0,0,
+s0762,robot-transverse,45,False,0,0,
+s0763,archived longitudinal raster,55,True,55,49,3.408651749406296e-05
+s0763,complementary,55,False,0,0,
+s0763,robot-transverse,55,False,0,0,
+s0878,archived longitudinal raster,46,True,46,44,3.40225284136337e-05
+s0878,complementary,46,False,0,0,
+s0878,robot-transverse,46,False,0,0,
+s0885,archived longitudinal raster,43,True,43,41,3.4627286737840285e-05
+s0885,complementary,43,False,0,0,
+s0885,robot-transverse,43,False,0,0,
+s0912,archived longitudinal raster,48,True,48,47,3.4334649194534644e-05
+s0912,complementary,48,False,0,0,
+s0912,robot-transverse,48,False,0,0,
+s0915,archived longitudinal raster,55,True,55,52,3.415157302496359e-05
+s0915,complementary,55,False,0,0,
+s0915,robot-transverse,55,False,0,0,
+s0928,archived longitudinal raster,43,True,43,41,3.4060646575312336e-05
+s0928,complementary,43,False,0,0,
+s0928,robot-transverse,43,False,0,0,
+s0963,archived longitudinal raster,54,True,54,54,3.460549813828221e-05
+s0963,complementary,54,False,0,0,
+s0963,robot-transverse,54,False,0,0,
+s0965,archived longitudinal raster,58,True,58,57,3.410840249550406e-05
+s0965,complementary,58,False,0,0,
+s0965,robot-transverse,58,False,0,0,
+s0970,archived longitudinal raster,50,True,50,49,3.406727382044273e-05
+s0970,complementary,50,False,0,0,
+s0970,robot-transverse,50,False,0,0,
+s1029,archived longitudinal raster,44,True,44,41,2.2055436648724195e-05
+s1029,complementary,44,False,0,0,
+s1029,robot-transverse,44,False,0,0,
+s1123,archived longitudinal raster,65,True,65,59,3.423127543282412e-05
+s1123,complementary,65,False,0,0,
+s1123,robot-transverse,65,False,0,0,
+s1206,archived longitudinal raster,60,True,60,57,3.4070365643332897e-05
+s1206,complementary,60,False,0,0,
+s1206,robot-transverse,60,False,0,0,
+s1233,archived longitudinal raster,41,True,41,39,3.426372227758892e-05
+s1233,complementary,41,False,0,0,
+s1233,robot-transverse,41,False,0,0,
+s1267,archived longitudinal raster,44,True,44,40,3.409656024728693e-05
+s1267,complementary,44,True,35,22,0.0
+s1267,robot-transverse,44,True,33,19,0.0
+s1287,archived longitudinal raster,46,True,46,43,3.410510948091767e-05
+s1287,complementary,46,False,0,0,
+s1287,robot-transverse,46,False,0,0,
+s1361,archived longitudinal raster,31,True,31,25,3.430813184949787e-05
+s1361,complementary,31,False,0,0,
+s1361,robot-transverse,31,False,0,0,
+s1364,archived longitudinal raster,46,True,46,45,3.4059274081115375e-05
+s1364,complementary,46,False,0,0,
+s1364,robot-transverse,46,False,0,0,
+s1372,archived longitudinal raster,56,True,56,53,3.432040795972143e-05
+s1372,complementary,56,False,0,0,
+s1372,robot-transverse,56,False,0,0,
+s1373,archived longitudinal raster,68,True,68,59,3.4013259914940754e-05
+s1373,complementary,68,True,35,22,0.0
+s1373,robot-transverse,68,True,36,22,0.0
+s1374,archived longitudinal raster,49,True,49,49,3.410245075687891e-05
+s1374,complementary,49,True,39,27,0.0
+s1374,robot-transverse,49,True,34,24,0.0
+s1379,archived longitudinal raster,42,True,42,41,3.4239637338784886e-05
+s1379,complementary,42,False,0,0,
+s1379,robot-transverse,42,False,0,0,
+s1383,archived longitudinal raster,50,True,50,49,3.408836779631983e-05
+s1383,complementary,50,False,0,0,
+s1383,robot-transverse,50,False,0,0,
+s1387,archived longitudinal raster,53,True,53,46,3.409130502924555e-05
+s1387,complementary,53,False,0,0,
+s1387,robot-transverse,53,False,0,0,
+s1391,archived longitudinal raster,30,True,30,29,3.220639463474778e-05
+s1391,complementary,30,False,0,0,
+s1391,robot-transverse,30,False,0,0,
+s1395,archived longitudinal raster,47,True,47,44,3.4020473420435114e-05
+s1395,complementary,47,False,0,0,
+s1395,robot-transverse,47,False,0,0,
+s1400,archived longitudinal raster,41,True,41,38,3.406731625370941e-05
+s1400,complementary,41,False,0,0,
+s1400,robot-transverse,41,False,0,0,
+s1403,archived longitudinal raster,42,True,42,39,3.4123746594626195e-05
+s1403,complementary,42,True,26,17,0.0
+s1403,robot-transverse,42,True,27,19,0.0
+s1404,archived longitudinal raster,56,True,56,49,3.433116646709286e-05
+s1404,complementary,56,False,0,0,
+s1404,robot-transverse,56,False,0,0,
+s1405,archived longitudinal raster,52,True,52,48,3.4037506543356196e-05
+s1405,complementary,52,False,0,0,
+s1405,robot-transverse,52,False,0,0,
