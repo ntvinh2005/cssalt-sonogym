@@ -18,6 +18,7 @@ from .stage1_landmark_v92_evaluate import npz
 from .stage1_landmark_v81_data import receipt
 from .stage1_model_c_v35_capture import V15, V17
 from .stage1_model_c_v35_evaluate import load_benchmark
+from .pre_v36_surfaces import observations as surface_observations, predict as surface_predict, projection as surface_projection
 
 V34 = "V34-incumbent"
 ARMS = ("O0", "O1", "O2", "O3", "O4")
@@ -194,6 +195,9 @@ def case_inventory(root, work, case, cfg, prior, out, hashes):
     check(source.with_suffix(".npz"), score["sha256"])
     hashes.append(dict(case=case, path=str(source), sha256=file_sha256(source)))
     observed, side = evidence(root, work, case, base, cfg)
+    surfaces, surface_log = surface_observations(root,work,case,base)
+    for entry in surfaces:
+        hashes.append(dict(case=case,path=f'{entry["label"]}/{entry["source"]}',sha256=entry["hash"]))
     for kind, label, xyz, lanes, token in observed:
         hashes.append(dict(case=case, path=label, sha256=token))
     archives = [(repaired, repair_card)]
@@ -204,7 +208,9 @@ def case_inventory(root, work, case, cfg, prior, out, hashes):
     for z, card in archives:
         mode = card["mode"]
         matches = witnesses(z, observed, cfg)
-        routes[mode] = matches
+        surface_match=surface_projection(base,z,surfaces)
+        routes[mode] = matches | {r["label"]:(None,None,r["frames"],r["lanes"])
+                                  for r in surfaces if r["label"] in surface_match}
         geometry_hash = digest(z["xyz_mm"], z["vertex"], z["part"], z["side"])
         qualified_side = {}
         if side:
@@ -218,7 +224,7 @@ def case_inventory(root, work, case, cfg, prior, out, hashes):
         for n, (record, level) in enumerate(zip(card["records"], z["levels"], strict=True)):
             ident = f'{mode}:{record["id"]}'
             identity = sha256(geometry_hash.encode() + bytes(np.asarray(level, dtype=np.uint8))).hexdigest()
-            sig = signature(z, level, matches, observed, cfg) | qualified_side
+            sig = signature(z, level, matches, observed, cfg) | qualified_side | surface_predict(level,surface_match)
             signatures[ident] = sig
             actor_records.append(dict(id=ident, identity=identity, duplicate=identity in seen, mode=mode,
                                       record=record["id"], row=n, predictions=sig,
@@ -282,7 +288,7 @@ def case_inventory(root, work, case, cfg, prior, out, hashes):
         yes = int((can_test & (ref["side"] == label)).sum())
         if can_test.sum() >= 3 and yes >= .8 * can_test.sum():
             side_outcomes[f"side-{g}"] = label
-    return score, actor_records, score_lookup, after, observed, routes, side_outcomes, base
+    return score, actor_records, score_lookup, after, observed, routes, side_outcomes, base, surfaces, surface_log
 
 
 def compatibility(predictions, observations):
@@ -294,8 +300,9 @@ def audit(root, work, out, cfg, prior):
     lookup = sealed(work / "sonogym-v34/repair/actor_seal.json")["maps"]
     summaries, disagreements, sig_table, headroom, potential, hashes, scenes = [], [], [], [], [], [], []
     tier_scenes = defaultdict(list)
+    surface_export=[]
     for case in sorted(lookup):
-        scene, records, scores, changes, measured, matches, side, base = case_inventory(root, work, case, cfg, prior, out, hashes)
+        scene, records, scores, changes, measured, matches, side, base, surfaces, surface_log = case_inventory(root, work, case, cfg, prior, out, hashes)
         scenes.append(scene)
         incumb = "Repair:emitted"
         unique = [r for r in records if not r["duplicate"]]
@@ -312,14 +319,29 @@ def audit(root, work, out, cfg, prior):
         for k, v in side.items():
             sig_table.append(dict(case=case,signature=k,evidence="side",qualified_frames=None,
                                   independent_lanes=None,associated_frames=None,representations=None,outcome="bilateral and checked"))
-        absolute = {k: v for k,(t,n,v) in observed.items() if t == "absolute"}
-        relative = sorted(((k,n,v) for k,(t,n,v) in observed.items() if t=="relative"), key=lambda row:(-row[1],row[0]))
+        surface_export.extend(surface_log)
+        for r in surfaces:
+            k=r["label"]
+            supported=sum(k in m for m in matches.values())
+            if supported:
+                observed[k]=(r["kind"],r["frames"],5 if r["kind"]=="absolute" else 1)
+            sig_table.append(dict(case=case,signature=k,evidence=r["kind"],qualified_frames=r["frames"],
+                                  independent_lanes=r["lanes"],associated_frames=r["frames"] if supported else 0,
+                                  representations=supported,outcome="paired observed surfaces" if supported else "unavailable"))
+        def preferred(kind):
+            pool=sorted(((k,n,v) for k,(t,n,v) in observed.items() if t==kind),key=lambda row:(-row[1],row[0]))
+            best={}
+            for k,n,v in pool:
+                best.setdefault(k.split("-")[-1],(k,n,v))
+            return list(best.values())
+        absolute = {k:v for k,_,v in preferred("absolute")[:1]}
+        relative = preferred("relative")
         current = {k:v for k,(t,n,v) in observed.items() if t=="actor_absolute"}
         # C1 V21 is the archived, lineage-eligible actor observation, kept separate
         # from clean evaluator information so wrong C1 predictions cannot constrain O4.
         one = {k:v for k,_,v in relative[:1]}
         multi = absolute | {k:v for k,_,v in relative[:(3-len(absolute))]}
-        all_known = absolute | {k:v for k,_,v in relative} | side
+        all_known = {k:v for k,(t,n,v) in observed.items() if t in ("absolute","relative")} | side
         head = scores[incumb]["lumbar"]
         best = max(r["lumbar"] for r in scores.values())
         b = [r for r in unique if scores[r["id"]]["lumbar"] == best]
@@ -380,6 +402,8 @@ def audit(root, work, out, cfg, prior):
                        ("EVIDENCE_SIGNATURES",sig_table),("EVIDENCE_CAPACITY",summaries),
                        ("PROSPECTIVE_OBSERVATION",potential),("A_INPUT_HASHES",hashes)):
         csv_output(out / f"{name}.csv", rows)
+    if surface_export:
+        csv_output(out/"SURFACE_WITNESSES.csv",surface_export)
     marginal = []
     for arm in (*ARMS,"side_only"):
         r = [x for x in summaries if x["arm"]==arm]
