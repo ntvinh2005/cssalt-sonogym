@@ -185,7 +185,9 @@ def safe(scores, reference_tag, den, cfg):
 
 def case_inventory(root, work, case, cfg, prior, out, hashes):
     v32, v34 = (work / f"sonogym-v{v}" for v in (32, 34))
-    base, repaired, repair_card = load_benchmark(v34, case)
+    base, repaired, _ = load_benchmark(v34, case)
+    repair_path = sealed(v34/"repair/actor_seal.json")["maps"][case]
+    repair_card = sealed(Path(repair_path))
     folder, = (v32 / "inventory").glob(f"*/{case}")
     source = v32 / "repair-scores" / folder.parent.name / f"{case}.json"
     score = sealed(source)
@@ -291,6 +293,7 @@ def audit(root, work, out, cfg, prior):
     out.mkdir(parents=True, exist_ok=True)
     lookup = sealed(work / "sonogym-v34/repair/actor_seal.json")["maps"]
     summaries, disagreements, sig_table, headroom, potential, hashes, scenes = [], [], [], [], [], [], []
+    tier_scenes = defaultdict(list)
     for case in sorted(lookup):
         scene, records, scores, changes, measured, matches, side, base = case_inventory(root, work, case, cfg, prior, out, hashes)
         scenes.append(scene)
@@ -327,6 +330,12 @@ def audit(root, work, out, cfg, prior):
             survivors = [r for r in unique if compatibility(r["predictions"],claim)]
             scores_here = [scores[r["id"]] for r in survivors]
             known_ids = {r["id"] for r in survivors}
+            compatible_maps = {r["identity"] for r in survivors}
+            restrictions = defaultdict(list)
+            for r in records:
+                if r["identity"] in compatible_maps or r["id"] == incumb:
+                    restrictions[r["mode"]].append(scores[r["id"]])
+            tier_scenes[arm].append({**scene,"modes":{m:{"map_rows": vals} for m,vals in restrictions.items()}})
             choice = survivors[0]["id"] if claim and len(survivors)==1 and all(k in survivors[0]["predictions"] for k in claim) else incumb
             sel = scores[choice]
             valid = safe(sel,V34,scene["den"],prior) and safe(sel,"E0-S1",scene["den"],prior)
@@ -359,7 +368,14 @@ def audit(root, work, out, cfg, prior):
         result = preservation_oracle(scenes,tags,prior)
         limits["+".join(tags)] = {k:v for k,v in result.items() if k!="witness"}
     receipt(out/"preservation_capacity.json", limits)
+    by_tier=[]
+    for arm, restricted in tier_scenes.items():
+        for tags in (("E0-S1",),(V34,),BASELINES):
+            result=preservation_oracle(restricted,tags,prior)
+            by_tier.append(dict(arm=arm,comparator="+".join(tags),
+              **{k:result.get(k) for k in ("status","correct","dual_bound","case_without_eligible_candidate")}))
     from .pre_v36_run import csv_output
+    csv_output(out/"PRESERVATION_BY_EVIDENCE.csv",by_tier)
     for name, rows in (("CANDIDATE_HEADROOM",headroom),("CANDIDATE_DISAGREEMENTS",disagreements),
                        ("EVIDENCE_SIGNATURES",sig_table),("EVIDENCE_CAPACITY",summaries),
                        ("PROSPECTIVE_OBSERVATION",potential),("A_INPUT_HASHES",hashes)):
