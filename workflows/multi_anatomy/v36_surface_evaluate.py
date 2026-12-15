@@ -45,9 +45,10 @@ def owner(base,ref,g,cfg):
 
 def flatten(case,role,route,r,a,b,ordinal,e2_offset):
     row={k:v for k,v in r.items() if k!="arms"}
-    state="unadjudicated" if a is None or b is None else "same" if a[1]==b[1] else (
+    state="unadjudicated" if a is None or b is None else "same_structure_fragment" if a==b else "same" if a[1]==b[1] else (
         "adjacent" if abs(a[1]-b[1])==1 else "nonadjacent")
-    row.update(case=case,cohort=role,route=route,category=state,owner_i=None if a is None else a[1],
+    key="/".join("-".join(map(str,v)) for v in sorted((a,b))) if state in ("same","adjacent") else None
+    row.update(case=case,cohort=role,route=route,category=state,physical_pair=key,physical_representative=False,owner_i=None if a is None else a[1],
                owner_j=None if b is None else b[1],e2_offset=e2_offset,
                pair=f"{case}/{r['i']}-{r['j']}",in_matched=False,match_id=None)
     available=r["nearest_mm"] is not None
@@ -209,28 +210,46 @@ def run(root,work,out,cfg,actor_dir=None):
         e2=actor["probabilities"].get("E2_only",actor["probabilities"]["learned"])
         e2_actual={tuple(sorted((i,j))):int(np.argmax(x))-4 for (i,j),x in zip(actor["edges"],e2,strict=True)}
         ownership={int(g):owner(base,ref,g,cfg) for g in np.unique(base["membership"]) if g>=0}
+        members,sizes=np.unique(base["membership"],return_counts=True)
+        support=dict(zip(members,sizes))
+        physical={}
+        flat={}
         for route,rows in observed["pairs"].items():
+            flat[route]=[]
             for r in rows:
                 a,b=ownership[r["i"]],ownership[r["j"]]
-                data.append(flatten(case,observed["cohort"],route,r,a,b,cfg["geometry_operating_center_mm"],
-                                    e2_actual.get((r["i"],r["j"]))))
+                z=flatten(case,observed["cohort"],route,r,a,b,cfg["geometry_operating_center_mm"],
+                          e2_actual.get((r["i"],r["j"])))
+                flat[route].append(z)
+                key=z["physical_pair"]
+                if route=="E0" and key:
+                    i,j=r["i"],r["j"]
+                    rank=(-min(support[i],support[j]),-max(support[i],support[j]),i,j)
+                    if key not in physical or rank<physical[key]:
+                        physical[key]=rank
             counts.append(dict(case=case,route=route,cohort=observed["cohort"],**observed["counts"][route],
                                qualified_endpoint_clusters=sum(x is not None for x in ownership.values())))
+        for entries in flat.values():
+            for r in entries:
+                chosen=physical.get(r["physical_pair"])
+                r["physical_representative"]=bool(chosen and chosen[2:]==(r["i"],r["j"]))
+                data.append(r)
         hashes.append(dict(case=case,actor_sha256=h,reference=ref_hash,**observed["inputs"],
                            a2=observed["a2_inputs"]["observations"],a2_checkpoint=observed["a2_inputs"]["checkpoint"]))
     comparisons,groups,ci,operating,curve,conditional,mb,availability,decisions=[],[],[],[],[],[],[],[],[]
     for route in ("E0","A2"):
         rows=[r for r in data if r["route"]==route]
         row_map={r["pair"]:r for r in rows}
+        reps=[r for r in rows if r["physical_representative"]]
         for e2_only in (False,True):
-            matches=match(rows,cfg,e2_only)
+            matches=match(reps,cfg,e2_only)
             for k,r in enumerate(matches):
                 if not e2_only:
                     for side in ("same","adjacent"):
                         row_map[r[side]]["in_matched"]=True
                         row_map[r[side]]["match_id"]=k
                 mb.append(dict(route=route,scope="E2-matched" if e2_only else "matched",match_id=k,**r))
-        qualified=[r for r in rows if r["category"] in ("same","adjacent")]
+        qualified=reps
         matched=[r for r in qualified if r["in_matched"]]
         e2_matches={r[k] for r in mb if r["route"]==route and r["scope"]=="E2-matched" for k in ("same","adjacent")}
         e2_matched=[r for r in qualified if r["pair"] in e2_matches]
@@ -265,7 +284,7 @@ def run(root,work,out,cfg,actor_dir=None):
             for arm in ("B0","B1_ablation","B1"):
                 conditional.append(dict(route=route,e2_band=f"{lo}-{hi}",arm=arm,**binary(sub,arm)))
         for case in sorted({r["case"] for r in rows}):
-            labels=("all","same","adjacent","unadjudicated","nonadjacent")
+            labels=("all","same","adjacent","unadjudicated","nonadjacent","same_structure_fragment")
             for label in labels:
                 rs=[r for r in rows if r["case"]==case and (label=="all" or r["category"]==label)]
                 availability.append(dict(route=route,case=case,category=label,pairs=len(rs),**{
@@ -306,8 +325,8 @@ if __name__=="__main__":
     q.update(ownership_min_points=published["minimum_cluster_vertices"],ownership_purity=published["minimum_owner_purity"],
              ownership_min_coverage=None)
     src=a.result/"full"
-    out=a.result/"published_native"
+    out=a.result/"published_distinct"
     run(a.root,a.work,out,q,src)
     receipt(out/"execution.json",dict(revision=a.revision,job=os.getenv("SLURM_JOB_ID"),seconds=perf_counter()-start,
-            source_scores=file_sha256(src/"actor_seal.json"),scheme="V30 native qualified witness rule with coherent part and side",
+            source_scores=file_sha256(src/"actor_seal.json"),scheme="V30 native qualified witnesses, distinct reference identities and measured-size representative",
             ownership={k:v for k,v in q.items() if k.startswith("ownership_")}))

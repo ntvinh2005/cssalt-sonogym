@@ -33,7 +33,7 @@ def selections(rows):
     )
     used=set()
     for label,condition in predicates:
-        eligible=[r for r in rows if r["category"] in ("same","adjacent") and condition(r)]
+        eligible=[r for r in rows if r["physical_representative"] and condition(r)]
         ordered=sorted(eligible,key=lambda r:(r["route"]!="E0",not r["in_matched"],
                           (r["case"],r["i"],r["j"]) in used,r["center_mm"],r["pair"]))
         if ordered:
