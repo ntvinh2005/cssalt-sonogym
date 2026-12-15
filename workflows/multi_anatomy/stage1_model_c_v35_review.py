@@ -180,9 +180,14 @@ def main():
                 base=a.out/stage/phase/e["case"]/e["arm"]
                 dest=target/e["case"]/e["arm"]
                 dest.mkdir(parents=True,exist_ok=True)
-                for f in ("summary.json","raster_commands.jsonl","exit_code.txt"):
+                plan=a.out/stage/"plans"/e["case"]/e["arm"]/"protocol.yaml"
+                check(plan,e["protocol"])
+                copy2(plan,dest/"protocol.yaml")
+                copy2(plan.with_suffix(".sha256"),dest/"protocol.sha256")
+                for f in ("summary.json","raster_commands.jsonl","exit_code.txt",
+                          "public/frames.jsonl","public/direct_poses.jsonl"):
                     if (base/f).is_file():
-                        copy2(base/f,dest/f)
+                        copy2(base/f,dest/Path(f).name)
         package(a.out,RELEASE,PROTOCOL,"PHASE1_MODEL_C_V35*",
                 extra=("audit","audit_surfaces","dataset","models","release_receipts"))
 

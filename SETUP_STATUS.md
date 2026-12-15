@@ -1,5 +1,19 @@
 # Setup status
 
+## 2026-12-15. Stage 1 Model C V35 learned anatomical event counting
+
+The verified fitting inventory has 2,960 labeled images and 42 physical
+gaps across 12 anatomies. C4 trains the association and relative event
+heads. On the V34 robot observations correct anonymous event association
+raises correct ordinal assignments from 16/89 to 65/89, and observed
+adjacency raises those to 69/89. Actual C4 counts zero of three eligible
+validation routes. The held routes provide no complete observed sweep.
+The actor changes zero measured vertices and gains zero fixed joint bins
+with zero damage. The V34 research incumbent remains at 23,272/28,138.
+Phase 1 remains open. Clinical validation remains `NOT_ESTABLISHED`.
+
+[Report, CSVs and Pipeline Replay](docs/research/PHASE1_MODEL_C_V35_REPORT.md)
+
 ## 2026-12-14 UTC. Stage 1 Model B V33 information foundation
 
 The guarded robot acquires 14/16 transverse frames within the calibrated

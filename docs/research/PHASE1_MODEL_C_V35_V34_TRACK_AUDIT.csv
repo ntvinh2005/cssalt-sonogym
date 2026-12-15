@@ -1,0 +1,7 @@
+case,mode,gap_tracks,duplicates,merged,spurious,unadjudicated_tracks,false_gap_frames,unadjudicated_gap_frames,true_gap_frames,track_false_members,missed
+s0358,published,13,5,2,2,4,13,14,6,13,0
+s0358,qualified_gap_only,13,1,0,4,4,13,14,6,13,0
+s0726,published,5,3,0,0,0,1,1,4,1,3
+s0726,qualified_gap_only,5,2,0,1,0,1,1,4,1,3
+s1374,published,3,1,0,0,1,0,1,4,0,3
+s1374,qualified_gap_only,3,1,0,0,1,0,1,4,0,3

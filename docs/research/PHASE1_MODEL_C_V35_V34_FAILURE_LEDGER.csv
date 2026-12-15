@@ -1,0 +1,41 @@
+case,event,pose_range_overlaps,proxy_available,track_fragments,track_merged,visibility_windows,qualified,detected,correct_O2,correct_O3,diagnosis
+s0358,1,True,True,1,False,3,True,True,3,3,instance association
+s0358,2,True,True,1,False,1,True,True,1,1,instance association
+s0358,3,True,True,1,False,1,True,True,1,1,instance association
+s0358,4,True,True,2,False,2,True,True,0,2,same gap split
+s0358,5,True,True,0,False,0,False,False,0,0,echo visibility unadjudicated
+s0703,1,True,True,,,1,True,,1,1,instance association
+s0703,2,True,True,,,2,True,,2,2,instance association
+s0703,3,True,True,,,1,True,,1,1,instance association
+s0703,4,True,True,,,2,True,,0,2,instance association
+s0703,5,True,True,,,1,False,,0,0,ownership qualification
+s0720,1,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s0720,2,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s0720,3,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s0720,4,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s0720,5,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s0726,1,True,True,2,False,2,True,True,0,0,same gap split
+s0726,2,True,True,0,False,3,True,False,0,0,classification
+s0726,3,True,True,2,False,3,True,True,0,0,same gap split
+s0726,4,True,True,0,False,6,True,False,0,0,classification
+s0726,5,True,True,0,False,2,True,False,0,0,classification
+s1267,1,True,True,,,6,True,,6,6,instance association
+s1267,2,True,True,,,5,True,,5,5,instance association
+s1267,3,True,True,,,4,True,,4,4,instance association
+s1267,4,True,True,,,3,True,,3,3,instance association
+s1267,5,True,True,,,2,True,,1,1,instance association
+s1373,1,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s1373,2,True,True,,,2,False,,0,0,ownership qualification
+s1373,3,True,True,,,4,True,,0,0,missing sacrum
+s1373,4,True,True,,,0,False,,0,0,echo visibility unadjudicated
+s1373,5,True,True,,,3,True,,0,0,missing sacrum
+s1374,1,True,True,0,False,4,True,False,4,4,classification
+s1374,2,True,True,2,False,8,True,True,8,8,same gap split
+s1374,3,True,True,0,False,4,True,False,4,4,classification
+s1374,4,True,True,0,False,4,True,False,4,4,classification
+s1374,5,True,True,0,False,0,False,False,0,0,echo visibility unadjudicated
+s1403,1,True,True,,,5,True,,5,5,instance association
+s1403,2,True,True,,,5,True,,5,5,instance association
+s1403,3,True,True,,,5,True,,5,5,instance association
+s1403,4,True,True,,,2,True,,2,2,instance association
+s1403,5,False,True,,,0,False,,0,0,acquisition range
