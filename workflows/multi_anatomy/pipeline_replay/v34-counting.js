@@ -74,9 +74,14 @@
       + " mm · pass " + (frame.lane + 1) + " · measured image plane " + frame.plane.toFixed(1) + "°";
     get("classifier").textContent = predicted ? ["Sacrum","Gap","Bone"].map((k,p)=> k + " "
       + (100*predicted[p]).toFixed(1) + "%").join(" · ") : "No C3 prediction for this observation";
-    get("count").textContent = t ? ("Gap track " + t.relative_track + " · " + (n ? "absolute count " + n :
-      "absolute count unresolved") + " · " + t.frames.length + " observations") :
-      (n ? "Sequential count " + n : "No emitted gap count");
+    const countLabels = ["","L5–S1","L4–L5","L3–L4","L2–L3","L1–L2"];
+    const countStatus = n ? countLabels[n] : "absolute count unresolved";
+    const alternatives = t?.ordinal_hypotheses.map(k => countLabels[k]).filter(Boolean);
+    get("count").textContent = t ? ("Gap track " + t.relative_track + " · " + countStatus
+      + " · " + (t.frames.length-1) + " additional observations"
+      + (n ? "" : " · " + t.absolute_reason.replaceAll("_"," ")
+         + (alternatives.length ? " · possible " + alternatives.join(", ") : ""))) :
+      (n ? "Sequential count " + countLabels[n] : "No emitted gap count");
     get("qualified").hidden = !truth;
     if (truth) {
       get("qualified").textContent = "Evaluator event " + truth.label + " · visible first-interface columns "
@@ -127,9 +132,14 @@
     if (data[selectedCase]) { cases.value = selectedCase; changeCase(); }
     dialog.showModal();
   });
-  get("repair").addEventListener("click",() => {
+  get("repair").addEventListener("click",async () => {
     dialog.close();
-    void loadCase(cases.value, "V34-Repair");
+    await loadCase(cases.value, "V34-Repair");
+    const selected = document.querySelector("#method");
+    if ([...selected.options].some(o => o.value === "V34-C3-Supported")) {
+      selected.value = "V34-C3-Supported";
+      selected.dispatchEvent(new Event("change"));
+    }
   });
   for (const [element, event, fn] of [[cases,"change",changeCase],[arms,"change",changeArm],
     [model,"change",draw],[slider,"input",draw],[reference,"change",changeReference]]) {
