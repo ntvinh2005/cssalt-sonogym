@@ -64,7 +64,7 @@ def cloud(ax,xyz,member,i,j,path,u,v,owners=None):
     ax.legend(fontsize=7,loc="best")
 
 
-def render(root,work,out,rows,cfg):
+def render(root,work,out,rows,cfg,actor_dir):
     folder=out/"examples"
     folder.mkdir(exist_ok=True)
     dataset=sealed(root/A3/"dataset.json")
@@ -74,7 +74,7 @@ def render(root,work,out,rows,cfg):
             manifest.append(dict(example=label,status="No qualified example"))
             continue
         case,route,i,j=(r[k] for k in ("case","route","i","j"))
-        card=sealed(out/"actor"/f"{case}.json")
+        card=sealed(actor_dir/"actor"/f"{case}.json")
         pair=next(z for z in card["pairs"][route] if (z["i"],z["j"])==(i,j))
         pose,_=public_pose(root,case,dataset)
         base,_,_,e0,_=existing(root,work,case,pose)
@@ -96,7 +96,7 @@ def render(root,work,out,rows,cfg):
             ax.imshow(im,cmap="gray",vmin=0,vmax=max(.001,float(np.quantile(im,.99))))
             active=using[frame[using]==k]
             ax.scatter(raw["pixel_col"][active],raw["pixel_row"][active],s=10,
-                       c=GREEN if len(hits) else BLUE,facecolors="none",linewidth=.7)
+                       edgecolors=GREEN if len(hits) else BLUE,facecolors="none",linewidth=.7)
             examples="path echo hits" if len(hits) else "endpoint echoes"
             ax.set(title=f"Archived frame {pose['frame'][k]} · lane {pose['lane'][k]} · {examples}",
                    xlabel="image column",ylabel="image row")

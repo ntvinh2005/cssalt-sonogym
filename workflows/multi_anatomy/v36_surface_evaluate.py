@@ -32,7 +32,7 @@ def owner(base,ref,g,cfg):
     side=ref["E0_reference_side"][take]
     declared=base["part"][take]
     valid=(level>0)&(level<=5)&np.isin(part,(0,1,2))
-    if (valid.sum()<cfg["ownership_min_points"] or valid.mean()<cfg["ownership_min_coverage"]):
+    if (valid.sum()<cfg["ownership_min_points"] or (cfg["ownership_min_coverage"] is not None and valid.mean()<cfg["ownership_min_coverage"])):
         return None
     keys=np.column_stack((part[valid],level[valid],np.where(part[valid]==2,2,side[valid])))
     labels,counts=np.unique(keys,axis=0,return_counts=True)
@@ -188,13 +188,15 @@ def boot(rows,cfg):
     return output
 
 
-def run(root,work,out,cfg):
-    cards=sealed(out/"actor_seal.json")
+def run(root,work,out,cfg,actor_dir=None):
+    actor_dir=out if actor_dir is None else actor_dir
+    out.mkdir(parents=True,exist_ok=True)
+    cards=sealed(actor_dir/"actor_seal.json")
     data=[]
     counts=[]
     hashes=[]
     for case,h in sorted(cards.items()):
-        f=out/"actor"/f"{case}.json"
+        f=actor_dir/"actor"/f"{case}.json"
         check(f,h)
         observed=sealed(f)
         ref,ref_hash=reference(root/V17,case)
@@ -282,7 +284,30 @@ def run(root,work,out,cfg):
     for name,rows in (("PAIR_MEASUREMENTS",data),("SURFACE_AVAILABILITY",availability),("ARCHIVE_AND_PROVENANCE",counts),
                       ("MATCHES",mb),("COMPARISON",comparisons),("ANATOMY_AND_PART",groups),("BOOTSTRAP",ci),
                       ("E2_CONDITIONAL",conditional),("MATCHED_RECALL",operating),("PR_CURVES",curve),("INPUT_HASHES",hashes)):
-        table(out/f"{name}.csv",rows)
+        fields=["route","scope","match_id","case","part_pair","same","adjacent","cost"] if name=="MATCHES" and not rows else None
+        table(out/f"{name}.csv",rows,fields)
     receipt(out/"decision.json",dict(primary=decisions[0],supplemental=decisions[1],case_split="only outside fitting preflight"))
     from .v36_surface_review import render
-    render(root,work,out,data,cfg)
+    render(root,work,out,data,cfg,actor_dir)
+
+if __name__=="__main__":
+    import argparse, json, os
+    from time import perf_counter
+    from .v36_surface import PROTOCOL
+
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("root","work","result"):
+        p.add_argument(k,type=Path)
+    p.add_argument("revision")
+    a=p.parse_args()
+    start=perf_counter()
+    q=json.loads(PROTOCOL.read_text())
+    published=json.loads(Path("experiments/multi_anatomy/stage1_model_b_v30/protocol.json").read_text())["graph"]
+    q.update(ownership_min_points=published["minimum_cluster_vertices"],ownership_purity=published["minimum_owner_purity"],
+             ownership_min_coverage=None)
+    src=a.result/"full"
+    out=a.result/"published_native"
+    run(a.root,a.work,out,q,src)
+    receipt(out/"execution.json",dict(revision=a.revision,job=os.getenv("SLURM_JOB_ID"),seconds=perf_counter()-start,
+            source_scores=file_sha256(src/"actor_seal.json"),scheme="V30 native qualified witness rule with coherent part and side",
+            ownership={k:v for k,v in q.items() if k.startswith("ownership_")}))
