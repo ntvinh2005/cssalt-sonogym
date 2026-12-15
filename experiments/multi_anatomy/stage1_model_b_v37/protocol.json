@@ -1,0 +1,13 @@
+{
+  "starting_revision": "690f66622ec51e073f40727b04f95090e0a6aeb2",
+  "v17": "stage1-model-b-v17-20261211",
+  "pilot_fold": "fold-0",
+  "seed": 37,
+  "qualification": {"minimum_cluster_vertices": 6, "minimum_owner_purity": 0.8},
+  "witness": {"valid_boundary_agreement_mm": 8, "observed_L5_band_mm": 12},
+  "graph": {"anchor_margin": 0.5, "absolute_anchor_limit": 3.0},
+  "component_radius_mm": 3,
+  "minimum_family_points": 6,
+  "screen_bins": 300,
+  "screen_anatomies": 3
+}
