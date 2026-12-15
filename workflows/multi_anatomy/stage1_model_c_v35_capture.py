@@ -32,15 +32,17 @@ def resolve(root, case):
                 plan = yaml.safe_load(p.read_text())
                 package = folder/"packages"/case
                 if not package.is_dir():
-                    choices = list(folder.glob(f"**/{case}/manifest.json"))
-                    choices = [c.parent for c in choices if (c.parent/"combined_label_map.nii.gz").is_file()]
-                    if not choices:
-                        for name in (folder/"matched"/case, folder/"matched"/"packages"/case):
-                            if (name/"manifest.json").is_file():
-                                choices.append(name)
+                    inventory=sealed(root/"stage1-model-b-v5-20261204/inventory.json")
+                    sources=inventory["anatomies"].get(case,{}).get("assets",{})
+                    choices=[]
+                    for asset,digest in sources.items():
+                        label=Path(asset)
+                        if label.name=="combined_label_map.nii.gz" and (label.parent/"manifest.json").is_file():
+                            check(label,digest)
+                            choices.append(label.parent)
                     if len(choices)!=1:
                         continue
-                    package = choices[0]
+                    package=choices[0]
                 return p, package, plan
     return None
 
