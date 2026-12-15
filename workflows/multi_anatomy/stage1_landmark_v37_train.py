@@ -87,7 +87,7 @@ def prepare(root, parent, v17, fold, sid, role, encoder, device):
     np.testing.assert_array_equal(stage["member"], pred["membership"])
     np.testing.assert_array_equal(stage["vertex_index"], pred["vertex_index"])
     item.update(pred=pred, side=stage["S1"], card=card, lineage={"s1": stamp["arrays"],
-                "actor": stamp["actor_sha256"], "prediction": card["sha256"]})
+                "actor": stamp["actor_sha256"], "upstream_prediction": card["sha256"]})
     return item
 
 

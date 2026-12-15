@@ -103,7 +103,7 @@ def viewer(root, out):
     cfg["methods"].update({f"V37-{name}": [label, "V37"] for name, label in LABELS.items()})
     pilot = out / "pilot"
     lock = sealed(pilot / "selection_lock.json")
-    seals = sealed(pilot / "predictions_lock.json")
+    seals = sealed(pilot / "predictions_replay_lock.json")
     manifest = {}
     for sid in lock["split"]["held"]:
         manifest[sid] = export_case(dest / "cases" / sid, sid, root, pilot, seals[sid])

@@ -9,11 +9,15 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+from run_stage1_confirmation import file_sha256, read_json
 from .stage1_landmark_v6_data import check, sealed
 from .stage1_landmark_v19_evaluate import write_csv
 from .stage1_landmark_v29_evaluate import reference
 from .stage1_landmark_v29_metrics import compare_fixed, fields
 from .stage1_landmark_v31_evaluate import fixed_index
+from .stage1_landmark_v37_audit import SPEC
+from .stage1_landmark_v37_train import partition
+from .stage1_landmark_v151 import load_stage
 from .stage1_landmark_v81_data import receipt
 from .stage1_landmark_v92_evaluate import npz
 
@@ -95,10 +99,54 @@ def cluster_translation(index, pred, arm, truth):
     return int((mapped & lumbar).sum()), int((joint & lumbar).sum()), int((lumbar & qualifying).sum())
 
 
+def recover_seal(out, v17, lock):
+    """Verify retained pilot arrays and recover file hashes from the original job output."""
+    pilot = out / "pilot"
+    sources = sealed(pilot / "predictions_lock.json")
+    recovered = {}
+    cfg = read_json(SPEC)
+    fold = cfg["pilot_fold"]
+    prior = load_stage(v17.parent, fold)[4]["prior"]
+    arms = list(lock["arms"])
+    for role in ("inner", "held"):
+        for case in lock["split"][role]:
+            source = sources[case]
+            parent = out.parent / "sonogym-v31" / "actors" / role / fold / case
+            archived = sealed(parent / "B0-12.json")
+            check(parent / "B0-12.npz", source["s1"])
+            stage = npz(parent / "B0-12.npz")
+            upstream = Path(archived["actor_source"])
+            check(upstream / "actor.json", source["actor"])
+            card = sealed(upstream / "actor.json")
+            upstream_prediction = source.get("upstream_prediction", source["prediction"])
+            if upstream_prediction != card["sha256"]:
+                raise ValueError("Upstream hash differs from the archived E3 actor")
+            check(upstream / "prediction.npz", upstream_prediction)
+            original = npz(upstream / "prediction.npz")
+            file = pilot / "predictions" / f"{role}-{case}.npz"
+            data = npz(file)
+            for k, v in (("xyz_mm", "xyz_mm"), ("vertex", "vertex_index"), ("part", "semantic"),
+                         ("membership", "membership"), ("B0_level", "level")):
+                np.testing.assert_array_equal(data[k], original[v])
+            np.testing.assert_array_equal(data["side"], stage["S1"])
+            for arm in arms:
+                remap, level, _ = partition({"card": card, "pred": original, "cfg": cfg, "prior": prior},
+                                            arm, data[f"{arm}_vector"], lock["arms"][arm]["threshold"])
+                np.testing.assert_array_equal(data[f"{arm}_level"], level)
+                np.testing.assert_array_equal(data[f"{arm}_groups"],
+                                              [remap.get(int(i), -1) for i in original["membership"]])
+            digest = file_sha256(file)
+            if "upstream_prediction" in source and digest != source["prediction"]:
+                raise ValueError("Sealed pilot array hash differs")
+            recovered[case] = {**source, "prediction": digest, "upstream_prediction": upstream_prediction}
+    receipt(pilot / "predictions_replay_lock.json", recovered)
+    return recovered
+
+
 def summarize(out, v17):
     pilot = out / "pilot"
     lock = sealed(pilot / "selection_lock.json")
-    sources = sealed(pilot / "predictions_lock.json")
+    sources = recover_seal(out, v17, lock)
     fixed = read(pilot / "fixed_output.csv")
     grouping = read(pilot / "grouping.csv")
     pairs = read(pilot / "pair_predictions.csv")
