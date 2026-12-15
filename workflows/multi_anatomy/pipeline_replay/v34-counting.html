@@ -1,0 +1,40 @@
+<dialog id="v34-counting" aria-labelledby="v34-title">
+  <form method="dialog"><button>Close</button></form>
+  <h2 id="v34-title">V34 spatial counting</h2>
+  <div class="v34-controls">
+    <label>Anatomy <select id="v34-case"></select></label>
+    <label>Acquisition <select id="v34-arm"></select></label>
+    <label>Model <select id="v34-model"></select></label>
+    <label><input type="checkbox" id="v34-reference"> Evaluator evidence</label>
+  </div>
+  <label>Frame <input id="v34-frame" type="range" min="0" max="0" value="0"><output id="v34-index"></output></label>
+  <div class="v34-net">
+    <figure>
+      <div class="v34-image"><img id="v34-image" width="150" height="200" alt="Calibrated ultrasound frame">
+      <canvas id="v34-overlay" width="150" height="200" aria-label="Evaluator reference marks" hidden></canvas></div>
+      <figcaption id="v34-classifier"></figcaption>
+    </figure>
+    <div>
+      <canvas id="v34-path" width="450" height="200" aria-label="Registered scan path and observed gap tracks"></canvas>
+      <p id="v34-pose"></p>
+      <p id="v34-count"></p>
+      <p id="v34-qualified" hidden></p>
+      <button type="button" id="v34-repair">Open this anatomy’s measured repair map</button>
+    </div>
+  </div>
+</dialog>
+<style>
+#v34-counting { width:min(800px,94vw); max-height:90vh; padding:1rem; }
+#v34-counting label { display:inline-flex; gap:.4rem; align-items:center; }
+.v34-controls { display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:.9rem; }
+.v34-net { display:grid; grid-template-columns:minmax(150px,1fr) minmax(200px,2fr); gap:1rem; }
+.v34-net figure { margin:0; }
+.v34-image { position:relative; width:min(100%,225px); }
+.v34-image img { width:100%; height:auto; }
+.v34-image canvas { position:absolute; inset:0; width:100%; height:100%; }
+#v34-path { width:100%; height:auto; border:1px solid #526777; border-radius:6px; }
+#v34-counting [hidden] { display:none; }
+@media (max-width:550px) { .v34-net {grid-template-columns:1fr;} #v34-counting {padding:.65rem;} }
+</style>
+<script defer src="v34-counting-data.js"></script>
+<script defer src="v34-counting.js"></script>

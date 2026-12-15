@@ -201,6 +201,39 @@ async function verifyV33(){
   }
 }
 
+async function verifyV34() {
+  await open(after,"s0058",.48);
+  await read('loadCase("s0058","V34-Repair"); true');
+  await wait('state.data.variant==="V34-Repair" && $("method").value==="V34-Emit"');
+  assert.equal(await read('$("method").querySelectorAll("option").length>=2'),true);
+  assert.equal(loaded.some(url=>/V34-Repair-evaluation\.js$/.test(url)),false);
+  await read('flipReference(); true');
+  await wait('Boolean(state.reference)');
+  assert(loaded.some(url=>/V34-Repair-evaluation\.js$/.test(url)));
+  await shot("v34-repair-evaluation");
+  await read('$("v34-open").click(); true');
+  await wait('$("v34-counting").open && $("v34-image").complete && $("v34-image").naturalWidth===150');
+  const cases=await read('[...$("v34-case").options].map(e=>e.value)');
+  assert.equal(cases.length,8);
+  assert.equal(loaded.some(url=>/v34-frames\/.+\/evaluator\.js$/.test(url)),false);
+  await read('$("v34-case").value="s0726"; $("v34-case").dispatchEvent(new Event("change")); true');
+  await read('$("v34-arm").value="robot"; $("v34-arm").dispatchEvent(new Event("change")); true');
+  await wait('$("v34-image").src.includes("/s0726/robot/") && $("v34-image").naturalWidth===150');
+  await read('$("v34-frame").value="10"; $("v34-frame").dispatchEvent(new Event("input")); true');
+  await wait('$("v34-image").src.endsWith("/10.png") && $("v34-image").naturalWidth===150');
+  await read('$("v34-reference").click(); true');
+  await wait('!$("v34-qualified").hidden && $("v34-qualified").textContent.includes("Evaluator event")');
+  assert(loaded.some(url=>/v34-frames\/s0726\/robot\/evaluator\.js$/.test(url)));
+  await position(false);
+  await wait('document.documentElement.clientWidth===390');
+  assert(await read('$("v34-counting").getBoundingClientRect().width<=390'));
+  await shot("v34-mobile-counting");
+  fs.writeFileSync(path.join(evidence,"v34-browser-audit.json"),JSON.stringify({
+    acquisitionAnatomies:cases, alignedFrame:10, mobileWidth:390, evaluatorLoadsOnRequest:true,
+    repairActor:true, repairEvaluator:true, scriptErrors:errors.length},null,2)+"\n");
+  console.log("PASS V34 repair, registered ultrasound scrubbing, separate evaluator layer and mobile Chromium");
+}
+
 async function main() {
   fs.mkdirSync(evidence,{recursive:true});
   const {targetId} = await command("Target.createTarget",{url:"about:blank"},false);
@@ -209,6 +242,11 @@ async function main() {
   await command("Runtime.enable");
   await command("Network.enable");
   await position(true);
+  if(process.env.SONOGYM_V34_ONLY==="1"){
+    await verifyV34();
+    assert.equal(errors.length,0,JSON.stringify(errors));
+    return;
+  }
   if(process.env.SONOGYM_V33_ONLY==="1"){
     await open(after,"s0010",.48);
     assert(await read("Boolean(window.SONO_V33_OBSERVATIONS)"));

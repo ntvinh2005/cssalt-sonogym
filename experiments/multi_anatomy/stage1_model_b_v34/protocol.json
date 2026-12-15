@@ -75,5 +75,12 @@
     "per_stratum_target_cap": 3,
     "frame_cap": 42,
     "min_eligible_anatomies": 8
+  },
+  "integration": {
+    "echo_match_mm": 2,
+    "min_returns": 5,
+    "group_share": 0.65,
+    "min_gap_observations": 2,
+    "neighbor_mm": 10
   }
 }
