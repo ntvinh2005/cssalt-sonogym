@@ -95,6 +95,7 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
     current_lane = None
     extra = int(raster.get("recovery_extra_indices", 0))
     rotation_step = raster.get("guarded_rotation_step_deg")
+    hold_transverse = raster.get("hold_transverse_orientation", False)
     for point in raster["waypoints"]:
         lane = point["lane"]
         if current_lane != lane:
@@ -118,7 +119,11 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
             continue
         start = realized(env.unwrapped)
         target = np.asarray(point["target"], dtype=float)
-        translation_target = np.r_[target[:2], start[2]] if rotation_step else target
+        # Once at the requested plane, maintain it during translation. Larger
+        # rotations still use the existing fixed-position guarded stages.
+        yaw_deadband = np.deg2rad(5) if hold_transverse else 1e-6
+        rotate_in_place = rotation_step and abs(target[2] - start[2]) > yaw_deadband
+        translation_target = np.r_[target[:2], start[2]] if rotation_step and (rotate_in_place or not hold_transverse) else target
         route = transit(start, translation_target)
         # The proposed motion stays inside the frozen support mask. The native
         # controller still checks every executed action and the acquired contact.
@@ -136,7 +141,7 @@ def execute_raster(env, protocol, realized, move, record, action_rows, home_acti
         try:
             history = []
             stages = [(waypoint, False) for waypoint in route]
-            if rotation_step and abs(target[2] - start[2]) > 1e-6:
+            if rotate_in_place:
                 stages.extend((waypoint, True) for waypoint in staged_rotation(
                     target[:2], start[2], target[2], rotation_step))
             for waypoint, rotating in stages:

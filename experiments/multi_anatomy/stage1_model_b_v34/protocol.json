@@ -1,0 +1,30 @@
+{
+  "schema": "sonogym-stage1-model-b-v34",
+  "source_revision": "5441c43edf291864965bde2d328ac7c59c85542c",
+  "pilot": {
+    "fit": ["s0703", "s0720", "s1267", "s1373", "s1403"],
+    "inner": ["s0358", "s0726", "s1374"],
+    "preflight": ["s0703"],
+    "primary_spacing_mm": 3.0,
+    "fit_virtual_spacing_mm": 1.5,
+    "min_plane_rotation_deg": 80,
+    "min_valid_forward_fraction": 0.8,
+    "max_sweep_discontinuity_mm": 7.5,
+    "reverse_offset_mm": 3,
+    "rotation_step_deg": 12,
+    "max_rotation_actions_per_step": 16,
+    "min_fit_anatomies_each_class": 3,
+    "min_inner_anatomies_each_class": 2,
+    "min_verified_gap_events_per_eligible_anatomy": 2
+  },
+  "repair": {
+    "min_cluster_vertices": 8,
+    "min_target_coverage": 0.80,
+    "min_donor_coverage": 0.55,
+    "min_donor_identity_agreement": 0.9,
+    "transfer_max_mm": 2.0,
+    "transfer_nearest_margin_mm": 0.25,
+    "max_repairs_per_donor": 4,
+    "max_complete_maps_per_case": 32
+  }
+}
