@@ -57,5 +57,23 @@
     "region_neighbor_cap": 2,
     "strong_edge": 0.65,
     "minimum_boundary_probability": 0.2
+  },
+  "side": {
+    "match_mm": 2,
+    "min_echoes": 4,
+    "maximum_spread_mm": 8,
+    "bilateral_min_half_span_mm": 10,
+    "max_bilateral_depth_mm": 9,
+    "max_bilateral_axial_mm": 4,
+    "support_mm": 12,
+    "station_resolution_mm": 3,
+    "min_stations": 3,
+    "signed_margin_mm": 4
+  },
+  "hard": {
+    "case_cap": 8,
+    "per_stratum_target_cap": 3,
+    "frame_cap": 42,
+    "min_eligible_anatomies": 8
   }
 }
