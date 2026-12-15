@@ -1,0 +1,16 @@
+{
+  "base": "6ef66a46c9c4a624361c83a28a0eb8366810e98e",
+  "screen_bins": 300,
+  "screen_anatomies": 3,
+  "landmark_endpoint_mm": 2.0,
+  "landmark_lanes": 2,
+  "landmark_votes": 3,
+  "landmark_agreement": 0.8,
+  "budgets": {"cpu_cores": 4, "cpu_minutes": 30, "conditional_cases": 4, "conditional_requests_per_arm": 24},
+  "b_modes": [["C4-Relative", "C4-Relative"], ["C4-Image", "3D-distance"], ["C4-Image", "Geometry"], ["C4-Image", "C4-Association"]],
+  "gap_thresholds": [0.5, 0.8, 0.95],
+  "temperatures": [0.75, 1.0, 1.5, 2.0],
+  "event_retention_floor": 0.3,
+  "track_min_observations": 2,
+  "track_pose_diversity_mm": 1.5
+}
