@@ -33,6 +33,7 @@ case "$action" in
           "$root/stage1-pipeline-replay-bmode-20261211/before" "$out/review/viewer" "$out/verification" > "$out/verification/chromium.log"
         ;;
     browser)
+        py -m workflows.multi_anatomy.stage1_landmark_v34_review "$root" "$out" viewer
         SONOGYM_V34_ONLY=1 "$node" workflows/multi_anatomy/pipeline_replay/verify_scan.js /apps/chrome/bin/chrome \
           "$root/stage1-pipeline-replay-bmode-20261211/before" "$out/review/viewer" "$out/verification" > "$out/verification/chromium.log"
         ;;

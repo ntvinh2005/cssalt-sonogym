@@ -24,17 +24,28 @@
   </div>
 </dialog>
 <style>
-#v34-counting { width:min(800px,94vw); max-height:90vh; padding:1rem; }
+#v34-counting { width:min(800px,calc(100vw - 28px)); max-height:90vh; padding:1rem; }
 #v34-counting label { display:inline-flex; gap:.4rem; align-items:center; }
 .v34-controls { display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:.9rem; }
 .v34-net { display:grid; grid-template-columns:minmax(150px,1fr) minmax(200px,2fr); gap:1rem; }
-.v34-net figure { margin:0; }
+.v34-net figure { margin:0; min-width:0; }
+.v34-net > div { min-width:0; }
 .v34-image { position:relative; width:min(100%,225px); }
 .v34-image img { width:100%; height:auto; }
 .v34-image canvas { position:absolute; inset:0; width:100%; height:100%; }
-#v34-path { width:100%; height:auto; border:1px solid #526777; border-radius:6px; }
+#v34-path { display:block; width:100%; max-width:100%; height:auto; border:1px solid #526777; border-radius:6px; }
 #v34-counting [hidden] { display:none; }
-@media (max-width:550px) { .v34-net {grid-template-columns:1fr;} #v34-counting {padding:.65rem;} }
+@media (max-width:550px) {
+  #v34-counting { padding:.65rem; }
+  #v34-counting label { min-width:0; }
+  .v34-controls { display:grid; grid-template-columns:minmax(0,1fr); }
+  #v34-counting .v34-controls label:not(:last-child) {
+    display:grid; grid-template-columns:5.5rem minmax(0,1fr); align-items:center; gap:.4rem;
+  }
+  .v34-controls select { width:100%; max-width:100%; min-width:0; text-overflow:ellipsis; }
+  .v34-net { grid-template-columns:minmax(0,1fr); }
+  #v34-repair { max-width:100%; white-space:normal; text-align:left; }
+}
 </style>
 <script defer src="v34-counting-data.js"></script>
 <script defer src="v34-counting.js"></script>

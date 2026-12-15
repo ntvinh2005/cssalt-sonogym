@@ -226,15 +226,17 @@ async function verifyV34() {
   assert(loaded.some(url=>/v34-frames\/s0726\/robot\/evaluator\.js$/.test(url)));
   await position(false);
   await wait('window.innerWidth===390 && window.matchMedia("(max-width:550px)").matches');
-  assert(await read(`(() => {
+  const layout = await read(`(() => {
     const dialog = $("v34-counting");
-    const r = dialog.getBoundingClientRect();
-    return r.left >= 0 && r.right <= window.innerWidth && dialog.scrollWidth <= dialog.clientWidth + 1;
-  })()`));
+    const {left,right} = dialog.getBoundingClientRect();
+    return {left,right,viewport:window.innerWidth,scroll:dialog.scrollWidth,client:dialog.clientWidth};
+  })()`);
+  assert(layout.left >= 0 && layout.right <= layout.viewport &&
+         layout.scroll <= layout.client + 1, JSON.stringify(layout));
   await shot("v34-mobile-counting");
   fs.writeFileSync(path.join(evidence,"v34-browser-audit.json"),JSON.stringify({
     acquisitionAnatomies:cases, alignedFrame:10, mobileWidth:390, evaluatorLoadsOnRequest:true,
-    repairActor:true, repairEvaluator:true, scriptErrors:errors.length},null,2)+"\n");
+    repairActor:true, repairEvaluator:true, mobileLayout:layout, scriptErrors:errors.length},null,2)+"\n");
   console.log("PASS V34 repair, registered ultrasound scrubbing, separate evaluator layer and mobile Chromium");
 }
 
