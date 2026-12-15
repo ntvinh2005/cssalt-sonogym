@@ -10,13 +10,13 @@ from run_stage1_confirmation import file_sha256
 from .stage1_landmark_v6_data import check,sealed
 from .stage1_landmark_v19_evaluate import write_csv
 from .stage1_landmark_v34_counting import GAP,sequential,spatial
-from .stage1_landmark_v34_integrate import c1_detect,owners
+from .stage1_landmark_v34_integrate import c1_detect
 from .stage1_landmark_v34_observations import PIXEL_MM
 from .stage1_landmark_v81_data import emit,receipt
 from .stage1_landmark_v92_evaluate import npz
 from .stage1_multilane_clouds import cortical_peaks
 from .stage1_model_c_v35_capture import PROTOCOL
-from .stage1_model_c_v35_evaluate import load_benchmark,repair,scored,window_claims
+from .stage1_model_c_v35_evaluate import load_benchmark,multiple_surface_owners,paired_surfaces,repair,scored
 from .stage1_model_c_v35_tracks import complete_link,count_statistics,structured
 from .stage1_model_c_v35_train import ARMS,training_pairs
 
@@ -162,8 +162,8 @@ def run(root,old,dataset,model_dir,out,cfg):
         absolute,tracks,relationships,anchor=decode("C4-Relative",scan,detected,actor,cfg)
         base,repaired,_=load_benchmark(old,case)
         echoes=acoustic_echoes(scan)
-        supports=owners(base,scan,echoes,dict(echo_match_mm=2.,min_returns=5,group_share=.65))
-        claims,links=window_claims(detected,scan,tracks,supports)
+        observed=multiple_surface_owners(base,echoes)
+        claims,links=paired_surfaces(detected,scan,tracks,observed)
         original=repaired["levels"][0]
         research,whole=repair(base,original,claims,links,False)
         guarded,_=repair(base,original,claims,links,True)
@@ -172,7 +172,7 @@ def run(root,old,dataset,model_dir,out,cfg):
                  vertex=base["vertex"],xyz_mm=base["xyz_mm"],part=base["part"],side=base["side"],
                  membership=base["membership"])
         receipt(dest.with_suffix(".json"),dict(arrays=sha,tracks=tracks,relationships=relationships,anchor=anchor,
-                evidence=links,whole_chain=whole,claim=claims,scan=inputs["arrays"],public_echo_frames=len(supports)))
+                evidence=links,whole_chain=whole,claim=claims,scan=inputs["arrays"],public_echo_frames=len(observed)))
         sealed_actors[f"{case}/{arm}"]=file_sha256(dest.with_suffix(".json"))
 
         # This is the first access to the reference artifacts in scoring.

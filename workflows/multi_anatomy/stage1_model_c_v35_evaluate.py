@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from run_stage1_confirmation import file_sha256
 from .stage1_landmark_v6_data import check,sealed
@@ -70,6 +71,90 @@ def window_claims(events, scan, tracks, matched):
                 votes[group][level].add(index)
                 links.append((group,level,index))
     return {g:next(iter(v)) for g,v in votes.items() if len(v)==1},links
+
+
+def multiple_surface_owners(base, measured):
+    """Return several repeatable registered surface groups per frame."""
+    if not len(measured["xyz"]):
+        return {}
+    dist,ix=cKDTree(base["xyz_mm"]).query(measured["xyz"],k=2)
+    a,b=ix.T
+    part,side=base["part"],base["side"]
+    group=np.where(part==3,-2,base["membership"])
+    near=(dist[:,0]<=2.) & (group[a]!=-1) & ((group[a]==group[b]) | (dist[:,1]-dist[:,0]>=.25))
+    accepted=np.flatnonzero(near)
+    frames=measured["frame"]
+    result={}
+    for f in np.unique(frames[accepted]):
+        use=accepted[frames[accepted]==f]
+        votes=Counter((int(group[a[i]]),int(part[a[i]]),int(side[a[i]])) for i in use)
+        result[int(f)]={k:n for k,n in votes.items() if n>=3 and (k[1]>=2 or k[2] in (0,1))}
+    return result
+
+
+def paired_surfaces(events, scan, tracks, matched, verify=None):
+    """Require corroborated surface links on both observed sides of a gap."""
+    x=-scan["position"][:,0]
+    candidates=defaultdict(lambda:defaultdict(set))
+    records=[]
+    for index,track in enumerate(tracks,1):
+        ordinal=track["absolute_ordinal"]
+        if not ordinal:
+            continue
+        support=defaultdict(set)
+        for f in track["frames"]:
+            for s,label in ((1,BONE),(-1,SACRUM if ordinal==1 else BONE)):
+                d=(x-x[f])*s
+                nearby=np.flatnonzero((events==label)&(d>=1.5)&(d<=12)&(
+                                      np.linalg.norm(scan["position"]-scan["position"][f],axis=1)<=18))
+                for j in nearby:
+                    frame=int(scan["frame"][j])
+                    for group,part,side in matched.get(frame,{}):
+                        expected=6-ordinal if s>0 else 7-ordinal if ordinal>1 else 0
+                        if verify is not None and verify.get(group)!=expected:
+                            continue
+                        support[s,group,part,side].add(frame)
+        surfaces=defaultdict(list)
+        for (s,group,part,side),frames in support.items():
+            if len(frames)>=2:
+                surfaces[s,part,side].append((len(frames),group))
+        choice={}
+        for family,options in surfaces.items():
+            options.sort(reverse=True)
+            if len(options)==1 or options[0][0]>=2*options[1][0]:
+                choice[family]=options[0][1]
+        sacral=any(s==-1 and part==3 and g==-2 for (s,part,side),g in choice.items())
+        for (s,part,side),high in choice.items():
+            if s!=1 or high<0:
+                continue
+            low=choice.get((-1,part,side))
+            if ordinal==1 and not sacral or ordinal>1 and (low is None or low==high or low<0):
+                continue
+            tested=[(high,6-ordinal)]
+            if ordinal>1:
+                tested.append((low,7-ordinal))
+            for group,value in tested:
+                if 1<=value<=5:
+                    candidates[group][value].add(index)
+                    records.append((group,value,index))
+    return {g:next(iter(c)) for g,c in candidates.items() if len(c)==1},records
+
+
+def measured_owner_truth(root, case, base, matched):
+    """Evaluator-only ownership valid on the same physically matched groups."""
+    truth,_=reference(root/V17,case)
+    index=fixed_index(base["xyz_mm"],truth)
+    group=base["membership"][np.maximum(index,0)]
+    groups={g for values in matched.values() for g,_,_ in values}
+    result={-2:0}
+    for k in groups-{-2}:
+        eligible=(index>=0)&(group==k)&(truth["part"]<3)
+        if not np.any(eligible):
+            continue
+        label,n=Counter(truth["owner"][eligible]).most_common(1)[0]
+        if n>=.8*eligible.sum():
+            result[k]=int(label)
+    return result
 
 
 def repair(base, current, claim, links, safeguard):
@@ -164,11 +249,16 @@ def ladders(root, old, out, cfg):
             scored_map=scored(root,case,benchmark,anchored["levels"][0],candidate)
             rows.append(dict(case=case,arm=arm,**z,linked_instances=len(claims),
                              recoverable=scored_map["lumbar_gained"],damaged=scored_map["lumbar_damaged"]))
+        multi=multiple_surface_owners(benchmark,public)
+        eligible_owners=measured_owner_truth(root,case,benchmark,multi)
         for kind,matches in (("V34_motion_association",matched),("actor_visible_geometry",matched),
-                             ("perfect_on_matched_support",perfect_match)):
+                             ("perfect_on_matched_support",perfect_match),
+                             ("paired_measured_surfaces",multi),("paired_surface_owner_oracle",multi)):
             if kind=="V34_motion_association":
                 claim,ev,_=association(scan,event,tracks3,matches,echo_params)
                 links=[(g,k,j) for j,e in enumerate(ev) for g,k in e["clusters"].items()]
+            elif kind.startswith("paired_"):
+                claim,links=paired_surfaces(event,scan,tracks3,matches,eligible_owners if kind.endswith("oracle") else None)
             else:
                 claim,links=window_claims(event,scan,tracks3,matches)
             updated,_=repair(benchmark,anchored["levels"][0],claim,links,False)
@@ -186,6 +276,7 @@ def ladders(root, old, out, cfg):
                                     **track_statistics(event,ordinal,detect,pred_tracks,legacy=legacy)))
         else:
             detect=None
+            pred_tracks=[]
         all_ord=set(ordinal[event==GAP].tolist())
         window = card["evaluator_frames"]
         geometry = npz(root/"stage1-model-b-v15-4-20261210/annotations"/f"{case}.npz")
@@ -196,7 +287,14 @@ def ladders(root, old, out, cfg):
             hit=bool(len(chords) and (np.min(-chords[:,:,0])<=x.max() and np.max(-chords[:,:,0])>=x.min()))
             eligible=k in all_ord
             candidate=sum(k+26 in w["gap_candidates"] for w in window)
+            identities=[]
+            for track in pred_tracks:
+                selected=np.asarray(track["frames"],dtype=int)
+                identities.append(set(ordinal[selected[event[selected]==GAP]].tolist()))
+            fragments=sum(k in g for g in identities)
+            merged=any(k in g and len(g)>1 for g in identities)
             errors.append(dict(case=case,event=k,pose_range_overlaps=hit,proxy_available=bool(len(chords)),
+                        track_fragments=fragments if detect is not None else None,track_merged=merged if detect is not None else None,
                         visibility_windows=candidate,qualified=eligible,
                         detected=None if detect is None else bool(np.any((event==GAP)&(ordinal==k)&(detect==GAP))),
                         correct_O2=int(np.sum((event==GAP)&(ordinal==k)&(o2==k))),
@@ -205,7 +303,8 @@ def ladders(root, old, out, cfg):
                         "echo visibility unadjudicated" if not eligible and not candidate else
                         "ownership qualification" if not eligible else
                         "classification" if detect is not None and not np.any((event==GAP)&(ordinal==k)&(detect==GAP)) else
-                        "anchor or relation" if not np.any((event==GAP)&(ordinal==k)&(o3==k)) else "instance association"))
+                        "same gap split" if fragments>1 else "different gaps merged" if merged else
+                        "missing sacrum" if not a3 else "anchor or relation" if not np.any((event==GAP)&(ordinal==k)&(o3==k)) else "instance association"))
         receipt(out/"oracle_tracks"/f"{case}.json",dict(O2=tracks2,O3=tracks3,relationships=edges,anchor=a3))
     out.mkdir(parents=True,exist_ok=True)
     for name,data in (("v34_track_audit",quality),("oracles",rows),("O4_instances",repair_rows),("failure_ledger",errors)):
