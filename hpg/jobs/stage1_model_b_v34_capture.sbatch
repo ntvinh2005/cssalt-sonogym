@@ -30,6 +30,8 @@ s=json.loads(Path(sys.argv[1]).read_text())
 for p in s["entries"]:
     if sys.argv[2] == "preflight" and p["case"] not in s["preflight_cases"]:
         continue
+    if sys.argv[2] == "full" and p["case"] in s["preflight_cases"]:
+        continue
     print(p["case"], p["arm"], p["package"], p["guidance"], sep="\t")
 PY
 nvidia-smi --query-gpu=name,driver_version --format=csv

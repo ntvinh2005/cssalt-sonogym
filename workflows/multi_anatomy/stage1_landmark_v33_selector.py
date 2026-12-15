@@ -64,7 +64,14 @@ def features(card, data):
         ])
         if not 0 <= difference <= n:
             raise ValueError("Changed assignment support exceeds measured lumbar support")
-    return np.asarray(result)
+    result = np.asarray(result)
+    names = card.get("additional_feature_names", [])
+    if names:
+        extra = np.asarray([c["selector_features"] for c in card["candidates"]], float)
+        if extra.shape != (len(result), len(names)) or not np.isfinite(extra).all():
+            raise ValueError("Invalid supplementary actor-visible selector features")
+        result = np.column_stack((result, extra))
+    return result
 
 
 def candidates(out, plan):
@@ -169,7 +176,7 @@ def train(x, y, cases, cfg):
     penalty = np.diag(np.r_[0., np.full(features.shape[1]-1, cfg["selector_regularization"])])
     coef = np.linalg.solve(features.T @ (features*weights[:, None])+penalty,
                            features.T @ (outcomes*weights[:, None]))
-    return {"features": FEATURES, "pair_coef": objective[:-1]/scale, "pair_trace": trace, "pairs": support,
+    return {"features": [*FEATURES, *cfg.get("additional_feature_names", [])], "pair_coef": objective[:-1]/scale, "pair_trace": trace, "pairs": support,
             "center": center, "scale": scale_dense, "gain_damage_coef": coef}
 
 
