@@ -18,4 +18,9 @@ sha256sum "$archive"
 tar -xzf "$archive" -C "$stage"
 cd "$stage"
 export PYTHONPATH="$runtime/envs/stage1-python:$PWD:$PWD/workflows/two_stage_navigation:$PWD/source/spinal_surgery/spinal_surgery/evaluation"
-"$runtime/envs/sonogym/bin/python" -m workflows.multi_anatomy.v36_surface "$@"
+module=workflows.multi_anatomy.v36_surface
+if [[ "$4" == coverage ]]; then
+    module=workflows.multi_anatomy.v36_surface_coverage
+    set -- "$1" "$2" "$3" "$5"
+fi
+"$runtime/envs/sonogym/bin/python" -m "$module" "$@"
