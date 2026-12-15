@@ -1,0 +1,7 @@
+arm,eligible,anatomies_improved,alternatives_eliminated,recoverable,damage,supported_safe_best_delta,net_guaranteed_if_ambiguous,ambiguity_regret,net_increment_vs_O0
+O0,1,0,29,0,0,399,0,26095,0
+O1,9,0,245,0,0,512,0,26094,0
+O2,22,0,677,0,0,638,0,26094,0
+O3,23,0,1218,0,0,687,0,26085,0
+O4,25,0,1313,0,0,687,0,26085,0
+side_only,4,0,0,0,0,0,0,26095,0

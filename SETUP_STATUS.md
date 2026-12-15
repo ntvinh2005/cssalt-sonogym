@@ -1,5 +1,18 @@
 # Setup status
 
+## 2026-12-15. Pre-V36 evidence before training
+
+The frozen candidate audit reproduces 26,095 unrestricted and 25,356
+E0 + S1-constrained lumbar bins. Qualified observed evidence contradicts
+1,313 distinct maps and yields zero identifiable safe replacements.
+Frozen calibration and 3D association reduce held direct-pose spurious
+tracks from 29 to three, with one correctly counted physical gap and
+zero actual fixed joint gains or damage. The V34 actor retains
+23,272/28,138. The directed observation and V36 training gates are
+NO-GO. Phase 1 remains open. Clinical validation remains `NOT_ESTABLISHED`.
+
+[Pre-V36 report and evidence](docs/research/PRE_V36_FEASIBILITY_REPORT.md)
+
 ## 2026-12-15. Stage 1 Model C V35 learned anatomical event counting
 
 The verified fitting inventory has 2,960 labeled images and 42 physical

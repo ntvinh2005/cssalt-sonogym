@@ -1,0 +1,274 @@
+case,signature,evidence,qualified_frames,independent_lanes,associated_frames,representations,outcome
+s0010,margin-1,absolute,57,6,0,0,unavailable
+s0010,margin-2,relative,19,4,0,0,unavailable
+s0010,margin-3,relative,12,3,0,0,unavailable
+s0010,margin-4,relative,10,2,0,0,unavailable
+s0010,margin-5,relative,12,2,0,0,unavailable
+s0014,margin-1,absolute,41,5,0,0,unavailable
+s0014,margin-2,relative,18,3,7,7,evaluated
+s0014,margin-3,relative,6,3,0,0,unavailable
+s0014,margin-4,relative,9,2,0,0,unavailable
+s0014,margin-5,relative,7,2,0,0,unavailable
+s0015,margin-1,absolute,98,5,0,0,unavailable
+s0015,margin-2,relative,94,5,0,0,unavailable
+s0015,margin-3,relative,10,2,0,0,unavailable
+s0015,margin-4,relative,7,2,3,1,evaluated
+s0015,margin-5,relative,2,1,0,0,unavailable
+s0015,surface-1,absolute,10,2,10,6,paired observed surfaces
+s0015,surface-2,relative,11,2,11,6,paired observed surfaces
+s0015,surface-3,relative,7,2,7,6,paired observed surfaces
+s0015,surface-4,relative,10,2,10,6,paired observed surfaces
+s0058,margin-1,absolute,21,2,0,0,unavailable
+s0058,margin-2,relative,1,1,0,0,unavailable
+s0058,margin-3,relative,2,2,0,0,unavailable
+s0058,margin-4,relative,2,1,0,0,unavailable
+s0058,margin-5,relative,0,0,0,0,unavailable
+s0344,margin-1,absolute,81,7,0,0,unavailable
+s0344,margin-2,relative,53,6,0,0,unavailable
+s0344,margin-3,relative,5,2,0,0,unavailable
+s0344,margin-4,relative,16,3,16,13,evaluated
+s0344,margin-5,relative,22,5,18,13,evaluated
+s0358,margin-1,absolute,55,5,49,11,evaluated
+s0358,margin-2,relative,52,4,0,0,unavailable
+s0358,margin-3,relative,25,4,0,0,unavailable
+s0358,margin-4,relative,32,5,23,6,evaluated
+s0358,margin-5,relative,6,3,4,5,evaluated
+s0461,C1,actor_absolute,58,5,0,0,unavailable
+s0461,margin-1,absolute,41,5,0,0,unavailable
+s0461,margin-2,relative,13,3,0,0,unavailable
+s0461,margin-3,relative,20,2,0,0,unavailable
+s0461,margin-4,relative,15,3,13,9,evaluated
+s0461,margin-5,relative,0,0,0,0,unavailable
+s0513,margin-1,absolute,54,6,0,0,unavailable
+s0513,margin-2,relative,11,3,0,0,unavailable
+s0513,margin-3,relative,8,3,0,0,unavailable
+s0513,margin-4,relative,0,0,0,0,unavailable
+s0513,margin-5,relative,0,0,0,0,unavailable
+s0519,margin-1,absolute,65,8,0,0,unavailable
+s0519,margin-2,relative,31,6,0,0,unavailable
+s0519,margin-3,relative,15,4,9,7,evaluated
+s0519,margin-4,relative,12,2,9,3,evaluated
+s0519,margin-5,relative,0,0,0,0,unavailable
+s0703,margin-1,absolute,66,5,0,0,unavailable
+s0703,margin-2,relative,33,5,0,0,unavailable
+s0703,margin-3,relative,7,2,0,0,unavailable
+s0703,margin-4,relative,1,1,0,0,unavailable
+s0703,margin-5,relative,0,0,0,0,unavailable
+s0703,side-4,side,,,,,bilateral and checked
+s0703,side-6,side,,,,,bilateral and checked
+s0703,side-25,side,,,,,bilateral and checked
+s0703,side-26,side,,,,,bilateral and checked
+s0720,margin-1,absolute,0,0,0,0,unavailable
+s0720,margin-2,relative,0,0,0,0,unavailable
+s0720,margin-3,relative,0,0,0,0,unavailable
+s0720,margin-4,relative,5,1,0,0,unavailable
+s0720,margin-5,relative,5,1,0,0,unavailable
+s0720,side-0,side,,,,,bilateral and checked
+s0720,side-3,side,,,,,bilateral and checked
+s0720,side-6,side,,,,,bilateral and checked
+s0720,side-15,side,,,,,bilateral and checked
+s0720,side-16,side,,,,,bilateral and checked
+s0720,side-17,side,,,,,bilateral and checked
+s0720,side-20,side,,,,,bilateral and checked
+s0726,margin-1,absolute,38,5,0,0,unavailable
+s0726,margin-2,relative,15,4,0,0,unavailable
+s0726,margin-3,relative,0,0,0,0,unavailable
+s0726,margin-4,relative,3,1,0,0,unavailable
+s0726,margin-5,relative,1,1,0,0,unavailable
+s0726,surface-1,absolute,2,2,2,6,paired observed surfaces
+s0726,surface-2,relative,2,1,2,5,paired observed surfaces
+s0726,surface-3,relative,3,2,3,13,paired observed surfaces
+s0726,surface-4,relative,6,2,6,6,paired observed surfaces
+s0727,margin-1,absolute,21,4,0,0,unavailable
+s0727,margin-2,relative,19,7,0,0,unavailable
+s0727,margin-3,relative,16,4,0,0,unavailable
+s0727,margin-4,relative,1,1,0,0,unavailable
+s0727,margin-5,relative,1,1,0,0,unavailable
+s0762,margin-1,absolute,51,3,0,0,unavailable
+s0762,margin-2,relative,49,5,0,0,unavailable
+s0762,margin-3,relative,24,2,0,0,unavailable
+s0762,margin-4,relative,3,1,0,0,unavailable
+s0762,margin-5,relative,0,0,0,0,unavailable
+s0763,margin-1,absolute,62,6,0,0,unavailable
+s0763,margin-2,relative,43,5,0,0,unavailable
+s0763,margin-3,relative,5,1,0,0,unavailable
+s0763,margin-4,relative,1,1,0,0,unavailable
+s0763,margin-5,relative,0,0,0,0,unavailable
+s0812,margin-1,absolute,36,7,0,0,unavailable
+s0812,margin-2,relative,8,2,5,4,evaluated
+s0812,margin-3,relative,10,2,5,1,evaluated
+s0812,margin-4,relative,7,3,4,6,evaluated
+s0812,margin-5,relative,5,2,0,0,unavailable
+s0878,C1,actor_absolute,42,7,0,0,unavailable
+s0878,margin-1,absolute,35,7,0,0,unavailable
+s0878,margin-2,relative,19,4,10,10,evaluated
+s0878,margin-3,relative,2,1,0,0,unavailable
+s0878,margin-4,relative,2,1,0,0,unavailable
+s0878,margin-5,relative,0,0,0,0,unavailable
+s0878,surface-2,relative,4,2,4,6,paired observed surfaces
+s0878,surface-4,relative,3,1,3,6,paired observed surfaces
+s0885,margin-1,absolute,29,4,0,0,unavailable
+s0885,margin-2,relative,27,4,0,0,unavailable
+s0885,margin-3,relative,6,1,0,0,unavailable
+s0885,margin-4,relative,1,1,0,0,unavailable
+s0885,margin-5,relative,1,1,0,0,unavailable
+s0912,margin-1,absolute,11,4,9,1,evaluated
+s0912,margin-2,relative,5,1,0,0,unavailable
+s0912,margin-3,relative,6,2,0,0,unavailable
+s0912,margin-4,relative,6,2,6,13,evaluated
+s0912,margin-5,relative,2,1,0,0,unavailable
+s0915,margin-1,absolute,54,5,0,0,unavailable
+s0915,margin-2,relative,52,6,0,0,unavailable
+s0915,margin-3,relative,42,4,0,0,unavailable
+s0915,margin-4,relative,45,3,0,0,unavailable
+s0915,margin-5,relative,5,1,0,0,unavailable
+s0928,margin-1,absolute,72,7,0,0,unavailable
+s0928,margin-2,relative,83,7,0,0,unavailable
+s0928,margin-3,relative,63,7,0,0,unavailable
+s0928,margin-4,relative,40,8,0,0,unavailable
+s0928,margin-5,relative,17,6,0,0,unavailable
+s0963,margin-1,absolute,81,8,0,0,unavailable
+s0963,margin-2,relative,80,7,0,0,unavailable
+s0963,margin-3,relative,22,3,0,0,unavailable
+s0963,margin-4,relative,1,1,0,0,unavailable
+s0963,margin-5,relative,2,1,0,0,unavailable
+s0965,margin-1,absolute,56,9,0,0,unavailable
+s0965,margin-2,relative,15,6,0,0,unavailable
+s0965,margin-3,relative,4,1,0,0,unavailable
+s0965,margin-4,relative,4,1,0,0,unavailable
+s0965,margin-5,relative,3,1,0,0,unavailable
+s0970,margin-1,absolute,97,9,0,0,unavailable
+s0970,margin-2,relative,41,7,0,0,unavailable
+s0970,margin-3,relative,3,1,0,0,unavailable
+s0970,margin-4,relative,2,1,0,0,unavailable
+s0970,margin-5,relative,0,0,0,0,unavailable
+s0970,surface-5,relative,5,2,5,13,paired observed surfaces
+s1029,margin-1,absolute,0,0,0,0,unavailable
+s1029,margin-2,relative,4,1,0,0,unavailable
+s1029,margin-3,relative,2,1,0,0,unavailable
+s1029,margin-4,relative,0,0,0,0,unavailable
+s1029,margin-5,relative,0,0,0,0,unavailable
+s1123,margin-1,absolute,40,9,5,3,evaluated
+s1123,margin-2,relative,1,1,0,0,unavailable
+s1123,margin-3,relative,17,4,11,6,evaluated
+s1123,margin-4,relative,35,6,21,1,evaluated
+s1123,margin-5,relative,2,1,0,0,unavailable
+s1206,margin-1,absolute,57,6,0,0,unavailable
+s1206,margin-2,relative,28,4,0,0,unavailable
+s1206,margin-3,relative,16,3,0,0,unavailable
+s1206,margin-4,relative,23,2,0,0,unavailable
+s1206,margin-5,relative,13,2,0,0,unavailable
+s1233,margin-1,absolute,8,3,0,0,unavailable
+s1233,margin-2,relative,6,2,0,0,unavailable
+s1233,margin-3,relative,5,2,0,0,unavailable
+s1233,margin-4,relative,0,0,0,0,unavailable
+s1233,margin-5,relative,2,1,0,0,unavailable
+s1267,margin-1,absolute,46,4,0,0,unavailable
+s1267,margin-2,relative,27,3,7,1,evaluated
+s1267,margin-3,relative,1,1,0,0,unavailable
+s1267,margin-4,relative,2,1,0,0,unavailable
+s1267,margin-5,relative,0,0,0,0,unavailable
+s1267,side-1,side,,,,,bilateral and checked
+s1267,side-5,side,,,,,bilateral and checked
+s1267,side-16,side,,,,,bilateral and checked
+s1267,side-17,side,,,,,bilateral and checked
+s1267,surface-1,absolute,6,2,6,13,paired observed surfaces
+s1267,surface-2,relative,5,2,5,6,paired observed surfaces
+s1267,surface-3,relative,4,2,4,6,paired observed surfaces
+s1267,surface-4,relative,3,2,3,6,paired observed surfaces
+s1287,margin-1,absolute,40,5,0,0,unavailable
+s1287,margin-2,relative,20,6,0,0,unavailable
+s1287,margin-3,relative,2,2,0,0,unavailable
+s1287,margin-4,relative,0,0,0,0,unavailable
+s1287,margin-5,relative,0,0,0,0,unavailable
+s1361,margin-1,absolute,43,7,0,0,unavailable
+s1361,margin-2,relative,6,5,0,0,unavailable
+s1361,margin-3,relative,0,0,0,0,unavailable
+s1361,margin-4,relative,2,1,0,0,unavailable
+s1361,margin-5,relative,0,0,0,0,unavailable
+s1364,margin-1,absolute,85,7,0,0,unavailable
+s1364,margin-2,relative,44,6,0,0,unavailable
+s1364,margin-3,relative,27,5,0,0,unavailable
+s1364,margin-4,relative,11,2,9,12,evaluated
+s1364,margin-5,relative,7,1,0,0,unavailable
+s1372,margin-1,absolute,37,5,0,0,unavailable
+s1372,margin-2,relative,45,6,0,0,unavailable
+s1372,margin-3,relative,9,3,6,3,evaluated
+s1372,margin-4,relative,5,3,0,0,unavailable
+s1372,margin-5,relative,6,2,0,0,unavailable
+s1373,margin-1,absolute,42,6,0,0,unavailable
+s1373,margin-2,relative,38,6,0,0,unavailable
+s1373,margin-3,relative,21,4,0,0,unavailable
+s1373,margin-4,relative,19,6,13,3,evaluated
+s1373,margin-5,relative,8,5,3,1,evaluated
+s1374,margin-1,absolute,85,7,0,0,unavailable
+s1374,margin-2,relative,95,7,20,2,evaluated
+s1374,margin-3,relative,83,7,0,0,unavailable
+s1374,margin-4,relative,46,5,5,3,evaluated
+s1374,margin-5,relative,13,3,3,2,evaluated
+s1374,surface-2,relative,8,2,8,5,paired observed surfaces
+s1374,surface-3,relative,4,2,4,3,paired observed surfaces
+s1374,surface-4,relative,4,2,4,6,paired observed surfaces
+s1379,margin-1,absolute,81,6,0,0,unavailable
+s1379,margin-2,relative,89,8,0,0,unavailable
+s1379,margin-3,relative,53,7,0,0,unavailable
+s1379,margin-4,relative,12,2,11,13,evaluated
+s1379,margin-5,relative,3,2,0,0,unavailable
+s1383,margin-1,absolute,119,8,0,0,unavailable
+s1383,margin-2,relative,81,7,0,0,unavailable
+s1383,margin-3,relative,7,2,0,0,unavailable
+s1383,margin-4,relative,2,1,0,0,unavailable
+s1383,margin-5,relative,2,1,0,0,unavailable
+s1387,margin-1,absolute,50,6,0,0,unavailable
+s1387,margin-2,relative,9,3,0,0,unavailable
+s1387,margin-3,relative,0,0,0,0,unavailable
+s1387,margin-4,relative,1,1,0,0,unavailable
+s1387,margin-5,relative,0,0,0,0,unavailable
+s1391,C1,actor_absolute,52,4,25,2,evaluated
+s1391,margin-1,absolute,24,3,13,1,evaluated
+s1391,margin-2,relative,39,4,22,3,evaluated
+s1391,margin-3,relative,11,3,0,0,unavailable
+s1391,margin-4,relative,4,1,0,0,unavailable
+s1391,margin-5,relative,0,0,0,0,unavailable
+s1395,margin-1,absolute,10,3,4,7,evaluated
+s1395,margin-2,relative,12,4,0,0,unavailable
+s1395,margin-3,relative,10,2,0,0,unavailable
+s1395,margin-4,relative,0,0,0,0,unavailable
+s1395,margin-5,relative,1,1,0,0,unavailable
+s1400,C1,actor_absolute,84,4,0,0,unavailable
+s1400,margin-1,absolute,73,6,0,0,unavailable
+s1400,margin-2,relative,34,4,0,0,unavailable
+s1400,margin-3,relative,12,1,0,0,unavailable
+s1400,margin-4,relative,0,0,0,0,unavailable
+s1400,margin-5,relative,0,0,0,0,unavailable
+s1400,surface-3,relative,3,2,3,7,paired observed surfaces
+s1403,C1,actor_absolute,118,10,0,0,unavailable
+s1403,margin-1,absolute,70,5,0,0,unavailable
+s1403,margin-2,relative,53,6,0,0,unavailable
+s1403,margin-3,relative,20,3,0,0,unavailable
+s1403,margin-4,relative,2,1,0,0,unavailable
+s1403,margin-5,relative,1,1,0,0,unavailable
+s1403,side-0,side,,,,,bilateral and checked
+s1403,side-1,side,,,,,bilateral and checked
+s1403,side-3,side,,,,,bilateral and checked
+s1403,side-8,side,,,,,bilateral and checked
+s1403,side-16,side,,,,,bilateral and checked
+s1403,side-17,side,,,,,bilateral and checked
+s1403,side-18,side,,,,,bilateral and checked
+s1403,side-19,side,,,,,bilateral and checked
+s1403,side-21,side,,,,,bilateral and checked
+s1403,side-22,side,,,,,bilateral and checked
+s1403,surface-1,absolute,5,2,5,13,paired observed surfaces
+s1403,surface-2,relative,5,2,5,3,paired observed surfaces
+s1403,surface-3,relative,5,2,5,13,paired observed surfaces
+s1403,surface-4,relative,2,1,2,13,paired observed surfaces
+s1404,margin-1,absolute,49,6,0,0,unavailable
+s1404,margin-2,relative,12,4,0,0,unavailable
+s1404,margin-3,relative,0,0,0,0,unavailable
+s1404,margin-4,relative,4,1,0,0,unavailable
+s1404,margin-5,relative,1,1,0,0,unavailable
+s1405,margin-1,absolute,4,1,0,0,unavailable
+s1405,margin-2,relative,21,6,0,0,unavailable
+s1405,margin-3,relative,4,2,4,3,evaluated
+s1405,margin-4,relative,2,1,0,0,unavailable
+s1405,margin-5,relative,0,0,0,0,unavailable
