@@ -53,7 +53,9 @@ def training_pairs(events, ordinal, xyz, max_radius):
     # Adjacent classes require the intervening verified physical BONE event.
     x=-xyz[:,0]
     bone=events==BONE
-    verified={k: bool(np.any(bone&(ordinal==k))) for k in range(1,5)}
+    centers={k:np.median(x[ids[ordinal[ids]==k]]) for k in np.unique(ordinal[ids])}
+    verified={k:bool(k in centers and k+1 in centers and np.any(
+        bone&(ordinal==k)&(x>centers[k])&(x<centers[k+1]))) for k in range(1,5)}
     qualify=np.array([verified.get(int(k),False) for k in np.minimum(ordinal[first],ordinal[second])],bool)
     relation=np.where(delta==0,0,np.where(abs(delta)==1,np.where(qualify,np.where(delta>0,1,2),-1),3))
     for i in np.unique(relation):
@@ -61,7 +63,10 @@ def training_pairs(events, ordinal, xyz, max_radius):
             difficult=(dist>8 if i==0 else dist<30)
             chosen=(relation==i)&(difficult==bool(hard))
             if np.any(chosen):
-                bins[(int(i),hard)]=np.column_stack((first[chosen],second[chosen],relation[chosen]))
+                code=np.minimum(ordinal[first],ordinal[second])*8+np.maximum(ordinal[first],ordinal[second])
+                for event_pair in np.unique(code[chosen]):
+                    select=chosen&(code==event_pair)
+                    bins[(int(i),hard,int(event_pair))]=np.column_stack((first[select],second[select],relation[select]))
     return bins
 
 
@@ -111,7 +116,7 @@ def batches(scans,steps,seed,batch):
         for j in range(batch):
             is_same=(j%2==0)
             # Balance positive and negative cases before selecting a physical pair.
-            compatible=[sid for sid in paired if any((kind==0)==is_same for kind,_ in scans[sid].pairs)]
+            compatible=[sid for sid in paired if any((kind==0)==is_same for kind,_,_ in scans[sid].pairs)]
             name=rng.choice(compatible)
             opts=sorted(k for k in scans[name].pairs if (k[0]==0)==is_same)
             group=scans[name].pairs[opts[int(rng.integers(len(opts)))]]
@@ -239,7 +244,7 @@ def run(dataset, out, cfg):
             if case not in cfg["fit"]:
                 raise ValueError("Evaluation anatomy cannot enter fitting")
             fit[case]=Scan(dataset/case/"direct",cfg,True)
-    supporting=[s for s,v in fit.items() if {k for k,_ in v.pairs}>={0,1,3}]
+    supporting=[s for s,v in fit.items() if ({k for k,_,_ in v.pairs}>={0,1,3} or {k for k,_,_ in v.pairs}>={0,2,3})]
     n_observations=sum(int((s.event>=0).sum()) for s in fit.values())
     gate=len(fit)>=cfg["minimum_fitting_cases"] and len(supporting)>=6
     receipt(out/"training_gate.json",dict(fitting=list(fit),pair_supported=supporting,fit_unique_images=n_observations,

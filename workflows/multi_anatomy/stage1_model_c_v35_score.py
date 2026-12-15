@@ -46,7 +46,7 @@ def relation_scores(event,ordinal,xyz,probability,cfg):
     bins=training_pairs(event,ordinal,xyz,cfg["candidate_radius_mm"])
     cm=np.zeros((4,4),dtype=int)
     evaluated=0
-    for (k,_hard),v in bins.items():
+    for (k,_hard,_physical_pair),v in bins.items():
         if k<0:
             continue
         a,b,target=v.T
