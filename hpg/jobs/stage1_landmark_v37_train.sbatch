@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH --account=anest-dept
 #SBATCH --qos=anest-dept
-#SBATCH --partition=hpg-dev
+#SBATCH --partition=hpg-turin
 #SBATCH --cpus-per-task=4
 #SBATCH --gres=gpu:l4:1
 #SBATCH --mem=24G
