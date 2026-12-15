@@ -9,7 +9,7 @@ V34 held the original 2 mm fixed-domain correspondence, all 28,138 lumbar bins, 
 | V30 E0 + S1 | 27,610 | 26,561 | 26,129 | 24,175 | 25,877 | 23,220 | 75,923 |
 | V34 anchored repair | 27,610 | 26,561 | 26,129 | 24,227 | 25,877 | 23,272 | 75,975 |
 
-The V34 actor achieved 82.70% pooled joint accuracy, 81.44% anatomy macro, 47.47% weakest-quartile macro, and zero on its worst anatomy. Twenty-five of 44 anatomies strictly exceeded 90%. Measured SP/Sacrum support and all already numbered E0 + S1 vertices were retained. Two anatomical maps were edited, affecting 119 vertices in s0912 and 239 in s1206. s0912 had no change on the fixed joint outcome. The 52 correct fills occurred on s1206, which improved from 729/809 to 781/809. D28 remained at 14,775/17,592, calibration improved from 2,699 to 2,751/2,998, and retrospective remained at 5,746/7,548. The 85% and 90% actual milestones were missed.
+The V34 actor achieved 82.71% pooled joint accuracy, 81.44% anatomy macro, 47.47% weakest-quartile macro, and zero on its worst anatomy. Twenty-five of 44 anatomies strictly exceeded 90%. Measured SP/Sacrum support and all already numbered E0 + S1 vertices were retained. Two anatomical maps were edited, affecting 119 vertices in s0912 and 239 in s1206. s0912 had no change on the fixed joint outcome. The 52 correct fills occurred on s1206, which improved from 729/809 to 781/809. D28 remained at 14,775/17,592, calibration improved from 2,699 to 2,751/2,998, and retrospective remained at 5,746/7,548. The 85% and 90% actual milestones were missed.
 
 [Per anatomy](PHASE1_MODEL_B_V34_PER_ANATOMY.csv) · [Per cohort](PHASE1_MODEL_B_V34_PER_COHORT.csv)
 
