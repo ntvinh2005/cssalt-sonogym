@@ -174,12 +174,14 @@ def repair(base, current, claim, links, safeguard):
             continue
         edits[group]=(int(old[0]),int(level))
     numbered=set(np.unique(base["membership"][(base["membership"]>=0)&(current>0)]))
-    conflicts={g for g,(a,b) in edits.items() if a>0}
-    whole=bool(len(conflicts)>=2 and conflicts==numbered and len({b-a for g,(a,b) in edits.items() if a>0})==1)
+    conflicts={g for g,(old,_) in edits.items() if old>0}
+    offsets={edits[g][1]-edits[g][0] for g in conflicts}
+    witnesses={track for g in conflicts for track in support[g]}
+    whole=(len(conflicts)>=2 and conflicts==numbered and len(offsets)==1 and len(witnesses)>=3
+           and (not safeguard or all(len(support[g])>=2 for g in conflicts)))
     for group,(old,level) in edits.items():
-        joint_support = len(support[group])>=2
-        if not safeguard or not old or joint_support and (len(conflicts)==1 or whole and
-                         len(set.union(*(support[g] for g in conflicts)))>=3):
+        local=(len(conflicts)==1 and abs(level-old)==1 and (not safeguard or len(support[group])>=2))
+        if not old or whole or local:
             output[base["membership"]==group]=level
     return output,whole
 

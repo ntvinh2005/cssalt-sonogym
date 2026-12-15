@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 import torch
 
+from workflows.multi_anatomy.stage1_model_c_v35_evaluate import repair
 from workflows.multi_anatomy.stage1_model_c_v35_model import C4
 from workflows.multi_anatomy.stage1_model_c_v35_tracks import complete_link, structured, track_statistics
 
@@ -31,6 +32,23 @@ class EventCounting(unittest.TestCase):
         self.assertFalse(anchor)
         self.assertTrue(np.all(result==0))
         self.assertGreater(len(tracks[0]["ordinal_hypotheses"]),1)
+
+    def test_chain_shift_is_atomic_under_safeguards(self):
+        base={"membership":np.array([0,0,1,1]),"part":np.zeros(4,int)}
+        incumbent=np.array([2,2,3,3])
+        claims={0:3,1:4}
+        partial=[(0,3,0),(0,3,1),(1,4,2)]
+        unrestricted,_=repair(base,incumbent,claims,partial,False)
+        closed,whole=repair(base,incumbent,claims,partial,True)
+        np.testing.assert_array_equal(unrestricted,incumbent+1)
+        np.testing.assert_array_equal(closed,incumbent)
+        self.assertFalse(whole)
+        guarded,whole=repair(base,incumbent,claims,partial+[(1,4,1)],True)
+        self.assertTrue(whole)
+        np.testing.assert_array_equal(guarded,incumbent+1)
+        unsupported,whole=repair(base,incumbent,claims,partial[:2],False)
+        self.assertFalse(whole)
+        np.testing.assert_array_equal(unsupported,incumbent)
 
     def test_symmetric_link_and_directional_equivariance(self):
         model=C4("C4-Relative").eval()
