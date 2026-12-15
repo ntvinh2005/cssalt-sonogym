@@ -10,7 +10,9 @@ from shutil import copyfile
 import numpy as np
 
 from .stage1_landmark_v6_data import sealed
+from run_stage1_confirmation import file_sha256
 from .stage1_landmark_v19_evaluate import write_csv
+from .stage1_landmark_v34_counting import GAP,sequential,spatial
 from .stage1_landmark_v81_data import receipt
 from .stage1_landmark_v92_evaluate import npz
 
@@ -26,6 +28,8 @@ SUFFIXES = {
     "nested/ablation.csv": "NESTED_ABLATION",
     "nested/evaluation-held.csv": "NESTED_ACTUAL",
     "targeted/supervision/targeted_supervision.csv": "TARGETED_SUPERVISION",
+    "asset-preparation/prepared_assets.csv": "PREPARED_ASSETS",
+    "asset-preparation/unresolved_ownership_audit.csv": "OWNERSHIP_AUDIT",
     "integration/pilot_joint.csv": "MODEL_C_INTEGRATION",
 }
 
@@ -148,6 +152,70 @@ def constraints(out):
     return rows
 
 
+def sensitivity(out):
+    lock=out/"c3/training_decision.json"
+    if not lock.exists() or sealed(lock).get("route")!="robot":
+        return []
+    rows=[]
+    for f in sorted((out/"c3").glob("*/predictions/*/native.npz")):
+        method,case=f.parts[-4],f.parts[-2]
+        if case.endswith("-same-plane"):
+            continue
+        obs=out/"observations"/case/"robot"
+        seq=npz(obs/"observations.npz")
+        truth=npz(obs/"supervision.npz")
+        p=npz(f)["probability"]
+        events=np.where(p.max(1)>=.5,p.argmax(1),-1)
+        frames=np.arange(len(events))
+        forward=frames[seq["lane"]==0]
+        if not len(forward):
+            continue
+        offset=len(forward)//3
+        omitted=forward[offset:offset+max(2,len(forward)//10)]
+        models={"as_executed":frames,"forward":forward,"reverse_forward":forward[::-1],
+                "without_middle_block":np.setdiff1d(forward,omitted)}
+        for label,idx in models.items():
+            gt=truth["event"][idx]==GAP
+            code=truth["ordinal"][idx]
+            measured=events[idx]
+            pose=seq["position"][idx]
+            counts,tracks=(sequential(measured),[]) if method=="C3-SLIDE" else spatial(
+                measured,-pose[:,0],merge_mm=8,maximum_gap_mm=7.5)
+            claimed=np.full(len(idx),-1)
+            for k,track in enumerate(tracks):
+                claimed[track["frames"]]=k
+            observed=np.flatnonzero(gt & (measured==GAP))
+            i,j=np.triu_indices(len(observed),1)
+            same=code[observed[i]]==code[observed[j]]
+            shared=claimed[observed[i]]==claimed[observed[j]]
+            rows.append(dict(case=case,model=method,perturbation=label,qualified_gaps=int(gt.sum()),
+                             correct_absolute=int(np.sum(gt&(measured==GAP)&(counts==code))),
+                             assigned_absolute=int(np.sum(gt&(measured==GAP)&(counts>0))),
+                             matched_detection_pairs=len(i) if tracks else None,
+                             same_gap_pairs=int(same.sum()) if tracks else None,
+                             same_gap_pairs_correct=int(np.sum(same&shared)) if tracks else None,
+                             distinct_gap_pairs_correct=int(np.sum(~same&~shared)) if tracks else None))
+    return rows
+
+
+def checkpoints(out):
+    rows=[]
+    for path in sorted((out/"c3").glob("*/training.json")):
+        card=sealed(path)
+        weights=path.with_name("checkpoint.pt")
+        digest=file_sha256(weights)
+        if digest!=card["checkpoint"]:
+            raise ValueError("Changed Model C weights")
+        rows.append(dict(model=card["arm"],sha256=digest,parameters=card["parameters"],job=card["job"],
+                         runtime_s=card["seconds"],updates=card["updates"],
+                         exposure=card["exposure"],unique_centers=card["unique_centers"]))
+    selector=out/"nested/selector.json"
+    if selector.exists():
+        rows.append(dict(model="V34 nested selector",sha256=file_sha256(selector),parameters=None,
+                         updates=None,exposure=None,unique_centers=None))
+    return rows
+
+
 def run(out,destination):
     destination.mkdir(parents=True,exist_ok=True)
     for src,dst in SUFFIXES.items():
@@ -156,7 +224,8 @@ def run(out,destination):
             copyfile(path,destination/f"PHASE1_MODEL_B_V34_{dst}.csv")
     compiled={"MODEL_C3":model_c(out),"PRESERVATION":benchmark_preservation(out),
               "CONSTRAINED_ORACLE":constraints(out),"COUNTING_ORACLES":oracle_receipt(out/"observations"),
-              "PAIRED_OBSERVATIONS":paired_views(out/"observations")}
+              "PAIRED_OBSERVATIONS":paired_views(out/"observations"),
+              "SEQ_SENSITIVITY":sensitivity(out),"CHECKPOINTS":checkpoints(out)}
     for key,table in compiled.items():
         if table:
             write_csv(destination/f"PHASE1_MODEL_B_V34_{key}.csv",table)

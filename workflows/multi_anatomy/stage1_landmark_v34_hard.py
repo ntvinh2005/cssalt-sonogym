@@ -119,8 +119,10 @@ def build_plan(root, v33, out,cfg):
         dest = out/"plans"/case/"direct/protocol.yaml"
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(yaml.safe_dump(spec,sort_keys=False))
+        digest=file_sha256(dest)
+        dest.with_suffix(".sha256").write_text(f"{digest}  protocol.yaml\n")
         entries.append(dict(case=case,role="fit",arm="direct",fit_source=route, actor=seal,
-                            requests=len(raster["direct_pose_targets"]),protocol=file_sha256(dest),
+                            requests=len(raster["direct_pose_targets"]),protocol=digest,
                             strata=dict(Counter(v["arm"] for v in targets)),
                             package=str(source_dir/"packages"/case),guidance=str(original/"guidance.yaml")))
         if len(entries)>=cfg["case_cap"]:
