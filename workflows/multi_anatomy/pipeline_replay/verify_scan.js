@@ -283,6 +283,28 @@ async function verifyV34() {
   console.log("PASS V34 repair, registered ultrasound scrubbing, separate evaluator layer and mobile Chromium");
 }
 
+async function verifyV37() {
+  await open(after, "s0015", .40);
+  await read('loadCase("s0015","V37-Hierarchy"); true');
+  await wait('state.data.variant==="V37-Hierarchy" && state.method==="V37-Parts"');
+  assert.equal(loaded.some(url=>url.endsWith("V37-Hierarchy-evaluation.js")), false);
+  await read('$("representation-audit").open=true; $("method").value="V37-B2"; $("method").dispatchEvent(new Event("change")); true');
+  await wait('!$("representation-embedding").hidden && Number($("representation-embedding").dataset.points)>0');
+  await read('$("method").value="V37-B4"; $("method").dispatchEvent(new Event("change")); true');
+  await wait('!$("v37-vote-open").hidden');
+  await read('$("v37-vote-open").click(); true');
+  await wait('$("v37-vote-dialog").open && Number($("v37-vote-canvas").dataset.votes)>0');
+  const vectors=await read('Number($("v37-vote-canvas").dataset.votes)');
+  await shot("v37-center-votes");
+  await read('$("v37-vote-dialog").close(); true');
+  await change("reference", true, 'Boolean(state.data.jointIdentityTruth?.["V37-B4"]?.error.length)');
+  assert(loaded.some(url=>url.endsWith("V37-Hierarchy-evaluation.js")));
+  assert.equal(errors.length,0,JSON.stringify(errors));
+  fs.writeFileSync(path.join(evidence,"v37-browser-audit.json"),
+    JSON.stringify({case:"s0015", embedding:true, vectors, evaluatorLoadsOnRequest:true, scriptErrors:0},null,2)+"\n");
+  console.log("PASS V37 group modes, learned embedding, virtual vote vectors and separate evaluator in Chromium");
+}
+
 async function main() {
   fs.mkdirSync(evidence,{recursive:true});
   const {targetId} = await command("Target.createTarget",{url:"about:blank"},false);
@@ -291,6 +313,10 @@ async function main() {
   await command("Runtime.enable");
   await command("Network.enable");
   await position(true);
+  if(process.env.SONOGYM_V37_ONLY==="1"){
+    await verifyV37();
+    return;
+  }
   if(process.env.SONOGYM_V35_ONLY==="1"){
     await verifyV35();
     assert.equal(errors.length,0,JSON.stringify(errors));
