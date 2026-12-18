@@ -63,11 +63,11 @@ const position = (desktop) => command("Emulation.setDeviceMetricsOverride",deskt
   {width:1440, height:1040, deviceScaleFactor:1, mobile:false} :
   {width:390, height:844, deviceScaleFactor:2, mobile:false});
 
-async function open(viewer, id, ratio) {
+async function open(viewer, id, ratio, caseCount=44) {
   const url = (viewer.startsWith("http") ? viewer : pathToFileURL(path.resolve(viewer,"index.html")).href)+"#"+id;
   await command("Page.navigate",{url});
   await wait(`document.querySelector('#case-id')?.textContent==='${id}' && Boolean(document.querySelector('#ultrasound')?.dataset.frame)`);
-  assert.equal(await read("document.querySelectorAll('.case-row').length"),44);
+  assert.equal(await read("document.querySelectorAll('.case-row').length"),caseCount);
   const wanted = await read(`Math.floor(state.data.frames.length*${ratio})`);
   await read(`setStage(0); seek(${wanted}); true`);
   await wait(`Number(document.querySelector('#ultrasound')?.dataset.frame)===${wanted}`);
@@ -305,6 +305,23 @@ async function verifyV37() {
   console.log("PASS V37 group modes, learned embedding, virtual vote vectors and separate evaluator in Chromium");
 }
 
+async function verifyV38() {
+  await open(after, "s0762", .40, 3);
+  assert.equal(loaded.some(url=>url.endsWith("v38/s0762/evaluator.js")),false);
+  await read('$("v38-open").click(); true');
+  await wait('$("v38-evidence").open && Boolean($("v38-images").querySelector("canvas[data-ready]"))');
+  await wait('$("v38-shape-image").complete && $("v38-shape-image").naturalWidth > 0');
+  assert.equal(loaded.some(url=>url.endsWith("v38/s0762/evaluator.js")),false);
+  await change("v38-reference",true,'$("v38-images").textContent.includes("Provisional")');
+  assert(loaded.some(url=>url.endsWith("v38/s0762/evaluator.js")));
+  await shot("v38-observed-evidence");
+  await read('$("v38-evidence").close(); setStage(3); $("method").value="V38-Shape"; $("method").dispatchEvent(new Event("change")); true');
+  await wait('state.method==="V38-Shape"');
+  assert.equal(errors.length,0,JSON.stringify(errors));
+  await shot("v38-actual-proposal");
+  console.log("PASS V38 measured B-mode, shape-ray views, original V34 and experimental map with separate evaluator annotations");
+}
+
 async function main() {
   fs.mkdirSync(evidence,{recursive:true});
   const {targetId} = await command("Target.createTarget",{url:"about:blank"},false);
@@ -313,6 +330,10 @@ async function main() {
   await command("Runtime.enable");
   await command("Network.enable");
   await position(true);
+  if(process.env.SONOGYM_V38_ONLY==="1"){
+    await verifyV38();
+    return;
+  }
   if(process.env.SONOGYM_V37_ONLY==="1"){
     await verifyV37();
     return;
