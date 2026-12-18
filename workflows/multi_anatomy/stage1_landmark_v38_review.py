@@ -44,7 +44,7 @@ def add_map(path, root, case, values):
     if "sideRecovery" in joint:
         side_recovery = joint["sideRecovery"]
         if "restored" in side_recovery:
-            side_recovery["restored"][ARM] = side_recovery["restored"]["V34-Emit"]
+            side_recovery["restored"][ARM] = side_recovery["restored"].get("V34-Emit", packed(np.zeros(len(changed), dtype=np.uint8), "u1"))
     js(path, "SONO_CASE", public)
     variant = public["representations"][baseline["representation"]]
     geometry = {"xyz_mm": decoded(public["xyz"], "<f4").reshape(-1, 3), "vertex": values["vertex"],
