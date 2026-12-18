@@ -198,11 +198,27 @@ def build(root, work, stage, review):
 
 
 def package(review, run, dest):
+    stage = run / "stage1"
+    summary = sealed(stage / "stage1_summary.json")
+    assert (summary["baseline"]["fixed_lumbar"], summary["baseline"]["fixed_full"]) == (28138, 82788)
+    evaluator_paths = sorted((stage / "evaluation").glob("*.json"))
+    if len(evaluator_paths) != 44:
+        raise ValueError("Full-cohort evaluator receipts are required")
+    for evaluator_path in evaluator_paths:
+        evaluator = sealed(evaluator_path)
+        check(evaluator_path.with_suffix(".npz"), evaluator["arrays"])
+        actor_path = stage / "actor" / evaluator_path.name
+        check(actor_path, evaluator["actor"])
+        actor = sealed(actor_path)
+        check(actor_path.with_suffix(".npz"), actor["arrays"])
+    matched = sealed(run / "matched" / "evaluation.json")
+    check(run / "matched" / "actor.json", matched["actor"])
+    print("Verified 44 archive actor/evaluator array seals and matched shape receipt", flush=True)
     files = {str(p.relative_to(review)): p for p in review.rglob("*") if p.is_file()}
     for item in ("stage1", "matched"):
         folder = run / item
         for p in folder.rglob("*"):
-            if p.is_file() and p.suffix in (".csv", ".json", ".sha256"):
+            if p.is_file() and p.suffix in (".csv", ".json", ".sha256", ".npz"):
                 files[str(p.relative_to(run))] = p
     for p in Path("docs/research").glob("PHASE1_MODEL_B_V38*"):
         files[str(p)] = p

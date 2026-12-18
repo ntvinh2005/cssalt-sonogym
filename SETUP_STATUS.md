@@ -1,5 +1,15 @@
 # Setup status
 
+
+## 2026-12-18. Phase 1 Model B V38 anatomical evidence evaluated
+
+The 44-anatomy archive reproduced V34 at 23,272/28,138 joint lumbar bins.
+Expanded anatomy and image-level ownership each supplied zero additional
+correct joint bins. Unrestricted shape evidence gained 27 on one anatomy.
+The matched shape diagnostic supports a limited frozen comparison and
+the safeguarded map remains V34.
+[See the V38 report](docs/research/PHASE1_MODEL_B_V38_ANATOMICAL_EVIDENCE_REPORT.md).
+
 ## 2026-12-15. V36-Pilot physical surface connectivity
 
 Registered cortical measurements provide intermediate routes. On 149 same
