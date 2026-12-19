@@ -1,0 +1,11 @@
+stage	arm	job_id	dependency	state	exit_code	start	end	cpus	l4_count
+generate	CONTROL	55974921	none	COMPLETED	0:0	2026-12-18T23:58:58	2026-12-19T00:02:48	4	1
+train	CONTROL	55974922	afterok:55974921	COMPLETED	0:0	2026-12-19T00:03:29	2026-12-19T00:12:24	4	1
+generate	E1	55974925	afterany:55974922	COMPLETED	0:0	2026-12-19T00:12:29	2026-12-19T00:18:00	4	1
+train	E1	55974930	afterok:55974925	PENDING	0:0	Unknown	Unknown	4	1
+generate	E2	55974931	afterany:55974930	PENDING	0:0	Unknown	Unknown	4	1
+train	E2	55974932	afterok:55974931	PENDING	0:0	Unknown	Unknown	4	1
+generate	E3a	55974933	afterany:55974932	PENDING	0:0	Unknown	Unknown	4	1
+train	E3a	55974934	afterok:55974933	PENDING	0:0	Unknown	Unknown	4	1
+generate	E3b	55974935	afterany:55974934	PENDING	0:0	Unknown	Unknown	4	1
+train	E3b	55974936	afterok:55974935	PENDING	0:0	Unknown	Unknown	4	1

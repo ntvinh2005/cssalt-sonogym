@@ -1,0 +1,507 @@
+{
+  "archived_target_counts": {
+    "ignore": 400511,
+    "none": 992181,
+    "positive": 2198608
+  },
+  "arms": {
+    "CONTROL": {
+      "generation": {
+        "available_unique_profiles": 1,
+        "generation_complete": true,
+        "generation_receipt_sha256": "5fabfe590b37b2694c401fb6dee5e5f49887ebd8830e387be8a0d43b9731832a",
+        "none_mask_equal_to_archive": true,
+        "planned_independent_random_draws": 0,
+        "planned_replay_images": 23942,
+        "profiles_per_replayed_pose": 1,
+        "replay_target_counts": {
+          "ignore": 399923,
+          "none": 992181,
+          "positive": 2199196
+        },
+        "sealed_anatomies": 28,
+        "sealed_replay_images": 23942,
+        "source_pose_count": 23942
+      },
+      "training": {
+        "attempts": 26946,
+        "checkpoint_sha256": "3ca5eba2dbe79c570c99bc0bd3ca3c82e3dfb153b6eb5e58104f854570b44318",
+        "epochs": [
+          {
+            "archived": 11971,
+            "epoch": 1,
+            "lr": 0.001,
+            "overflow_skips": 4,
+            "successful_updates": 1493,
+            "target_counts": {
+              "ignore": 400320,
+              "none": 992181,
+              "positive": 2198799
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 2,
+            "lr": 0.001,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 400025,
+              "none": 992181,
+              "positive": 2199094
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 3,
+            "lr": 0.001,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400144,
+              "none": 992181,
+              "positive": 2198975
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 4,
+            "lr": 0.001,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 400620,
+              "none": 992181,
+              "positive": 2198499
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 5,
+            "lr": 0.001,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 400180,
+              "none": 992181,
+              "positive": 2198939
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 6,
+            "lr": 0.001,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400020,
+              "none": 992181,
+              "positive": 2199099
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 7,
+            "lr": 0.001,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400375,
+              "none": 992181,
+              "positive": 2198744
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 8,
+            "lr": 0.001,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 400682,
+              "none": 992181,
+              "positive": 2198437
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 9,
+            "lr": 0.001,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 399544,
+              "none": 992181,
+              "positive": 2199575
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 10,
+            "lr": 0.001,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400281,
+              "none": 992181,
+              "positive": 2198838
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 11,
+            "lr": 0.001,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400369,
+              "none": 992181,
+              "positive": 2198750
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 12,
+            "lr": 0.001,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 400564,
+              "none": 992181,
+              "positive": 2198555
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 13,
+            "lr": 0.0005,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400205,
+              "none": 992181,
+              "positive": 2198914
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 14,
+            "lr": 0.0005,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 399948,
+              "none": 992181,
+              "positive": 2199171
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 15,
+            "lr": 0.0005,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400400,
+              "none": 992181,
+              "positive": 2198719
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 16,
+            "lr": 0.0005,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 400005,
+              "none": 992181,
+              "positive": 2199114
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 17,
+            "lr": 0.0005,
+            "overflow_skips": 1,
+            "successful_updates": 1496,
+            "target_counts": {
+              "ignore": 399917,
+              "none": 992181,
+              "positive": 2199202
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          },
+          {
+            "archived": 11971,
+            "epoch": 18,
+            "lr": 0.0005,
+            "overflow_skips": 0,
+            "successful_updates": 1497,
+            "target_counts": {
+              "ignore": 399814,
+              "none": 992181,
+              "positive": 2199305
+            },
+            "variant_0": 11971,
+            "variant_1": 0
+          }
+        ],
+        "exposure_receipt_sha256": "f8a639a40a15b527287c54ce6850854574389ebf455c06e8d2731fd0392f0fb5",
+        "history_sha256": "d6cccfc52dcdacc667e93aace2cf30b0130332a0d875a4fc629399660a920561",
+        "job": "55974922",
+        "overflow_skips": 13,
+        "realized_target_counts": {
+          "ignore": 7203413,
+          "none": 17859258,
+          "positive": 39580729
+        },
+        "seal_sha256": "2b96ea2c93dbc873135a175e9843c55c6b8d62cea9e7a2989ee4a808230457b1",
+        "selected_epoch": 18,
+        "successful_updates": 26933
+      }
+    },
+    "E1": {
+      "generation": {
+        "available_unique_profiles": 56,
+        "generation_complete": true,
+        "generation_receipt_sha256": "03e28e35089f107989a4326e28d733c14ffdee7fa97447d692894bf001c548df",
+        "none_mask_equal_to_archive": true,
+        "planned_independent_random_draws": 56,
+        "planned_replay_images": 47884,
+        "profiles_per_replayed_pose": 2,
+        "replay_target_counts": {
+          "ignore": 784453,
+          "none": 1984362,
+          "positive": 4413785
+        },
+        "sealed_anatomies": 28,
+        "sealed_replay_images": 47884,
+        "source_pose_count": 23942
+      },
+      "training": null
+    },
+    "E2": {
+      "generation": {
+        "available_unique_profiles": 0,
+        "generation_complete": false,
+        "generation_receipt_sha256": null,
+        "none_mask_equal_to_archive": null,
+        "planned_independent_random_draws": 56,
+        "planned_replay_images": 47884,
+        "profiles_per_replayed_pose": 2,
+        "replay_target_counts": null,
+        "sealed_anatomies": 0,
+        "sealed_replay_images": 0,
+        "source_pose_count": 23942
+      },
+      "training": null
+    },
+    "E3a": {
+      "generation": {
+        "available_unique_profiles": 0,
+        "generation_complete": false,
+        "generation_receipt_sha256": null,
+        "none_mask_equal_to_archive": null,
+        "planned_independent_random_draws": 56,
+        "planned_replay_images": 47884,
+        "profiles_per_replayed_pose": 2,
+        "replay_target_counts": null,
+        "sealed_anatomies": 0,
+        "sealed_replay_images": 0,
+        "source_pose_count": 23942
+      },
+      "training": null
+    },
+    "E3b": {
+      "generation": {
+        "available_unique_profiles": 0,
+        "generation_complete": false,
+        "generation_receipt_sha256": null,
+        "none_mask_equal_to_archive": null,
+        "planned_independent_random_draws": 56,
+        "planned_replay_images": 47884,
+        "profiles_per_replayed_pose": 2,
+        "replay_target_counts": null,
+        "sealed_anatomies": 0,
+        "sealed_replay_images": 0,
+        "source_pose_count": 23942
+      },
+      "training": null
+    }
+  },
+  "control_replay": {
+    "bit_identical_pilot_control_vs_fitting_control_poses": 256,
+    "mean_absolute_normalized_difference_between_original_and_replayed_control": 0.048669873303879285
+  },
+  "date_utc": "2026-12-19T05:19:05Z",
+  "exposure_schedule": {
+    "archived_exposures_per_epoch": 11971,
+    "poses_that_never_see_a_randomized_profile": 0,
+    "poses_that_see_both_randomized_profiles": 23665,
+    "poses_that_see_exactly_one_randomized_profile": 277,
+    "replayed_exposures_per_epoch": 11971,
+    "total_exposures_per_arm": 430956
+  },
+  "frozen_sha256": "1c94352a724514cd5d9ff6a36afbdcf35e8b1944e3626d134dcde3f995c8e9f8",
+  "historical_a2_sha256": "0bc0c3bd8f95e2e6ca1bec69a06e8bf690e09ca17537c5d81313fb4f6761cdee",
+  "historical_fit_receipt_sha256": "6ad6dcbf173e2688f3bc3d1efd9d0a4a4b486e58b9f7c2a984ec9260091eecaa",
+  "pilot": {
+    "anatomies": 4,
+    "intervention_mean_abs_differences": {
+      "Al": {
+        "normalized": 0.01550683204550296,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.09700232034447254
+      },
+      "E1": {
+        "normalized": 0.02144800512405709,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.26721050123887835
+      },
+      "E2": {
+        "normalized": 0.01928503916496993,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.18613242809078656
+      },
+      "E3a": {
+        "normalized": 0.007971300235112722,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.07335610232985346
+      },
+      "E3b": {
+        "normalized": 0.02736232433380792,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.34704008235712536
+      },
+      "E_S_ratio": {
+        "normalized": 0.035734874069021316,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.6285076499916613
+      },
+      "TGC_beta": {
+        "normalized": 0.010749704416411987,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.12306654710118892
+      },
+      "TGC_edge": {
+        "normalized": 0.011578057507904305,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.1100442537717754
+      },
+      "bone_alpha": {
+        "normalized": 0.009956220384879089,
+        "poses_with_normalized_effect": 239,
+        "raw": 0.05784508451392867
+      },
+      "mu0": {
+        "normalized": 0.015499352617553086,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.3241607941017719
+      },
+      "mu1": {
+        "normalized": 0.01113330369889809,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.07961999673352693
+      },
+      "s0": {
+        "normalized": 0.009846718521657749,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.06266510888235644
+      },
+      "soft_alpha": {
+        "normalized": 0.03491699534788495,
+        "poses_with_normalized_effect": 256,
+        "raw": 0.4279431422473863
+      }
+    },
+    "job": "55974462",
+    "label_counts": {
+      "CONTROL": {
+        "ignore": 4049,
+        "none": 13636,
+        "positive": 20715
+      },
+      "E1": {
+        "ignore": 3993,
+        "none": 13636,
+        "positive": 20771
+      },
+      "E2": {
+        "ignore": 4041,
+        "none": 13636,
+        "positive": 20723
+      },
+      "E3a": {
+        "ignore": 4127,
+        "none": 13636,
+        "positive": 20637
+      },
+      "E3b": {
+        "ignore": 4169,
+        "none": 13636,
+        "positive": 20595
+      }
+    },
+    "max_lattice_error_mm": 0.00012340872191884955,
+    "model_input_images": 3584,
+    "poses": 256,
+    "receipt_sha256": "451a8f43d1a5823376512f644369305a219019b7867ed77db4818b5825b41a79"
+  },
+  "publication_note": "Hashes and aggregate evidence only. Full input and job receipts remain in campaign storage.",
+  "source_commit": "1ef1df2e486066d0fbf23551c363484d539d4706",
+  "source_dataset_sha256": "e3b6b46fbdd2b3226ea500fcf1e4e9cd23592a27fc52a79785ca68029022317a",
+  "source_file_hashes": {
+    "experiments/multi_anatomy/stage1_model_a_domain_randomization/campaign.py": "f63eb91dbc3218288663272e4505668f3e571315a1bf00e010b5813866983654",
+    "experiments/multi_anatomy/stage1_model_a_domain_randomization/campaign.sbatch": "01dd635444e7be9b7221fc524efcb0dd85b7184ca8e7b1aa0cd79fffaa8a40a8",
+    "experiments/multi_anatomy/stage1_model_a_domain_randomization/fit_eval.py": "20acde6506602b972f766e7e0ec3088fb2a5d996ad8cc9780d1e46e71f032484",
+    "experiments/multi_anatomy/stage1_model_a_domain_randomization/replay.py": "473591e072152f4183ab242ebc535ca86a7ba57ae7b5c9e4d1bec9b834270dbc",
+    "experiments/multi_anatomy/stage1_model_a_v2/protocol.json": "8afebcbdd1794c666ea2bf8536bba23987eae432eea2cbb606171f20d108eaaf",
+    "experiments/multi_anatomy/stage1_model_a_v3/protocol.json": "20830f2159cbb324fffc82374e15ecc396d484e911b0bfcfe154ea798e0fe9e1",
+    "experiments/multi_anatomy/stage1_multilane/protocol.json": "6869bbd19b8f39641e4f66a619bcd63c0deee59f187a101e71cf3a2a432c34b0",
+    "experiments/unity_two_stage_transfer/mbb_direct_sonographic_v2.json": "e5a004be64ab2bf4fe1b0a905c0eda48fa2c0ac7e4f6a9fdad4d6f69e5cecf8d",
+    "source/spinal_surgery/spinal_surgery/lab/sensors/cfgs/label_conversion.yaml": "4ce73c412ef26f69fefe0caf003a531f4fd0928ac24f2248af0a019c4d76ff9a",
+    "source/spinal_surgery/spinal_surgery/lab/sensors/cfgs/us_cfg.yaml": "485ed3267ddb6d5d1eb218fb45b68193d20d6cd83fa588ee03a87290ffb89d5c",
+    "source/spinal_surgery/spinal_surgery/lab/sensors/ultrasound/simulate_US_conv.py": "c4c3d453986fab24cb489577cc1c95cdc300e4972f285d292ee71d53a4afc430",
+    "workflows/multi_anatomy/stage1_model_a_v3.py": "9d282bd416bae707cff0851a36fd8e4c5ac70c8715d39e4a0dea28dec04a21dc"
+  },
+  "split_counts": {
+    "fitting_anatomies": 28,
+    "fitting_poses": 23942,
+    "held_anatomies": 16,
+    "held_poses": 13463
+  }
+}
