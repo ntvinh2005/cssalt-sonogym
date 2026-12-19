@@ -1,0 +1,15 @@
+# Model A V4
+
+The V4 experiment preserves the V3 A2 model architecture and uses a two-factor comparison of anatomy count and acoustic variation. Read the [protocol](PROTOCOL.md) and [pilot report](PILOT_REPORT.md) before interpreting any result. The historical A2 and V3 matched control remain fixed comparison models. Model B is outside the change.
+
+## HiPerGator execution
+
+Run from a dedicated SonoGym checkout. Set `rt` to the pinned SonoGym runtime, `project` to the existing Blue project with V3 artifacts and machine config, and `out` to an isolated artifact directory under the new checkout. The project uses `anest-dept`, at most four concurrent CPUs and two L4s. Every array task requests two CPUs and one L4. Arm order in the matched-fit array is A, B, C, D.
+
+1. Submit `runtime.sbatch "$rt" inventory "$project/artifacts" "$out"` on CPU. It produces a public-release eligibility and duplicate audit and seals the capture list. The output path contains controlled source and identity receipts, so it stays out of Git.
+2. Submit `runtime.sbatch "$rt" replay_v4 "$project/artifacts" "$out" "$rt"` on one L4. Fit acoustic profile support and label contracts must pass. If using the real-pretrained simulator branch, require its separate pilot gate.
+3. Submit `runtime.sbatch "$rt" smoke "$project/artifacts" "$out" "$rt"` on one L4 after the acoustic pilot. This renders a complete previously recorded fitting raster and checks the V4 bank receipt. Submit `capture.sbatch "$rt" "$project" "$out"` for array `0-43%2` after the inventory and smoke pass. Capture uses the original Blue Isaac checkout, but data and logs go to the V4 worktree. Training never uses the reserved eight candidate evaluation anatomies.
+4. Run `bash submit.sh "$rt" "$project/artifacts" "$out" "$capture_job"` to chain cohort selection, fitting renders, integrity verification, matched training, and held renders. The lock validates real sweep coverage after the capture array completes. Failed candidate sweeps are excluded according to the frozen coverage gate.
+5. Run `bash submit_evaluation.sh "$rt" "$project/artifacts" "$previous_artifacts" "$out" "$PWD/$v4_directory/vendor/cavalcanti_v3.py" "$frozen_cavalcanti_study" "$cavalcanti_data"`. This queues historical simulation scoring, selection of an eligible expanded recipe, full fitting, independent simulation scoring, exploratory Cavalcanti scoring, and the aggregate report. The released v3 evaluator source is copied verbatim into the vendor folder and hash-checked. `previous_artifacts` points to the completed V3 acoustic randomization campaign.
+
+Document actual native pose counts and optimizer steps from the generated corpus and realized exposure receipts. Do not infer completed results from scheduler dependencies. In the output directory, `jobs.tsv` records launch IDs, `pilot/receipt.json` records renderer outputs, `cohort.json` locks usable acquisitions, and the `training`, `evaluation`, and `results` subdirectories hold fitted models and scored outcomes. Dataset images, pretrained weights, new checkpoints, and patient-level source records must remain outside the review commit.
