@@ -18,6 +18,18 @@ The first inventory attempt halted when it encountered a CT incompatible with th
 
 The pilot and A2 discrepancy audit are complete. Full acquisition, corpus checks, matched and full training, and outcome evaluation are separate dependent stages. Their current job state is recorded in the accompanying manifest.
 
+## Pilot image statistics
+
+Image summaries average the per-pose statistics on the common normalized fitting raster support.
+
+| Condition | Echo thickness proxy mm | Bone contrast | Shadow contrast | Lag-1 lateral speckle difference |
+| --- | ---: | ---: | ---: | ---: |
+| BASE | 3.4375 | 0.2802 | 0.1320 | 0.0185 |
+| TGC | 3.4958 | 0.2818 | 0.1330 | 0.0187 |
+| PSF | 3.2563 | 0.3037 | 0.1210 | 0.0197 |
+| ENHANCED | 3.2854 | 0.3072 | 0.1221 | 0.0199 |
+| LEARNED | 0.9750 | 0.0180 | 0.1458 | 0.0260 |
+
 ## End-to-end bank and new raster checks
 
 The fitting-bank smoke test verified 904 existing poses across 15 lanes, with all eight acoustic profile slots used. Each condition produced 1,808 distinct replay images. BASE replay labels counted 142,010 POSITIVE, 106,804 NONE and 22,386 IGNORE. ENHANCED replay labels counted 145,026 POSITIVE, 106,804 NONE and 19,370 IGNORE.

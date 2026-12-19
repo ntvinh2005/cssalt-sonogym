@@ -102,6 +102,38 @@
         ]
       }
     },
+    "image_statistics": {
+      "BASE": {
+        "acoustic_shadow_contrast": 0.13202125436315934,
+        "bone_contrast": 0.2802455152695378,
+        "echo_thickness_above_half_mm": 3.4375,
+        "speckle_lag1_abs_dx": 0.018468036738340743
+      },
+      "ENHANCED": {
+        "acoustic_shadow_contrast": 0.12214641037086646,
+        "bone_contrast": 0.3071666955947876,
+        "echo_thickness_above_half_mm": 3.285416666666667,
+        "speckle_lag1_abs_dx": 0.01990950854087714
+      },
+      "LEARNED": {
+        "acoustic_shadow_contrast": 0.14575581890530884,
+        "bone_contrast": 0.018020904692821204,
+        "echo_thickness_above_half_mm": 0.975,
+        "speckle_lag1_abs_dx": 0.025992021124693565
+      },
+      "PSF": {
+        "acoustic_shadow_contrast": 0.12097970967491468,
+        "bone_contrast": 0.3037362162023783,
+        "echo_thickness_above_half_mm": 3.25625,
+        "speckle_lag1_abs_dx": 0.019681867968756706
+      },
+      "TGC": {
+        "acoustic_shadow_contrast": 0.13300973096241553,
+        "bone_contrast": 0.2817808032035828,
+        "echo_thickness_above_half_mm": 3.495833333333333,
+        "speckle_lag1_abs_dx": 0.018682283945963718
+      }
+    },
     "kernel_energy_l2sq_range": [
       8.358264923095703,
       29.631120681762695
