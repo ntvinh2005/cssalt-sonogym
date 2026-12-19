@@ -4,7 +4,7 @@ The V4 experiment preserves the V3 A2 model architecture and uses a two-factor c
 
 ## HiPerGator execution
 
-Run from a dedicated SonoGym checkout. Set `rt` to the pinned SonoGym runtime, `project` to the existing Blue project with V3 artifacts and machine config, and `out` to an isolated artifact directory under the new checkout. The project uses `anest-dept`, at most four concurrent CPUs and two L4s. Every array task requests two CPUs and one L4. Arm order in the matched-fit array is A, B, C, D.
+Run from a dedicated SonoGym checkout. Set `v4_directory=experiments/multi_anatomy/stage1_model_a_v4` and set `rt` to the pinned SonoGym runtime, `project` to the existing Blue project with V3 artifacts and machine config, and `out` to an isolated artifact directory under the new checkout. The project uses `anest-dept`, at most four concurrent CPUs and two L4s. Every array task requests two CPUs and one L4. Arm order in the matched-fit array is A, B, C, D.
 
 1. Submit `runtime.sbatch "$rt" inventory "$project/artifacts" "$out"` on CPU. It produces a public-release eligibility and duplicate audit and seals the capture list. The output path contains controlled source and identity receipts, so it stays out of Git.
 2. Submit `runtime.sbatch "$rt" replay_v4 "$project/artifacts" "$out" "$rt"` on one L4. Fit acoustic profile support and label contracts must pass. If using the real-pretrained simulator branch, require its separate pilot gate.

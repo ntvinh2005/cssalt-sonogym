@@ -17,3 +17,9 @@ The released neural renderer produced finite aligned-grid images with empiricall
 The first inventory attempt halted when it encountered a CT incompatible with the native-grid converter. The retry records these candidates as geometry exclusions and continues drawing from the prespecified metadata strata. It preserves the CT-grid checks.
 
 The pilot and A2 discrepancy audit are complete. Full acquisition, corpus checks, matched and full training, and outcome evaluation are separate dependent stages. Their current job state is recorded in the accompanying manifest.
+
+## End-to-end bank and new raster checks
+
+The fitting-bank smoke test verified 904 existing poses across 15 lanes, with all eight acoustic profile slots used. Each condition produced 1,808 distinct replay images. BASE replay labels counted 142,010 POSITIVE, 106,804 NONE and 22,386 IGNORE. ENHANCED replay labels counted 145,026 POSITIVE, 106,804 NONE and 19,370 IGNORE.
+
+The source inventory screened 77 release scans and locked 44 eligible candidates after selective transfer of 1.87 GB. The first sealed new raster contained 915 valid poses across 15 lanes. Twelve uniformly spaced original frames passed the independent public/private pose and supervision reconstruction check with 1,064 POSITIVE, 578 NONE and 158 IGNORE columns. Another early candidate failed the frozen physical homing gate and is excluded unless a valid acquisition is later available.
