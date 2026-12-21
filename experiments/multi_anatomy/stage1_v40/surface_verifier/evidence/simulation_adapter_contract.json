@@ -1,0 +1,11 @@
+{
+  "device": "cpu",
+  "synthetic_smoke_frames": 2,
+  "shape": [
+    2,
+    150
+  ],
+  "checkpoint_sha256": "86670b745cb37eae717638673fde6fa82fdbe79e331d473b800586b49d5b40ba",
+  "threshold": 0.9,
+  "dedicated_selector_receipt_smoke": true
+}

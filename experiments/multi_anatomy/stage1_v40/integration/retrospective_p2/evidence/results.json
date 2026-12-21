@@ -1,0 +1,372 @@
+{
+  "E2": {
+    "anatomies": 12,
+    "fine_tune_vs_archived_p2": {
+      "absolute_change_pp": -18.56120826709062,
+      "ci95_pp": [
+        -25.267759084559344,
+        -12.060592011981631
+      ],
+      "deteriorated": 11,
+      "improved": 1
+    },
+    "fine_tune_vs_frozen": {
+      "absolute_change_pp": -19.647588765235824,
+      "ci95_pp": [
+        -32.36667777025815,
+        -9.583128404984569
+      ],
+      "deteriorated": 11,
+      "improved": 1
+    },
+    "modes": {
+      "archived_e0_p2": {
+        "abstained_lumbar": 572,
+        "below20": 1,
+        "fixed_damaged_vs_v4": 556,
+        "fixed_gained_vs_v4": 474,
+        "fixed_macro": 0.6322120999325341,
+        "full_correct": 20103,
+        "full_den": 23485,
+        "lumbar_correct": 4874,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7395,
+        "native_den": null,
+        "native_joint": null,
+        "shared_correct_v4_den": 4883,
+        "shared_correct_vs_v4": 4400
+      },
+      "archived_v34": {
+        "abstained_lumbar": 572,
+        "below20": 1,
+        "fixed_damaged_vs_v4": 404,
+        "fixed_gained_vs_v4": 1194,
+        "fixed_macro": 0.7572599943186744,
+        "full_correct": 20975,
+        "full_den": 23485,
+        "lumbar_correct": 5746,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7395,
+        "native_den": null,
+        "native_joint": null,
+        "shared_correct_v4_den": 4883,
+        "shared_correct_vs_v4": 4552
+      },
+      "finetune_fold0": {
+        "abstained_lumbar": 1439,
+        "below20": 3,
+        "fixed_damaged_vs_v4": 1674,
+        "fixed_gained_vs_v4": 191,
+        "fixed_macro": 0.4447084955206963,
+        "full_correct": 18069,
+        "full_den": 23485,
+        "lumbar_correct": 3473,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7285,
+        "native_den": 13155,
+        "native_joint": 6323,
+        "shared_correct_v4_den": 4785,
+        "shared_correct_vs_v4": 3282
+      },
+      "v4_a": {
+        "abstained_lumbar": 448,
+        "below20": 1,
+        "fixed_damaged_vs_v4": 0,
+        "fixed_gained_vs_v4": 0,
+        "fixed_macro": 0.6547058548000119,
+        "full_correct": 20302,
+        "full_den": 23485,
+        "lumbar_correct": 4956,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7500,
+        "native_den": 14868,
+        "native_joint": 9884,
+        "shared_correct_v4_den": 4956,
+        "shared_correct_vs_v4": 4956
+      }
+    },
+    "paired_resamples": 10000,
+    "paired_seed": 40907,
+    "scope": "historical retrospective only; V16.4 P2; unchanged V17 reference subset",
+    "original_summary_sha256": "8a5a5080b9b4ba83a62865f11786b3e9a98c906bfc6513ba319f37536f3645cb",
+    "actor_lock_sha256": "2fb06b5c4f90be991ade949b5626a00d90d20601390e870caa8567d2be7afabe",
+    "reconstruction_receipt": {
+      "finetune_fold0": {
+        "frames": 9859,
+        "raw": 1263876,
+        "fused": 222346,
+        "seconds": 142.07095248694532
+      },
+      "v4_a": {
+        "frames": 9859,
+        "raw": 1071490,
+        "fused": 154914,
+        "seconds": 42.319236259907484
+      }
+    },
+    "checkpoint_hashes": {
+      "pretrained_checkpoint_sha256": "536bb09a3fa942b2035d69b86c0ad2ddafd00ad7a8f226aa85b36bfed53a8c19",
+      "adapted_checkpoint_sha256": "b47fb0a5f9d2e0b81f107a94e00769948108add84cefd0d79b790f6acf55c0fb"
+    },
+    "exact_E1_actor_parity": true
+  },
+  "E3": {
+    "anatomies": 12,
+    "fold": 0,
+    "modes": {
+      "v4_a": {
+        "damaged_vs_v4": 0,
+        "full_correct": 20302,
+        "full_den": 23485,
+        "gained_vs_v4": 0,
+        "lumbar_correct": 4956,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7500,
+        "native_den": 14868,
+        "native_joint": 9884,
+        "shared_preserved": 4956,
+        "shared_prior_correct": 4956
+      },
+      "v4_a_b23": {
+        "damaged_vs_v4": 2770,
+        "full_correct": 15034,
+        "full_den": 23485,
+        "gained_vs_v4": 259,
+        "lumbar_correct": 2445,
+        "lumbar_den": 7548,
+        "lumbar_matched": 6520,
+        "native_den": 11585,
+        "native_joint": 4449,
+        "shared_preserved": 2186,
+        "shared_prior_correct": 4271
+      }
+    },
+    "paired_vs_frozen_v4": {
+      "absolute_change_pp": -33.267090620031794,
+      "ci95_pp": [
+        -53.72126890648856,
+        -14.219555395747422
+      ],
+      "deteriorated": 10,
+      "improved": 2
+    },
+    "scope": "Original retrospective V17 subset with frozen V16.4 P2",
+    "validation_threshold": 0.9,
+    "original_summary_sha256": "95b2401779d8d366ab4479175029d7854ddf0a108b3e25cc106d1127590ebed8",
+    "actor_lock_sha256": "468cea05fde63560ece267de9bf2a2c909f2deeba3043af7ca23ff2c3fa0d05f",
+    "reconstruction_receipt": {
+      "frames": 9859,
+      "raw": 634003,
+      "fused": 106082,
+      "seconds": 51.28652020089794
+    },
+    "source_hashes": {
+      "e2_actor_sha256": "2fb06b5c4f90be991ade949b5626a00d90d20601390e870caa8567d2be7afabe",
+      "selector_sha256": "564e4d73feb8b2d7b2cb0c7614196bca3eed54457374e36114478d9e57490942",
+      "v4_a_sha256": "536bb09a3fa942b2035d69b86c0ad2ddafd00ad7a8f226aa85b36bfed53a8c19",
+      "verifier_sha256": "86670b745cb37eae717638673fde6fa82fdbe79e331d473b800586b49d5b40ba"
+    }
+  },
+  "E8": {
+    "anatomies": 12,
+    "association_status": {
+      "numbered_from_measured_anchor": 7,
+      "unresolved_anchor_pair": 5
+    },
+    "modes": {
+      "complete_a3_b23_c2r_d": {
+        "anatomy_macro": 0.21445347331349518,
+        "full_correct": 13755,
+        "full_den": 23485,
+        "lumbar_correct": 1625,
+        "lumbar_den": 7548,
+        "lumbar_matched": 6433,
+        "measured_abstentions": 3178,
+        "native_den": 10805,
+        "native_joint": 2872
+      },
+      "finetune_fold0": {
+        "anatomy_macro": 0.4447084955206963,
+        "full_correct": 18069,
+        "full_den": 23485,
+        "lumbar_correct": 3473,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7285,
+        "measured_abstentions": 1439,
+        "native_den": 13155,
+        "native_joint": 6323
+      },
+      "v4_a": {
+        "anatomy_macro": 0.6547058548000119,
+        "full_correct": 20302,
+        "full_den": 23485,
+        "lumbar_correct": 4956,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7500,
+        "measured_abstentions": 448,
+        "native_den": 14868,
+        "native_joint": 9884
+      },
+      "v4_a_b23": {
+        "anatomy_macro": 0.32300026879221116,
+        "full_correct": 15034,
+        "full_den": 23485,
+        "lumbar_correct": 2445,
+        "lumbar_den": 7548,
+        "lumbar_matched": 6520,
+        "measured_abstentions": null,
+        "native_den": 11585,
+        "native_joint": 4449
+      }
+    },
+    "numbered_scans": 7,
+    "paired": {
+      "finetune_fold0": {
+        "absolute_change_pp": -24.483306836248012,
+        "ci95_pp": [
+          -40.96629250821873,
+          -9.767463834792627
+        ],
+        "deteriorated": 10,
+        "improved": 2
+      },
+      "v4_a": {
+        "absolute_change_pp": -44.130895601483836,
+        "ci95_pp": [
+          -61.53023642628015,
+          -27.26701622063019
+        ],
+        "deteriorated": 11,
+        "improved": 1
+      },
+      "v4_a_b23": {
+        "absolute_change_pp": -10.86380498145204,
+        "ci95_pp": [
+          -24.57678846828229,
+          4.459006724577458
+        ],
+        "deteriorated": 9,
+        "improved": 2
+      }
+    },
+    "paired_masks": {
+      "finetune_fold0": {
+        "coverage_gain": 10,
+        "coverage_loss": 862,
+        "damaged": 2240,
+        "gained": 392,
+        "shared_preserved": 1233,
+        "shared_prior_correct": 3023
+      },
+      "v4_a": {
+        "coverage_gain": 12,
+        "coverage_loss": 1079,
+        "damaged": 3638,
+        "gained": 307,
+        "shared_preserved": 1318,
+        "shared_prior_correct": 4194
+      },
+      "v4_a_b23": {
+        "coverage_gain": 204,
+        "coverage_loss": 291,
+        "damaged": 1266,
+        "gained": 446,
+        "shared_preserved": 1179,
+        "shared_prior_correct": 2358
+      }
+    },
+    "scope": "12 historical retrospective simulations on unchanged fixed bins",
+    "original_summary_sha256": "70ddb3d0ff765011b896178e5ac36d99ab3b8a3f9385f7c0e53f80d5df8e9ed3",
+    "actor_lock_sha256": "32054c62aba79d35d6491f99a7773ec0f3cf0b39d254b2524e4fb987ce879cc9",
+    "reconstruction_receipt": {
+      "frames": 9859,
+      "raw": 860991,
+      "fused": 150343,
+      "seconds": 48.60561943001812
+    },
+    "source_hashes": {
+      "e2_actor_sha256": "2fb06b5c4f90be991ade949b5626a00d90d20601390e870caa8567d2be7afabe",
+      "e3_actor_sha256": "468cea05fde63560ece267de9bf2a2c909f2deeba3043af7ca23ff2c3fa0d05f",
+      "fold0_adapted_sha256": "b47fb0a5f9d2e0b81f107a94e00769948108add84cefd0d79b790f6acf55c0fb",
+      "selector_sha256": "564e4d73feb8b2d7b2cb0c7614196bca3eed54457374e36114478d9e57490942",
+      "verifier_sha256": "86670b745cb37eae717638673fde6fa82fdbe79e331d473b800586b49d5b40ba"
+    },
+    "held_model_hashes": {
+      "c2r_sha256": [
+        "1711d468e784cf8bce07b76becb402da6c1cf794198afb4162d8b24c56e26cd3",
+        "47de54b09bc794f9a194f581ee4e307fd2d1fd1a417edb63f028d67675ad6007",
+        "b13a49a624440537209aa492b75e2a03fed6f9df475032312d6ab48df48d9a9f",
+        "c2581288926e4d8442a0cfe8f2c45b3951655584187cff1eb6b936dd2e24c052",
+        "d90fa9afc02643349522c07460a2c4a73fcceb05f34fb59a735075ced4654c8c"
+      ],
+      "transition_sha256": [
+        "532286d177edc8ffb1f8c2c72bd11d03531a9ee52c5551a70b4338e18c5a8c40",
+        "dddc132dc41afc0ab9e58ca12be68a6c3efdc93232da668b3f7bde4c0c436053",
+        "e9f0df79171e614d68266524aa1fbaa1af47224e8697413e67939c95d4d76a01",
+        "ea03117d722dda4598588186748e6bf2a350b67af38f570e1c161fe271845488",
+        "f3726fc62bc4fea29f530c0aff5a4ab39eab73979e9f11b28dc5b4e923a1b0eb"
+      ]
+    },
+    "anchor_edge_observed": 8,
+    "qualified_boundary_pair": 7
+  },
+  "E2_replay": {
+    "anatomies": 12,
+    "frozen_threshold": 0.45,
+    "modes": {
+      "replay100_fold1": {
+        "abstained_lumbar": 773,
+        "damaged": 647,
+        "full_correct": 19949,
+        "full_den": 23485,
+        "gained": 391,
+        "lumbar_correct": 4700,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7475,
+        "native_den": 14789,
+        "native_joint": 9438,
+        "shared_preserved": 4309,
+        "shared_prior_correct": 4939
+      },
+      "v4_a": {
+        "abstained_lumbar": 448,
+        "damaged": 0,
+        "full_correct": 20302,
+        "full_den": 23485,
+        "gained": 0,
+        "lumbar_correct": 4956,
+        "lumbar_den": 7548,
+        "lumbar_matched": 7500,
+        "native_den": 14868,
+        "native_joint": 9884,
+        "shared_preserved": 4956,
+        "shared_prior_correct": 4956
+      }
+    },
+    "paired_vs_frozen_v4": {
+      "absolute_change_pp": -3.391626921038686,
+      "ci95_pp": [
+        -12.516070768282153,
+        4.714221470630148
+      ],
+      "deteriorated": 6,
+      "improved": 3
+    },
+    "scope": "A4 replay100 fold1 with unchanged retrospective P2",
+    "original_summary_sha256": "d2965f6fa66caf6be291768fa4458e865feacaea650a140a90d23887c9988554",
+    "actor_lock_sha256": "9d2223724aad607b09c608fb153ed5c96526625ca826747879c7295920aeb66c",
+    "reconstruction_receipt": {
+      "frames": 9859,
+      "raw": 1064046,
+      "fused": 152960,
+      "seconds": 41.04700459801825
+    },
+    "source_hashes": {
+      "e2_actor_sha256": "2fb06b5c4f90be991ade949b5626a00d90d20601390e870caa8567d2be7afabe",
+      "fit_receipt_sha256": "580a09b4d87fa635183a1fdc2604e28a1d8ce884316c0e8ef60eb646a7843bcc",
+      "weight_sha256": "309f715e21be5bd290f4819dd40c3132f857d5438559fc8eb5f13aec0c0481fe"
+    },
+    "replay_anatomies": 28,
+    "simulation_fit_overlap": 0
+  }
+}

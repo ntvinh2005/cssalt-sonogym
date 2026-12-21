@@ -1,0 +1,23 @@
+{
+  "actor_input": "200x150 at 0.5 mm, V39 scanner viewport and per-image normalization",
+  "aggregate": {
+    "frames": 5874,
+    "mask_code_0_frames": 2052,
+    "mask_code_1_frames": 3822,
+    "mask_code_2_frames": 5707,
+    "multi_interfaces": 998,
+    "outside_ref": 189714,
+    "positive_columns": 144912,
+    "positive_frames": 5707,
+    "reference_points": 9418691,
+    "target_depth_cells": 645945,
+    "trainable_frames": 5707
+  },
+  "confirmed_negative_real_ray_count": 0,
+  "target": "positive trace ray alternatives within 0.5 axial mm; all rays without trace unknown",
+  "manifest_sha256": "7a213f3ee6f16c05a551a7c98068168c8d25a3cfc61dbcb3392afb0deeafda8d",
+  "eligible_scans": 17,
+  "missing_bundles": 1,
+  "subjects": 9,
+  "loso": "Sorted nine subject IDs; held fold i test, (i+1)%9 validation; other seven fit"
+}

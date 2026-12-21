@@ -1,0 +1,119 @@
+{
+  "detection": {
+    "center": {
+      "predicted": 308,
+      "qualified": 213,
+      "correct": 180,
+      "sum_mm": 399.02297248829126,
+      "precision": 0.5844155844155844,
+      "recall": 0.8450704225352113,
+      "mean_matched_mm": 2.216794291601618
+    },
+    "boundary": {
+      "predicted": 179,
+      "qualified": 168,
+      "correct": 135,
+      "sum_mm": 292.0903452017155,
+      "precision": 0.7541899441340782,
+      "recall": 0.8035714285714286,
+      "mean_matched_mm": 2.163632186679374
+    }
+  },
+  "fixed_domain": {
+    "V34": {
+      "pooled": 0.82706660032696,
+      "bins": 23272,
+      "denominator": 28138,
+      "macro": 0.8143889784293994,
+      "median": 0.9116595970307529,
+      "lower_quartile": 0.799709345242489,
+      "weakest_quartile_mean": 0.47468575934089796,
+      "worst": 0.0,
+      "improved": 0,
+      "deteriorated": 0,
+      "catastrophic_under_20pct": 2,
+      "paired_ci_95_pp": [
+        0.0,
+        0.0
+      ],
+      "gained": 0,
+      "damaged": 0
+    },
+    "boundaries": {
+      "pooled": 0.3479636079323335,
+      "bins": 9791,
+      "denominator": 28138,
+      "macro": 0.3518370636652771,
+      "median": 0.2789081293907026,
+      "lower_quartile": 0.09188225852138608,
+      "weakest_quartile_mean": 0.05801428858626328,
+      "worst": 0.0,
+      "improved": 2,
+      "deteriorated": 42,
+      "catastrophic_under_20pct": 19,
+      "paired_ci_95_pp": [
+        -57.05039124720116,
+        -38.54809301103989
+      ],
+      "gained": 487,
+      "damaged": 13968
+    },
+    "centers": {
+      "pooled": 0.34856777311820314,
+      "bins": 9808,
+      "denominator": 28138,
+      "macro": 0.35219388905262705,
+      "median": 0.27738538747427727,
+      "lower_quartile": 0.09277029489535596,
+      "weakest_quartile_mean": 0.05927307117646226,
+      "worst": 0.0,
+      "improved": 2,
+      "deteriorated": 42,
+      "catastrophic_under_20pct": 19,
+      "paired_ci_95_pp": [
+        -56.9944196110668,
+        -38.496765697174425
+      ],
+      "gained": 496,
+      "damaged": 13960
+    },
+    "semantics": {
+      "pooled": 0.37770985855426825,
+      "bins": 10628,
+      "denominator": 28138,
+      "macro": 0.3796838798759543,
+      "median": 0.2788066875792862,
+      "lower_quartile": 0.05897719502875759,
+      "weakest_quartile_mean": 0.014887850099660526,
+      "worst": 0.0,
+      "improved": 2,
+      "deteriorated": 41,
+      "catastrophic_under_20pct": 19,
+      "paired_ci_95_pp": [
+        -55.895024213198326,
+        -33.91837369936436
+      ],
+      "gained": 355,
+      "damaged": 12999
+    },
+    "semantics_with_incumbent_fallback": {
+      "pooled": 0.6979884853223399,
+      "bins": 19640,
+      "denominator": 28138,
+      "macro": 0.6958813449462418,
+      "median": 0.7810893512851897,
+      "lower_quartile": 0.48286231819557435,
+      "weakest_quartile_mean": 0.31500203221149814,
+      "worst": 0.0,
+      "improved": 8,
+      "deteriorated": 31,
+      "catastrophic_under_20pct": 3,
+      "paired_ci_95_pp": [
+        -18.936806443612575,
+        -7.287652355737645
+      ],
+      "gained": 355,
+      "damaged": 3987
+    }
+  }
+}

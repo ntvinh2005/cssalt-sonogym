@@ -1,0 +1,5 @@
+JobID|JobName|State|ElapsedRaw|AllocCPUS|AllocTRES|CPUTimeRAW|ExitCode|Start|End|Partition
+56196125|sg-v40-e2-p2|COMPLETED|250|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=24G,node=1|500|0:0|2026-12-20T23:10:24|2026-12-20T23:14:34|hpg-turin
+56196388|sg-v40-e3-p2|COMPLETED|101|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=24G,node=1|202|0:0|2026-12-20T23:14:35|2026-12-20T23:16:16|hpg-turin
+56196655|sg-v40-e8|COMPLETED|102|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=24G,node=1|204|0:0|2026-12-20T23:16:17|2026-12-20T23:17:59|hpg-turin
+56197583|sg-v40-e2-replay|COMPLETED|92|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=24G,node=1|184|0:0|2026-12-20T23:25:54|2026-12-20T23:27:26|hpg-turin

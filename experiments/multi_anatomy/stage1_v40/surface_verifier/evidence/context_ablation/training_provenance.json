@@ -1,0 +1,88 @@
+{
+  "available_bundles": 17,
+  "unavailable_bundles": 1,
+  "folds": 9,
+  "frames": 5874,
+  "positive_frames": 5707,
+  "dataset_sha256": "448608d9bfdf03a17800d03e0605617a340daf95e68b3b59303132d5f4a6cb02",
+  "frozen_detector_sha256": {
+    "A": [
+      "536bb09a3fa942b2035d69b86c0ad2ddafd00ad7a8f226aa85b36bfed53a8c19"
+    ],
+    "HISTORICAL": [
+      "0bc0c3bd8f95e2e6ca1bec69a06e8bf690e09ca17537c5d81313fb4f6761cdee"
+    ]
+  },
+  "completed_fits": {
+    "image_small": {
+      "checkpoint_sha256": [
+        "33d3444d7fa3aec6f93ea2a6e516a8ce20c77bd87bc6284755c53f9fc3222881",
+        "12cb3d1ed710579a020d0564fed3ed35c688bbf896c1bd84993e738284bc3b3d",
+        "e71b579133e39f78051eb90982d2973c6bb3b3051fe956d6391388c7fa51c5c9",
+        "9edd198246a320251c466aa3ba7316304aaa6b39dc1a31031f993a664263df5d",
+        "0d7bb6e64885cf83ac33f0278501d9579c9aea72b4697806270396654da97303",
+        "553b8463a152bcb393cda6060020fb0fcf112c5c38a48bb25e914bf2837370cf",
+        "bc43f8c0324d7e55f0992cdd08483d31d72572b91d23c0e4234bc66220c6c5fe",
+        "2d55458d81358a00882d4546354e1f8c60c6a5367a146c1134602be8d1d96864",
+        "6510006cdfc2f06fb3f681cd22c47c4ce6eca5147a848c50df5a1e63b668fefa"
+      ],
+      "updates": [
+        896,
+        1920,
+        1344,
+        768,
+        896,
+        1920,
+        1920,
+        1920,
+        1920
+      ],
+      "selected_epoch": [
+        9,
+        28,
+        16,
+        7,
+        9,
+        30,
+        30,
+        30,
+        29
+      ],
+      "elapsed_seconds": [
+        1.240820776030887,
+        1.9659915220108815,
+        1.3428664509556256,
+        0.8369539139675908,
+        0.9514792140107602,
+        1.9357860140153207,
+        1.9485814639483579,
+        1.9555777380010113,
+        1.9691202969988808
+      ],
+      "training_qualified_unique": [
+        821397,
+        758553,
+        749458,
+        760328,
+        801221,
+        801627,
+        784004,
+        803046,
+        855214
+      ],
+      "validation_qualified_unique": [
+        132105,
+        128606,
+        141200,
+        117736,
+        100307,
+        117330,
+        117930,
+        98288,
+        65762
+      ],
+      "fits": 9,
+      "parameters": 2633
+    }
+  }
+}

@@ -1,0 +1,8 @@
+JobID|JobName|State|ElapsedRaw|AllocCPUS|AllocTRES|CPUTimeRAW|ExitCode|Start|End|Partition
+56193437|sg-v40-c-cache|COMPLETED|66|2|billing=2,cpu=2,mem=10G,node=1|132|0:0|2026-12-20T22:29:56|2026-12-20T22:31:02|hpg-dev
+56193719|sg-v40-c2|COMPLETED|21|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1|42|0:0|2026-12-20T22:34:02|2026-12-20T22:34:23|hpg-turin
+56193945|sg-v40-c3|COMPLETED|15|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1|30|0:0|2026-12-20T22:36:02|2026-12-20T22:36:17|hpg-turin
+56193946|sg-v40-c-eval|FAILED|2|2|billing=2,cpu=2,mem=12G,node=1|4|1:0|2026-12-20T22:36:21|2026-12-20T22:36:23|hpg-dev
+56193982|sg-v40-c-eval2|COMPLETED|15|2|billing=2,cpu=2,mem=12G,node=1|30|0:0|2026-12-20T22:40:03|2026-12-20T22:40:18|hpg-dev
+56194615|sg-v40-c2r|COMPLETED|26|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1|52|0:0|2026-12-20T22:45:56|2026-12-20T22:46:22|hpg-turin
+56194990|sg-v40-c-world|COMPLETED|20|2|billing=2,cpu=2,mem=12G,node=1|40|0:0|2026-12-20T22:56:40|2026-12-20T22:57:00|hpg-dev

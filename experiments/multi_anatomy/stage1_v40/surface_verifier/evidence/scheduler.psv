@@ -1,0 +1,6 @@
+JobID|State|ElapsedRaw|ExitCode|AllocTRES|CPUTimeRAW
+56193682|COMPLETED|48|0:0|billing=2,cpu=2,mem=8G,node=1|96
+56193926|COMPLETED|64|0:0|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=12G,node=1|128
+56194619|COMPLETED|49|0:0|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=8G,node=1|98
+56196110|COMPLETED|32|0:0|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=8G,node=1|64
+56196213|COMPLETED|52|0:0|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=8G,node=1|104

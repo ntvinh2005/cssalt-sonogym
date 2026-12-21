@@ -1,0 +1,22 @@
+{
+  "completed_bundles": 17,
+  "unavailable_bundles": 1,
+  "subjects": 9,
+  "frames": 5874,
+  "qualified_trace_frames": 5707,
+  "fold_parity_against_A": true,
+  "candidate_counts_by_frozen_detector": {
+    "A": {
+      "unknown": 1132915,
+      "qualified_trace_inconsistent": 320526,
+      "trace_match": 190464
+    },
+    "HISTORICAL": {
+      "unknown": 1124424,
+      "qualified_trace_inconsistent": 335625,
+      "trace_match": 172649
+    }
+  },
+  "cache_manifest_sha256": "448608d9bfdf03a17800d03e0605617a340daf95e68b3b59303132d5f4a6cb02",
+  "cache_source_sha256": "7cac4fa84a6a0c72afbf9e2e5344c84be1922002d5547f048caa5c2684a37716"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "fold": 0,
+    "inner_validation_anatomies": 9,
+    "fit_negative_positions": 1691,
+    "negative_positions": 553,
+    "predicted": 84,
+    "qualified": 45,
+    "matched": 42,
+    "center_peaks_in_qualified_sacrum": 31
+  },
+  {
+    "fold": 1,
+    "inner_validation_anatomies": 9,
+    "fit_negative_positions": 1642,
+    "negative_positions": 604,
+    "predicted": 46,
+    "qualified": 45,
+    "matched": 38,
+    "center_peaks_in_qualified_sacrum": 5
+  },
+  {
+    "fold": 2,
+    "inner_validation_anatomies": 9,
+    "fit_negative_positions": 1595,
+    "negative_positions": 600,
+    "predicted": 59,
+    "qualified": 41,
+    "matched": 39,
+    "center_peaks_in_qualified_sacrum": 11
+  },
+  {
+    "fold": 3,
+    "inner_validation_anatomies": 8,
+    "fit_negative_positions": 1712,
+    "negative_positions": 487,
+    "predicted": 49,
+    "qualified": 38,
+    "matched": 30,
+    "center_peaks_in_qualified_sacrum": 11
+  },
+  {
+    "fold": 4,
+    "inner_validation_anatomies": 9,
+    "fit_negative_positions": 1757,
+    "negative_positions": 555,
+    "predicted": 46,
+    "qualified": 44,
+    "matched": 35,
+    "center_peaks_in_qualified_sacrum": 3
+  }
+]

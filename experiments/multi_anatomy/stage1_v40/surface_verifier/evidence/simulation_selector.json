@@ -1,0 +1,9 @@
+{
+  "policy": "deterministic real fold 0 B2.3 fusion; threshold selected exclusively on the inner validation person",
+  "fold_index": 0,
+  "mode": "fusion",
+  "threshold": 0.9,
+  "weights_sha256": "86670b745cb37eae717638673fde6fa82fdbe79e331d473b800586b49d5b40ba",
+  "threshold_echo_record_sha256": "170507685da4339a2aec5ffefd33af3c6faa520d47aa1a4cad7b0b1558e57983",
+  "selection_used_simulation_anatomies": false
+}

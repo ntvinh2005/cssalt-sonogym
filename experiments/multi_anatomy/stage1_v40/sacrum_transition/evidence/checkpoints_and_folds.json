@@ -1,0 +1,518 @@
+{
+  "boundary": {
+    "0": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "c47ce811d17cb8dc44f452e271963f896f575e6ab9b68d2d91f74377ed7c91b9",
+      "completed_epochs": 28,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "boundary",
+      "optimizer": "AdamW",
+      "parameters": 34178,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 38.00942096710205,
+      "requested_epochs": 80,
+      "seed": 40093,
+      "selected_epoch": 16,
+      "smoke": {
+        "final_loss": 0.2109016478061676,
+        "initial_loss": 3.318092107772827,
+        "trainable_tensors_with_grad": 28,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "476d6507027af9f6c0aa6d908d53d0bbc0e22f95e982261de20c0636922b1b5a",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 26,
+      "updates": 196,
+      "validation_anatomies": 9,
+      "wall_seconds": 0.8067286100122146,
+      "weight_decay": 0.0001
+    },
+    "1": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "9e7d9adaf8719df5ccf07f89e415153b7cf58fc86a79f3f4e1b49c89723237e1",
+      "completed_epochs": 29,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "boundary",
+      "optimizer": "AdamW",
+      "parameters": 34178,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 33.096245002746585,
+      "requested_epochs": 80,
+      "seed": 40094,
+      "selected_epoch": 17,
+      "smoke": {
+        "final_loss": 0.16016989946365356,
+        "initial_loss": 2.1860666275024414,
+        "trainable_tensors_with_grad": 28,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "9baef5e92f8e652a80b332bc7d08028af33953d0c021d175be95a59c11185393",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 26,
+      "updates": 203,
+      "validation_anatomies": 9,
+      "wall_seconds": 0.7729676070157439,
+      "weight_decay": 0.0001
+    },
+    "2": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "1fe4b61d9aa3383b27bc6f2652615f54e8cf4c8d08d40639ae34b3b2e9d14dc4",
+      "completed_epochs": 28,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "boundary",
+      "optimizer": "AdamW",
+      "parameters": 34178,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 33.864700698852545,
+      "requested_epochs": 80,
+      "seed": 40095,
+      "selected_epoch": 16,
+      "smoke": {
+        "final_loss": 0.15718433260917664,
+        "initial_loss": 2.351560354232788,
+        "trainable_tensors_with_grad": 28,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "c9d628ea5de216527d659486147294156ca158ecc1ebce58591279791a1172ef",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 26,
+      "updates": 196,
+      "validation_anatomies": 9,
+      "wall_seconds": 0.7469057110138237,
+      "weight_decay": 0.0001
+    },
+    "3": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "c80bf71606b2438bc245538908759c3e0200f548cd3318a40ca252605fb42184",
+      "completed_epochs": 29,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "boundary",
+      "optimizer": "AdamW",
+      "parameters": 34178,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 34.472750854492205,
+      "requested_epochs": 80,
+      "seed": 40096,
+      "selected_epoch": 17,
+      "smoke": {
+        "final_loss": 0.13772878050804138,
+        "initial_loss": 1.1798243522644043,
+        "trainable_tensors_with_grad": 28,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 27,
+        "validation": 8
+      },
+      "split_sha256": "01284e05af440938e552c8eb47658dfd3474a518f4a7cfda5ad10135df61c679",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 27,
+      "updates": 203,
+      "validation_anatomies": 8,
+      "wall_seconds": 0.7447889409959316,
+      "weight_decay": 0.0001
+    },
+    "4": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "4ead1bf1d55fb578d057b9b8c9c2483eac8ebe98e6d6e14723b9a8ecb44cd3ae",
+      "completed_epochs": 29,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "boundary",
+      "optimizer": "AdamW",
+      "parameters": 34178,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 38.297739028930664,
+      "requested_epochs": 80,
+      "seed": 40097,
+      "selected_epoch": 17,
+      "smoke": {
+        "final_loss": 0.1293797343969345,
+        "initial_loss": 1.1586097478866577,
+        "trainable_tensors_with_grad": 28,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 8,
+        "train": 27,
+        "validation": 9
+      },
+      "split_sha256": "bcb99ae999f7917bcdacc330152edf961304abbba81223d57ab17d46a129a67a",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 27,
+      "updates": 203,
+      "validation_anatomies": 9,
+      "wall_seconds": 0.7773761299904436,
+      "weight_decay": 0.0001
+    }
+  },
+  "residual": {
+    "fold-0": {
+      "blend": 1.0,
+      "checkpoint_sha256": "40991095e5fda72b53e26baa1054d470c03c45fabb47817ac3543765bd505005",
+      "completed_epochs": 13,
+      "lr": 0.0003,
+      "optimizer": "AdamW",
+      "parameters": 11666,
+      "qualified_train": 26,
+      "qualified_validation": 9,
+      "seed": 40111,
+      "selected_epoch": 1,
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "476d6507027af9f6c0aa6d908d53d0bbc0e22f95e982261de20c0636922b1b5a",
+      "updates": 91,
+      "weight_decay": 0.0001
+    },
+    "fold-1": {
+      "blend": 1.0,
+      "checkpoint_sha256": "5c52a24ac159d1ce6c66835ecefcef4195b69892baff216925cbbdf0110dd5f7",
+      "completed_epochs": 27,
+      "lr": 0.0003,
+      "optimizer": "AdamW",
+      "parameters": 11666,
+      "qualified_train": 26,
+      "qualified_validation": 9,
+      "seed": 40112,
+      "selected_epoch": 15,
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "9baef5e92f8e652a80b332bc7d08028af33953d0c021d175be95a59c11185393",
+      "updates": 189,
+      "weight_decay": 0.0001
+    },
+    "fold-2": {
+      "blend": 0.0,
+      "checkpoint_sha256": "9371cc311a468f641402b081c6fdedc76f3d0c2c4b7d8fa18021f0920758e7b5",
+      "completed_epochs": 13,
+      "lr": 0.0003,
+      "optimizer": "AdamW",
+      "parameters": 11666,
+      "qualified_train": 26,
+      "qualified_validation": 9,
+      "seed": 40113,
+      "selected_epoch": 1,
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "c9d628ea5de216527d659486147294156ca158ecc1ebce58591279791a1172ef",
+      "updates": 91,
+      "weight_decay": 0.0001
+    },
+    "fold-3": {
+      "blend": 0.0,
+      "checkpoint_sha256": "c13ee2a4f592e3ba67a37e518a0b67fcb0f37d1a9d76ff6e175b6949a59c1eef",
+      "completed_epochs": 13,
+      "lr": 0.0003,
+      "optimizer": "AdamW",
+      "parameters": 11666,
+      "qualified_train": 27,
+      "qualified_validation": 8,
+      "seed": 40114,
+      "selected_epoch": 1,
+      "split_counts": {
+        "test": 9,
+        "train": 27,
+        "validation": 8
+      },
+      "split_sha256": "01284e05af440938e552c8eb47658dfd3474a518f4a7cfda5ad10135df61c679",
+      "updates": 91,
+      "weight_decay": 0.0001
+    },
+    "fold-4": {
+      "blend": 1.0,
+      "checkpoint_sha256": "bcc43e9450e5d39c38f7617a83d170d2398e6a7711db8ee85c1714d837315e31",
+      "completed_epochs": 20,
+      "lr": 0.0003,
+      "optimizer": "AdamW",
+      "parameters": 11666,
+      "qualified_train": 27,
+      "qualified_validation": 9,
+      "seed": 40115,
+      "selected_epoch": 8,
+      "split_counts": {
+        "test": 8,
+        "train": 27,
+        "validation": 9
+      },
+      "split_sha256": "bcb99ae999f7917bcdacc330152edf961304abbba81223d57ab17d46a129a67a",
+      "updates": 140,
+      "weight_decay": 0.0001
+    }
+  },
+  "transition": {
+    "0": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "f3726fc62bc4fea29f530c0aff5a4ab39eab73979e9f11b28dc5b4e923a1b0eb",
+      "completed_epochs": 34,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "transition",
+      "optimizer": "AdamW",
+      "parameters": 56524,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 38.00942096710205,
+      "requested_epochs": 80,
+      "seed": 40093,
+      "selected_epoch": 22,
+      "smoke": {
+        "final_loss": 0.18970835208892822,
+        "initial_loss": 1.262446403503418,
+        "trainable_tensors_with_grad": 36,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "476d6507027af9f6c0aa6d908d53d0bbc0e22f95e982261de20c0636922b1b5a",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 26,
+      "updates": 238,
+      "validation_anatomies": 9,
+      "wall_seconds": 1.0849935639998876,
+      "weight_decay": 0.0001
+    },
+    "1": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "e9f0df79171e614d68266524aa1fbaa1af47224e8697413e67939c95d4d76a01",
+      "completed_epochs": 31,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "transition",
+      "optimizer": "AdamW",
+      "parameters": 56524,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 33.096245002746585,
+      "requested_epochs": 80,
+      "seed": 40094,
+      "selected_epoch": 19,
+      "smoke": {
+        "final_loss": 0.1783539205789566,
+        "initial_loss": 1.5740842819213867,
+        "trainable_tensors_with_grad": 36,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "9baef5e92f8e652a80b332bc7d08028af33953d0c021d175be95a59c11185393",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 26,
+      "updates": 217,
+      "validation_anatomies": 9,
+      "wall_seconds": 0.9458721679984592,
+      "weight_decay": 0.0001
+    },
+    "2": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "ea03117d722dda4598588186748e6bf2a350b67af38f570e1c161fe271845488",
+      "completed_epochs": 29,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "transition",
+      "optimizer": "AdamW",
+      "parameters": 56524,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 33.864700698852545,
+      "requested_epochs": 80,
+      "seed": 40095,
+      "selected_epoch": 17,
+      "smoke": {
+        "final_loss": 0.22133712470531464,
+        "initial_loss": 2.6426095962524414,
+        "trainable_tensors_with_grad": 36,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 26,
+        "validation": 9
+      },
+      "split_sha256": "c9d628ea5de216527d659486147294156ca158ecc1ebce58591279791a1172ef",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 26,
+      "updates": 203,
+      "validation_anatomies": 9,
+      "wall_seconds": 0.8757993869949132,
+      "weight_decay": 0.0001
+    },
+    "3": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "dddc132dc41afc0ab9e58ca12be68a6c3efdc93232da668b3f7bde4c0c436053",
+      "completed_epochs": 20,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "transition",
+      "optimizer": "AdamW",
+      "parameters": 56524,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 34.472750854492205,
+      "requested_epochs": 80,
+      "seed": 40096,
+      "selected_epoch": 8,
+      "smoke": {
+        "final_loss": 0.19353091716766357,
+        "initial_loss": 0.986664354801178,
+        "trainable_tensors_with_grad": 36,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 9,
+        "train": 27,
+        "validation": 8
+      },
+      "split_sha256": "01284e05af440938e552c8eb47658dfd3474a518f4a7cfda5ad10135df61c679",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 27,
+      "updates": 140,
+      "validation_anatomies": 8,
+      "wall_seconds": 0.5895787160261534,
+      "weight_decay": 0.0001
+    },
+    "4": {
+      "architecture": "Registered AnchorNet",
+      "batch_size": 4,
+      "channels": [
+        11,
+        11
+      ],
+      "checkpoint_sha256": "532286d177edc8ffb1f8c2c72bd11d03531a9ee52c5551a70b4338e18c5a8c40",
+      "completed_epochs": 41,
+      "fold_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+      "initial_lr": 0.0003,
+      "minimum_lr": 3e-05,
+      "mode": "transition",
+      "optimizer": "AdamW",
+      "parameters": 56524,
+      "patience": 12,
+      "pretrained": false,
+      "prior_gap_mm": 38.297739028930664,
+      "requested_epochs": 80,
+      "seed": 40097,
+      "selected_epoch": 29,
+      "smoke": {
+        "final_loss": 0.15448445081710815,
+        "initial_loss": 2.0274651050567627,
+        "trainable_tensors_with_grad": 36,
+        "updates": 24
+      },
+      "split_counts": {
+        "test": 8,
+        "train": 27,
+        "validation": 9
+      },
+      "split_sha256": "bcb99ae999f7917bcdacc330152edf961304abbba81223d57ab17d46a129a67a",
+      "supervision_sha256": "ed0bb91709e53e84c54973dfa6316b77f9347453f3b6f6debfe45110e35aafee",
+      "threshold": 0.3,
+      "train_anatomies": 27,
+      "updates": 287,
+      "validation_anatomies": 9,
+      "wall_seconds": 1.243241582007613,
+      "weight_decay": 0.0001
+    }
+  }
+}

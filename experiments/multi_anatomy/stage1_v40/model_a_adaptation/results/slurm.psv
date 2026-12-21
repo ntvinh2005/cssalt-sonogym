@@ -1,0 +1,13 @@
+JobID|JobName|State|ExitCode|ElapsedRaw|AllocCPUS|AllocTRES|CPUTimeRAW|Start|End
+56193451|sg-v40-a-prep|COMPLETED|0:0|589|2|billing=2,cpu=2,mem=8G,node=1|1178|2026-12-20T22:29:58|2026-12-20T22:39:47
+56193711|sg-v40-a-pilot|FAILED|1:0|9|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|18|2026-12-20T22:40:38|2026-12-20T22:40:47
+56193712|sg-v40-a-scratch|COMPLETED|0:0|232|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|464|2026-12-20T22:50:54|2026-12-20T22:54:46
+56193713|sg-v40-a-finetune|COMPLETED|0:0|235|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|470|2026-12-20T22:54:47|2026-12-20T22:58:42
+56193978|sg-v40-a-controls|FAILED|1:0|12|2|billing=2,cpu=2,mem=10G,node=1|24|2026-12-20T22:39:48|2026-12-20T22:40:00
+56194911|sg-v40-a-pilot-r|COMPLETED|0:0|93|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|186|2026-12-20T22:49:18|2026-12-20T22:50:51
+56194912|sg-v40-a-controls-r|COMPLETED|0:0|157|2|billing=2,cpu=2,mem=10G,node=1|314|2026-12-20T22:49:18|2026-12-20T22:51:55
+56194951|sg-v40-a-dense|COMPLETED|0:0|263|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|526|2026-12-20T22:52:16|2026-12-20T22:56:39
+56195260|sg-v40-a-gradual|COMPLETED|0:0|107|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|214|2026-12-20T22:57:31|2026-12-20T22:59:18
+56195261|sg-v40-a-replay025|COMPLETED|0:0|198|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|396|2026-12-20T22:59:20|2026-12-20T23:02:38
+56195262|sg-v40-a-replay100|COMPLETED|0:0|212|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|424|2026-12-20T23:02:39|2026-12-20T23:06:11
+56195278|sg-v40-a-efficiency|COMPLETED|0:0|247|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=14G,node=1|494|2026-12-20T23:06:16|2026-12-20T23:10:23

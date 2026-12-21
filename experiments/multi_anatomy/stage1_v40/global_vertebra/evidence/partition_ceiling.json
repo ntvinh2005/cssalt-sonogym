@@ -1,0 +1,20 @@
+{
+  "c2": {
+    "unique_name_ceiling": 22502,
+    "repeat_name_ceiling": 22631,
+    "part_side_measured_ceiling": 25877,
+    "anatomies": 44
+  },
+  "c3": {
+    "unique_name_ceiling": 22798,
+    "repeat_name_ceiling": 22974,
+    "part_side_measured_ceiling": 25877,
+    "anatomies": 44
+  },
+  "c2r": {
+    "unique_name_ceiling": 22674,
+    "repeat_name_ceiling": 22837,
+    "part_side_measured_ceiling": 25877,
+    "anatomies": 44
+  }
+}
