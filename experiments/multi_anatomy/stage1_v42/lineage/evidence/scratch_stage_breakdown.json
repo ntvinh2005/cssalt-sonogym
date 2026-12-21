@@ -1,0 +1,30 @@
+{
+  "historical_V34": {
+    "correct": 23272,
+    "damage": 0,
+    "full": 75975,
+    "full_den": 82788,
+    "gain": 0,
+    "lumbar": 28138,
+    "missing": 528,
+    "part": 1049,
+    "shared_preserved": 23272,
+    "side": 684,
+    "unnumbered": 763,
+    "wrong_level": 1842
+  },
+  "scratch": {
+    "correct": 12343,
+    "damage": 11616,
+    "full": 60032,
+    "full_den": 82788,
+    "gain": 687,
+    "lumbar": 28138,
+    "missing": 3916,
+    "part": 2068,
+    "shared_preserved": 11656,
+    "side": 4300,
+    "unnumbered": 548,
+    "wrong_level": 4963
+  }
+}

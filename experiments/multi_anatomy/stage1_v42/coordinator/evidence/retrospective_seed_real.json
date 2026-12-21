@@ -1,0 +1,198 @@
+{
+  "results": [
+    {
+      "arm": "dual_role",
+      "f1": 0.6253493095007491,
+      "people": 6,
+      "precision": 0.6544325694621452,
+      "protocol": "handheld",
+      "recall": 0.6519710965221995
+    },
+    {
+      "arm": "dual_role",
+      "f1": 0.729642645892975,
+      "people": 4,
+      "precision": 0.6811466358226187,
+      "protocol": "robot_other",
+      "recall": 0.8050266579238835
+    },
+    {
+      "arm": "dual_role",
+      "f1": 0.6829198468832064,
+      "people": 7,
+      "precision": 0.6037787850419802,
+      "protocol": "robot_perpendicular",
+      "recall": 0.7915011622427878
+    },
+    {
+      "arm": "frozen_v4_a",
+      "f1": 0.31733899211783645,
+      "people": 6,
+      "precision": 0.2089300705598779,
+      "protocol": "handheld",
+      "recall": 0.6747213397773991
+    },
+    {
+      "arm": "frozen_v4_a",
+      "f1": 0.3785077467018543,
+      "people": 4,
+      "precision": 0.25930569002479026,
+      "protocol": "robot_other",
+      "recall": 0.7077022695471855
+    },
+    {
+      "arm": "frozen_v4_a",
+      "f1": 0.3053077151861655,
+      "people": 7,
+      "precision": 0.20690258006820783,
+      "protocol": "robot_perpendicular",
+      "recall": 0.5951369734500357
+    },
+    {
+      "arm": "replay",
+      "f1": 0.6454105861079329,
+      "people": 6,
+      "precision": 0.5335857825108089,
+      "protocol": "handheld",
+      "recall": 0.8227662403816794
+    },
+    {
+      "arm": "replay",
+      "f1": 0.7267121394289328,
+      "people": 4,
+      "precision": 0.6421229766717217,
+      "protocol": "robot_other",
+      "recall": 0.8466187553952175
+    },
+    {
+      "arm": "replay",
+      "f1": 0.6806223916289366,
+      "people": 7,
+      "precision": 0.5771659952922688,
+      "protocol": "robot_perpendicular",
+      "recall": 0.8330817607240988
+    },
+    {
+      "arm": "replay_kl",
+      "f1": 0.641168983352143,
+      "people": 6,
+      "precision": 0.5252817651627258,
+      "protocol": "handheld",
+      "recall": 0.8285704817119411
+    },
+    {
+      "arm": "replay_kl",
+      "f1": 0.7280246465852971,
+      "people": 4,
+      "precision": 0.6382578954797111,
+      "protocol": "robot_other",
+      "recall": 0.8553409009256404
+    },
+    {
+      "arm": "replay_kl",
+      "f1": 0.6734174566256877,
+      "people": 7,
+      "precision": 0.5663821281711746,
+      "protocol": "robot_perpendicular",
+      "recall": 0.8341017387568669
+    },
+    {
+      "arm": "single_balanced",
+      "f1": 0.6500232590714664,
+      "people": 6,
+      "precision": 0.5817806152849551,
+      "protocol": "handheld",
+      "recall": 0.7511562457113493
+    },
+    {
+      "arm": "single_balanced",
+      "f1": 0.7458829334519899,
+      "people": 4,
+      "precision": 0.711097142037246,
+      "protocol": "robot_other",
+      "recall": 0.7998189639418336
+    },
+    {
+      "arm": "single_balanced",
+      "f1": 0.6847185131185035,
+      "people": 7,
+      "precision": 0.6124810876397054,
+      "protocol": "robot_perpendicular",
+      "recall": 0.7839118103301075
+    },
+    {
+      "arm": "v41_replay",
+      "f1": 0.6496404252403094,
+      "people": 6,
+      "precision": 0.5480892788401959,
+      "protocol": "handheld",
+      "recall": 0.8003323623888785
+    },
+    {
+      "arm": "v41_replay",
+      "f1": 0.7353575643530069,
+      "people": 4,
+      "precision": 0.6725522583547865,
+      "protocol": "robot_other",
+      "recall": 0.8263729610595544
+    },
+    {
+      "arm": "v41_replay",
+      "f1": 0.6840423022878049,
+      "people": 7,
+      "precision": 0.5860011132479478,
+      "protocol": "robot_perpendicular",
+      "recall": 0.8225503752186867
+    },
+    {
+      "arm": "v41_scratch_0003",
+      "f1": 0.6722338416959796,
+      "people": 6,
+      "precision": 0.5930878376876397,
+      "protocol": "handheld",
+      "recall": 0.7822926722584455
+    },
+    {
+      "arm": "v41_scratch_0003",
+      "f1": 0.7515357030332457,
+      "people": 4,
+      "precision": 0.7197319498834901,
+      "protocol": "robot_other",
+      "recall": 0.7931996339355105
+    },
+    {
+      "arm": "v41_scratch_0003",
+      "f1": 0.6732747957833879,
+      "people": 7,
+      "precision": 0.6084978950414001,
+      "protocol": "robot_perpendicular",
+      "recall": 0.7694433923414398
+    },
+    {
+      "arm": "v41_scratch_001",
+      "f1": 0.6622220711818043,
+      "people": 6,
+      "precision": 0.5678456767264993,
+      "protocol": "handheld",
+      "recall": 0.8010162957648395
+    },
+    {
+      "arm": "v41_scratch_001",
+      "f1": 0.7559178320468134,
+      "people": 4,
+      "precision": 0.677188448747211,
+      "protocol": "robot_other",
+      "recall": 0.8587664952519813
+    },
+    {
+      "arm": "v41_scratch_001",
+      "f1": 0.7024690561201907,
+      "people": 7,
+      "precision": 0.6350842912926185,
+      "protocol": "robot_perpendicular",
+      "recall": 0.789613948523333
+    }
+  ],
+  "scope": "same predeclared real seed as retrospective P2",
+  "seed": 41017
+}

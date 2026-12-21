@@ -1,0 +1,22 @@
+{
+  "CT_byte_fingerprint_overlap": 0,
+  "L5_canonical_fingerprint_overlap": 0,
+  "capability": "No detectable duplicate of any measured case in examined fingerprints",
+  "exact_case_overlap": 0,
+  "expansion_count": 28,
+  "historical_case_count": 44,
+  "metadata_catalogs_sha256": {
+    "multi-anatomy-010738/catalog/catalog.json": "f87a0fa345d3e118bc7f51b4f8ba17e23e03dce82b9938728c10cb1e5b22f74b"
+  },
+  "provider_patient_crosswalk": false,
+  "source_sha256": {
+    "dependency_audit": "5d935d1d7a986005f3c4a8f6691b146a5106081f56c91f59f654986f0186ac80",
+    "expansion_cohort": "d9309f1524d4f792ce4d5e1fa7a3ef0d9796379c9f569cf70581e88f990205f2",
+    "expansion_inventory": "45088424ce453f0c1b54d5adc62b3757cddf9bcf018d80ed94d7ebfdc428f532",
+    "target_dataset": "e3b6b46fbdd2b3226ea500fcf1e4e9cd23592a27fc52a79785ca68029022317a"
+  },
+  "unique_prior_ct_hashes": 44,
+  "unique_prior_l5_fingerprints": 44,
+  "verified_historical_CT_coverage": 44,
+  "verified_historical_L5_coverage": 44
+}

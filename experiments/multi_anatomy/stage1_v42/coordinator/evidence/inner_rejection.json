@@ -1,0 +1,6045 @@
+{
+  "folds": [
+    {
+      "candidate_stats": {
+        "attachment": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 14565,
+            "damaged": 1183,
+            "gained": 206,
+            "proposals_with_changes": 4
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        },
+        "geo": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 62054,
+            "damaged": 5162,
+            "gained": 484,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 21736,
+            "damaged": 1697,
+            "gained": 109,
+            "proposals_with_changes": 9
+          }
+        },
+        "grouping": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 46617,
+            "damaged": 3702,
+            "gained": 538,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 22324,
+            "damaged": 1862,
+            "gained": 109,
+            "proposals_with_changes": 9
+          }
+        },
+        "joint": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 64252,
+            "damaged": 5171,
+            "gained": 356,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 22290,
+            "damaged": 1862,
+            "gained": 109,
+            "proposals_with_changes": 9
+          }
+        },
+        "local": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        }
+      },
+      "cutoffs": [
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 323,
+                "lost_off_support": 0,
+                "lost_shared": 323,
+                "new": 920,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 242,
+                "lost_off_support": 0,
+                "lost_shared": 242,
+                "new": 904,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 0.0,
+          "damaged": 180,
+          "gained": 10,
+          "joint_99_gate": false,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 323,
+                "lost_off_support": 0,
+                "lost_shared": 323,
+                "new": 920,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 242,
+                "lost_off_support": 0,
+                "lost_shared": 242,
+                "new": 904,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 5.0,
+          "damaged": 180,
+          "gained": 10,
+          "joint_99_gate": false,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 323,
+                "lost_off_support": 0,
+                "lost_shared": 323,
+                "new": 920,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 242,
+                "lost_off_support": 0,
+                "lost_shared": 242,
+                "new": 904,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 10.0,
+          "damaged": 180,
+          "gained": 10,
+          "joint_99_gate": false,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 323,
+                "lost_off_support": 0,
+                "lost_shared": 323,
+                "new": 920,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 242,
+                "lost_off_support": 0,
+                "lost_shared": 242,
+                "new": 904,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 20.0,
+          "damaged": 180,
+          "gained": 10,
+          "joint_99_gate": false,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 10,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 180,
+                "lost_off_support": 0,
+                "lost_shared": 180,
+                "new": 846,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 323,
+                "lost_off_support": 0,
+                "lost_shared": 323,
+                "new": 920,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 242,
+                "lost_off_support": 0,
+                "lost_shared": 242,
+                "new": 904,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 40.0,
+          "damaged": 180,
+          "gained": 10,
+          "joint_99_gate": false,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 3,
+          "potential_utility": [
+            -799.1434567459123,
+            76.20600859982187
+          ],
+          "prior": 5372,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 15524
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 5372
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14688
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 836,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4536
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 189,
+                "lost_off_support": 0,
+                "lost_shared": 189,
+                "new": 956,
+                "new_supported": 16318,
+                "old_supported": 16318,
+                "prior_shared": 14757
+              },
+              "lumbar": {
+                "lost": 108,
+                "lost_off_support": 0,
+                "lost_shared": 108,
+                "new": 940,
+                "new_supported": 5948,
+                "old_supported": 5948,
+                "prior_shared": 4540
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5372,
+          "ridge_fitted": false
+        }
+      ],
+      "fold": 0,
+      "local_validation": {
+        "disagreement_runs": 12,
+        "eligible_runs": 0,
+        "insufficient_flanking_agreement": 2,
+        "longer_than_three_cells": 10,
+        "missing_anchor": 0
+      },
+      "scope": "inner held source and validation"
+    },
+    {
+      "candidate_stats": {
+        "attachment": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 14686,
+            "damaged": 823,
+            "gained": 605,
+            "proposals_with_changes": 4
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 3526,
+            "damaged": 360,
+            "gained": 0,
+            "proposals_with_changes": 1
+          }
+        },
+        "geo": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 56702,
+            "damaged": 4554,
+            "gained": 524,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 21231,
+            "damaged": 1856,
+            "gained": 132,
+            "proposals_with_changes": 9
+          }
+        },
+        "grouping": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 44299,
+            "damaged": 3338,
+            "gained": 495,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 14621,
+            "damaged": 1275,
+            "gained": 132,
+            "proposals_with_changes": 9
+          }
+        },
+        "joint": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 54787,
+            "damaged": 4522,
+            "gained": 427,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 21898,
+            "damaged": 1955,
+            "gained": 129,
+            "proposals_with_changes": 9
+          }
+        },
+        "local": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        }
+      },
+      "cutoffs": [
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 338,
+                "lost_off_support": 0,
+                "lost_shared": 338,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 225,
+                "lost_off_support": 0,
+                "lost_shared": 225,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 0.0,
+          "damaged": 5,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 338,
+                "lost_off_support": 0,
+                "lost_shared": 338,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 225,
+                "lost_off_support": 0,
+                "lost_shared": 225,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 5.0,
+          "damaged": 5,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 338,
+                "lost_off_support": 0,
+                "lost_shared": 338,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 225,
+                "lost_off_support": 0,
+                "lost_shared": 225,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 10.0,
+          "damaged": 5,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 338,
+                "lost_off_support": 0,
+                "lost_shared": 338,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 225,
+                "lost_off_support": 0,
+                "lost_shared": 225,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 20.0,
+          "damaged": 5,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 338,
+                "lost_off_support": 0,
+                "lost_shared": 338,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 225,
+                "lost_off_support": 0,
+                "lost_shared": 225,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 40.0,
+          "damaged": 5,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 1,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 5,
+                "lost_off_support": 0,
+                "lost_shared": 5,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 338,
+                "lost_off_support": 0,
+                "lost_shared": 338,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 225,
+                "lost_off_support": 0,
+                "lost_shared": 225,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 80.0,
+          "damaged": 5,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 1,
+          "potential_utility": [
+            -755.9131245477771,
+            83.99503701265786
+          ],
+          "prior": 4736,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 14629
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 4736
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13340
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 1289,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3447
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 333,
+                "lost_off_support": 0,
+                "lost_shared": 333,
+                "new": 1637,
+                "new_supported": 15531,
+                "old_supported": 15531,
+                "prior_shared": 13325
+              },
+              "lumbar": {
+                "lost": 220,
+                "lost_off_support": 0,
+                "lost_shared": 220,
+                "new": 1611,
+                "new_supported": 5342,
+                "old_supported": 5342,
+                "prior_shared": 3345
+              },
+              "unqualified_anchors": 2
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4736,
+          "ridge_fitted": false
+        }
+      ],
+      "fold": 1,
+      "local_validation": {
+        "disagreement_runs": 11,
+        "eligible_runs": 0,
+        "insufficient_flanking_agreement": 0,
+        "longer_than_three_cells": 11,
+        "missing_anchor": 0
+      },
+      "scope": "inner held source and validation"
+    },
+    {
+      "candidate_stats": {
+        "attachment": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 14686,
+            "damaged": 823,
+            "gained": 605,
+            "proposals_with_changes": 4
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        },
+        "geo": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 54462,
+            "damaged": 3890,
+            "gained": 713,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 22160,
+            "damaged": 2055,
+            "gained": 62,
+            "proposals_with_changes": 9
+          }
+        },
+        "grouping": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 49730,
+            "damaged": 3453,
+            "gained": 394,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 16861,
+            "damaged": 1746,
+            "gained": 61,
+            "proposals_with_changes": 9
+          }
+        },
+        "joint": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 54410,
+            "damaged": 3969,
+            "gained": 425,
+            "proposals_with_changes": 26
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 22586,
+            "damaged": 2184,
+            "gained": 62,
+            "proposals_with_changes": 9
+          }
+        },
+        "local": {
+          "source": {
+            "anatomies": 26,
+            "changed_vertices": 5,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 1
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        }
+      },
+      "cutoffs": [
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -624.0141494206185,
+            0.0
+          ],
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17986
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 5483
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17428
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 558,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4925
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 224,
+                "lost_off_support": 0,
+                "lost_shared": 224,
+                "new": 678,
+                "new_supported": 18727,
+                "old_supported": 18727,
+                "prior_shared": 17532
+              },
+              "lumbar": {
+                "lost": 90,
+                "lost_off_support": 0,
+                "lost_shared": 90,
+                "new": 663,
+                "new_supported": 5873,
+                "old_supported": 5873,
+                "prior_shared": 4910
+              },
+              "unqualified_anchors": 0
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 5483,
+          "ridge_fitted": true
+        }
+      ],
+      "fold": 2,
+      "local_validation": {
+        "disagreement_runs": 12,
+        "eligible_runs": 0,
+        "insufficient_flanking_agreement": 1,
+        "longer_than_three_cells": 11,
+        "missing_anchor": 0
+      },
+      "scope": "inner held source and validation"
+    },
+    {
+      "candidate_stats": {
+        "attachment": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 7173,
+            "damaged": 360,
+            "gained": 399,
+            "proposals_with_changes": 2
+          },
+          "validation": {
+            "anatomies": 8,
+            "changed_vertices": 11039,
+            "damaged": 823,
+            "gained": 206,
+            "proposals_with_changes": 3
+          }
+        },
+        "geo": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 62194,
+            "damaged": 5283,
+            "gained": 393,
+            "proposals_with_changes": 27
+          },
+          "validation": {
+            "anatomies": 8,
+            "changed_vertices": 19576,
+            "damaged": 1230,
+            "gained": 317,
+            "proposals_with_changes": 8
+          }
+        },
+        "grouping": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 53978,
+            "damaged": 4754,
+            "gained": 248,
+            "proposals_with_changes": 27
+          },
+          "validation": {
+            "anatomies": 8,
+            "changed_vertices": 18356,
+            "damaged": 1106,
+            "gained": 422,
+            "proposals_with_changes": 8
+          }
+        },
+        "joint": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 62276,
+            "damaged": 5645,
+            "gained": 394,
+            "proposals_with_changes": 27
+          },
+          "validation": {
+            "anatomies": 8,
+            "changed_vertices": 19501,
+            "damaged": 1114,
+            "gained": 422,
+            "proposals_with_changes": 8
+          }
+        },
+        "local": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          },
+          "validation": {
+            "anatomies": 8,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        }
+      },
+      "cutoffs": [
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -604.729761140398,
+            -87.01498309295252
+          ],
+          "prior": 3254,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12333
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 52,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 3202
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 12090
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 295,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2959
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 204,
+                "lost_off_support": 0,
+                "lost_shared": 204,
+                "new": 684,
+                "new_supported": 14450,
+                "old_supported": 14450,
+                "prior_shared": 11905
+              },
+              "lumbar": {
+                "lost": 81,
+                "lost_off_support": 0,
+                "lost_shared": 81,
+                "new": 665,
+                "new_supported": 5041,
+                "old_supported": 5041,
+                "prior_shared": 2670
+              },
+              "unqualified_anchors": 3
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 3254,
+          "ridge_fitted": false
+        }
+      ],
+      "fold": 3,
+      "local_validation": {
+        "disagreement_runs": 9,
+        "eligible_runs": 0,
+        "insufficient_flanking_agreement": 0,
+        "longer_than_three_cells": 9,
+        "missing_anchor": 0
+      },
+      "scope": "inner held source and validation"
+    },
+    {
+      "candidate_stats": {
+        "attachment": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 9167,
+            "damaged": 1152,
+            "gained": 3,
+            "proposals_with_changes": 2
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 3647,
+            "damaged": 0,
+            "gained": 399,
+            "proposals_with_changes": 1
+          }
+        },
+        "geo": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 70868,
+            "damaged": 6551,
+            "gained": 294,
+            "proposals_with_changes": 27
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 17298,
+            "damaged": 1339,
+            "gained": 152,
+            "proposals_with_changes": 9
+          }
+        },
+        "grouping": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 59323,
+            "damaged": 5365,
+            "gained": 286,
+            "proposals_with_changes": 27
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 15002,
+            "damaged": 1223,
+            "gained": 148,
+            "proposals_with_changes": 9
+          }
+        },
+        "joint": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 71838,
+            "damaged": 6546,
+            "gained": 264,
+            "proposals_with_changes": 27
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 16239,
+            "damaged": 1250,
+            "gained": 65,
+            "proposals_with_changes": 9
+          }
+        },
+        "local": {
+          "source": {
+            "anatomies": 27,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          },
+          "validation": {
+            "anatomies": 9,
+            "changed_vertices": 0,
+            "damaged": 0,
+            "gained": 0,
+            "proposals_with_changes": 0
+          }
+        }
+      },
+      "cutoffs": [
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "global",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": [
+            -1060.509923541008,
+            -64.49378633926204
+          ],
+          "prior": 4427,
+          "ridge_fitted": true
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 0.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 5.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 10.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 20.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 40.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": 80.0,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        },
+        {
+          "applied": 0,
+          "branch": "local",
+          "comparators": {
+            "E0-S1": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 15451
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 0,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 4427
+              },
+              "unqualified_anchors": 0
+            },
+            "E0-original": {
+              "full": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14836
+              },
+              "lumbar": {
+                "lost": 0,
+                "lost_off_support": 0,
+                "lost_shared": 0,
+                "new": 615,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3812
+              },
+              "unqualified_anchors": 0
+            },
+            "Official-original": {
+              "full": {
+                "lost": 196,
+                "lost_off_support": 0,
+                "lost_shared": 196,
+                "new": 878,
+                "new_supported": 16698,
+                "old_supported": 16698,
+                "prior_shared": 14769
+              },
+              "lumbar": {
+                "lost": 87,
+                "lost_off_support": 0,
+                "lost_shared": 87,
+                "new": 867,
+                "new_supported": 5406,
+                "old_supported": 5406,
+                "prior_shared": 3647
+              },
+              "unqualified_anchors": 1
+            }
+          },
+          "cut": null,
+          "damaged": 0,
+          "gained": 0,
+          "joint_99_gate": true,
+          "legacy_gate": false,
+          "n_positive_estimates": 0,
+          "potential_utility": null,
+          "prior": 4427,
+          "ridge_fitted": false
+        }
+      ],
+      "fold": 4,
+      "local_validation": {
+        "disagreement_runs": 12,
+        "eligible_runs": 0,
+        "insufficient_flanking_agreement": 2,
+        "longer_than_three_cells": 10,
+        "missing_anchor": 0
+      },
+      "scope": "inner held source and validation"
+    }
+  ],
+  "outer_predictions_opened": 0
+}

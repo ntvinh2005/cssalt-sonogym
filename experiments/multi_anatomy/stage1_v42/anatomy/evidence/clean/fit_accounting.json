@@ -1,0 +1,790 @@
+{
+  "checkpoints": [
+    {
+      "checkpoint_sha256": "4608d746e560369fdf4922f35d5a5f0e8a33e84e9f250e4fee98d5c137e72222",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-0/geo",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        266,
+        577
+      ],
+      "qualified_pairs": 843,
+      "sampled_pairs": 97280,
+      "seed": 420200,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "928f33e3dd9be8f52c850c0ab3623f5a2f2178b93200aed0220acb803849981d",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-0/joint",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        266,
+        577
+      ],
+      "qualified_pairs": 843,
+      "sampled_pairs": 97280,
+      "seed": 420200,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "7af4824e282bd9a7ad6b2c1b53baca1c20bd2b88512f6a62c5947b88f44208d7",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-1/geo",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        229,
+        519
+      ],
+      "qualified_pairs": 748,
+      "sampled_pairs": 97280,
+      "seed": 420200,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "b0b7c4a2be2487252994f88e1c346e6c21ce3c8817ad61f38ee1db6618410c85",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-1/joint",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        229,
+        519
+      ],
+      "qualified_pairs": 748,
+      "sampled_pairs": 97280,
+      "seed": 420200,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "4d4df317c45860b90029e7b7a8cdcddc31c0db5e3d62e86734467784355751af",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-2/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        294,
+        562
+      ],
+      "qualified_pairs": 856,
+      "sampled_pairs": 102400,
+      "seed": 420200,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "36307d27354af687c10e58987aa1b8ba67bcc480a6b525303978f2e7776ee770",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-2/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        294,
+        562
+      ],
+      "qualified_pairs": 856,
+      "sampled_pairs": 102400,
+      "seed": 420200,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "7df4e9fbb1b47c31b826afcc9c648952863cec1c49b47d27a8268e646178192f",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-3/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        267,
+        551
+      ],
+      "qualified_pairs": 818,
+      "sampled_pairs": 102400,
+      "seed": 420200,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "5bb1b0f34044a9a568f20183ad1f419f14b139cd12ea20f6c6567dedcf660803",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-0/inner-3/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        267,
+        551
+      ],
+      "qualified_pairs": 818,
+      "sampled_pairs": 102400,
+      "seed": 420200,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "3cba309d83de62387839e78e093d9101d43816b27e538ebae823acf2bb72bc88",
+      "eligible_training_anatomies": 26,
+      "final_epoch": 40,
+      "fit": "fold-0/outer/geo",
+      "open_training_anatomies": 26,
+      "positive_labels": [
+        268,
+        619
+      ],
+      "qualified_pairs": 887,
+      "sampled_pairs": 133120,
+      "seed": 420200,
+      "updates": 1040
+    },
+    {
+      "checkpoint_sha256": "6a8ae3dee319cc25eeaddd7360f0353bb6fbd15eb19a980e964d2fcc79da2c61",
+      "eligible_training_anatomies": 26,
+      "final_epoch": 40,
+      "fit": "fold-0/outer/joint",
+      "open_training_anatomies": 26,
+      "positive_labels": [
+        268,
+        619
+      ],
+      "qualified_pairs": 887,
+      "sampled_pairs": 133120,
+      "seed": 420200,
+      "updates": 1040
+    },
+    {
+      "checkpoint_sha256": "293fe92c863191cdb18f25144c77e5fa3e250cc77eebedbefce0f72b1701a8c4",
+      "eligible_training_anatomies": 18,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-0/geo",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        293,
+        612
+      ],
+      "qualified_pairs": 905,
+      "sampled_pairs": 92160,
+      "seed": 420201,
+      "updates": 720
+    },
+    {
+      "checkpoint_sha256": "a5aaf9623007e9af0664d3b572c7222169b367e5d5fa14a76f208871c0f67ee6",
+      "eligible_training_anatomies": 18,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-0/joint",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        293,
+        612
+      ],
+      "qualified_pairs": 905,
+      "sampled_pairs": 92160,
+      "seed": 420201,
+      "updates": 720
+    },
+    {
+      "checkpoint_sha256": "0298a6a5bf0de1373d2301b3a6fe90c81a5915b03b082b0dd032bd4d339a206b",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-1/geo",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        248,
+        519
+      ],
+      "qualified_pairs": 767,
+      "sampled_pairs": 97280,
+      "seed": 420201,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "a9be8e942b7685b12817f6e8cbc18ad6a8b78ba19d0c4fcb28bf2624c4be09f7",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-1/joint",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        248,
+        519
+      ],
+      "qualified_pairs": 767,
+      "sampled_pairs": 97280,
+      "seed": 420201,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "46393a7227426393b879edf88f494caefe1fa93fcce190712fbea21604ba863b",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-2/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        251,
+        542
+      ],
+      "qualified_pairs": 793,
+      "sampled_pairs": 102400,
+      "seed": 420201,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "dfc398293c6a83cb1c2fde71653d31bc35a8520bdfd967b2e32b83c28c9363b4",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-2/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        251,
+        542
+      ],
+      "qualified_pairs": 793,
+      "sampled_pairs": 102400,
+      "seed": 420201,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "b03cc74dd008ce077b0396d7948c4b4dab73d6449df3e9baf046047340492cd0",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-3/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        280,
+        576
+      ],
+      "qualified_pairs": 856,
+      "sampled_pairs": 102400,
+      "seed": 420201,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "f5de5d08c4dbae5bc41eae14fc76373da1caf01ca3451c9ed1b004a28334024c",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-1/inner-3/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        280,
+        576
+      ],
+      "qualified_pairs": 856,
+      "sampled_pairs": 102400,
+      "seed": 420201,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "0c6d2c88511793df878e2e4a0aaf68b8d1ad236bc89c3c65d99974e1ee87db7d",
+      "eligible_training_anatomies": 26,
+      "final_epoch": 40,
+      "fit": "fold-1/outer/geo",
+      "open_training_anatomies": 26,
+      "positive_labels": [
+        298,
+        640
+      ],
+      "qualified_pairs": 938,
+      "sampled_pairs": 133120,
+      "seed": 420201,
+      "updates": 1040
+    },
+    {
+      "checkpoint_sha256": "853f2f2b4a818c4efdb35888fdb9a850936a0e7a34464d911de27f033be59454",
+      "eligible_training_anatomies": 26,
+      "final_epoch": 40,
+      "fit": "fold-1/outer/joint",
+      "open_training_anatomies": 26,
+      "positive_labels": [
+        298,
+        640
+      ],
+      "qualified_pairs": 938,
+      "sampled_pairs": 133120,
+      "seed": 420201,
+      "updates": 1040
+    },
+    {
+      "checkpoint_sha256": "98e4b35bf40186f0818708f21701d8548febcb5a632d72624c4ef5004c0f0696",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-0/geo",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        221,
+        468
+      ],
+      "qualified_pairs": 689,
+      "sampled_pairs": 97280,
+      "seed": 420202,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "14708d4ddcbaf3f9a29be0366e91d33521c6ebad4c756bbe85f6c1450e1c7b98",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-0/joint",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        221,
+        468
+      ],
+      "qualified_pairs": 689,
+      "sampled_pairs": 97280,
+      "seed": 420202,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "8b4a3cdcdf1d2e04cac32736d92e4b237e936c1c4ef8aa7c8fe14a622a4a25cf",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-1/geo",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        221,
+        493
+      ],
+      "qualified_pairs": 714,
+      "sampled_pairs": 97280,
+      "seed": 420202,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "7ed3d407b003797c6b0e271ca733f34c3393f2ce0c31b4a6ff361cde437bb916",
+      "eligible_training_anatomies": 19,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-1/joint",
+      "open_training_anatomies": 19,
+      "positive_labels": [
+        221,
+        493
+      ],
+      "qualified_pairs": 714,
+      "sampled_pairs": 97280,
+      "seed": 420202,
+      "updates": 760
+    },
+    {
+      "checkpoint_sha256": "a4e08f80414dc2db37ea3e971a68b29cbfa7f4e9c98815f5dac5bd95988e2e88",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-2/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        296,
+        616
+      ],
+      "qualified_pairs": 912,
+      "sampled_pairs": 102400,
+      "seed": 420202,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "2bf7d62e632608921768a7e0fa11176fb62f74f2f3f16467faf2420b5d3cb487",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-2/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        296,
+        616
+      ],
+      "qualified_pairs": 912,
+      "sampled_pairs": 102400,
+      "seed": 420202,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "9ed527a33593864552fbce5e6b2f201cfbb2ed393bfdb37eaa37d97da828f1e1",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-3/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        308,
+        639
+      ],
+      "qualified_pairs": 947,
+      "sampled_pairs": 102400,
+      "seed": 420202,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "11fbb43e43c7b05f79e7023c4d295062e9c351e7316073eb965a0e814181127f",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-2/inner-3/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        308,
+        639
+      ],
+      "qualified_pairs": 947,
+      "sampled_pairs": 102400,
+      "seed": 420202,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "c6d88418ab1962de792fbc0c85c99e455ea98c3ebffdcde5785cefbd82d5faa3",
+      "eligible_training_anatomies": 26,
+      "final_epoch": 40,
+      "fit": "fold-2/outer/geo",
+      "open_training_anatomies": 26,
+      "positive_labels": [
+        361,
+        765
+      ],
+      "qualified_pairs": 1126,
+      "sampled_pairs": 133120,
+      "seed": 420202,
+      "updates": 1040
+    },
+    {
+      "checkpoint_sha256": "e0bac11123571ed56e10b17d14b9a47914ff6f7105597703dc5a4309ac494bca",
+      "eligible_training_anatomies": 26,
+      "final_epoch": 40,
+      "fit": "fold-2/outer/joint",
+      "open_training_anatomies": 26,
+      "positive_labels": [
+        361,
+        765
+      ],
+      "qualified_pairs": 1126,
+      "sampled_pairs": 133120,
+      "seed": 420202,
+      "updates": 1040
+    },
+    {
+      "checkpoint_sha256": "c3bdc6013379ee292d57dbeec925467fde57cc06e5a0c5c5f385f6524594b5ff",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-0/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        291,
+        642
+      ],
+      "qualified_pairs": 933,
+      "sampled_pairs": 102400,
+      "seed": 420203,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "dc0c4479d6f53ea2222fb0eb27819dc949ac58ba5d51d26cdcfcdf928cadf387",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-0/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        291,
+        642
+      ],
+      "qualified_pairs": 933,
+      "sampled_pairs": 102400,
+      "seed": 420203,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "9afccd8f1c7344f2e424a1ec5c841b9b843fdb995bc9dcc3f6bbb3f6935b60bc",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-1/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        243,
+        526
+      ],
+      "qualified_pairs": 769,
+      "sampled_pairs": 102400,
+      "seed": 420203,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "2b5b515dd9262a0c80bad133fcb106167bfc8d8c681708c265051f0ad96abd67",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-1/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        243,
+        526
+      ],
+      "qualified_pairs": 769,
+      "sampled_pairs": 102400,
+      "seed": 420203,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "19ef7eee8b8d010a1868f525e260cd180f9be73e602f03d1ea03d880f5532519",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-2/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        312,
+        673
+      ],
+      "qualified_pairs": 985,
+      "sampled_pairs": 102400,
+      "seed": 420203,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "997344b5e3121c8e0be0e4a06b3da0e69a63966d63c054fd11cf1fe87d24c1d0",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-2/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        312,
+        673
+      ],
+      "qualified_pairs": 985,
+      "sampled_pairs": 102400,
+      "seed": 420203,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "4ee1e7a40e88c79cffe9270c51405c2033c4404a1d7d65154d1eede6fe168653",
+      "eligible_training_anatomies": 21,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-3/geo",
+      "open_training_anatomies": 21,
+      "positive_labels": [
+        255,
+        561
+      ],
+      "qualified_pairs": 816,
+      "sampled_pairs": 107520,
+      "seed": 420203,
+      "updates": 840
+    },
+    {
+      "checkpoint_sha256": "37e2d753121302790b111f907d99e1a6c9bb3b92e26c326294fb5cbb269ba897",
+      "eligible_training_anatomies": 21,
+      "final_epoch": 40,
+      "fit": "fold-3/inner-3/joint",
+      "open_training_anatomies": 21,
+      "positive_labels": [
+        255,
+        561
+      ],
+      "qualified_pairs": 816,
+      "sampled_pairs": 107520,
+      "seed": 420203,
+      "updates": 840
+    },
+    {
+      "checkpoint_sha256": "3401f7bcbc1b268db99b96894ddcfe37546a8a1cc240981654ee92b7f8bb4e0d",
+      "eligible_training_anatomies": 27,
+      "final_epoch": 40,
+      "fit": "fold-3/outer/geo",
+      "open_training_anatomies": 27,
+      "positive_labels": [
+        287,
+        691
+      ],
+      "qualified_pairs": 978,
+      "sampled_pairs": 138240,
+      "seed": 420203,
+      "updates": 1080
+    },
+    {
+      "checkpoint_sha256": "04c8560c684331e5cfcd610d5acf852a017f37939c6e63e4c633a8541bebd55c",
+      "eligible_training_anatomies": 27,
+      "final_epoch": 40,
+      "fit": "fold-3/outer/joint",
+      "open_training_anatomies": 27,
+      "positive_labels": [
+        287,
+        691
+      ],
+      "qualified_pairs": 978,
+      "sampled_pairs": 138240,
+      "seed": 420203,
+      "updates": 1080
+    },
+    {
+      "checkpoint_sha256": "e7e377c82bc9272911673268baa4e6ffe4db4a23a9360ce401a0dd54baa0ab7c",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-0/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        286,
+        633
+      ],
+      "qualified_pairs": 919,
+      "sampled_pairs": 102400,
+      "seed": 420204,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "5f118665ed5bd82e77ff2165baf83f3a862d33f3f0e9f04be3783899e91c73b3",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-0/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        286,
+        633
+      ],
+      "qualified_pairs": 919,
+      "sampled_pairs": 102400,
+      "seed": 420204,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "1a4463c8eb9833e8f79f7790a1b0bf884055253de7e455204038dfb35e1efe31",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-1/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        229,
+        512
+      ],
+      "qualified_pairs": 741,
+      "sampled_pairs": 102400,
+      "seed": 420204,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "ba2244b35ff1703684749edf2af44962e3d9953364f0e45fb2a952507478ff28",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-1/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        229,
+        512
+      ],
+      "qualified_pairs": 741,
+      "sampled_pairs": 102400,
+      "seed": 420204,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "ee29d2e29c99864e8c852c68663ce826c9e26fb23e0d8c86170371412f9de0ba",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-2/geo",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        216,
+        480
+      ],
+      "qualified_pairs": 696,
+      "sampled_pairs": 102400,
+      "seed": 420204,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "fd81394ce12a8731022bf837d6d963b58c6a7edce80c0ef116acdfeb70d55f0f",
+      "eligible_training_anatomies": 20,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-2/joint",
+      "open_training_anatomies": 20,
+      "positive_labels": [
+        216,
+        480
+      ],
+      "qualified_pairs": 696,
+      "sampled_pairs": 102400,
+      "seed": 420204,
+      "updates": 800
+    },
+    {
+      "checkpoint_sha256": "2137d9025f3b3ddca64d3bc8177ddde8d12bd49b454420ecd9e56a703a9ca42c",
+      "eligible_training_anatomies": 21,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-3/geo",
+      "open_training_anatomies": 21,
+      "positive_labels": [
+        271,
+        566
+      ],
+      "qualified_pairs": 837,
+      "sampled_pairs": 107520,
+      "seed": 420204,
+      "updates": 840
+    },
+    {
+      "checkpoint_sha256": "2e0601d38d593959f504d783f1378e5567e76b0ffd9f1c5c7e8ab74ac14067a4",
+      "eligible_training_anatomies": 21,
+      "final_epoch": 40,
+      "fit": "fold-4/inner-3/joint",
+      "open_training_anatomies": 21,
+      "positive_labels": [
+        271,
+        566
+      ],
+      "qualified_pairs": 837,
+      "sampled_pairs": 107520,
+      "seed": 420204,
+      "updates": 840
+    },
+    {
+      "checkpoint_sha256": "6be30213afe3607eee67c77d2ad533a9dec26a78351a4df304b8691b03d35288",
+      "eligible_training_anatomies": 27,
+      "final_epoch": 40,
+      "fit": "fold-4/outer/geo",
+      "open_training_anatomies": 27,
+      "positive_labels": [
+        278,
+        646
+      ],
+      "qualified_pairs": 924,
+      "sampled_pairs": 138240,
+      "seed": 420204,
+      "updates": 1080
+    },
+    {
+      "checkpoint_sha256": "4ffcc3990c548a85e19e50aa5f71d0a122882fb13ba08bf4241c77ff1d4af56e",
+      "eligible_training_anatomies": 27,
+      "final_epoch": 40,
+      "fit": "fold-4/outer/joint",
+      "open_training_anatomies": 27,
+      "positive_labels": [
+        278,
+        646
+      ],
+      "qualified_pairs": 924,
+      "sampled_pairs": 138240,
+      "seed": 420204,
+      "updates": 1080
+    },
+    {
+      "checkpoint_sha256": "a19e6070fe3b35686f984739428532dbea569cbd1ea77558bcb1c9ae87ee1170",
+      "fit": "fold-0/centered_pointnet.json",
+      "seed": 41036,
+      "selected_epoch": 45,
+      "updates": 1170
+    },
+    {
+      "checkpoint_sha256": "e14eb5a6d2119161e78401d9ce984338dfc3d56f9c9a541854751a8f030cada6",
+      "fit": "fold-1/centered_pointnet.json",
+      "seed": 41037,
+      "selected_epoch": 37,
+      "updates": 1170
+    },
+    {
+      "checkpoint_sha256": "60ca01dd94cd362871166684645b999d397b39a6e75d31eb504d9ecba62687c3",
+      "fit": "fold-2/centered_pointnet.json",
+      "seed": 41038,
+      "selected_epoch": 41,
+      "updates": 1170
+    },
+    {
+      "checkpoint_sha256": "7c1ab48ac736c37b267a7603d9546ec61617aaa58c9e871e7761b705aae703d6",
+      "fit": "fold-3/centered_pointnet.json",
+      "seed": 41039,
+      "selected_epoch": 4,
+      "updates": 378
+    },
+    {
+      "checkpoint_sha256": "84567da82b1daa50cb32def9c88b15c67d0bd786e06e0b856d3d2f58927b0578",
+      "fit": "fold-4/centered_pointnet.json",
+      "seed": 41040,
+      "selected_epoch": 27,
+      "updates": 999
+    }
+  ],
+  "fits": 55
+}

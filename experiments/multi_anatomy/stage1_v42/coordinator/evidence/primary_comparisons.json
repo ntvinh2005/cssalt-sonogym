@@ -1,0 +1,52 @@
+{
+  "holm_p": {
+    "handheld": 1.0,
+    "lumbar_joint": 1.0,
+    "robot_perpendicular": 0.140625
+  },
+  "planned": {
+    "handheld": {
+      "ci95": [
+        -0.056196922069622623,
+        0.025964419202568003
+      ],
+      "delta": -0.00892326787552736,
+      "p_sign_flip": 0.96875,
+      "paired_participants": 6
+    },
+    "lumbar_joint": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "legacy_gate": false,
+      "p_sign_flip": 1.0,
+      "paired_anatomies": 44,
+      "pooled_joint": 12343,
+      "retention": 1.0
+    },
+    "robot_perpendicular": {
+      "ci95": [
+        -0.01837588787753481,
+        -0.004307244647131355
+      ],
+      "delta": -0.012360674620878346,
+      "p_sign_flip": 0.046875,
+      "paired_participants": 7
+    }
+  },
+  "protocol_sha256": "517a24a7a2b1882d7c0cd9382f02a928f3430161cbdeb9c2fbf21705ee37677a",
+  "source_hashes": {
+    "clean_anatomy": "17bb9a7395fb8e691a0970ec8784af8e9e4f7a0eff482d9d4240983f8ba4bf60",
+    "clean_factorial": "90d441f55e5bf1698ea92e7c83a2a07336115835485ee5af5432536fdf57cfa5",
+    "dual_anatomy": "3695ab8547224e47df2f49bfadde013b9aab8ac4950d4d4295dfafdce20edb9e",
+    "historical_anatomy": "c3ab1a1246eb03bc5aebea17c502516964b22996d58665125d86f04847a94edc",
+    "historical_reproduction": "878436752a5a4b2137f9b3b7628d67b5db9ac3b6f12eaa2d14d34a42249d4dea",
+    "inner_rejection": "8d51d3294c6379e062ed07d77a521f18c3b13d381970e9365ed16af17350e8e2",
+    "retrospective_archive_parity": "9aff0c61546c329640571e8e973a6ba265ba900b7fd51da7817983d7d0cae465",
+    "retrospective_p2": "7575d0dd3c67e464f4d1571538dea32ca3a1a4bc7c2a29c43b4c6205a12c5739",
+    "retrospective_p2_operating": "f4273d1369db5fa96fd9320f4f6a07648c0db6bf3d7a9068647d7c6db064e998",
+    "retrospective_surface": "d8a9db895558784e5cd87e52feb4b456637fc43370a437cd3f7a55885dd9962b"
+  }
+}

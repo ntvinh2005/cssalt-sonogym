@@ -1,0 +1,92 @@
+{
+  "bootstrap_draws": 10000,
+  "cells": {
+    "dual_base": {
+      "ci": [
+        -0.15716063230601318,
+        0.04569758156595473
+      ],
+      "damaged": 5916,
+      "fixed_lumbar": 28138,
+      "full": 82788,
+      "full_joint": 47202,
+      "gained": 4038,
+      "joint": 10465,
+      "macro_delta": -0.053536699783249014,
+      "matched": 21258,
+      "missing": 6880,
+      "prior": 12343,
+      "retained": 6427,
+      "unnumbered": 3551
+    },
+    "dual_risk": {
+      "ci": [
+        -0.15716063230601318,
+        0.04569758156595473
+      ],
+      "damaged": 5916,
+      "fixed_lumbar": 28138,
+      "full": 82788,
+      "full_joint": 47202,
+      "gained": 4038,
+      "joint": 10465,
+      "macro_delta": -0.053536699783249014,
+      "matched": 21258,
+      "missing": 6880,
+      "prior": 12343,
+      "retained": 6427,
+      "unnumbered": 3551
+    },
+    "scratch_base": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "damaged": 0,
+      "fixed_lumbar": 28138,
+      "full": 82788,
+      "full_joint": 60032,
+      "gained": 0,
+      "joint": 12343,
+      "macro_delta": 0.0,
+      "matched": 24222,
+      "missing": 3916,
+      "prior": 12343,
+      "retained": 12343,
+      "unnumbered": 1944
+    },
+    "scratch_risk": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "damaged": 0,
+      "fixed_lumbar": 28138,
+      "full": 82788,
+      "full_joint": 60032,
+      "gained": 0,
+      "joint": 12343,
+      "macro_delta": 0.0,
+      "matched": 24222,
+      "missing": 3916,
+      "prior": 12343,
+      "retained": 12343,
+      "unnumbered": 1944
+    }
+  },
+  "denominator_frozen": true,
+  "exact_source_image_pose_hash_parity": true,
+  "leave_one_out": [
+    0.0,
+    0.0
+  ],
+  "observer_changed_in_detector_contrast": true,
+  "paired_ci": [
+    0.0,
+    0.0
+  ],
+  "per_anatomy_difference_in_differences": 0.0,
+  "pooled_joint_interaction_bins": 0,
+  "population": 44,
+  "transferred_clean_policy_hash_verified": true
+}

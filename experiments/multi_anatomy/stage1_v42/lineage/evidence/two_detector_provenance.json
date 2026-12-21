@@ -1,0 +1,106 @@
+{
+  "all_detectors_saw_identical_image_and_pose_observations": true,
+  "ancestor_conclusion": "Direct and recursive fit identity exclusions audited; source patient aliases unresolved.",
+  "detectors": {
+    "dual": {
+      "detector_checkpoint_sha256": [
+        "e38d2548d436924d01762f880cb28529e05b66e3cfcc76f3aa4b15fb088bc9fa"
+      ],
+      "e2_expected_blocks": 55,
+      "fit_counts_by_fold": {
+        "0": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "2bf94bc1773f189cdae46a6df7f1447cb2fb5991359a213b531cc6936ff46572",
+          "inner_sources": 4
+        },
+        "1": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "7bae709637201eb8337ed56795d50e7c383dd2ba2e650886dd2b9107bb44738a",
+          "inner_sources": 4
+        },
+        "2": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "202ef3875018516df30350163417fde50ca5eea1fc1d79a15324809b9adb533b",
+          "inner_sources": 4
+        },
+        "3": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "ab44493a80a364e290c0c2ee5840005993e5034d38a8a8b17a0f71681d951b50",
+          "inner_sources": 4
+        },
+        "4": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "c4ec07f73a0691366a0d5995c2c4b37d8d625a3f5e9fadcebc035bc43886c64a",
+          "inner_sources": 4
+        }
+      },
+      "measured_cases": 44,
+      "measured_totals": {
+        "frames": 37405,
+        "points": 643422,
+        "qualified": 96502,
+        "raw": 3775146
+      },
+      "nested_actor_cases": 748,
+      "optimizer_updates": 38016,
+      "outer_test_actor_outputs": 44,
+      "outer_test_assigned_vertices": 281474,
+      "outer_test_measured_anchor_valid": 41,
+      "semantic_fits": 75,
+      "successfully_refit_e2": 55
+    },
+    "scratch": {
+      "detector_checkpoint_sha256": [
+        "1494891bb7258afddb5d641c7c4462ed1cbd845d1c155faca6212e048b6b0b92"
+      ],
+      "e2_expected_blocks": 55,
+      "fit_counts_by_fold": {
+        "0": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "2bf94bc1773f189cdae46a6df7f1447cb2fb5991359a213b531cc6936ff46572",
+          "inner_sources": 4
+        },
+        "1": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "7bae709637201eb8337ed56795d50e7c383dd2ba2e650886dd2b9107bb44738a",
+          "inner_sources": 4
+        },
+        "2": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "202ef3875018516df30350163417fde50ca5eea1fc1d79a15324809b9adb533b",
+          "inner_sources": 4
+        },
+        "3": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "ab44493a80a364e290c0c2ee5840005993e5034d38a8a8b17a0f71681d951b50",
+          "inner_sources": 4
+        },
+        "4": {
+          "fitting_arms": 15,
+          "fold_manifest_sha256": "c4ec07f73a0691366a0d5995c2c4b37d8d625a3f5e9fadcebc035bc43886c64a",
+          "inner_sources": 4
+        }
+      },
+      "measured_cases": 44,
+      "measured_totals": {
+        "frames": 37405,
+        "points": 475360,
+        "qualified": 164241,
+        "raw": 3408986
+      },
+      "nested_actor_cases": 748,
+      "optimizer_updates": 38016,
+      "outer_test_actor_outputs": 44,
+      "outer_test_assigned_vertices": 191087,
+      "outer_test_measured_anchor_valid": 44,
+      "semantic_fits": 75,
+      "successfully_refit_e2": 55
+    }
+  },
+  "known_history_fingerprint_collisions": 0,
+  "provider_patient_crosswalk_available": false,
+  "reserved_metadata_only": 12,
+  "scratch_training_anatomies": 28,
+  "scratch_training_updates": 384,
+  "split_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f"
+}

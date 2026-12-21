@@ -1,0 +1,45 @@
+{
+  "archive_joint": 14503,
+  "different_joint_rows": 2,
+  "measured_details": [
+    {
+      "archive_joint": 445,
+      "checkpoint_sha256": "4e119996e8b844ed01b6ba0286cd598b070062dc1e3a56864c209092edd06a7b",
+      "v41_array_split": {
+        "admitted": 64967,
+        "exact_archive_coordinates": true,
+        "exact_v42_coordinates": false,
+        "joint": 445
+      },
+      "v42_fixed_batches": {
+        "admitted": 64966,
+        "exact_archive_coordinates": false,
+        "exact_v42_coordinates": true,
+        "joint": 446
+      },
+      "v42_joint": 446
+    },
+    {
+      "archive_joint": 271,
+      "checkpoint_sha256": "80360e3cbadf0f9870bb59732a553b68ea8d3c23ff706e54991e8ba75ba342cd",
+      "v41_array_split": {
+        "admitted": 100754,
+        "exact_archive_coordinates": true,
+        "exact_v42_coordinates": false,
+        "joint": 271
+      },
+      "v42_fixed_batches": {
+        "admitted": 100754,
+        "exact_archive_coordinates": false,
+        "exact_v42_coordinates": true,
+        "joint": 269
+      },
+      "v42_joint": 269
+    }
+  ],
+  "paired_case_runs": 36,
+  "planned_comparison_changed": false,
+  "scope": "post-score archive reproducibility diagnostic with the fixed archive policy",
+  "source_sha256": "516d473a16097e7351aeb8c3f8ff6feafaddf33b22059c6c82f29c6465c95e27",
+  "v42_joint": 14502
+}

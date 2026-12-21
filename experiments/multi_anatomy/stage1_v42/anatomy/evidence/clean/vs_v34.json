@@ -1,0 +1,226 @@
+{
+  "arms": {
+    "attachment": {
+      "full": {
+        "bins": 82788,
+        "ci": [
+          -0.21783684267407008,
+          -0.152748151261581
+        ],
+        "common_support": 74617,
+        "damage_off_support": 6089,
+        "damage_on_shared_support": 10241,
+        "damaged": 16330,
+        "gained": 1700,
+        "joint": 61345,
+        "macro_delta": -0.1840117056311536,
+        "measured": 74791,
+        "meets_99": false,
+        "per_case_regressions": 43,
+        "prior": 75975,
+        "retained": 59645,
+        "retention": 0.7850608752879237,
+        "worst_case_regression": -0.44068767908309453
+      },
+      "lumbar": {
+        "bins": 28138,
+        "ci": [
+          -0.4486178342072712,
+          -0.2675218425983103
+        ],
+        "common_support": 24134,
+        "damage_off_support": 2756,
+        "damage_on_shared_support": 7889,
+        "damaged": 10645,
+        "gained": 1029,
+        "joint": 13656,
+        "macro_delta": -0.35644221970104606,
+        "measured": 24222,
+        "meets_99": false,
+        "per_case_regressions": 43,
+        "prior": 23272,
+        "retained": 12627,
+        "retention": 0.5425833619800619,
+        "worst_case_regression": -0.9598214285714286
+      }
+    },
+    "base": {
+      "full": {
+        "bins": 82788,
+        "ci": [
+          -0.23344258739845988,
+          -0.16713572244563457
+        ],
+        "common_support": 74617,
+        "damage_off_support": 6089,
+        "damage_on_shared_support": 11212,
+        "damaged": 17301,
+        "gained": 1358,
+        "joint": 60032,
+        "macro_delta": -0.19932029657257366,
+        "measured": 74791,
+        "meets_99": false,
+        "per_case_regressions": 44,
+        "prior": 75975,
+        "retained": 58674,
+        "retention": 0.7722803553800592,
+        "worst_case_regression": -0.4252136752136752
+      },
+      "lumbar": {
+        "bins": 28138,
+        "ci": [
+          -0.49379756229544985,
+          -0.31248374378937277
+        ],
+        "common_support": 24134,
+        "damage_off_support": 2756,
+        "damage_on_shared_support": 8860,
+        "damaged": 11616,
+        "gained": 687,
+        "joint": 12343,
+        "macro_delta": -0.40176272766477256,
+        "measured": 24222,
+        "meets_99": false,
+        "per_case_regressions": 43,
+        "prior": 23272,
+        "retained": 11656,
+        "retention": 0.5008594018563081,
+        "worst_case_regression": -0.9354838709677419
+      }
+    },
+    "pointnet": {
+      "full": {
+        "bins": 82788,
+        "ci": [
+          -0.2061052403522605,
+          -0.15779063584749925
+        ],
+        "common_support": 74617,
+        "damage_off_support": 6089,
+        "damage_on_shared_support": 10219,
+        "damaged": 16308,
+        "gained": 1798,
+        "joint": 61465,
+        "macro_delta": -0.18110384397753299,
+        "measured": 74791,
+        "meets_99": false,
+        "per_case_regressions": 44,
+        "prior": 75975,
+        "retained": 59667,
+        "retention": 0.785350444225074,
+        "worst_case_regression": -0.46047008547008544
+      },
+      "lumbar": {
+        "bins": 28138,
+        "ci": [
+          -0.40008945400577384,
+          -0.2756895840209246
+        ],
+        "common_support": 24134,
+        "damage_off_support": 2756,
+        "damage_on_shared_support": 7867,
+        "damaged": 10623,
+        "gained": 1127,
+        "joint": 13776,
+        "macro_delta": -0.33977244331152584,
+        "measured": 24222,
+        "meets_99": false,
+        "per_case_regressions": 41,
+        "prior": 23272,
+        "retained": 12649,
+        "retention": 0.5435287040220007,
+        "worst_case_regression": -0.8042168674698795
+      }
+    },
+    "risk": {
+      "full": {
+        "bins": 82788,
+        "ci": [
+          -0.23344258739845988,
+          -0.16713572244563457
+        ],
+        "common_support": 74617,
+        "damage_off_support": 6089,
+        "damage_on_shared_support": 11212,
+        "damaged": 17301,
+        "gained": 1358,
+        "joint": 60032,
+        "macro_delta": -0.19932029657257366,
+        "measured": 74791,
+        "meets_99": false,
+        "per_case_regressions": 44,
+        "prior": 75975,
+        "retained": 58674,
+        "retention": 0.7722803553800592,
+        "worst_case_regression": -0.4252136752136752
+      },
+      "lumbar": {
+        "bins": 28138,
+        "ci": [
+          -0.49379756229544985,
+          -0.31248374378937277
+        ],
+        "common_support": 24134,
+        "damage_off_support": 2756,
+        "damage_on_shared_support": 8860,
+        "damaged": 11616,
+        "gained": 687,
+        "joint": 12343,
+        "macro_delta": -0.40176272766477256,
+        "measured": 24222,
+        "meets_99": false,
+        "per_case_regressions": 43,
+        "prior": 23272,
+        "retained": 11656,
+        "retention": 0.5008594018563081,
+        "worst_case_regression": -0.9354838709677419
+      }
+    },
+    "risk_retention_only_diagnostic": {
+      "full": {
+        "bins": 82788,
+        "ci": [
+          -0.22729924691674397,
+          -0.16345661342290013
+        ],
+        "common_support": 74617,
+        "damage_off_support": 6089,
+        "damage_on_shared_support": 10775,
+        "damaged": 16864,
+        "gained": 1360,
+        "joint": 60471,
+        "macro_delta": -0.19451891412441544,
+        "measured": 74791,
+        "meets_99": false,
+        "per_case_regressions": 44,
+        "prior": 75975,
+        "retained": 59111,
+        "retention": 0.778032247449819,
+        "worst_case_regression": -0.4252136752136752
+      },
+      "lumbar": {
+        "bins": 28138,
+        "ci": [
+          -0.48025678025232477,
+          -0.30452119203349665
+        ],
+        "common_support": 24134,
+        "damage_off_support": 2756,
+        "damage_on_shared_support": 8423,
+        "damaged": 11179,
+        "gained": 689,
+        "joint": 12782,
+        "macro_delta": -0.39041201921508795,
+        "measured": 24222,
+        "meets_99": false,
+        "per_case_regressions": 43,
+        "prior": 23272,
+        "retained": 12093,
+        "retention": 0.519637332416638,
+        "worst_case_regression": -0.9354838709677419
+      }
+    }
+  },
+  "ground_truth_usage": "scoring only",
+  "model_fit": false
+}

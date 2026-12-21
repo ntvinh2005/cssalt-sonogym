@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "base": {
+      "below_20": 2,
+      "changed_vertices": 0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "compared_level": 24227,
+      "compared_part": 26561,
+      "compared_side": 26129,
+      "damaged": 0,
+      "den": 28138,
+      "full": 75975,
+      "full_den": 82788,
+      "gained": 0,
+      "joint": 23272,
+      "leave_one_out": [
+        0.0,
+        0.0
+      ],
+      "legacy_gate": false,
+      "macro": 0.8143889784293994,
+      "macro_delta": 0.0,
+      "matched": 27610,
+      "missing": 528,
+      "net": 0,
+      "p_two_sided": 1.0,
+      "prior": 23272,
+      "retained": 23272,
+      "retention": 1.0,
+      "unnumbered": 1309,
+      "worst_count_delta": 0
+    },
+    "pointnet": {
+      "below_20": 0,
+      "changed_vertices": 112507,
+      "ci": [
+        -0.15091256373752443,
+        -0.053340460525301725
+      ],
+      "compared_level": 20976,
+      "compared_part": 26561,
+      "compared_side": 26129,
+      "damaged": 4458,
+      "den": 28138,
+      "full": 72816,
+      "full_den": 82788,
+      "gained": 1299,
+      "joint": 20113,
+      "leave_one_out": [
+        -0.11852732923117233,
+        -0.09452173361162991
+      ],
+      "legacy_gate": false,
+      "macro": 0.7102484692630989,
+      "macro_delta": -0.1041405091663005,
+      "matched": 27610,
+      "missing": 528,
+      "net": -3159,
+      "p_two_sided": 9.999000099990002e-05,
+      "prior": 23272,
+      "retained": 18814,
+      "retention": 0.8084393262289447,
+      "unnumbered": 315,
+      "worst_count_delta": -423
+    }
+  },
+  "pointnet_diagnostic": {
+    "binwise_oracle": 24571,
+    "case_net_wins": 5,
+    "damage": 4458,
+    "unique_correct": 1299
+  },
+  "profile": "historical",
+  "protocol_sha256": "517a24a7a2b1882d7c0cd9382f02a928f3430161cbdeb9c2fbf21705ee37677a"
+}

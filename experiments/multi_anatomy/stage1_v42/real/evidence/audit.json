@@ -1,0 +1,87 @@
+{
+  "absent_calibration_protocol_counts": {
+    "bcdu/handheld": 3,
+    "bcdu/robot_other": 5,
+    "bcdu/robot_perpendicular": 2,
+    "dual_equal/handheld": 3,
+    "dual_equal/robot_other": 5,
+    "dual_equal/robot_perpendicular": 2,
+    "dual_role/handheld": 9,
+    "dual_role/robot_other": 15,
+    "dual_role/robot_perpendicular": 6,
+    "replay/handheld": 9,
+    "replay/robot_other": 15,
+    "replay/robot_perpendicular": 6,
+    "replay_kl/handheld": 9,
+    "replay_kl/robot_other": 15,
+    "replay_kl/robot_perpendicular": 6,
+    "single_balanced/handheld": 9,
+    "single_balanced/robot_other": 15,
+    "single_balanced/robot_perpendicular": 6
+  },
+  "archive_controls": 18,
+  "archive_record": {
+    "v41_replay/00": "4e119996e8b844ed01b6ba0286cd598b070062dc1e3a56864c209092edd06a7b",
+    "v41_replay/01": "35f26fee8c8a721fdb0e9e36e4cb4904a3925b832a9cca02359e3612a50a3370",
+    "v41_replay/02": "b2eb6b062bbb25c6238fc10ddbca77c13e11a1a8fd6f665dec51e3ec72fcb0c5",
+    "v41_replay/03": "2c019a9c18fc2213d1ccc39028a7b584562e77b8160ac24d2f456fc05dbab340",
+    "v41_replay/04": "a6b4f74c085f19760de61b174fd4ffe9b73f15616362dd023db65fd9c567c82f",
+    "v41_replay/05": "b83feebcd4addb741032d97c4abe71e25cdcd9ff6b3ddd5046c3efdb35c19113",
+    "v41_replay/06": "321f4ae288aa689f8b2ef482a67bce5932dc058643881831ffb9bb0f4ab40d2c",
+    "v41_replay/07": "2b7903b8e86f30f3c657f563e758da5a8d10045f167ea0ce00dc1b574d78e994",
+    "v41_replay/08": "80360e3cbadf0f9870bb59732a553b68ea8d3c23ff706e54991e8ba75ba342cd",
+    "v41_scratch_0003/00": "ee341a27628f6ec61e9f3071f8590b6e5a809104bada1c8801dbed360d04bd27",
+    "v41_scratch_0003/01": "15f506480f7984a970de0832781e0be061089aaba829b032d9967073a5e3d5e3",
+    "v41_scratch_0003/02": "7b1ec56e828e15558ab03bbcb2887b65deafab4b363e9c311d292722daac049d",
+    "v41_scratch_0003/03": "9ca673181e317fe6dc9f5569dff644cb6e43c9b6bd5bc2636ffb76c616b11ab7",
+    "v41_scratch_0003/04": "07447280476573d78f51f7eba0229c0676a5ba15b711338a5b7c13db40706b01",
+    "v41_scratch_0003/05": "f8a94915887914f70bff587c8e7ca3f865c62626c246afdf1ef401061dd9d3b9",
+    "v41_scratch_0003/06": "67258f01bfd43520290ba1e03e1f6889a12cf33f9088ffcc026f630a79cfaf07",
+    "v41_scratch_0003/07": "1c90e322eeca09513cca9261e4e19e407581fdc93537851179500d42b5eef569",
+    "v41_scratch_0003/08": "94359079896cb311edcdccc88f02cc4f528bfb148c187cc4e039323a057fea61",
+    "v41_scratch_001/00": "a714ff0178fe173dedb778c2152cb3ad68a1ec71912d6d74b09bf44315af74c0",
+    "v41_scratch_001/01": "4f80b0dab4a0b3810e3ab2f11c5226f9f650447fef7eebe9ec621604a6281f6b",
+    "v41_scratch_001/02": "76934bffc26cf58bcae0eb505bc1795bbca58f1bb68cf8a36d721145abafccce",
+    "v41_scratch_001/03": "11ea09f76fdb910d35fce051c7a250877ce8bde3f4a836e76864ef427cec5955",
+    "v41_scratch_001/04": "f675c8df2bcba8ae03546434f4bbff3c900857dc247ca823a10685b014c5bf4f",
+    "v41_scratch_001/05": "13df3ef7c39059b0ab190ef45958860cf5bc8563a0173d4072690e31de3185e0",
+    "v41_scratch_001/06": "effac73112e703e2f143e6b5dd3c9c4564dee632d7aa61241d07b7e32864b580",
+    "v41_scratch_001/07": "f9f2febf837f58e7b99ee7c36e8dc17178ea276f695528dd939fde9884158dfe",
+    "v41_scratch_001/08": "e8f1a2270666e6a8627784de295c809b0e63fb05d6f6599a1a8463db03698201"
+  },
+  "exact_archive_control_folds": 18,
+  "exact_archive_replay_folds": 9,
+  "fits": 126,
+  "frozen_control_reconciliation": {
+    "bundle_count": 17,
+    "changed_prediction_counts": 17,
+    "fresh_minus_archived_counts": {
+      "handheld": {
+        "pred_hits_1mm": -56,
+        "prediction_points": -712,
+        "ref_hits_1mm": -3160,
+        "reference_points": 0
+      },
+      "robot_other": {
+        "pred_hits_1mm": -75,
+        "prediction_points": -614,
+        "ref_hits_1mm": -3695,
+        "reference_points": 0
+      },
+      "robot_perpendicular": {
+        "pred_hits_1mm": -81,
+        "prediction_points": -763,
+        "ref_hits_1mm": -4541,
+        "reference_points": 0
+      }
+    },
+    "original_cached_archives": 16,
+    "same_scan_protocol_eligible_frames_reference_points": true
+  },
+  "mismatched": {},
+  "primary_real_seed_average": [
+    41017,
+    42017,
+    43017
+  ]
+}

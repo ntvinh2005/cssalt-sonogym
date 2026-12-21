@@ -1,0 +1,6 @@
+JobID|JobName|State|ElapsedRaw|AllocCPUS|AllocTRES|CPUTimeRAW|ExitCode
+56232666|sg-v42-dual|COMPLETED|469|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=20G,node=1|938|0:0
+56232667|sg-v42-equal|COMPLETED|88|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=20G,node=1|176|0:0
+56232668|sg-v42-replay-kl|COMPLETED|1091|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=20G,node=1|2182|0:0
+56232669|sg-v42-bcdu|COMPLETED|681|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=20G,node=1|1362|0:0
+56232795|sg-v42-score-real|COMPLETED|30|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=20G,node=1|60|0:0

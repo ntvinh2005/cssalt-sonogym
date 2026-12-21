@@ -1,0 +1,282 @@
+{
+  "allocated_cpu_hours": 6.528333333333333,
+  "allocated_cpu_seconds": 23502,
+  "allocated_gpu_hours": 2.511388888888889,
+  "allocated_gpu_seconds": 9041,
+  "allocations": 27,
+  "completed": 23,
+  "jobs": [
+    {
+      "allocated_cpu_s": 938,
+      "allocated_gpu_s": 469,
+      "exit_code": "0:0",
+      "job": "sg-v42-dual",
+      "job_id": "56232666",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 469
+    },
+    {
+      "allocated_cpu_s": 176,
+      "allocated_gpu_s": 88,
+      "exit_code": "0:0",
+      "job": "sg-v42-equal",
+      "job_id": "56232667",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 88
+    },
+    {
+      "allocated_cpu_s": 2182,
+      "allocated_gpu_s": 1091,
+      "exit_code": "0:0",
+      "job": "sg-v42-replay-kl",
+      "job_id": "56232668",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1091
+    },
+    {
+      "allocated_cpu_s": 1362,
+      "allocated_gpu_s": 681,
+      "exit_code": "0:0",
+      "job": "sg-v42-bcdu",
+      "job_id": "56232669",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 681
+    },
+    {
+      "allocated_cpu_s": 146,
+      "allocated_gpu_s": 73,
+      "exit_code": "0:0",
+      "job": "sg-v42-observations",
+      "job_id": "56232734",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 73
+    },
+    {
+      "allocated_cpu_s": 60,
+      "allocated_gpu_s": 30,
+      "exit_code": "0:0",
+      "job": "sg-v42-score-real",
+      "job_id": "56232795",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 30
+    },
+    {
+      "allocated_cpu_s": 30,
+      "allocated_gpu_s": 0,
+      "exit_code": "1:0",
+      "job": "sg-v42-qualify",
+      "job_id": "56232983",
+      "partition": "hpg-dev",
+      "state": "FAILED",
+      "wall_s": 15
+    },
+    {
+      "allocated_cpu_s": 3630,
+      "allocated_gpu_s": 1815,
+      "exit_code": "0:0",
+      "job": "sg-v42-jlong-ancestry",
+      "job_id": "56232984",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1815
+    },
+    {
+      "allocated_cpu_s": 236,
+      "allocated_gpu_s": 118,
+      "exit_code": "0:0",
+      "job": "sg-v42-fragments",
+      "job_id": "56233012",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 118
+    },
+    {
+      "allocated_cpu_s": 2000,
+      "allocated_gpu_s": 1000,
+      "exit_code": "0:0",
+      "job": "sg-v42-retro-controls",
+      "job_id": "56233044",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1000
+    },
+    {
+      "allocated_cpu_s": 606,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-qualify-r",
+      "job_id": "56233052",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 303
+    },
+    {
+      "allocated_cpu_s": 1662,
+      "allocated_gpu_s": 831,
+      "exit_code": "0:0",
+      "job": "sg-v42-retro-new",
+      "job_id": "56233269",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 831
+    },
+    {
+      "allocated_cpu_s": 802,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-retro-grade",
+      "job_id": "56233270",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 401
+    },
+    {
+      "allocated_cpu_s": 24,
+      "allocated_gpu_s": 0,
+      "exit_code": "1:0",
+      "job": "sg-v42-e2-ancestry",
+      "job_id": "56233273",
+      "partition": "hpg-dev",
+      "state": "FAILED",
+      "wall_s": 12
+    },
+    {
+      "allocated_cpu_s": 98,
+      "allocated_gpu_s": 49,
+      "exit_code": "0:0",
+      "job": "sg-v42-dual-observations",
+      "job_id": "56233521",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 49
+    },
+    {
+      "allocated_cpu_s": 470,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-dual-qualify",
+      "job_id": "56233522",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 235
+    },
+    {
+      "allocated_cpu_s": 5080,
+      "allocated_gpu_s": 2540,
+      "exit_code": "0:0",
+      "job": "sg-v42-dual-jlong",
+      "job_id": "56233523",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 2540
+    },
+    {
+      "allocated_cpu_s": 1878,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-dual-e2",
+      "job_id": "56233524",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 939
+    },
+    {
+      "allocated_cpu_s": 318,
+      "allocated_gpu_s": 159,
+      "exit_code": "0:0",
+      "job": "sg-v42-clean-fragments",
+      "job_id": "56233526",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 159
+    },
+    {
+      "allocated_cpu_s": 124,
+      "allocated_gpu_s": 62,
+      "exit_code": "0:0",
+      "job": "sg-v42-anatomy-factorial",
+      "job_id": "56234118",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 62
+    },
+    {
+      "allocated_cpu_s": 1410,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-e2-ancestry-r",
+      "job_id": "56238279",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 705
+    },
+    {
+      "allocated_cpu_s": 12,
+      "allocated_gpu_s": 6,
+      "exit_code": "1:0",
+      "job": "sg-v42-retro-parity",
+      "job_id": "56239290",
+      "partition": "hpg-turin",
+      "state": "FAILED",
+      "wall_s": 6
+    },
+    {
+      "allocated_cpu_s": 30,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-scratch-lineage-report",
+      "job_id": "56239334",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 15
+    },
+    {
+      "allocated_cpu_s": 122,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-dual-lineage-report",
+      "job_id": "56239525",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 61
+    },
+    {
+      "allocated_cpu_s": 58,
+      "allocated_gpu_s": 29,
+      "exit_code": "0:0",
+      "job": "sg-v42-retro-parity-r",
+      "job_id": "56240958",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 29
+    },
+    {
+      "allocated_cpu_s": 34,
+      "allocated_gpu_s": 0,
+      "exit_code": "1:0",
+      "job": "sg-v42-retain-v34",
+      "job_id": "56241972",
+      "partition": "hpg-dev",
+      "state": "FAILED",
+      "wall_s": 17
+    },
+    {
+      "allocated_cpu_s": 14,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v42-retain-v34-r",
+      "job_id": "56243187",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 7
+    }
+  ],
+  "peak_concurrent_cpus": 4,
+  "peak_concurrent_gpus": 2
+}
