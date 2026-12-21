@@ -1,0 +1,79 @@
+{
+  "checkpoint_provenance": {
+    "A": {
+      "checkpoint_sha256": "536bb09a3fa942b2035d69b86c0ad2ddafd00ad7a8f226aa85b36bfed53a8c19",
+      "fit_job": "56014297",
+      "fit_plan_sha256": "fbc3fd356b9e7aacb884ff611abd3011eaab349ac2cb604092b7c8f67307af24",
+      "fit_seal_sha256": "977e30c8fee4c89c22a3e022bb98591054c7780cd79e01446224748854cb0a72",
+      "threshold": 0.45
+    },
+    "B": {
+      "checkpoint_sha256": "959446ec6c91ad17d20068d1302e5647ab920994a90c04a87886bac2f768ae26",
+      "fit_job": "56014298",
+      "fit_plan_sha256": "45c613693acd912d4e39b21036f8a532f48ad004efbfa2f54dd1b9da131d6e7d",
+      "fit_seal_sha256": "f65806a51941590ed8fd823fcd46a14e0285ba450855b34cfb5d66d6c0de27d9",
+      "threshold": 0.45
+    },
+    "C": {
+      "checkpoint_sha256": "38218fa17776748bbefea5dfa57fb0f80b12e2b3dbeb9249804f0a6750c2df24",
+      "fit_job": "56014775",
+      "fit_plan_sha256": "14cea64e9519186964bcda38fe4905777cb1bb31c534587dbdf9ff0d04f45b1b",
+      "fit_seal_sha256": "d0146baf334b740c5a3c48a0d720dc343b2f47196fde9181ff0f273cb69994ff",
+      "threshold": 0.45
+    },
+    "D": {
+      "checkpoint_sha256": "2e673183aaa45e070fe1ab0717f68f0c72e6f5577cf57b29184b2b6b8a9e5127",
+      "fit_job": "55999330",
+      "fit_plan_sha256": "bf220d64850ff2fd0c89458f733d75479aaa821bccfcb05067afbc9a48699d4b",
+      "fit_seal_sha256": "cb5642923ca57b0ba8db76304c9ce3e6d22a46dfb5dbada4fc5c5957e81db223",
+      "threshold": 0.45
+    },
+    "FULL": {
+      "checkpoint_sha256": "724f49dfce9b98db80d8d57ea22edb45ac8ad0b700adb877ae6640d2c1e7f338",
+      "fit_job": "55999753",
+      "fit_plan_sha256": "de653d435f37f6e15ba8b92a3da4afa52a99da5c857c3db3959652640a8b5ea3",
+      "fit_seal_sha256": "707a93f67715bef2d9e9f8d41dbe808443be9bb52d63f4c81550ec58bdb1b3da",
+      "threshold": 0.45
+    },
+    "HISTORICAL": {
+      "checkpoint_sha256": "0bc0c3bd8f95e2e6ca1bec69a06e8bf690e09ca17537c5d81313fb4f6761cdee",
+      "fit_job": "55274314",
+      "fit_plan_sha256": "a3a8d1ac3f6bec7a41e7dc4f8600a2c34beccfe5722784c9c8ce7ec955691e7d",
+      "fit_seal_sha256": "6ad6dcbf173e2688f3bc3d1efd9d0a4a4b486e58b9f7c2a984ec9260091eecaa",
+      "threshold": 0.45
+    },
+    "V3_CONTROL": {
+      "checkpoint_sha256": "3ca5eba2dbe79c570c99bc0bd3ca3c82e3dfb153b6eb5e58104f854570b44318",
+      "fit_job": "55974922",
+      "fit_plan_sha256": "39979b30cf91f00b9791b40bfa11494c1ab7b324bfe8b87e3fed94377b399106",
+      "fit_seal_sha256": "2b96ea2c93dbc873135a175e9843c55c6b8d62cea9e7a2989ee4a808230457b1",
+      "threshold": 0.45
+    }
+  },
+  "cohort_sha256": "d9309f1524d4f792ce4d5e1fa7a3ef0d9796379c9f569cf70581e88f990205f2",
+  "cohort_sizes": {
+    "conditions": 2,
+    "fit_28": 28,
+    "fit_56": 56,
+    "historical_held": 16,
+    "independent_held": 8,
+    "new_training": 28
+  },
+  "fitting_integrity_sha256": "57ec30d41026a99929d21c0777ef5aeea2a500de926191cb682c84607914b58e",
+  "fitting_poses": 48345,
+  "git_v4": "55db57845ff916d18aafaca0ae8df5246f287401",
+  "held_integrity_sha256": "e6dbbe6282ea34a8e0f5b9f954de673e1f5f2bbec994d74db2549884ed178913",
+  "held_poses": 20425,
+  "original_aggregator_job": 55999756,
+  "published_aggregation_sha256": "22c5e333ad19097fc2ff38b6ca59054c3bb7b153afcddb301ab30c38d73aa3c6",
+  "real_inference_sha256": "5e4fd0a1b7caded2084d67714419d9c88cc1e663428fc84e24188abdb4d2d97a",
+  "repaired_aggregation_sha256": "57a4fa4a1af202d6672030d56ee0d8eb1ff544312cc13cafa1870abcdb896754",
+  "report_recovery_job": 56129360,
+  "results_sha256": "53822a6b1c89875fbbb57c318b9333f9a907b10d3985c628b4863129debb190e",
+  "selection_sha256": "04f7a35dc63f097395ef64fb2b504955f4067a0278ac6207246c26096db10efa",
+  "training_source_sha256": "4adcede69c23065a2c36cc8a7824a8fbaf23578565950a3e448e7c9952360b41",
+  "v39_a2_handheld_multiview_source_sha256_submitted": "2b316e461947807efdbdfd71643e3c907c7f61b5f5c43fb0a3409fd58940b1e7",
+  "v39_a2_within_image_source_sha256_executed": "c7d97bcb281ff40e36e612feec58ef7489188a1e460b30fa7da64b166bd5e668",
+  "v39_inference_source_sha256_executed": "e3b240d96b58ba361a96971474253a1b70beb0b620048b55be4135707bae3e56",
+  "v3_inherited_training_sha256": "9d282bd416bae707cff0851a36fd8e4c5ac70c8715d39e4a0dea28dec04a21dc"
+}

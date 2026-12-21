@@ -1,0 +1,13 @@
+JobID|JobName|State|ElapsedRaw|AllocCPUS|AllocTRES|TotalCPU|ExitCode
+56183326|sg-v39-a1-infer|COMPLETED|196|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=12G,node=1|02:33.873|0:0
+56183326.batch|batch|COMPLETED|196|2|cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=12G,node=1|02:33.873|0:0
+56183326.extern|extern|COMPLETED|196|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=12G,node=1|00:00:00|0:0
+56183327|sg-v39-a1-score|COMPLETED|540|2|billing=2,cpu=2,mem=12G,node=1|08:09.513|0:0
+56183327.batch|batch|COMPLETED|540|2|cpu=2,mem=12G,node=1|08:09.513|0:0
+56183327.extern|extern|COMPLETED|540|2|billing=2,cpu=2,mem=12G,node=1|00:00:00|0:0
+56184352|sg-v39-a2-local|COMPLETED|403|2|billing=2,cpu=2,mem=12G,node=1|06:28.161|0:0
+56184352.batch|batch|COMPLETED|403|2|cpu=2,mem=12G,node=1|06:28.161|0:0
+56184352.extern|extern|COMPLETED|403|2|billing=2,cpu=2,mem=12G,node=1|00:00:00|0:0
+56185986|sg-v39-a2-views|COMPLETED|150|2|billing=2,cpu=2,mem=12G,node=1|01:50.202|0:0
+56185986.batch|batch|COMPLETED|150|2|cpu=2,mem=12G,node=1|01:50.202|0:0
+56185986.extern|extern|COMPLETED|150|2|billing=2,cpu=2,mem=12G,node=1|00:00:00|0:0

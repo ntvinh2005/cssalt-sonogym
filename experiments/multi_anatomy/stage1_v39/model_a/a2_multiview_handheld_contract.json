@@ -1,0 +1,11 @@
+{
+  "in_plane_round_trip": "passed, tolerances at 1e-6 model px and absolute 1e-7 mm",
+  "max_image_evidence_bonus": 0.75,
+  "max_plane_offset_mm": 0.75,
+  "min_probe_separation_mm": 5.0,
+  "min_view_normal_difference_deg": 5.0,
+  "out_of_plane_negative_control": "passed calibrated-plane 2 mm rejection",
+  "protocol": "handheld only; continuity fallback for missing tracking; original admission envelope unchanged",
+  "source_stride": 10,
+  "wall_seconds": 133.97999896702822
+}

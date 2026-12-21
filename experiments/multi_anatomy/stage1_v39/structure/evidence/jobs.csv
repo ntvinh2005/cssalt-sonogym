@@ -1,0 +1,4 @@
+job_id,scope,state,exit_code,cpus,gpus,elapsed_seconds,allocated_cpu_seconds,dependency
+56183517,Fixed masks and structural capacity,COMPLETED,0:0,2,0,34,68,afterany:56183358:56183356
+56183680,Anonymous grouping and whole-lane support,COMPLETED,0:0,1,0,60,60,afterany:56183517
+56184268,Articulated fitting and independent-view scoring,COMPLETED,0:0,1,0,30,30,afterok:56183680

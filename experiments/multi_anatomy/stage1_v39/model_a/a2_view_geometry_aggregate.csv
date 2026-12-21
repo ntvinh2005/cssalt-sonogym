@@ -1,0 +1,5 @@
+protocol,scans,tracking_validated,scans_reach_20pct_eligible_hypotheses,queries,geometric_overlap,one_independent_support,two_independent_support,passes_at_least_half_validated_scans
+handheld,6,4,4,5237,1958,1646,225,True
+robotic_alternative_no_annotated_perpendicular,2,2,2,2820,1995,1536,615,True
+robotic_primary,6,4,0,5363,1063,107,4,False
+robotic_secondary,2,0,0,0,0,0,0,False

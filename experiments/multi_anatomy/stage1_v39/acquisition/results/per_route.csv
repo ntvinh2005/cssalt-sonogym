@@ -1,0 +1,21 @@
+ambiguous,anatomy_candidates,arm,bone,case,complete,distinct_events,echo_supported,gap_frames,model_a_gap,planned,qualified,registered,role,sacrum,status,unknown,valid,actor_anchor,actor_claims,actor_linked_evidence,actor_whole_chain,actor_sha256
+12,27,direct,21,s0014,False,1,188,3,,188,139,188,validation,115,measured,37,188,False,0,0,False,87bbcaf8b8b1407f26391e417c8e3152bf7ce6fecfe5e75802a005412795885e
+8,84,direct,84,s0015,False,4,188,38,,188,180,188,validation,58,measured,0,188,True,0,0,False,b67bce13ac0712023418301efcc59508b587ad19628f2a6cba45050bd66c3968
+1,36,direct,37,s0513,False,0,152,0,,188,137,188,validation,100,measured,50,188,False,0,0,False,397b2f6aba13329221e3e8c6cd616b3f66ce91159cf73ba179bcf4ede742416f
+20,95,direct,50,s0519,True,5,188,51,,188,162,188,validation,61,measured,6,188,False,0,0,False,bb6194a1c3033e5fb1342bc488251d0443723d4b6f46cbf6a63e73c06ac3fdb8
+19,52,sweep,28,s0519,True,5,105,20,23,105,85,105,validation,37,measured,1,105,True,0,0,False,0244b30d43cf8941c8c9174eb0a7e01e00ed7fc133b68fcd83e7bf9c77eed283
+16,72,direct,55,s0763,False,4,188,12,,188,153,188,validation,86,measured,19,188,True,0,0,False,29c48f0b67d0dc3c617da84aaf35be2529a02ca19fe796d1fcd4e67e5f8fd517
+30,43,direct,60,s1029,True,5,188,15,,188,145,188,validation,70,measured,13,188,True,0,0,False,6e5e5a05b673d5568b979da2b378423a84e22c65e6b898a2302398668a07f632
+17,46,direct,78,s1379,False,3,188,17,,188,156,188,validation,61,measured,15,188,True,0,0,False,5b6bfa33b91a11cb913d22bf4f9a4e72ce5284b82c486ff9638500b702ec1dcc
+24,41,direct,69,s1400,False,3,188,14,,188,164,188,validation,81,measured,0,188,False,0,0,False,b8a452a337112997f9206e6ab46e8407a059b8bb8d24896be7aaa4585d0b52c5
+16,15,sweep,30,s1400,False,2,79,6,6,105,63,79,validation,27,measured,0,79,False,0,0,False,2cb1dc1000bb06f0f1a9e5a0c7aa244fa447a3a849eabfcbcfff31156f842759
+9,3,direct,55,s0058,False,0,157,0,,188,117,188,held,62,measured,62,188,False,0,0,False,caf1691e064d926cb0f78194bdf1245e9cce019c1439aa9f211e2478e24400c6
+47,46,direct,61,s0461,False,2,188,4,,188,134,188,held,69,measured,7,188,False,0,0,False,0f91d73e637368f29a698bd85a7ae03522975f28b9870bbf0ce4ccf4967d1eba
+24,73,direct,60,s0878,False,4,188,14,,188,151,188,held,77,measured,13,188,False,0,0,False,442ae2e1fe4944428b1bec02568219649f64bf1febccbb3e6b407fbf36231a06
+13,55,direct,67,s0970,False,4,188,21,,188,166,188,held,78,measured,9,188,True,0,0,False,ccb53e787a56ebf99c8d73b63a9ae8100633d1a2eb9eb59c1bb29049574f8e23
+9,19,sweep,21,s0970,False,2,81,9,9,105,67,81,held,37,measured,5,81,False,0,0,False,9a1fed23a1c9672ed93a52b88096b4470ed7ae74a410975be99aea7c2d84a043
+4,21,direct,54,s1361,False,1,188,4,,188,125,188,held,67,measured,59,188,True,0,0,False,cf03a8a2a70aa21dfc0fb078759a4e210b9ed63cbc48cb44eabcb62a3e96f9f5
+21,63,direct,83,s1391,False,4,188,18,,188,163,188,held,62,measured,4,188,False,0,0,False,361e49b221d5e97281fc9b8e6a175c137fa3153f63f37c6d97aeeb3a14f3ef8e
+13,46,direct,28,s1405,False,3,188,7,,188,130,188,held,95,measured,45,188,False,0,0,False,7d32fd336a9fa9aa4594fb51887bfde29a50e056b0afc766198a3af3810965df
+2,3,sweep,2,s1405,False,0,47,0,0,105,42,47,held,40,measured,3,47,False,0,0,False,2e9b6573d7aff5807e1604c5203a64d6ce2cab9b1e247b15b7b66266fa7cf249
+,,direct,,s0010,,,,,,0,,,held,,missing prepared simulator route on the locked archive,,0,,,,,

@@ -1,0 +1,6 @@
+arm,poses,optimizer_attempts,effective_optimizer_updates,amp_overflow_skips,split_anatomy_counts,job,exact_positive,exact_none,exact_ignore,reported_minus_exact_positive,reported_minus_exact_none,reported_minus_exact_ignore
+A,430956,26946,26932,14,"{'calibration': 0, 'fit': 28, 'held': 24, 'selection': 0}",56014297,39753275,17649372,7240753,-37895,42918,-5023
+B,430956,26946,26932,14,"{'calibration': 0, 'fit': 56, 'held': 24, 'selection': 0}",56014298,39186255,18066680,7390465,-56685,135496,-78811
+C,430956,26946,26932,14,"{'calibration': 0, 'fit': 28, 'held': 24, 'selection': 0}",56014775,40231536,17649372,6762492,-39606,42918,-3312
+D,430956,26946,26933,13,"{'calibration': 0, 'fit': 56, 'held': 24, 'selection': 0}",55999330,39639413,18066680,6937307,-65765,135496,-69731
+FULL,870210,54396,54370,26,"{'calibration': 0, 'fit': 56, 'held': 24, 'selection': 0}",55999753,79806966,36742266,13982268,858,0,-858

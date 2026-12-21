@@ -1,0 +1,14 @@
+{
+  "accept": 0.45,
+  "morph_bonus_cap": 0.75,
+  "morph_weight": 2.0,
+  "peak_separation_min_mm": 2.0,
+  "shadow_weight": 1.0,
+  "simulation": "First four sorted historical-held and first four independent-held anatomies, 48 evenly spaced frames each",
+  "support_scans": "All 16 fixed annotated sweeps, with primary protocols reported separately",
+  "transition_cap": 2.0,
+  "transition_free_mm": 1.0,
+  "transition_scale_mm": 2.0,
+  "visibility_transition_cost": 0.7,
+  "window_radius_mm": 1.0
+}

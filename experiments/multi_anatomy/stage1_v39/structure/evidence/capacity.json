@@ -1,0 +1,484 @@
+{
+  "archived_candidates": {
+    "affected": 43,
+    "constraints": {
+      "E0-S1": {
+        "affected": 29,
+        "correct": 25356,
+        "damaged": 230,
+        "dual_bound": 25356.0,
+        "eligible": 3812,
+        "gained": 2314,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "correct": null,
+        "dual_bound": null,
+        "eligible": 3432,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 33,
+        "correct": 25142,
+        "damaged": 216,
+        "dual_bound": 25142.0,
+        "eligible": 5580,
+        "gained": 2086,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "affected": 39,
+        "correct": 25401,
+        "damaged": 415,
+        "dual_bound": 25401.0,
+        "eligible": 5654,
+        "gained": 2544,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      }
+    },
+    "damaged": 577,
+    "full": 79134,
+    "gained": 3400,
+    "lumbar": 26095
+  },
+  "contiguous_region_shift": {
+    "affected": 5,
+    "constraints": {
+      "E0-S1": {
+        "affected": 5,
+        "correct": 24470,
+        "damaged": 12,
+        "dual_bound": 24470.0,
+        "eligible": 330,
+        "gained": 1210,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 5,
+        "correct": 24470,
+        "damaged": 12,
+        "dual_bound": 24470.0,
+        "eligible": 874,
+        "gained": 1210,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 12,
+    "full": 77173,
+    "gained": 1210,
+    "lumbar": 24470
+  },
+  "emitted_maps": {
+    "affected": 32,
+    "constraints": {
+      "E0-S1": {
+        "affected": 19,
+        "correct": 24180,
+        "damaged": 214,
+        "dual_bound": 24180.0,
+        "eligible": 340,
+        "gained": 1122,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "correct": null,
+        "dual_bound": null,
+        "eligible": 308,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 18,
+        "correct": 24162,
+        "damaged": 195,
+        "dual_bound": 24162.0,
+        "eligible": 422,
+        "gained": 1085,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "affected": 34,
+        "correct": 24307,
+        "damaged": 416,
+        "dual_bound": 24307.0,
+        "eligible": 418,
+        "gained": 1451,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      }
+    },
+    "damaged": 491,
+    "full": 77540,
+    "gained": 1854,
+    "lumbar": 24635
+  },
+  "independent_fragment_level": {
+    "affected": 26,
+    "constraints": {
+      "E0-S1": {
+        "affected": 26,
+        "correct": 25462,
+        "damaged": 15,
+        "dual_bound": 25462.0,
+        "eligible": 88,
+        "gained": 2205,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 26,
+        "correct": 25462,
+        "damaged": 15,
+        "dual_bound": 25462.0,
+        "eligible": 88,
+        "gained": 2205,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 15,
+    "full": 78165,
+    "gained": 2205,
+    "lumbar": 25462
+  },
+  "joint_point_level_and_side": {
+    "affected": 42,
+    "constraints": {
+      "E0-S1": {
+        "affected": 42,
+        "correct": 26559,
+        "damaged": 0,
+        "dual_bound": 26559.0,
+        "eligible": 88,
+        "gained": 3287,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 42,
+        "correct": 26559,
+        "damaged": 0,
+        "dual_bound": 26559.0,
+        "eligible": 88,
+        "gained": 3287,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 0,
+    "full": 79262,
+    "gained": 3287,
+    "lumbar": 26559
+  },
+  "share_and_leave_unresolved": {
+    "affected": 26,
+    "constraints": {
+      "E0-S1": {
+        "affected": 26,
+        "correct": 25411,
+        "damaged": 15,
+        "dual_bound": 25411.0,
+        "eligible": 88,
+        "gained": 2154,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 26,
+        "correct": 25411,
+        "damaged": 15,
+        "dual_bound": 25411.0,
+        "eligible": 88,
+        "gained": 2154,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 15,
+    "full": 78114,
+    "gained": 2154,
+    "lumbar": 25411
+  },
+  "share_missing_slots": {
+    "affected": 23,
+    "constraints": {
+      "E0-S1": {
+        "affected": 23,
+        "correct": 25401,
+        "damaged": 14,
+        "dual_bound": 25401.0,
+        "eligible": 88,
+        "gained": 2143,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 23,
+        "correct": 25401,
+        "damaged": 14,
+        "dual_bound": 25401.0,
+        "eligible": 88,
+        "gained": 2143,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 14,
+    "full": 78104,
+    "gained": 2143,
+    "lumbar": 25401
+  },
+  "share_no_gaps": {
+    "affected": 23,
+    "constraints": {
+      "E0-S1": {
+        "affected": 23,
+        "correct": 25401,
+        "damaged": 14,
+        "dual_bound": 25401.0,
+        "eligible": 88,
+        "gained": 2143,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 23,
+        "correct": 25401,
+        "damaged": 14,
+        "dual_bound": 25401.0,
+        "eligible": 88,
+        "gained": 2143,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 14,
+    "full": 78104,
+    "gained": 2143,
+    "lumbar": 25401
+  },
+  "side_only": {
+    "affected": 18,
+    "constraints": {
+      "E0-S1": {
+        "affected": 18,
+        "correct": 23919,
+        "damaged": 0,
+        "dual_bound": 23919.0,
+        "eligible": 88,
+        "gained": 647,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 18,
+        "correct": 23919,
+        "damaged": 0,
+        "dual_bound": 23919.0,
+        "eligible": 88,
+        "gained": 647,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 0,
+    "full": 76622,
+    "gained": 647,
+    "lumbar": 23919
+  },
+  "split_measured_level": {
+    "affected": 40,
+    "constraints": {
+      "E0-S1": {
+        "affected": 40,
+        "correct": 25875,
+        "damaged": 0,
+        "dual_bound": 25875.0,
+        "eligible": 88,
+        "gained": 2603,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 40,
+        "correct": 25875,
+        "damaged": 0,
+        "dual_bound": 25875.0,
+        "eligible": 88,
+        "gained": 2603,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 0,
+    "full": 78578,
+    "gained": 2603,
+    "lumbar": 25875
+  },
+  "strict_distinct": {
+    "affected": 0,
+    "constraints": {
+      "E0-S1": {
+        "affected": 0,
+        "correct": 23272,
+        "damaged": 0,
+        "dual_bound": 23272.0,
+        "eligible": 88,
+        "gained": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 0,
+        "correct": 23272,
+        "damaged": 0,
+        "dual_bound": 23272.0,
+        "eligible": 88,
+        "gained": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 0,
+    "full": 75975,
+    "gained": 0,
+    "lumbar": 23272
+  },
+  "whole_chain_shift": {
+    "affected": 0,
+    "constraints": {
+      "E0-S1": {
+        "affected": 0,
+        "correct": 23272,
+        "damaged": 0,
+        "dual_bound": 23272.0,
+        "eligible": 44,
+        "gained": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "E0-S1+E0-original+Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      },
+      "E0-original": {
+        "affected": 0,
+        "correct": 23272,
+        "damaged": 0,
+        "dual_bound": 23272.0,
+        "eligible": 44,
+        "gained": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "optimal"
+      },
+      "Official-original": {
+        "case_without_eligible_candidate": "s0014",
+        "correct": null,
+        "status": "infeasible"
+      }
+    },
+    "damaged": 0,
+    "full": 75975,
+    "gained": 0,
+    "lumbar": 23272
+  }
+}

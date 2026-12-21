@@ -1,0 +1,12 @@
+{
+  "accepted_ignore_at_benchmark_0.45": 342369,
+  "anatomies": 28,
+  "changed_common_voxel_representatives": 38864,
+  "frames": 23942,
+  "fused_only_ignore_voxels": 46056,
+  "fused_original": 337717,
+  "fused_without_ignore": 291661,
+  "ignored_supervision": 400511,
+  "raw_with_all": 2526336,
+  "removed_raw_ignore": 338914
+}

@@ -1,0 +1,5 @@
+arm,anatomies,ordinals_correct,ordinals_assigned,qualified_gap_frames,linked_instances,recoverable,damaged
+O1_V34_sequential,8,40,62,89,0,0,0
+O1_V34_spatial,8,16,29,89,0,0,0
+O2_anonymous,8,65,65,89,0,0,0
+O3_observed_relative,8,69,69,89,0,0,0

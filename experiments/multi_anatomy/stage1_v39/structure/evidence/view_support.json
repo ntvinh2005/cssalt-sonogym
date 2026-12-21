@@ -1,0 +1,284 @@
+{
+  "both_lanes_anatomies": 7,
+  "both_lanes_qualified": 37,
+  "details": {
+    "s0015": {
+      "inputs": {
+        "e2": "da19c8fcf74b892558d26be8ea95c6c9e4845a5c8b2c1871fc4bab35cf394445",
+        "endpoint": "7174d8a3685aecb8ae18a0a72a839103bb8084ff40adc05a61af30cb828fb6e7",
+        "pose": {
+          "images.npy": "af702befc2535b9c847c3dff5ade033080950f00405756b6f3b4c5bf70e075f5",
+          "rays.npz": "b92da7becee7e5578f2e87fa6eaed254f155f00e76fddeb40e4a5f6769b744c4"
+        },
+        "raw": "a3668a524b1812532abaebae4b01939fdf5de89b6a911225642710c92c33681b",
+        "v34": "d5aaa9c553db5401152d14cddb530548b9d37a269c911fe2e5c6b7bc5e639eaa"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 0.28230458919655416,
+      "min_cross_lane_offset_mm": 7.8167469782667425,
+      "registration_error_mm": 3.4079575008550306e-05
+    },
+    "s0720": {
+      "inputs": {
+        "e2": "591ed5593b06810be250c6e0a216e1cf9a228683fc2e315940fa8f6497466150",
+        "endpoint": "0901ca9d8728c51983dab97dedae442151066c974bb70f25bc86c6af648009eb",
+        "pose": {
+          "images.npy": "f8bf0a0ab7be9dc9cfc7a15a12cf9c54b268f1f149cf417ab49f0dc1aaa26245",
+          "rays.npz": "26f8185b3f8675df7045d56107f0a65fd633ceeec05e26f4b7417156f4f0c1a7"
+        },
+        "raw": "cab78c3dc20c3e025849c27744a6996627d17cc91fbbb7c294a7a9a121b68c36",
+        "v34": "042bfd12b130e1db9c0bbf4c9c9c3b7e0ca8e26f9cad74eb70775c256747feed"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 0.4611150622973402,
+      "min_cross_lane_offset_mm": 7.778559150298653,
+      "registration_error_mm": 3.4053497762999466e-05
+    },
+    "s0762": {
+      "inputs": {
+        "e2": "bf27fa20c91ee7515f6b2dfc6216e604cc80ddda59cc735a1b9854eb0399b572",
+        "endpoint": "f57eb13916595bd13ecd2dfcf2ca38af4bd997f8729e0168366c7b71232ec5b7",
+        "pose": {
+          "images.npy": "0a44763147d4e370cb06ed8d83839d1bfdada7210e02836165066525524b56b2",
+          "rays.npz": "5bb058b3e4d46c074aa20e7d609aad31dad0d8a75da3886e75fb48d2392e117b"
+        },
+        "raw": "3cd630fa5fff258fc522486874028a7605026632a4fcdee3ce6894fd40d6831d",
+        "v34": "cd6f2a333ad15d8bb6b640c410ba5eefe1057105dcb85ec18adf981416576642"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 0.14491781462753525,
+      "min_cross_lane_offset_mm": 9.195804435100346,
+      "registration_error_mm": 3.391518610859128e-05
+    },
+    "s1123": {
+      "inputs": {
+        "e2": "4febc567adc1e8d1ed159e51f10721b40fb3c12c33fb63d14a9d42bb3bf5ffa0",
+        "endpoint": "3da96292a8587c75711016e23a0fe5cd3a6e73b8e994476d324c764ae9d2e45b",
+        "pose": {
+          "images.npy": "fbd118f4b717fc2d9f3d633d41872bfe289820266f21c10a81814f54646d7721",
+          "rays.npz": "f7d0592b879e090a7c5b9a46ff88ae5df6722f7e718379965634ee4eb16a1945"
+        },
+        "raw": "2d0a31402c773da03443667d400bfd69c87a95c69e17037911043f13fbb3d9cd",
+        "v34": "93108e9a6acfc367c508df7dc89f32a73007d6d62f84f2a3816e4036547f74f8"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 1.0224652664282101,
+      "min_cross_lane_offset_mm": 7.8973079688064125,
+      "registration_error_mm": 3.423127543282412e-05
+    },
+    "s1233": {
+      "inputs": {
+        "e2": "9c8cf0dce41380f3168738a853d2044e82fd975d3596b56072b1018e803b43a5",
+        "endpoint": "8de789f6c2b9bfc77512c269c560c9f4974064cc0a587576ade24de241274604",
+        "pose": {
+          "images.npy": "0ddb06f0272fdaac9eb56b61a2defd00bf00f072c408e46358fc653217fc8b88",
+          "rays.npz": "7ff568403428c12933e31b582b92aeee060141b3358e169af5b7a7cbe570ffd0"
+        },
+        "raw": "058577a21fb7dd8ec1dc5081ab9329bb85fffd300eb3470770ed697d2e4994c7",
+        "v34": "b9ebb7634dd65cda52766b561d7bff831f3b528d784b0bee56ef12baf0808a85"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 2.349645865205284,
+      "min_cross_lane_offset_mm": 5.765853914384849,
+      "registration_error_mm": 3.426372227758892e-05
+    },
+    "s1372": {
+      "inputs": {
+        "e2": "1e5de1e0302dc819b27542f5f160df0bde89ab104f2396e0de45870464859d33",
+        "endpoint": "ca5ccc1b0a784fdb63d1b11c681b5ecc63ac81b9447d1ccec2c895325c7f6a19",
+        "pose": {
+          "images.npy": "5302cf3a4d362b645754591163538c1336b9f01e86e331542b38a6b9e69ab06b",
+          "rays.npz": "9a236dd4171132bb9d2e344b2714c83429606e4f477e44e9578b26fe14f0598c"
+        },
+        "raw": "81cf514c92b35a52fee47000dbc10f47ca9b22b04a6390afad4017bedb91b32d",
+        "v34": "fd0e3ec9562df8b71dd6078ac970654640bc04be78589e99993e1d0b5b2fa878"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 0.1997623986323983,
+      "min_cross_lane_offset_mm": 6.742852323162434,
+      "registration_error_mm": 3.432040795972143e-05
+    },
+    "s1391": {
+      "inputs": {
+        "e2": "fdd8bcfee0ebf4299abf8abc84d1091f2e4068dcf3f7eea55ec1cf76c12823c7",
+        "endpoint": "3b0e36a7552484abbc88fb3f377283c5a85ed8073dc6b32c90304910e1fb9fb9",
+        "pose": {
+          "images.npy": "c521463d319b581deefab1e9ae618faf689b3acd1335c443554a02701ad4d13e",
+          "rays.npz": "e3fa94c60b95d35bd86d1078734cad5cd0b74eba487ab478db38f1557df20079"
+        },
+        "raw": "33a1eebc563015f473a56fae9a0c3e3cae3d94edeffdb25cee2d21976cc9a31b",
+        "v34": "abcecc90ae99231f9b1018d42743dd41607ff31e04d07fe292db5b6f367a8a84"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "min_cross_lane_angle_deg": 1.4464347947645955,
+      "min_cross_lane_offset_mm": 5.720095480715606,
+      "registration_error_mm": 3.220639463474778e-05
+    },
+    "s1405": {
+      "inputs": {
+        "e2": "b77f9f0f2cd47f4a669e48d18b26fc0a070b32a36ad36f43a7756e6ff5cac357",
+        "endpoint": "e2d1804b9730b670f3ffbf1140eb6ba43734a948bae0a0642458409c43f1a8dc",
+        "pose": {
+          "images.npy": "dc896cc2b1b8813113101be83f35210edff0a46f11ca89835952f63d2f870019",
+          "rays.npz": "739de024810409022e1c103aa7f46bf883109ce1def76980da1cd17cde234e0d"
+        },
+        "raw": "64bcd0e98909ee8bd0a32a56f79a86fd17e41d23c1ec66e5da4cf6a9017e1205",
+        "v34": "9d18e1b3f597fec587335db7fb5c0e87b5a80a6fe84fe3d1c16b87b8bd94176d"
+      },
+      "lanes_a": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "lanes_b": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "min_cross_lane_angle_deg": 1.7494777966072383,
+      "min_cross_lane_offset_mm": 5.873854115306004,
+      "registration_error_mm": 3.4037506543356196e-05
+    }
+  },
+  "endpoints_sha256": "13feb3c1242813545bdc5c67814eec50922352455f275b6067181ca9f7cc8499",
+  "historical_endpoints": 40,
+  "initial_pairs": 144,
+  "initial_pairs_missing_e2": 144,
+  "initial_pairs_qualified": 0,
+  "matched_anatomies": 8,
+  "matched_pairs": 40,
+  "matched_pairs_e2_supported": 12,
+  "pure_renaming_anatomies": 0,
+  "pure_renamings": 0
+}

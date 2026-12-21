@@ -1,0 +1,49 @@
+{
+  "actor_sha256": "828f0964f28685ff6071e3a8a3caae6631ae760f94e3afbddcf4dc5a5806015d",
+  "eligible_endpoints": 37,
+  "metrics": {
+    "G1_E2_score": {
+      "anatomies": 1,
+      "auc": null,
+      "pairs": 1,
+      "same": 0,
+      "signed_accuracy": 0.0
+    },
+    "articulated_fit": {
+      "anatomies": 5,
+      "auc": 0.875,
+      "pairs": 9,
+      "same": 1,
+      "signed_accuracy": 0.8888888888888888
+    },
+    "articulated_held_view": {
+      "anatomies": 5,
+      "auc": 0.625,
+      "pairs": 9,
+      "same": 1,
+      "signed_accuracy": 0.6666666666666666
+    },
+    "longitudinal_distance": {
+      "anatomies": 5,
+      "auc": 0.375,
+      "pairs": 9,
+      "same": 1,
+      "signed_accuracy": 0.8888888888888888
+    },
+    "semantic_surface": {
+      "anatomies": 5,
+      "auc": 1.0,
+      "pairs": 9,
+      "same": 1,
+      "signed_accuracy": 1.0
+    },
+    "visible_surface": {
+      "anatomies": 5,
+      "auc": 1.0,
+      "pairs": 9,
+      "same": 1,
+      "signed_accuracy": 1.0
+    }
+  },
+  "status": "COMPLETED"
+}
