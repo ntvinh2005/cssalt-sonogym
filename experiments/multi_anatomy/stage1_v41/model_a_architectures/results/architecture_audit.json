@@ -1,0 +1,12 @@
+{
+  "primary_architecture_fits": 27,
+  "validation_only_screen_fits": 3,
+  "nested_outer_folds": 9,
+  "qualified_held_prediction_scans": 17,
+  "validated_choice_counts": {
+    "residual": 9
+  },
+  "matched_real_exposures_per_fit": 6144,
+  "matched_updates_per_fit": 384,
+  "every_nested_choice_matches_own_inner_validation_only": true
+}

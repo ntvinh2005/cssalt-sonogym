@@ -1,0 +1,302 @@
+{
+  "allocated_cpu_hours": 6.171111111111111,
+  "allocated_cpu_seconds": 22216,
+  "allocated_gpu_hours": 2.862222222222222,
+  "allocated_gpu_seconds": 10304,
+  "allocations": 29,
+  "completed": 26,
+  "jobs": [
+    {
+      "allocated_cpu_s": 276,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-b2-cache",
+      "job_id": "56205257",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 138
+    },
+    {
+      "allocated_cpu_s": 562,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-a3-context",
+      "job_id": "56205265",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 281
+    },
+    {
+      "allocated_cpu_s": 18,
+      "allocated_gpu_s": 9,
+      "exit_code": "1:0",
+      "job": "sg-v41-a1-f0-2",
+      "job_id": "56205299",
+      "partition": "hpg-turin",
+      "state": "FAILED",
+      "wall_s": 9
+    },
+    {
+      "allocated_cpu_s": 2180,
+      "allocated_gpu_s": 1090,
+      "exit_code": "0:0",
+      "job": "sg-v41-a1-f3-5",
+      "job_id": "56205300",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1090
+    },
+    {
+      "allocated_cpu_s": 2142,
+      "allocated_gpu_s": 1071,
+      "exit_code": "0:0",
+      "job": "sg-v41-a1-f6-8",
+      "job_id": "56205301",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1071
+    },
+    {
+      "allocated_cpu_s": 666,
+      "allocated_gpu_s": 333,
+      "exit_code": "0:0",
+      "job": "sg-v41-a1-lr-ablation",
+      "job_id": "56205302",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 333
+    },
+    {
+      "allocated_cpu_s": 206,
+      "allocated_gpu_s": 103,
+      "exit_code": "0:0",
+      "job": "sg-v41-pointnet",
+      "job_id": "56205325",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 103
+    },
+    {
+      "allocated_cpu_s": 412,
+      "allocated_gpu_s": 206,
+      "exit_code": "0:0",
+      "job": "sg-v41-b2-fit",
+      "job_id": "56206171",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 206
+    },
+    {
+      "allocated_cpu_s": 432,
+      "allocated_gpu_s": 216,
+      "exit_code": "0:0",
+      "job": "sg-v41-b2-fit",
+      "job_id": "56206172",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 216
+    },
+    {
+      "allocated_cpu_s": 2148,
+      "allocated_gpu_s": 1074,
+      "exit_code": "0:0",
+      "job": "sg-v41-a1-f0-2-r",
+      "job_id": "56206173",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1074
+    },
+    {
+      "allocated_cpu_s": 1384,
+      "allocated_gpu_s": 692,
+      "exit_code": "0:0",
+      "job": "sg-v41-a2-architecture",
+      "job_id": "56206174",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 692
+    },
+    {
+      "allocated_cpu_s": 60,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-b2-score",
+      "job_id": "56206345",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 30
+    },
+    {
+      "allocated_cpu_s": 58,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-pointnet-anchor",
+      "job_id": "56206356",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 29
+    },
+    {
+      "allocated_cpu_s": 382,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-external-native",
+      "job_id": "56206360",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 191
+    },
+    {
+      "allocated_cpu_s": 2662,
+      "allocated_gpu_s": 1331,
+      "exit_code": "0:0",
+      "job": "sg-v41-a3-fit",
+      "job_id": "56206403",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1331
+    },
+    {
+      "allocated_cpu_s": 978,
+      "allocated_gpu_s": 489,
+      "exit_code": "0:0",
+      "job": "sg-v41-a4-oof",
+      "job_id": "56206404",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 489
+    },
+    {
+      "allocated_cpu_s": 130,
+      "allocated_gpu_s": 65,
+      "exit_code": "1:0",
+      "job": "sg-v41-external-fpn",
+      "job_id": "56206408",
+      "partition": "hpg-turin",
+      "state": "FAILED",
+      "wall_s": 65
+    },
+    {
+      "allocated_cpu_s": 150,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-local-anchor",
+      "job_id": "56206545",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 75
+    },
+    {
+      "allocated_cpu_s": 454,
+      "allocated_gpu_s": 227,
+      "exit_code": "0:0",
+      "job": "sg-v41-b5-fit",
+      "job_id": "56206582",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 227
+    },
+    {
+      "allocated_cpu_s": 80,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-b5-score",
+      "job_id": "56206921",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 40
+    },
+    {
+      "allocated_cpu_s": 14,
+      "allocated_gpu_s": 7,
+      "exit_code": "1:0",
+      "job": "sg-v41-retention",
+      "job_id": "56207242",
+      "partition": "hpg-turin",
+      "state": "FAILED",
+      "wall_s": 7
+    },
+    {
+      "allocated_cpu_s": 178,
+      "allocated_gpu_s": 89,
+      "exit_code": "0:0",
+      "job": "sg-v41-point-hierarchy",
+      "job_id": "56207397",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 89
+    },
+    {
+      "allocated_cpu_s": 58,
+      "allocated_gpu_s": 29,
+      "exit_code": "0:0",
+      "job": "sg-v41-b14-inputs",
+      "job_id": "56208993",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 29
+    },
+    {
+      "allocated_cpu_s": 1296,
+      "allocated_gpu_s": 648,
+      "exit_code": "0:0",
+      "job": "sg-v41-external-r",
+      "job_id": "56208994",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 648
+    },
+    {
+      "allocated_cpu_s": 40,
+      "allocated_gpu_s": 0,
+      "exit_code": "0:0",
+      "job": "sg-v41-struct-comparison",
+      "job_id": "56209489",
+      "partition": "hpg-dev",
+      "state": "COMPLETED",
+      "wall_s": 20
+    },
+    {
+      "allocated_cpu_s": 3176,
+      "allocated_gpu_s": 1588,
+      "exit_code": "0:0",
+      "job": "sg-v41-retention",
+      "job_id": "56209752",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 1588
+    },
+    {
+      "allocated_cpu_s": 128,
+      "allocated_gpu_s": 64,
+      "exit_code": "0:0",
+      "job": "sg-v41-b2-merge",
+      "job_id": "56210047",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 64
+    },
+    {
+      "allocated_cpu_s": 1636,
+      "allocated_gpu_s": 818,
+      "exit_code": "0:0",
+      "job": "sg-v41-fpn-dose",
+      "job_id": "56211775",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 818
+    },
+    {
+      "allocated_cpu_s": 310,
+      "allocated_gpu_s": 155,
+      "exit_code": "0:0",
+      "job": "sg-v41-a1-no-val",
+      "job_id": "56211797",
+      "partition": "hpg-turin",
+      "state": "COMPLETED",
+      "wall_s": 155
+    }
+  ],
+  "peak_concurrent_cpus": 4,
+  "peak_concurrent_gpus": 2
+}

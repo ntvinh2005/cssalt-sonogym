@@ -1,0 +1,74 @@
+{
+  "architecture": "unet3d",
+  "checkpoint_sha256": "4c46be63155a1c7a05a710e051de0c4781155f2aa0de955f326220b2e22718ba",
+  "cosine_horizon": 100,
+  "fixed_epoch": 30,
+  "fold": 4,
+  "initial_seed": 41033,
+  "lr": 0.0003,
+  "partition_counts": {
+    "fit": 27,
+    "test": 8,
+    "validation": 9
+  },
+  "qualification": "EXPLORATORY_CONDITIONAL_ON_LEGACY_ACTOR_NO_LEARNED_SELECTOR",
+  "scores": {
+    "fixed_epoch_direct": {
+      "damaged": 2212,
+      "full_den": 14691,
+      "full_joint": 10249,
+      "gained": 76,
+      "instance_reference": 40,
+      "iou_50": 29,
+      "iou_75": 16,
+      "lumbar_den": 5153,
+      "lumbar_joint": 1118,
+      "matched_lumbar_abstained": 3290,
+      "measured_fixed_seen_lumbar": 5041,
+      "v34_lumbar": 3254
+    },
+    "fixed_epoch_fallback": {
+      "damaged": 130,
+      "full_den": 14691,
+      "full_joint": 12331,
+      "gained": 76,
+      "instance_reference": 40,
+      "iou_50": 29,
+      "iou_75": 16,
+      "lumbar_den": 5153,
+      "lumbar_joint": 3200,
+      "matched_lumbar_abstained": 352,
+      "measured_fixed_seen_lumbar": 5041,
+      "v34_lumbar": 3254
+    },
+    "legacy": {
+      "damaged": 0,
+      "full_den": 14691,
+      "full_joint": 12385,
+      "gained": 0,
+      "instance_reference": 40,
+      "iou_50": 32,
+      "iou_75": 27,
+      "lumbar_den": 5153,
+      "lumbar_joint": 3254,
+      "matched_lumbar_abstained": 390,
+      "measured_fixed_seen_lumbar": 5041,
+      "v34_lumbar": 3254
+    }
+  },
+  "seconds": 24.9976470900001,
+  "slurm_job": 56208993,
+  "smoke": {
+    "after_12_updates": 2.0713939666748047,
+    "gradient_heads": 5,
+    "initial": 2.559244155883789
+  },
+  "source_hashes": {
+    "evaluate.py": "1e695cc41b769432366b66156a0176eb6dd1c0f0c193a32d2fa01cf9f0bef929",
+    "model.py": "6062f663f104a83339a3ff1066e4bc12688b6022601196da4f8155d88f0ca6d5",
+    "nested.py": "8f7cf5c830d1866ee1fb26366c36c3a450da1afad6d107aa117bfd19b0743542",
+    "train.py": "186c017e7509eafd8591dc1b5e9bc979b01e48f4e62c1053c1d92e29e14d379d"
+  },
+  "successful_updates": 810,
+  "weight_decay": 0.0001
+}

@@ -1,0 +1,8 @@
+{
+  "imagenet_sha256": "b627a593bcbe140c234610266fe4f8ae95ea42fc881d091c9b6052e6b1d0590f",
+  "official_checkpoint_sha256": "a0e82a14605e6100b344baf4841ef011680ceb2218ebe1f017f55b299027be12",
+  "original_and_extracted_forward_match": true,
+  "source_revision": "9d29d6c0e8bb71feeee10e806037009ec778caff",
+  "source_weights_only_loader": true,
+  "state_dict_sha256": "ffa9cb49ede6d52a681788efa5a6629fe13a5e1fac9602c5a324194b3d6373c5"
+}

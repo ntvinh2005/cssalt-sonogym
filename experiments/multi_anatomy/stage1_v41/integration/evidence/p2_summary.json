@@ -1,0 +1,62 @@
+{
+  "V4_A": {
+    "anatomies": 12,
+    "denominator": 7548,
+    "evaluated_case_runs": 12,
+    "joint": 4956,
+    "macro_delta": 0.0,
+    "paired_bootstrap_ci": [
+      0.0,
+      0.0
+    ],
+    "real_folds": 1
+  },
+  "categorical_architecture": {
+    "anatomies": 12,
+    "denominator": 22644,
+    "evaluated_case_runs": 36,
+    "joint": 7302,
+    "macro_delta": -0.3394215910953761,
+    "paired_bootstrap_ci": [
+      -0.4742824944139761,
+      -0.20657506288423436
+    ],
+    "real_folds": 3
+  },
+  "finetune": {
+    "anatomies": 12,
+    "denominator": 22644,
+    "evaluated_case_runs": 36,
+    "joint": 10066,
+    "macro_delta": -0.22523036274799557,
+    "paired_bootstrap_ci": [
+      -0.3556905857349754,
+      -0.11675820165447319
+    ],
+    "real_folds": 3
+  },
+  "five_frame": {
+    "anatomies": 12,
+    "denominator": 22644,
+    "evaluated_case_runs": 36,
+    "joint": 11245,
+    "macro_delta": -0.1703099489427672,
+    "paired_bootstrap_ci": [
+      -0.28122758265798103,
+      -0.07503413949705363
+    ],
+    "real_folds": 3
+  },
+  "replay": {
+    "anatomies": 12,
+    "denominator": 22644,
+    "evaluated_case_runs": 36,
+    "joint": 14503,
+    "macro_delta": -0.021400117569946697,
+    "paired_bootstrap_ci": [
+      -0.09476960097721597,
+      0.03242967160763436
+    ],
+    "real_folds": 3
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "B1_4_decision": "BLOCKED_INHERITED_SEMANTIC_FIT_INCLUDES_OUTER_TEST",
+  "actor_manifest_sha256": "5c277d7fe75620f80f89eae69cc97545a617d9c127832be22cbb84217429b6d9",
+  "detector_overlap_by_fold": [
+    {
+      "detector_ancestors_overlapping_candidate_source": {
+        "fit": 26,
+        "test": 9,
+        "validation": 8
+      },
+      "detector_ancestors_overlapping_outer_test": {
+        "fit": 26,
+        "test": 8,
+        "validation": 9
+      },
+      "fold": 0
+    },
+    {
+      "detector_ancestors_overlapping_candidate_source": {
+        "fit": 26,
+        "test": 9,
+        "validation": 9
+      },
+      "detector_ancestors_overlapping_outer_test": {
+        "fit": 26,
+        "test": 8,
+        "validation": 9
+      },
+      "fold": 1
+    },
+    {
+      "detector_ancestors_overlapping_candidate_source": {
+        "fit": 26,
+        "test": 9,
+        "validation": 9
+      },
+      "detector_ancestors_overlapping_outer_test": {
+        "fit": 26,
+        "test": 9,
+        "validation": 9
+      },
+      "fold": 2
+    },
+    {
+      "detector_ancestors_overlapping_candidate_source": {
+        "fit": 0,
+        "test": 0,
+        "validation": 0
+      },
+      "detector_ancestors_overlapping_outer_test": {
+        "fit": 27,
+        "test": 9,
+        "validation": 8
+      },
+      "fold": 3
+    },
+    {
+      "detector_ancestors_overlapping_candidate_source": {
+        "fit": 27,
+        "test": 8,
+        "validation": 8
+      },
+      "detector_ancestors_overlapping_outer_test": {
+        "fit": 0,
+        "test": 0,
+        "validation": 0
+      },
+      "fold": 4
+    }
+  ],
+  "fold4_actors_with_verified_same_semantic_checkpoint": 44,
+  "fold4_archived_actor_stages": [
+    "calibration",
+    "fold-0",
+    "fold-1",
+    "fold-2",
+    "fold-3",
+    "retrospective"
+  ],
+  "fold4_legacy_e2_source_fits": {
+    "calibration": {
+      "fit": 28,
+      "overlap_candidate_source": 6,
+      "overlap_outer_test": 5,
+      "receipt_sha256": "b043ca23910cbf44a6f6ff852180de062329c40e5c240549ed71e6427ea83fa1"
+    },
+    "fold-0": {
+      "fit": 21,
+      "overlap_candidate_source": 4,
+      "overlap_outer_test": 5,
+      "receipt_sha256": "351c849d5137e2f9ee9ce170f72a4add2d02e4eff76b5c4a842c745ece06604d"
+    },
+    "fold-1": {
+      "fit": 21,
+      "overlap_candidate_source": 4,
+      "overlap_outer_test": 3,
+      "receipt_sha256": "7f262690031b7f3e76ee42d42a43d76a8fb8b329e296022e71b83d0f4a0e0a77"
+    },
+    "fold-2": {
+      "fit": 21,
+      "overlap_candidate_source": 5,
+      "overlap_outer_test": 4,
+      "receipt_sha256": "566e27e1330b46465b74d9bf8f8f7b7c97bc94183abf7535e1711495ca686876"
+    },
+    "fold-3": {
+      "fit": 21,
+      "overlap_candidate_source": 5,
+      "overlap_outer_test": 3,
+      "receipt_sha256": "ab540f9cac8024815338180ebbeab0345739bf1e062c85b371d5bc5a530169f3"
+    },
+    "retrospective": {
+      "fit": 28,
+      "overlap_candidate_source": 6,
+      "overlap_outer_test": 5,
+      "receipt_sha256": "fafe0db802b06b16112a8bef9d1a35d86f5392603c290f3c6151898e7a61a3b1"
+    }
+  },
+  "fold4_semantic_checkpoint_sha256": "98589a0bfdf64c3c02cf90f60403def461c7136d28a104c05b1f25c30ea8fe24",
+  "fold4_semantic_fit_anatomies": 16,
+  "fold4_semantic_fit_overlaps_candidate_source": 2,
+  "fold4_semantic_fit_overlaps_outer_test": 3,
+  "historical_plan_sha256": "daab42b7af12f98f222d94ac667a9d03cc26def12209ed7ca25ba36b3fb73629",
+  "own_case_excluded_from_legacy_detector": 44,
+  "split_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f"
+}

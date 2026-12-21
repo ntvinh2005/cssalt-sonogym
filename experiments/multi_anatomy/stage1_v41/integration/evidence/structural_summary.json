@@ -1,0 +1,247 @@
+{
+  "E0": {
+    "abstention_bins": 1309,
+    "adjacent": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "anchor": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "below_20": 2,
+    "bootstrap_count": 10000,
+    "ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "damaged": 0,
+    "delta_pp": 0.0,
+    "den": 28138,
+    "deteriorated": 0,
+    "full": 75975,
+    "gained": 0,
+    "improved": 0,
+    "joint": 23272,
+    "lower_quartile": 0.799709345242489,
+    "macro": 0.8143889784293993,
+    "matches": 27610,
+    "median": 0.9116595970307529,
+    "native_level_correct": 121235,
+    "native_level_den": 191342,
+    "transition": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "weakest_quartile": 0.47468575934089796,
+    "worst": 0.0
+  },
+  "E10_B5": {
+    "abstention_bins": 5882,
+    "adjacent": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "anchor": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "below_20": 13,
+    "bootstrap_count": 10000,
+    "ci95_pp": [
+      -36.929862993526754,
+      -16.393446463115968
+    ],
+    "damaged": 8125,
+    "delta_pp": -26.22432297960054,
+    "den": 28138,
+    "deteriorated": 38,
+    "full": 68596,
+    "gained": 746,
+    "improved": 5,
+    "joint": 15893,
+    "lower_quartile": 0.15159547483766234,
+    "macro": 0.5292078607810576,
+    "matches": 27610,
+    "median": 0.6193241572722743,
+    "native_level_correct": 88025,
+    "native_level_den": 191342,
+    "transition": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "weakest_quartile": 0.0296551477981601,
+    "worst": 0.0
+  },
+  "E11_B5_joint": {
+    "abstention_bins": 5882,
+    "adjacent": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "anchor": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "below_20": 12,
+    "bootstrap_count": 10000,
+    "ci95_pp": [
+      -36.173206451103304,
+      -16.14915182797913
+    ],
+    "damaged": 7982,
+    "delta_pp": -25.71611344089843,
+    "den": 28138,
+    "deteriorated": 38,
+    "full": 68739,
+    "gained": 746,
+    "improved": 5,
+    "joint": 16036,
+    "lower_quartile": 0.16711819556451613,
+    "macro": 0.5340441703048673,
+    "matches": 27610,
+    "median": 0.6193241572722743,
+    "native_level_correct": 88226,
+    "native_level_den": 191342,
+    "transition": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "weakest_quartile": 0.04079895191071421,
+    "worst": 0.0
+  },
+  "E11_B5_joint_fallback": {
+    "abstention_bins": 461,
+    "adjacent": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "anchor": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "below_20": 4,
+    "bootstrap_count": 10000,
+    "ci95_pp": [
+      -15.300650415557593,
+      -3.968935551893927
+    ],
+    "damaged": 3318,
+    "delta_pp": -9.140663870921886,
+    "den": 28138,
+    "deteriorated": 28,
+    "full": 73403,
+    "gained": 746,
+    "improved": 12,
+    "joint": 20700,
+    "lower_quartile": 0.4807309144295302,
+    "macro": 0.7104114734548715,
+    "matches": 27610,
+    "median": 0.8861342892041911,
+    "native_level_correct": 115081,
+    "native_level_den": 191342,
+    "transition": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "weakest_quartile": 0.2532947824310747,
+    "worst": 0.0
+  },
+  "E12_local_global_agreement": {
+    "abstention_bins": 1309,
+    "adjacent": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "anchor": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "below_20": 2,
+    "bootstrap_count": 10000,
+    "ci95_pp": [
+      0.0,
+      0.1658385490712172
+    ],
+    "damaged": 0,
+    "delta_pp": 0.053308692870850806,
+    "den": 28138,
+    "deteriorated": 0,
+    "full": 75990,
+    "gained": 15,
+    "improved": 1,
+    "joint": 23287,
+    "lower_quartile": 0.799709345242489,
+    "macro": 0.8148411125022229,
+    "matches": 27610,
+    "median": 0.9116595970307529,
+    "native_level_correct": 121235,
+    "native_level_den": 191342,
+    "transition": {
+      "localized": 0,
+      "mean_mm": null,
+      "median_mm": null,
+      "p95_mm": null,
+      "qualified": 0,
+      "within_5mm": 0
+    },
+    "weakest_quartile": 0.47468575934089796,
+    "worst": 0.0
+  }
+}

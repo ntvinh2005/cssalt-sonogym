@@ -1,0 +1,10 @@
+policy,arm,protocol,control_policy,control_arm,held_participants,f1_delta,ci_low,ci_high
+fixed_final,pretrained,handheld,fixed_final,scratch,6,-0.03841916480623811,-0.05213756863819053,-0.025013699272734956
+fixed_final,pretrained,handheld,inner_validation,pretrained,6,-0.12417103756413184,-0.1477172418294536,-0.09838531761828301
+fixed_final,pretrained,robot_other,fixed_final,scratch,4,-0.07978965231720513,-0.12519533760278787,-0.03904110042309217
+fixed_final,pretrained,robot_other,inner_validation,pretrained,4,-0.16151837880677128,-0.1905273074560903,-0.12289085527320523
+fixed_final,pretrained,robot_perpendicular,fixed_final,scratch,7,-0.06063565242304768,-0.06988814890741385,-0.05210669315600711
+fixed_final,pretrained,robot_perpendicular,inner_validation,pretrained,7,-0.1045268713265267,-0.11729201472563021,-0.09142419269956001
+fixed_final,scratch,handheld,inner_validation,scratch,6,-0.1072548517044189,-0.15201287245533854,-0.062496830953499255
+fixed_final,scratch,robot_other,inner_validation,scratch,4,-0.09899192001897086,-0.13743637325458394,-0.06922236118016645
+fixed_final,scratch,robot_perpendicular,inner_validation,scratch,7,-0.0758483829510095,-0.09819088742783387,-0.05458631041870551

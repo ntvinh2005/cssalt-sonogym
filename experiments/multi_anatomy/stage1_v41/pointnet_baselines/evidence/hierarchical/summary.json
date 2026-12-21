@@ -1,0 +1,621 @@
+{
+  "fixed": {
+    "V34": {
+      "abstention_bins": 1309,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 2,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "damaged": 0,
+      "delta_pp": 0.0,
+      "den": 28138,
+      "deteriorated": 0,
+      "full": 75975,
+      "gained": 0,
+      "improved": 0,
+      "joint": 23272,
+      "lower_quartile": 0.799709345242489,
+      "macro": 0.8143889784293993,
+      "matches": 27610,
+      "median": 0.9116595970307529,
+      "native_level_correct": 121235,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.47468575934089796,
+      "worst": 0.0
+    },
+    "hier_confidence": {
+      "abstention_bins": 10146,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 13,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -44.57091409114687,
+        -27.27826185314332
+      ],
+      "damaged": 10920,
+      "delta_pp": -35.844765086360084,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 65889,
+      "gained": 834,
+      "improved": 1,
+      "joint": 13186,
+      "lower_quartile": 0.08128517618999143,
+      "macro": 0.44178223214551005,
+      "matches": 27610,
+      "median": 0.5457693546655213,
+      "native_level_correct": 80949,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.009661445838350761,
+      "worst": 0.0
+    },
+    "hier_confidence_no_sacrum": {
+      "abstention_bins": 27295,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 44,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -88.74798867734434,
+        -75.49795576632677
+      ],
+      "damaged": 23272,
+      "delta_pp": -82.70666003269599,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 0,
+      "gained": 0,
+      "improved": 0,
+      "joint": 0,
+      "lower_quartile": 0.0,
+      "macro": 0.0,
+      "matches": 27295,
+      "median": 0.0,
+      "native_level_correct": 0,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.0,
+      "worst": 0.0
+    },
+    "hier_confidence_partial": {
+      "abstention_bins": 11239,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 16,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -47.84431789621435,
+        -29.484376792391163
+      ],
+      "damaged": 11325,
+      "delta_pp": -38.32895017414173,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 34500,
+      "gained": 540,
+      "improved": 1,
+      "joint": 12487,
+      "lower_quartile": 0.0,
+      "macro": 0.4172770365484183,
+      "matches": 27610,
+      "median": 0.45635225494380427,
+      "native_level_correct": 78045,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.0,
+      "worst": 0.0
+    },
+    "hier_ultrasound": {
+      "abstention_bins": 10093,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 13,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -43.87953548374986,
+        -26.46587886379625
+      ],
+      "damaged": 10746,
+      "delta_pp": -35.04868860615538,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 66113,
+      "gained": 884,
+      "improved": 1,
+      "joint": 13410,
+      "lower_quartile": 0.07412813949768038,
+      "macro": 0.45120694307733095,
+      "matches": 27610,
+      "median": 0.534284640517863,
+      "native_level_correct": 83185,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.010658664045118229,
+      "worst": 0.0
+    },
+    "hier_ultrasound_no_sacrum": {
+      "abstention_bins": 27295,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 44,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -88.74798867734434,
+        -75.49795576632677
+      ],
+      "damaged": 23272,
+      "delta_pp": -82.70666003269599,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 0,
+      "gained": 0,
+      "improved": 0,
+      "joint": 0,
+      "lower_quartile": 0.0,
+      "macro": 0.0,
+      "matches": 27295,
+      "median": 0.0,
+      "native_level_correct": 0,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.0,
+      "worst": 0.0
+    },
+    "hier_ultrasound_partial": {
+      "abstention_bins": 10149,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 14,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -44.39862110630274,
+        -26.194321891340543
+      ],
+      "damaged": 10777,
+      "delta_pp": -35.21572251048404,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 35376,
+      "gained": 868,
+      "improved": 1,
+      "joint": 13363,
+      "lower_quartile": 0.057665442127593516,
+      "macro": 0.44938691877662224,
+      "matches": 27610,
+      "median": 0.46431676478624834,
+      "native_level_correct": 82637,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.0032596885186526622,
+      "worst": 0.0
+    },
+    "hier_xyz": {
+      "abstention_bins": 10386,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 15,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -44.46204959798353,
+        -26.833778003027533
+      ],
+      "damaged": 10836,
+      "delta_pp": -35.567559883431656,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 65967,
+      "gained": 828,
+      "improved": 1,
+      "joint": 13264,
+      "lower_quartile": 0.07995084422855979,
+      "macro": 0.44338325463591527,
+      "matches": 27610,
+      "median": 0.5258664817957204,
+      "native_level_correct": 82227,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.010162419977704295,
+      "worst": 0.0
+    },
+    "hier_xyz_no_sacrum": {
+      "abstention_bins": 27295,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 44,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -88.74798867734434,
+        -75.49795576632677
+      ],
+      "damaged": 23272,
+      "delta_pp": -82.70666003269599,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 0,
+      "gained": 0,
+      "improved": 0,
+      "joint": 0,
+      "lower_quartile": 0.0,
+      "macro": 0.0,
+      "matches": 27295,
+      "median": 0.0,
+      "native_level_correct": 0,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.0,
+      "worst": 0.0
+    },
+    "hier_xyz_partial": {
+      "abstention_bins": 10850,
+      "adjacent": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "anchor": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "below_20": 14,
+      "bootstrap_count": 10000,
+      "ci95_pp": [
+        -44.50485220211598,
+        -26.67140386222116
+      ],
+      "damaged": 10462,
+      "delta_pp": -35.14464425332291,
+      "den": 28138,
+      "deteriorated": 43,
+      "full": 35396,
+      "gained": 573,
+      "improved": 1,
+      "joint": 13383,
+      "lower_quartile": 0.05681818181818182,
+      "macro": 0.445838423916555,
+      "matches": 27610,
+      "median": 0.5052060832973327,
+      "native_level_correct": 81832,
+      "native_level_den": 191342,
+      "transition": {
+        "localized": 0,
+        "mean_mm": null,
+        "median_mm": null,
+        "p95_mm": null,
+        "qualified": 0,
+        "within_5mm": 0
+      },
+      "weakest_quartile": 0.0,
+      "worst": 0.0
+    }
+  },
+  "forward_mean_seconds": {
+    "hier_confidence": 0.0017534287987721407,
+    "hier_ultrasound": 0.0019257336825830862,
+    "hier_xyz": 0.00446632788490123
+  },
+  "instances": {
+    "V34": {
+      "detected_instances": 219,
+      "grouped_points": 153467,
+      "groups_merged": 104,
+      "groups_split": 93,
+      "iou50": 161,
+      "iou75": 38,
+      "matched_reference_points": 125378,
+      "possible_instances": 220,
+      "purity_points": 126368,
+      "reference_points": 191342
+    },
+    "hier_confidence": {
+      "detected_instances": 142,
+      "grouped_points": 126244,
+      "groups_merged": 58,
+      "groups_split": 30,
+      "iou50": 118,
+      "iou75": 26,
+      "matched_reference_points": 102115,
+      "possible_instances": 220,
+      "purity_points": 102595,
+      "reference_points": 191342
+    },
+    "hier_confidence_no_sacrum": {
+      "detected_instances": 139,
+      "grouped_points": 125425,
+      "groups_merged": 54,
+      "groups_split": 24,
+      "iou50": 121,
+      "iou75": 33,
+      "matched_reference_points": 102141,
+      "possible_instances": 220,
+      "purity_points": 102647,
+      "reference_points": 191342
+    },
+    "hier_confidence_partial": {
+      "detected_instances": 142,
+      "grouped_points": 128779,
+      "groups_merged": 57,
+      "groups_split": 31,
+      "iou50": 123,
+      "iou75": 31,
+      "matched_reference_points": 104478,
+      "possible_instances": 220,
+      "purity_points": 105091,
+      "reference_points": 191342
+    },
+    "hier_ultrasound": {
+      "detected_instances": 144,
+      "grouped_points": 128881,
+      "groups_merged": 61,
+      "groups_split": 29,
+      "iou50": 127,
+      "iou75": 28,
+      "matched_reference_points": 105250,
+      "possible_instances": 220,
+      "purity_points": 105881,
+      "reference_points": 191342
+    },
+    "hier_ultrasound_no_sacrum": {
+      "detected_instances": 144,
+      "grouped_points": 128866,
+      "groups_merged": 50,
+      "groups_split": 22,
+      "iou50": 129,
+      "iou75": 34,
+      "matched_reference_points": 106063,
+      "possible_instances": 220,
+      "purity_points": 106599,
+      "reference_points": 191342
+    },
+    "hier_ultrasound_partial": {
+      "detected_instances": 148,
+      "grouped_points": 131307,
+      "groups_merged": 58,
+      "groups_split": 30,
+      "iou50": 127,
+      "iou75": 31,
+      "matched_reference_points": 107525,
+      "possible_instances": 220,
+      "purity_points": 108131,
+      "reference_points": 191342
+    },
+    "hier_xyz": {
+      "detected_instances": 138,
+      "grouped_points": 124625,
+      "groups_merged": 50,
+      "groups_split": 29,
+      "iou50": 121,
+      "iou75": 28,
+      "matched_reference_points": 101666,
+      "possible_instances": 220,
+      "purity_points": 102130,
+      "reference_points": 191342
+    },
+    "hier_xyz_no_sacrum": {
+      "detected_instances": 139,
+      "grouped_points": 124938,
+      "groups_merged": 56,
+      "groups_split": 28,
+      "iou50": 119,
+      "iou75": 29,
+      "matched_reference_points": 101076,
+      "possible_instances": 220,
+      "purity_points": 101691,
+      "reference_points": 191342
+    },
+    "hier_xyz_partial": {
+      "detected_instances": 142,
+      "grouped_points": 128239,
+      "groups_merged": 59,
+      "groups_split": 30,
+      "iou50": 122,
+      "iou75": 34,
+      "matched_reference_points": 104184,
+      "possible_instances": 220,
+      "purity_points": 104763,
+      "reference_points": 191342
+    }
+  }
+}

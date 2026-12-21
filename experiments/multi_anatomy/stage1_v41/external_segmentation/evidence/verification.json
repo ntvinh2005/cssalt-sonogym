@@ -1,0 +1,86 @@
+{
+  "baseline_weight_hash_checks": true,
+  "families": {
+    "imagenet": {
+      "fits": 9,
+      "outer_folds": 9,
+      "parameters": 23149121,
+      "total_exposures": 13824,
+      "total_fit_and_validation_seconds": 87.43030388909392,
+      "total_updates": 1698
+    },
+    "official": {
+      "fits": 0,
+      "outer_folds": 9,
+      "parameters": 23149121,
+      "total_exposures": 0,
+      "total_fit_and_validation_seconds": 0,
+      "total_updates": 0
+    },
+    "scratch": {
+      "fits": 9,
+      "outer_folds": 9,
+      "parameters": 23149121,
+      "total_exposures": 13824,
+      "total_fit_and_validation_seconds": 88.33615027402993,
+      "total_updates": 1700
+    },
+    "sonogym": {
+      "fits": 9,
+      "outer_folds": 9,
+      "parameters": 23149121,
+      "total_exposures": 13824,
+      "total_fit_and_validation_seconds": 88.01628764317138,
+      "total_updates": 1709
+    },
+    "ultrabones": {
+      "fits": 9,
+      "outer_folds": 9,
+      "parameters": 23149121,
+      "total_exposures": 13824,
+      "total_fit_and_validation_seconds": 86.67476919002365,
+      "total_updates": 1696
+    },
+    "van_assche_unet": {
+      "fits": 9,
+      "outer_folds": 9,
+      "parameters": 549121,
+      "total_exposures": 13824,
+      "total_fit_and_validation_seconds": 171.8939742151415,
+      "total_updates": 1726
+    }
+  },
+  "fit_people_per_fold": 7,
+  "held_positive_frames_per_family": 5707,
+  "held_scans_per_family": 17,
+  "historical_archive": {
+    "catalog_baselines": 18,
+    "counts": {
+      "annotated_frames": 5874,
+      "archive_point_clouds": 17,
+      "archived_mask_png": 54776,
+      "exact_id_matches": 5874,
+      "exact_positive_id_matches": 5707,
+      "positive_frames": 5707,
+      "supplied_baselines": 17
+    },
+    "digest_counts": {
+      "metadata_md5_matches": 17
+    },
+    "observed_png_wh": [
+      [
+        800,
+        800
+      ]
+    ],
+    "physical_mapping_verified": false
+  },
+  "one_distinct_inner_subject": true,
+  "outer_folds": 9,
+  "simulation_image_exposures": 1920,
+  "simulation_optimizer_attempts": 240,
+  "simulation_optimizer_updates": 237,
+  "simulation_pretrain_weight_hash_check": true,
+  "verified_frozen_fold_receipts": 9,
+  "verified_trained_checkpoints": 45
+}

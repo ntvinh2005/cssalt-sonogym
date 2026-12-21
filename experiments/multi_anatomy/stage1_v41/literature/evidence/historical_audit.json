@@ -1,0 +1,31 @@
+{
+  "catalog_baselines": 18,
+  "counts": {
+    "annotated_frames": 5874,
+    "archive_point_clouds": 17,
+    "archived_mask_png": 54776,
+    "exact_id_matches": 5874,
+    "exact_positive_id_matches": 5707,
+    "positive_frames": 5707,
+    "supplied_baselines": 17
+  },
+  "digest_counts": {
+    "metadata_md5_matches": 17
+  },
+  "filename_parent_type": [
+    "segmented_images"
+  ],
+  "observed_png_wh": [
+    [
+      800,
+      800
+    ]
+  ],
+  "observed_sample_codes": [
+    0,
+    255
+  ],
+  "rationale": "Numeric file keys alone do not define crop origin, resize, orientation or a physical transformation from the 800-square supplied masks. Do not infer this transform by maximizing contour scores.",
+  "scope": "Historical external output with unknown participant training overlap.",
+  "score_ready": false
+}

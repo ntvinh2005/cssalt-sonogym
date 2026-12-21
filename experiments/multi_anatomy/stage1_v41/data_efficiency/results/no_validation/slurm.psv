@@ -1,0 +1,2 @@
+JobID|JobName|State|ElapsedRaw|ExitCode|AllocCPUS|AllocTRES|CPUTimeRAW|Start|End
+56211797|sg-v41-a1-no-val|COMPLETED|155|0:0|2|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=12G,node=1|310|2026-12-21T04:08:38|2026-12-21T04:11:13

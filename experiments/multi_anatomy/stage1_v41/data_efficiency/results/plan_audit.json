@@ -1,0 +1,11 @@
+{
+  "outer_folds": 9,
+  "source_scans": 17,
+  "primary_planned": 270,
+  "primary_completed": 270,
+  "exact_same_split_across_arms": true,
+  "three_distinct_nested_subsets_per_fold": true,
+  "nonoverlap_fit_validation_test": true,
+  "audited_real_exposures_per_fit": 6144,
+  "audited_updates_per_fit": 384
+}

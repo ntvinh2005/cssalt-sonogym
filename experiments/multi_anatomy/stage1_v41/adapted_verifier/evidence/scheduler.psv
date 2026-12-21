@@ -1,0 +1,2 @@
+JobID|State|ElapsedRaw|ExitCode|AllocTRES|CPUTimeRAW
+56206404|COMPLETED|489|0:0|billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=16G,node=1|978

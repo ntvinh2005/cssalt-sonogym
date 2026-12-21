@@ -1,0 +1,10 @@
+{
+  "triple": 0,
+  "union": 1260,
+  "v39": 48,
+  "v40_c2r": 1113,
+  "v40_c2r & v39": 0,
+  "v40_c2r & v40_residual": 506,
+  "v40_residual": 605,
+  "v40_residual & v39": 0
+}

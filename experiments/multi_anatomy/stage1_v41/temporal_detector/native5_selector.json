@@ -1,0 +1,7 @@
+{
+  "variant": "native5",
+  "fold_index": 0,
+  "checkpoint_sha256": "d5e13c0dd78f6396929de3bc1a70ca43df5a62dacb8f9b48c9ac61fb69fef702",
+  "validation_threshold": 0.9,
+  "threshold_provenance": "V41 real inner validation only; simulation outcomes appraised after selection"
+}

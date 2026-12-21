@@ -1,0 +1,36 @@
+{
+  "scans": 17,
+  "status": {
+    "robotic/unresolved_image_pose_correspondence": 3,
+    "handheld/validated_pose_time": 4,
+    "robotic/validated_pose_time": 6,
+    "robotic/missing_raw": 2,
+    "handheld/unresolved_image_pose_correspondence": 2
+  },
+  "counts": {
+    "robotic": {
+      "annotated_frames": 3800,
+      "normalized_center_exact": 3155,
+      "complete_3": 3155,
+      "at_least_one_3": 3155,
+      "complete_5": 3155,
+      "at_least_one_5": 3155,
+      "complete_9": 3155,
+      "at_least_one_9": 3155,
+      "poses_eligible_any": 2152
+    },
+    "handheld": {
+      "annotated_frames": 2074,
+      "normalized_center_exact": 2074,
+      "complete_3": 2066,
+      "at_least_one_3": 2074,
+      "complete_5": 2059,
+      "at_least_one_5": 2074,
+      "complete_9": 2047,
+      "at_least_one_9": 2074,
+      "poses_eligible_any": 1366
+    }
+  },
+  "context_manifest_sha256": "2080b465ca3f706d3e968021be5670c31b2cd8fed6a2b1e5e89876f1a2951b98",
+  "adaptation_manifest_sha256": "7a213f3ee6f16c05a551a7c98068168c8d25a3cfc61dbcb3392afb0deeafda8d"
+}

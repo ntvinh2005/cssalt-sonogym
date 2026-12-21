@@ -1,0 +1,8 @@
+{
+  "outer_folds": 9,
+  "audited_target_person_sources": 63,
+  "sha256_verified_checkpoints": 63,
+  "unique_detector_updates": 12096,
+  "inner_calibration_before_test_scores": true,
+  "model_label": "fixed A3 schedule"
+}

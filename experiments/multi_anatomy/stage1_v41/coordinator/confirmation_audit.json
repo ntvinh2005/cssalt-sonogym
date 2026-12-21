@@ -1,0 +1,143 @@
+{
+  "approved_reserves": 12,
+  "imaging_qualified": false,
+  "subject_aliases_verifiable": false,
+  "shortlist_sha256": "7960d7c5b7bea13926b3879200ea8778cfbbe98b3860b8ee6e12110ce3357acc",
+  "index_sha256": "6f8d2b5b62e01a6e18ba3efdd7dae966972d132b086aeced6ca601dd81a516ad",
+  "metadata_overlap": {
+    "v4_fitting_and_held": {
+      "files": 1,
+      "indexed_ids": 88,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "d9309f1524d4f792ce4d5e1fa7a3ef0d9796379c9f569cf70581e88f990205f2"
+      ]
+    },
+    "historical_simulation_dataset": {
+      "files": 1,
+      "indexed_ids": 44,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "e3b6b46fbdd2b3226ea500fcf1e4e9cd23592a27fc52a79785ca68029022317a"
+      ]
+    },
+    "v40_registered_cache": {
+      "files": 2,
+      "indexed_ids": 44,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "aa5a1139029ef78b60608b56a0dd4ae5f522577648c8843cb6f27c6a25626507",
+        "d5d02e2366561e3273333232a66f10c020fa6352688ac3ca5edd6da83d9db6a5"
+      ]
+    },
+    "v41_volumetric_and_transverse_cache": {
+      "files": 3,
+      "indexed_ids": 44,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "0b1c59310eb8c141b4ada9253d230f31c308edb903512e1a53c5383e5d501443",
+        "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+        "5c277d7fe75620f80f89eae69cc97545a617d9c127832be22cbb84217429b6d9"
+      ]
+    },
+    "v41_pointnet_reports": {
+      "files": 38,
+      "indexed_ids": 44,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "034bda6c53f6baef734b8aa5fea97cd7eba447bace8d08976ddebda07be8e610",
+        "03ef47cdd80ae0c7e29d50a06afd639c58573d3bb8934c239f01bca0a179dfb4",
+        "05df325fa0d08d63b2692e17e5a197bcb3b344897be3389a58229e73230217bd",
+        "0b5d26d2546cd367f0d9c82e63e9ca34d5f999dad78bae28b295fac03b6bcacc",
+        "0efd4f17863cf8ff086c30eb75d6ed42d8bc22d2143af5e30fc40103039e48f1",
+        "1beaebf72010e8e0194659fc6c9090481afbdbd03bd37aebe6865c737e4e24bc",
+        "242c2f8799c203c4624fefaecabf2ab4c08f755ab1e177eda40e2764be830991",
+        "2871427e0e3c68e7b5b2d32b9ac19cf8cbfc3ea012d9f7a98913583b6590ecba",
+        "35e3218b90894f9411869304b21515da167e47adbadae9a963b78cf8c3b964a4",
+        "442f2277e1698ec405b95183c295f28985c0969601743e58558b9bc9e0ce5c21",
+        "4749189eab052166fc3047957b14ff8e652d3880c6156658fecbb0d1c7ff4dfc",
+        "5a057d60f242e1de37523679c06de679d82ef455019b36504f85948d45c96c2c",
+        "5b24fa50f438ac27da274e6a120914068a8dbfe29aaafbd8a25dc712c84b87a0",
+        "5e0c50bbee71b161bf96867a13d25f7025d9bffc225743587704221f26fed970",
+        "6029915a05716fb59e50fe9af257eb0ba029bde536197abd991c7c29bd695dbf",
+        "735f7673be673184f6b31c9b9ec699d19b1baf8445bd648167c2e99f98cda003",
+        "752b7472a0cfdfa6a33d238d0c1038c15e0ffe6d7a4f57e7202d21a6c4cc3450",
+        "81484c80971ff0f46100d82d28fc0f17b8d9d800638582e0d84f509f1b41272b",
+        "819f629265c37327c1b7ae14d6d1fab0df968c2e1c00c6eb4d344fb06ca3f8b3",
+        "83a5b7fdd4ad4da8cae8322ca230ec30f65bfd63aba1032a3cb3315272f9ce70",
+        "85a64c4931e651fa48653032f5e874397e8dd7872f68c898b3ec9a3b282d5a28",
+        "8d9caca40fa13059755347a5742db7cfb0dc21804101e1d943523b59b92af6c6",
+        "92246af977c592591ad29976745e0f54507f9accfe7fd303416f4ac21bc35726",
+        "9846db3527ccc886fa628e6bceb44ab25d3ffef1aa3aa2a8ab37886adc966204",
+        "99287e0c6f47f804da76479a2f59289349a7937822a7534d40c73b652d71b117",
+        "a95edcdede21f5f6c3adc7a7bbd5cc097cde9b3ee69987bbb6ff7fb9a97c3b31",
+        "b123de48be68c6f13613100077aa041f921a9055e7dfa1ff81202ca33cea332a",
+        "b96bbf6495eb6e452b9d326b6e4eb396bdada231a1a1a691177835203387e940",
+        "bd522862fa3e59346f6a8b1a0e48dd15c37d08b91dc70c1c8d8f2dfe0cfe04d3",
+        "bdb6839f93fb3fa1308f11cfcb6eac71fbb24b3b75048a4abbbd21a768894b39",
+        "d352d128b2f5c4ab44207048c4bf1682e1e31749ac4fc118694b8f12ba757a7f",
+        "d84957fc2b148b2900b4c43892142e7630c1b7abf5ec1f1e885a9a9000ff26b0",
+        "dbb8bcb70274c5389fbb2573e2228b21de3a2ecb08131c91f1bd4f7e3db1a2b7",
+        "dd3ca26a993f268393fd06522609d2295dcaea6b60cb3d6e7a7c22928620ecbc",
+        "e289a29dc590014a7cc5e0a39062afd3c0ca6da048e487ba6dc1911ac6331d88",
+        "e3441ab381b162e677a047bff89caa0608065105f993ccc9031f5d726adb4d4d",
+        "e763b802d14f086be5e4ff97496840cfa5f6282deea4b70e64ad7c83339f7fd6",
+        "fdbee9ddb5f08e638db8bd4fcd017ef4b3151bd52c92e984e579a768cee9c82f"
+      ]
+    },
+    "v41_local_correction": {
+      "files": 1,
+      "indexed_ids": 44,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "9fef556cb44015aad0f9eea0c59f04841c1b367f5bb2864b12ce0b9627e7eb09"
+      ]
+    },
+    "v41_transverse_fits": {
+      "files": 10,
+      "indexed_ids": 44,
+      "matches_to_reserve": 0,
+      "content_sha256": [
+        "015e1be510d40bc7c0bb10d38a756af7ac2f5fe8a377bc9ee2bc457ea97a98b0",
+        "2d39f726fbfb5a1042a9421d8cedeb10af1fb586b2506172a738f68decef38ec",
+        "2e3205e7333fc99360330087e3140061433a48e2168fbd0f3d7b44188e6e615d",
+        "3acb76d9b5e48de9f6012b6b100ff087e2452f9bf2dc6e59355c5992159a349a",
+        "68d540cf4bd0f4686606e302a08790e8c74d8830c3faea064fc0a8c933a2fede",
+        "83667c2e521ef75e400fbee7a632bc1486f0d5f01191f496cb6251da06e0ca42",
+        "905d545fbc03727bce5b95796fa0daec50f87eb48d9ec019ce58699eacd9f344",
+        "a164e901562e0f4992043c1b84a364772112caaa1f8a48da04d813e1872feb97",
+        "a22ffd4d0814c9c214e00fe1c13db9975d82fb9e59f709d569f9181673d13e08",
+        "a8025039f1bf8d5c30f911a071543d2eea0b8d41c403f06246ebcb41ca6e16fe"
+      ]
+    },
+    "v41_retention_receipt_if_available": {
+      "files": 0,
+      "indexed_ids": 0,
+      "matches_to_reserve": 0,
+      "content_sha256": []
+    }
+  },
+  "retention_archived_index_audit": {
+    "anatomies": 12,
+    "native_frame_dtype_by_case": {
+      "int64": 12
+    },
+    "counts": {
+      "frames": 9859,
+      "min_case_frames": 568,
+      "duplicate_frame_lane_pairs": 0,
+      "offset_checks": 39436,
+      "missed_native_neighbors": 0,
+      "non_native_positional_accepts": 0
+    },
+    "scope": "Rays archive frame and lane integer arrays only",
+    "retention_source_sha256": "006a26ded560d50093e07acd787398a6f9f4bcdbe3857d1c3a58e6694de55e90"
+  },
+  "retention_actual_human_split_audit": {
+    "outer_folds": 9,
+    "checkpoints_compared_with_canonical_roles": 36,
+    "input_sha256": "7a213f3ee6f16c05a551a7c98068168c8d25a3cfc61dbcb3392afb0deeafda8d",
+    "canonical_architecture_selection_present": true,
+    "no_actual_role_mismatches": true
+  }
+}
