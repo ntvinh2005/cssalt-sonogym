@@ -57,7 +57,7 @@ def main():
             row[scope]=dict(gains=gain,damage=damage,net=int(values.sum()),retained=old-damage,retention=(old-damage)/max(1,old),
                 difference=float(values.sum()/den.sum()),CI=ci.tolist(),macro_difference=float((values/den).mean()),
                 macro_CI=np.quantile((values/den)[g].mean(1),[.025,.975]).tolist(),improved=int((values>0).sum()),worse=int((values<0).sum()),
-                leave_one_out=[float((values.sum()-v)/(den.sum()-n)) for v,n in zip(values,den)])
+                leave_one_out_range=[min(float((values.sum()-v)/(den.sum()-n)) for v,n in zip(values,den)),max(float((values.sum()-v)/(den.sum()-n)) for v,n in zip(values,den))])
         deltas[candidate+' minus '+control]=row
     assert sum(int((x['V34']&lum).sum()) for x,lum in correct.values())==23272
     assert sum(int((x['V441']&lum).sum()) for x,lum in correct.values())==15553
