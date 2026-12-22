@@ -1,0 +1,102 @@
+{
+  "fixed_045": {
+    "mixed_f": {
+      "damaged": 1725,
+      "den": 4827,
+      "gained": 72,
+      "joint": 1493,
+      "missing": 753,
+      "part_error": 264,
+      "retained": 1421,
+      "side_error": 649,
+      "unnumbered_after_part_side": 219,
+      "wrong_level": 1449
+    },
+    "mixed_f_minus_wide": {
+      "damaged": 752,
+      "den": 4827,
+      "gained": 96,
+      "joint": 1493,
+      "missing": 753,
+      "part_error": 264,
+      "retained": 1397,
+      "side_error": 649,
+      "unnumbered_after_part_side": 219,
+      "wrong_level": 1449
+    },
+    "v4_a": {
+      "damaged": 0,
+      "den": 4827,
+      "gained": 0,
+      "joint": 3146,
+      "missing": 20,
+      "part_error": 257,
+      "retained": 3146,
+      "side_error": 624,
+      "unnumbered_after_part_side": 127,
+      "wrong_level": 653
+    },
+    "wide_replay": {
+      "damaged": 1243,
+      "den": 4827,
+      "gained": 246,
+      "joint": 2149,
+      "missing": 692,
+      "part_error": 273,
+      "retained": 1903,
+      "side_error": 634,
+      "unnumbered_after_part_side": 247,
+      "wrong_level": 832
+    }
+  },
+  "real_operating": {
+    "mixed_f": {
+      "damaged": 2252,
+      "den": 4827,
+      "gained": 374,
+      "joint": 1268,
+      "missing": 2151,
+      "part_error": 235,
+      "retained": 894,
+      "side_error": 322,
+      "unnumbered_after_part_side": 159,
+      "wrong_level": 692
+    },
+    "mixed_f_minus_wide": {
+      "damaged": 117,
+      "den": 4827,
+      "gained": 702,
+      "joint": 1268,
+      "missing": 2151,
+      "part_error": 235,
+      "retained": 566,
+      "side_error": 322,
+      "unnumbered_after_part_side": 159,
+      "wrong_level": 692
+    },
+    "v4_a": {
+      "damaged": 0,
+      "den": 4827,
+      "gained": 0,
+      "joint": 3146,
+      "missing": 20,
+      "part_error": 257,
+      "retained": 3146,
+      "side_error": 624,
+      "unnumbered_after_part_side": 127,
+      "wrong_level": 653
+    },
+    "wide_replay": {
+      "damaged": 2539,
+      "den": 4827,
+      "gained": 76,
+      "joint": 683,
+      "missing": 2660,
+      "part_error": 305,
+      "retained": 607,
+      "side_error": 480,
+      "unnumbered_after_part_side": 78,
+      "wrong_level": 621
+    }
+  }
+}

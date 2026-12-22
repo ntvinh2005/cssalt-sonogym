@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "mixed_f": {
+      "fits": 9,
+      "fitting_seconds": 949.5407645789674,
+      "frame_exposures": 13824,
+      "max_gpu_bytes": 1824976896,
+      "optimizer_updates": 3456,
+      "selected_epoch_range": [
+        3,
+        7
+      ]
+    },
+    "wide_replay": {
+      "fits": 9,
+      "fitting_seconds": 337.88778582098894,
+      "frame_exposures": 13824,
+      "max_gpu_bytes": 1592861184,
+      "optimizer_updates": 3456,
+      "selected_epoch_range": [
+        4,
+        8
+      ]
+    }
+  },
+  "sha256": {
+    "real-mixed_f-43043-fold0": {
+      "checkpoint": "96c109e7a04f9c558be2753b604d0f65fc76b2162f0b08547187f2e0f7c83efa",
+      "receipt": "96f4996b680864e14f4f5e3f7ddb4f3c510e4131987229e2a36e3ca4c76c67f9"
+    },
+    "real-mixed_f-44052-fold1": {
+      "checkpoint": "ae9ae342526521016334f5adfdce54efa2e8e2dbe5e5bc5827edf51275396f09",
+      "receipt": "899ecce3ffc2561fc7b90a1c47bf08da72f963ca25ab921f3e3d38c53c945af3"
+    },
+    "real-mixed_f-45061-fold2": {
+      "checkpoint": "efa3cadb15b1ef7aa30363dee9da4cb57a5eab95cb2b6d0a9334548eafde7e05",
+      "receipt": "77f490c62670f76628b75ac447d61f8c0bd805f9cac83815896c12520eb117c3"
+    },
+    "real-mixed_f-46070-fold3": {
+      "checkpoint": "81a5b056a4076f048c5b85bd3ff3519bccc6aa0192e8de6dbc78fea283f9f034",
+      "receipt": "b3629682e5c196385a34f416c19e49073197a353312dcb4ff91de7afbee5fcc8"
+    },
+    "real-mixed_f-47079-fold4": {
+      "checkpoint": "7b8de969bb707dece45ee6538156c9031e92a5728b5e5bde11a017af3eb88ff0",
+      "receipt": "29d6b22f8ce278420020e567c434fcb3d6a5a5a0fe9d0c15c0e86fc12a5849fd"
+    },
+    "real-mixed_f-48088-fold5": {
+      "checkpoint": "13f22f744262315403547f3e7db3fb8bc790526fbe160275ca80374ff142c2ef",
+      "receipt": "dd6955772048f2c61969b816eedeb96e57a3cddda45f33216cb58aa339b2c2ed"
+    },
+    "real-mixed_f-49097-fold6": {
+      "checkpoint": "a5e60de13278d9eb3975bc73ed6865158f78eb98acb4eca37e6a15fbd97e9cf0",
+      "receipt": "2c1ceacc42a2247e92b6e9c9763d267f36b7c6c3d0d689f9358c334ad78843b3"
+    },
+    "real-mixed_f-50106-fold7": {
+      "checkpoint": "b9c20b0f6f35c6a09abd41f388f672547ab3d437c5ce03bb268b1b7c652523e6",
+      "receipt": "e8bb7384ebeddc9abc86039a08f539d0696f369f9becb0ee4c955bedfa3ae771"
+    },
+    "real-mixed_f-51115-fold8": {
+      "checkpoint": "a55c0d5c3517bbdc744efbd3f8eedd0ef47af83a34a0264a13739923c67477ac",
+      "receipt": "52fbad78844fbaa7d8785aa3b85f4190c5dcdadc189864aa60c482e2218fade2"
+    },
+    "real-wide_replay-43043-fold0": {
+      "checkpoint": "fa11f758e00fc0a6aedecf2343dcd81ed5259d76f48d994cb4093008a0d22616",
+      "receipt": "2acfef910ae633527f2c0d482cfe5f4b89c7bcb4857dca57ea9c69bc5fe0d436"
+    },
+    "real-wide_replay-44052-fold1": {
+      "checkpoint": "5f8f03336fa6ed528bfd62dda06b41dc4c75f2847e28f8c92e5f9de21fe7b477",
+      "receipt": "46817caffa2068bfb632927c2bd26a9cab2221f4347ff3d69608c8e115c94c6c"
+    },
+    "real-wide_replay-45061-fold2": {
+      "checkpoint": "51d0ff1a1a3717b00a1d9a5d98e51188ec4d913f43f617d7f47c0c32a1af1f4f",
+      "receipt": "21fdd60b757e120a82a89a07b5781a7965848e8656815ba921dd648b0ae7da42"
+    },
+    "real-wide_replay-46070-fold3": {
+      "checkpoint": "01464ce89be08f864573680d4a04334ca3ee726a33044c2fc2edf215e8752539",
+      "receipt": "62ce5018e5484ef9a986288cd2f8834eaf66c528ad3e3a9cd0c28c837f8f88eb"
+    },
+    "real-wide_replay-47079-fold4": {
+      "checkpoint": "1294495b99de00c9aba8f24afb0bb27981d4b791c18defb592bd73d3642cc40a",
+      "receipt": "518c04ea3de373f75a46f51d031995cff3042a10454b34338849e0e5e620638d"
+    },
+    "real-wide_replay-48088-fold5": {
+      "checkpoint": "a45241e0856400011ac0dddf50da93ebb008522d675174db84b3a616772cc0f1",
+      "receipt": "00dbbd2531ce9202c27644c45e523b7aeb909251ddae873bdb7b2b35a50b89e7"
+    },
+    "real-wide_replay-49097-fold6": {
+      "checkpoint": "44ad27f013a8289e5b3e6a8023f8d604672d775e20ecb7982cef56866e79c9fa",
+      "receipt": "98fca55eb502a43674e773a538d078e246563914c978e0be0d0a5fb712032886"
+    },
+    "real-wide_replay-50106-fold7": {
+      "checkpoint": "7defb9df683f168ea25adf47ecf8de1b03cea553419b3dac10d1fcd73b671a54",
+      "receipt": "60e940c69d584d37e24096b63e5c6fe72aa2671af808ad00bc968eee2ae822b2"
+    },
+    "real-wide_replay-51115-fold8": {
+      "checkpoint": "b07235d9b131047fd389abb9b9b62f61af99267b9588a578d68c45113e896716",
+      "receipt": "4a869d1d3bfd31b04aeb57c6ff243356c44a0fc2f4f6bb5d0944f152d65b3867"
+    }
+  }
+}

@@ -1,0 +1,814 @@
+{
+  "fit_validation_and_test_overlap_counts": {
+    "0": {
+      "fit": 8,
+      "test": 2,
+      "validation": 2
+    },
+    "1": {
+      "fit": 7,
+      "test": 2,
+      "validation": 3
+    },
+    "2": {
+      "fit": 6,
+      "test": 3,
+      "validation": 3
+    },
+    "3": {
+      "fit": 7,
+      "test": 3,
+      "validation": 2
+    },
+    "4": {
+      "fit": 8,
+      "test": 2,
+      "validation": 2
+    },
+    "5": {
+      "fit": 8,
+      "test": 2,
+      "validation": 2
+    },
+    "6": {
+      "fit": 7,
+      "test": 2,
+      "validation": 3
+    },
+    "7": {
+      "fit": 6,
+      "test": 3,
+      "validation": 3
+    },
+    "8": {
+      "fit": 7,
+      "test": 3,
+      "validation": 2
+    }
+  },
+  "full_scope_unavailable": "Simulator fit or validation ancestry overlaps the 12-case retrospective cohort",
+  "historical_p2_parity": {
+    "den": 7548,
+    "joint": 4956
+  },
+  "historical_scope_anatomies": 12,
+  "historically_clean_p2_cells": 7,
+  "historically_clean_surface_cells": 22,
+  "matched_scores": {
+    "p2": {
+      "fixed_045_mixed_f": {
+        "damaged": 1725,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 2574,
+        "full_den": 14847,
+        "full_gained": 190,
+        "full_joint": 10462,
+        "fused_points": 83577,
+        "gained": 72,
+        "joint": 1493,
+        "macro": 0.2936528602181724,
+        "measured": 4074,
+        "missing": 753,
+        "native_correct": 2544,
+        "native_den": 6715,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.6081518965185669,
+            -0.1331687550778154
+          ],
+          "delta": -0.35549850928815274,
+          "improved": 1,
+          "loo_high": -0.2562731505652267,
+          "loo_low": -0.42330898849802945,
+          "n": 7,
+          "p_sign_flip": 0.03125,
+          "pooled_delta": -0.34244872591671843,
+          "pooled_delta_bins": -1653,
+          "ties": 0,
+          "worse": 6,
+          "worst_delta": -0.9508506616257089
+        },
+        "paired_minus_wide_replay": {
+          "ci95": [
+            -0.38335048208718564,
+            -0.004900994827807759
+          ],
+          "delta": -0.1594233990286528,
+          "improved": 2,
+          "loo_high": -0.05744954209297457,
+          "loo_low": -0.19216680503960112,
+          "n": 7,
+          "p_sign_flip": 0.171875,
+          "pooled_delta": -0.13590221669774186,
+          "pooled_delta_bins": -656,
+          "ties": 0,
+          "worse": 5,
+          "worst_delta": -0.771266540642722
+        },
+        "raw_points": 566195,
+        "retained": 1421,
+        "role_case_rows": 7,
+        "shared_support": 4069,
+        "unnumbered": 430
+      },
+      "fixed_045_scratch_001": {
+        "damaged": 1632,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 4356,
+        "full_den": 14847,
+        "full_gained": 443,
+        "full_joint": 8933,
+        "fused_points": 112475,
+        "gained": 323,
+        "joint": 1837,
+        "macro": 0.3897479449228261,
+        "measured": 3569,
+        "missing": 1258,
+        "native_correct": 2712,
+        "native_den": 5142,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.4626099396148155,
+            -0.05077314290012338
+          ],
+          "delta": -0.25940342458349896,
+          "improved": 1,
+          "loo_high": -0.18236955398084112,
+          "loo_low": -0.3376828075464524,
+          "n": 7,
+          "p_sign_flip": 0.046875,
+          "pooled_delta": -0.2711829293557075,
+          "pooled_delta_bins": -1309,
+          "ties": 0,
+          "worse": 6,
+          "worst_delta": -0.721606648199446
+        },
+        "raw_points": 600989,
+        "retained": 1514,
+        "role_case_rows": 7,
+        "shared_support": 3563,
+        "unnumbered": 695
+      },
+      "fixed_045_scratch_common": {
+        "damaged": 1507,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 4821,
+        "full_den": 14847,
+        "full_gained": 503,
+        "full_joint": 8528,
+        "fused_points": 92626,
+        "gained": 404,
+        "joint": 2043,
+        "macro": 0.4320189298046365,
+        "measured": 3381,
+        "missing": 1446,
+        "native_correct": 2953,
+        "native_den": 4701,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.3677711266557727,
+            -0.013563242603728055
+          ],
+          "delta": -0.21713243970168852,
+          "improved": 1,
+          "loo_high": -0.17754663691214165,
+          "loo_low": -0.3103035231511674,
+          "n": 7,
+          "p_sign_flip": 0.078125,
+          "pooled_delta": -0.2285063186244044,
+          "pooled_delta_bins": -1103,
+          "ties": 0,
+          "worse": 6,
+          "worst_delta": -0.4546472564389698
+        },
+        "raw_points": 495422,
+        "retained": 1639,
+        "role_case_rows": 7,
+        "shared_support": 3377,
+        "unnumbered": 486
+      },
+      "fixed_045_v41_replay": {
+        "damaged": 233,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 379,
+        "full_den": 14847,
+        "full_gained": 266,
+        "full_joint": 12733,
+        "fused_points": 95283,
+        "gained": 143,
+        "joint": 3056,
+        "macro": 0.6297051486907926,
+        "measured": 4791,
+        "missing": 36,
+        "native_correct": 6233,
+        "native_den": 9604,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.05676387151519231,
+            0.020386678994656737
+          ],
+          "delta": -0.01944622081553244,
+          "improved": 2,
+          "loo_high": -0.007027302360850483,
+          "loo_low": -0.035795871850330924,
+          "n": 7,
+          "p_sign_flip": 0.359375,
+          "pooled_delta": -0.018645121193287758,
+          "pooled_delta_bins": -90,
+          "ties": 0,
+          "worse": 5,
+          "worst_delta": -0.09395973154362419
+        },
+        "raw_points": 673669,
+        "retained": 2913,
+        "role_case_rows": 7,
+        "shared_support": 4787,
+        "unnumbered": 531
+      },
+      "fixed_045_v4_a": {
+        "damaged": 0,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 0,
+        "full_den": 14847,
+        "full_gained": 0,
+        "full_joint": 12846,
+        "fused_points": 96866,
+        "gained": 0,
+        "joint": 3146,
+        "macro": 0.649151369506325,
+        "measured": 4807,
+        "missing": 20,
+        "native_correct": 6454,
+        "native_den": 9718,
+        "old": 3146,
+        "raw_points": 677202,
+        "retained": 3146,
+        "role_case_rows": 7,
+        "shared_support": 4807,
+        "unnumbered": 330
+      },
+      "fixed_045_wide_replay": {
+        "damaged": 1243,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 2151,
+        "full_den": 14847,
+        "full_gained": 360,
+        "full_joint": 11055,
+        "fused_points": 82784,
+        "gained": 246,
+        "joint": 2149,
+        "macro": 0.4530762592468252,
+        "measured": 4135,
+        "missing": 692,
+        "native_correct": 3567,
+        "native_den": 6849,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.4181730738682729,
+            0.02253930924811709
+          ],
+          "delta": -0.1960751102594999,
+          "improved": 1,
+          "loo_high": -0.10825568034430111,
+          "loo_low": -0.2806537067527231,
+          "n": 7,
+          "p_sign_flip": 0.109375,
+          "pooled_delta": -0.2065465092189766,
+          "pooled_delta_bins": -997,
+          "ties": 0,
+          "worse": 6,
+          "worst_delta": -0.7229916897506925
+        },
+        "raw_points": 555429,
+        "retained": 1903,
+        "role_case_rows": 7,
+        "shared_support": 4129,
+        "unnumbered": 501
+      },
+      "real_operating_mixed_f": {
+        "damaged": 2252,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 4928,
+        "full_den": 14847,
+        "full_gained": 435,
+        "full_joint": 8353,
+        "fused_points": 43443,
+        "gained": 374,
+        "joint": 1268,
+        "macro": 0.25098303107129755,
+        "measured": 2676,
+        "missing": 2151,
+        "native_correct": 1766,
+        "native_den": 3531,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.6746564537528451,
+            -0.10709700038149059
+          ],
+          "delta": -0.3981683384350275,
+          "improved": 1,
+          "loo_high": -0.30573955804187364,
+          "loo_low": -0.5043906163496937,
+          "n": 7,
+          "p_sign_flip": 0.078125,
+          "pooled_delta": -0.38906152889993784,
+          "pooled_delta_bins": -1878,
+          "ties": 0,
+          "worse": 6,
+          "worst_delta": -0.9527410207939508
+        },
+        "paired_minus_wide_replay": {
+          "ci95": [
+            0.04717062920184941,
+            0.1961708186328584
+          ],
+          "delta": 0.11863139732417627,
+          "improved": 6,
+          "loo_high": 0.13903341660095297,
+          "loo_low": 0.08960650543435537,
+          "n": 7,
+          "p_sign_flip": 0.046875,
+          "pooled_delta": 0.12119328775637042,
+          "pooled_delta_bins": 585,
+          "ties": 0,
+          "worse": 1,
+          "worst_delta": -0.0037807183364839325
+        },
+        "raw_points": 277186,
+        "retained": 894,
+        "role_case_rows": 7,
+        "shared_support": 2675,
+        "unnumbered": 314
+      },
+      "real_operating_scratch_001": {
+        "damaged": 3142,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 9497,
+        "full_den": 14847,
+        "full_gained": 58,
+        "full_joint": 3407,
+        "fused_points": 29284,
+        "gained": 0,
+        "joint": 4,
+        "macro": 0.0008858762360162921,
+        "measured": 2221,
+        "missing": 2606,
+        "native_correct": 3,
+        "native_den": 2605,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.8602531898483774,
+            -0.38852595520092637
+          ],
+          "delta": -0.6482654932703087,
+          "improved": 0,
+          "loo_high": -0.5972045121549947,
+          "loo_low": -0.755239651190962,
+          "n": 7,
+          "p_sign_flip": 0.015625,
+          "pooled_delta": -0.6509218976590014,
+          "pooled_delta_bins": -3142,
+          "ties": 0,
+          "worse": 7,
+          "worst_delta": -0.9546313799621928
+        },
+        "raw_points": 128851,
+        "retained": 4,
+        "role_case_rows": 7,
+        "shared_support": 2219,
+        "unnumbered": 1421
+      },
+      "real_operating_scratch_common": {
+        "damaged": 3141,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 10920,
+        "full_den": 14847,
+        "full_gained": 107,
+        "full_joint": 2033,
+        "fused_points": 16974,
+        "gained": 71,
+        "joint": 76,
+        "macro": 0.014573346116970278,
+        "measured": 1628,
+        "missing": 3199,
+        "native_correct": 92,
+        "native_den": 1878,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.8614457131878658,
+            -0.37094823662196486
+          ],
+          "delta": -0.6345780233893548,
+          "improved": 0,
+          "loo_high": -0.5812357972938818,
+          "loo_low": -0.7392709363298491,
+          "n": 7,
+          "p_sign_flip": 0.015625,
+          "pooled_delta": -0.6360058007043713,
+          "pooled_delta_bins": -3070,
+          "ties": 0,
+          "worse": 7,
+          "worst_delta": -0.9546313799621928
+        },
+        "raw_points": 71140,
+        "retained": 5,
+        "role_case_rows": 7,
+        "shared_support": 1627,
+        "unnumbered": 1420
+      },
+      "real_operating_v41_replay": {
+        "damaged": 298,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 561,
+        "full_den": 14847,
+        "full_gained": 353,
+        "full_joint": 12638,
+        "fused_points": 85525,
+        "gained": 221,
+        "joint": 3069,
+        "macro": 0.6391616228269555,
+        "measured": 4714,
+        "missing": 113,
+        "native_correct": 6222,
+        "native_den": 9359,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.06983542993112704,
+            0.049745532834606414
+          ],
+          "delta": -0.009989746679369587,
+          "improved": 3,
+          "loo_high": 0.011295384667295195,
+          "loo_low": -0.026635977867504223,
+          "n": 7,
+          "p_sign_flip": 0.78125,
+          "pooled_delta": -0.01595193702092397,
+          "pooled_delta_bins": -77,
+          "ties": 0,
+          "worse": 4,
+          "worst_delta": -0.13770053475935828
+        },
+        "raw_points": 617895,
+        "retained": 2848,
+        "role_case_rows": 7,
+        "shared_support": 4712,
+        "unnumbered": 523
+      },
+      "real_operating_v4_a": {
+        "damaged": 0,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 0,
+        "full_den": 14847,
+        "full_gained": 0,
+        "full_joint": 12846,
+        "fused_points": 96866,
+        "gained": 0,
+        "joint": 3146,
+        "macro": 0.649151369506325,
+        "measured": 4807,
+        "missing": 20,
+        "native_correct": 6454,
+        "native_den": 9718,
+        "old": 3146,
+        "raw_points": 677202,
+        "retained": 3146,
+        "role_case_rows": 7,
+        "shared_support": 4807,
+        "unnumbered": 330
+      },
+      "real_operating_wide_replay": {
+        "damaged": 2539,
+        "den": 4827,
+        "eligible_anatomies": 7,
+        "folds": 3,
+        "full_damaged": 6960,
+        "full_den": 14847,
+        "full_gained": 129,
+        "full_joint": 6015,
+        "fused_points": 26417,
+        "gained": 76,
+        "joint": 683,
+        "macro": 0.1323516337471213,
+        "measured": 2167,
+        "missing": 2660,
+        "native_correct": 818,
+        "native_den": 2486,
+        "old": 3146,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.732738081217674,
+            -0.2792046455961676
+          ],
+          "delta": -0.5167997357592038,
+          "improved": 1,
+          "loo_high": -0.44477297464282667,
+          "loo_low": -0.6050732069678673,
+          "n": 7,
+          "p_sign_flip": 0.03125,
+          "pooled_delta": -0.5102548166563082,
+          "pooled_delta_bins": -2463,
+          "ties": 0,
+          "worse": 6,
+          "worst_delta": -0.9489603024574669
+        },
+        "raw_points": 140772,
+        "retained": 607,
+        "role_case_rows": 7,
+        "shared_support": 2166,
+        "unnumbered": 297
+      }
+    },
+    "surface": {
+      "fixed_045_mixed_f": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.8491066955795971,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.17170533522350467,
+            -0.11322620439684897
+          ],
+          "delta": -0.13707143360178586,
+          "improved": 0,
+          "loo_high": -0.12208993171278926,
+          "loo_low": -0.14108725912325878,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.30186795438074854
+        },
+        "paired_minus_wide_replay": {
+          "ci95": [
+            -0.001655144023767145,
+            0.005447684188209238
+          ],
+          "delta": 0.001955969175543753,
+          "improved": 8,
+          "loo_high": 0.00301640919136473,
+          "loo_low": 0.0009040066790061367,
+          "n": 12,
+          "p_sign_flip": 0.3212890625,
+          "ties": 0,
+          "worse": 4,
+          "worst_delta": -0.009708870998486996
+        },
+        "role_case_rows": 22
+      },
+      "fixed_045_scratch_001": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.38122459292849514,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.6300895969080532,
+            -0.5772691947572123
+          ],
+          "delta": -0.6049535362528881,
+          "improved": 0,
+          "loo_high": -0.5999836166055981,
+          "loo_low": -0.612362886390117,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.6596226523730772
+        },
+        "role_case_rows": 22
+      },
+      "fixed_045_scratch_common": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.3217553232713502,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.7231577234775067,
+            -0.6137633080827631
+          ],
+          "delta": -0.6644228059100329,
+          "improved": 0,
+          "loo_high": -0.6480705308184329,
+          "loo_low": -0.6736699669362057,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.8442978319176315
+        },
+        "role_case_rows": 22
+      },
+      "fixed_045_v41_replay": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.982111027785157,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.008155190148078929,
+            -0.001470755021865446
+          ],
+          "delta": -0.004067101396226111,
+          "improved": 1,
+          "loo_high": -0.002203081294257291,
+          "loo_low": -0.0045011537964466915,
+          "n": 12,
+          "p_sign_flip": 0.00146484375,
+          "ties": 0,
+          "worse": 11,
+          "worst_delta": -0.024571322517883132
+        },
+        "role_case_rows": 22
+      },
+      "fixed_045_v4_a": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.986178129181383,
+        "role_case_rows": 22
+      },
+      "fixed_045_wide_replay": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.8471507264040534,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.17502802063029563,
+            -0.11484788688104854
+          ],
+          "delta": -0.1390274027773296,
+          "improved": 0,
+          "loo_high": -0.12299393839179538,
+          "loo_low": -0.14297401972548077,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.31539551101820607
+        },
+        "role_case_rows": 22
+      },
+      "real_operating_mixed_f": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.6484289869528532,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.37522086780983366,
+            -0.30577295596368065
+          ],
+          "delta": -0.33774914222852986,
+          "improved": 0,
+          "loo_high": -0.32290610712341955,
+          "loo_low": -0.3448942235769196,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.5010225283847431
+        },
+        "paired_minus_wide_replay": {
+          "ci95": [
+            0.15694341657263608,
+            0.257989541589259
+          ],
+          "delta": 0.20655717855513736,
+          "improved": 12,
+          "loo_high": 0.21801763528648024,
+          "loo_low": 0.19274939394855528,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 0,
+          "worst_delta": 0.08049215451036595
+        },
+        "role_case_rows": 22
+      },
+      "real_operating_scratch_001": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.19282575210471462,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.8180170147483041,
+            -0.7681947874181885
+          ],
+          "delta": -0.7933523770766685,
+          "improved": 0,
+          "loo_high": -0.7875757252592248,
+          "loo_low": -0.8002830077305766,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.8568955470685486
+        },
+        "role_case_rows": 22
+      },
+      "real_operating_scratch_common": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.12135717040900311,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.8972065550148033,
+            -0.8302258261366335
+          ],
+          "delta": -0.86482095877238,
+          "improved": 0,
+          "loo_high": -0.8568905142614642,
+          "loo_low": -0.8759169615289865,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.9520558483924522
+        },
+        "role_case_rows": 22
+      },
+      "real_operating_v41_replay": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.9756831882663062,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.01692928867846023,
+            -0.006739874442962319
+          ],
+          "delta": -0.010494940915076856,
+          "improved": 0,
+          "loo_high": -0.007450291748035404,
+          "loo_low": -0.01104121454760799,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.043986081752532824
+        },
+        "role_case_rows": 22
+      },
+      "real_operating_v4_a": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.986178129181383,
+        "role_case_rows": 22
+      },
+      "real_operating_wide_replay": {
+        "eligible_anatomies": 12,
+        "folds": 9,
+        "macro": 0.44187180839771595,
+        "paired_minus_v4_a": {
+          "ci95": [
+            -0.605785852700635,
+            -0.4815654538554072
+          ],
+          "delta": -0.544306320783667,
+          "improved": 0,
+          "loo_high": -0.5322388989385649,
+          "loo_low": -0.5597861180355307,
+          "n": 12,
+          "p_sign_flip": 0.00048828125,
+          "ties": 0,
+          "worse": 12,
+          "worst_delta": -0.677047961079791
+        },
+        "role_case_rows": 22
+      }
+    }
+  },
+  "new_paired_availability": {
+    "completed_paired_folds": 9
+  },
+  "restricted_p2_v4_baseline": {
+    "den": 4827,
+    "joint": 3146
+  }
+}

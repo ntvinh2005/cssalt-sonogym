@@ -37,3 +37,12 @@ bash "$study/integration/runtime.sh" breakdown
 ```
 
 Simulation arm A and historical V34 are verified replays of archived predictions. The released evidence describes fitting, inference and scoring as distinct stages. Raw ultrasound, frame predictions, anatomy identity manifests and weights stay in internal storage.
+
+## Completed evidence
+
+- [V43 report](REPORT.md)
+- [Technical recovery report](repair/RESULTS.md)
+- [Slurm accounting](coordinator/evidence/slurm.json)
+- [Frozen primary decisions](coordinator/evidence/primary.json)
+
+The optional technical recovery reproduces the documented L5 adjacency fix and class-balancing comparison. Run `repair/simulation.sbatch` and `repair/real.sbatch` in their respective serial lanes after archiving the frozen primary outputs. For the repaired retrospective run, use `STAGE1_V43_ARTIFACTS` pointed at the private repair directory, including a read-only link to the original prepared simulator data.

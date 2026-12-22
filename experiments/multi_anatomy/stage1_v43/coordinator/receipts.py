@@ -27,10 +27,12 @@ def summarize(records, output):
         }
 
 
-def export(study):
+def export(study, simulation_root=None, include_real=True):
     aggregate, hashes = {}, {}
     sim, real = [], []
-    for card in sorted((study/"simulation").glob("seed-*/*/*/completed.json")):
+    if simulation_root is None:
+        simulation_root = study/"simulation"
+    for card in sorted(simulation_root.glob("seed-*/*/*/completed.json")):
         done = read(card)
         root = card.parent
         selected = root/"selected.pt"
@@ -46,7 +48,8 @@ def export(study):
         sim.append((arm, dict(updates=done["updates"], frames=sum(row["frames"] for row in epochs),
                               peak=max(row["peak_bytes"] for row in epochs), seconds=done["seconds"],
                               epoch=curve["selection_epoch"])))
-    for card in sorted((study/"real"/"fits").glob("*/*/fit.json")):
+    real_cards = (study/"real"/"fits").glob("*/*/fit.json") if include_real else ()
+    for card in sorted(real_cards):
         fit = read(card)
         verified(card.with_name("best.pt"), fit["checkpoint_sha256"])
         arm = fit["arm"]
@@ -63,9 +66,11 @@ def export(study):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", required=True, type=Path)
+    parser.add_argument("--simulation-root", type=Path)
+    parser.add_argument("--without-real", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    result = export(args.study)
+    result = export(args.study, args.simulation_root, not args.without_real)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n")
 
 

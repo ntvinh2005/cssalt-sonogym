@@ -1,0 +1,68 @@
+{
+  "arms": {
+    "F": {
+      "fits": 5,
+      "fitting_seconds": 157.8316695630201,
+      "frame_exposures": 51200,
+      "max_gpu_bytes": 695473152,
+      "optimizer_updates": 800,
+      "selected_epoch_range": [
+        13,
+        20
+      ]
+    },
+    "G": {
+      "fits": 5,
+      "fitting_seconds": 152.8806424360373,
+      "frame_exposures": 51200,
+      "max_gpu_bytes": 659385344,
+      "optimizer_updates": 800,
+      "selected_epoch_range": [
+        13,
+        20
+      ]
+    }
+  },
+  "sha256": {
+    "simulator-F-43043-fold0": {
+      "checkpoint": "90d2a5dbe53e4ae342105d144a5816a70f4eff45dc05563ec243e61765c11448",
+      "receipt": "0e0b8dc8d3ac5643341512c579d29d0db090a86ede12e6ebd6c79acc0e70377a"
+    },
+    "simulator-F-43043-fold1": {
+      "checkpoint": "6a102034909a4fbfcd0bebf9f3a81cb01751397fd8cb710503f8c5ddf10316a0",
+      "receipt": "37343505e5cded43ff33bb2c4426a80700befb4f20a77bb17e9ed399cf8a63ff"
+    },
+    "simulator-F-43043-fold2": {
+      "checkpoint": "3187ec04ba611c14f02b862ab8016c25df1252125024f02ce2b8ec5db98b3843",
+      "receipt": "551e24200ad4adaaff829546650264be56cdb45fed666030deb21b8555eca736"
+    },
+    "simulator-F-43043-fold3": {
+      "checkpoint": "736084b54e398f029da172d8b242881d4c04fd083ab5f31c7141eabdfb50f376",
+      "receipt": "8655f25983888fc7f34a6a017d5bf576fc2a1a88c037f32bea2f7e09228e9abb"
+    },
+    "simulator-F-43043-fold4": {
+      "checkpoint": "8f231de1c4b36f6a3c750efb8f2f7d4029430441d43d2ef0c63f521d61b1d5cf",
+      "receipt": "05eac06f05b5c9e8858a05428911cd3d21ea1dcbc91280dd7f1b1eaf037c17e9"
+    },
+    "simulator-G-43043-fold0": {
+      "checkpoint": "00121a330f998d7fa26be676fcf5ade724a76bacbfb17d25fbd87cac1df8d2c4",
+      "receipt": "cd7fb18b1096450f4de9f6af3da599fca495f070014f39825d093c2cf2eefbb2"
+    },
+    "simulator-G-43043-fold1": {
+      "checkpoint": "e4c4fd14464f0479dcf6512d7068d512f4a7e2e254ec18f907444a6955d7b1bc",
+      "receipt": "9f5ac1318278998f0e643cdee7f231c8e2cc4bac87cc14f1fa8a4c050cbf0b8b"
+    },
+    "simulator-G-43043-fold2": {
+      "checkpoint": "c97b852af7d583840d9abac5d85c536828f94203d0a514d07a2d5084a966ca32",
+      "receipt": "e04843873c0b0f8f8c8486c49ffdbada1948b054520c786a17af56ab87b5308f"
+    },
+    "simulator-G-43043-fold3": {
+      "checkpoint": "2a2a833bf536996f3c1b7a81cfec8afbd571b7092df5378eb4158155e08efb91",
+      "receipt": "abf3c21f5818dcf1a8ae20bc31ebe37369f3720d71ab08f082d4ec98fbf12c44"
+    },
+    "simulator-G-43043-fold4": {
+      "checkpoint": "aeb71689fa1eb32289a94101ed6670c6c753abe1c39a46a32e315187d249982b",
+      "receipt": "60e005d7e3f4fa55e70c921ccae37313f994f6dfedf360a51022247e89a1e6d6"
+    }
+  }
+}

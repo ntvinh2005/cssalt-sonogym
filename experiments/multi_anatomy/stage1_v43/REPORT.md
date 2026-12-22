@@ -35,7 +35,9 @@ Hai vấn đề được xác minh riêng. Đầu phân loại chỉ học nền
 | F, cập nhật CNN bằng hàm mất mát giải phẫu | 15 | 0 | 86,10% |
 | G, chặn gradient giải phẫu tại CNN | 15 | 0 | 86,93% |
 
-Giữ ba đỉnh làm tăng khả năng tiếp cận bề mặt, còn nhánh C chọn điểm kém hơn B trên cùng ảnh ở seed đầu. C và E đều suy biến trong nhận dạng đốt sống. Chấm riêng CNN trước khi thêm ngữ cảnh trên ba seed cho F 85,54% và G 86,10% F1 trung bình theo ca, chênh −0,56 điểm [−0,66; −0,47]. Khả năng truyền gradient từ hàm mất mát giải phẫu đã được kiểm tra bằng đạo hàm đến cả đặc trưng và logits của CNN. Số liệu trên xác nhận đường truyền hoạt động nhưng phiên bản gốc làm giảm chất lượng CNN. [Chi tiết F/G](figures/cnn_feedback.json)
+Giữ ba đỉnh làm tăng khả năng tiếp cận bề mặt, còn nhánh C giảm F1 trung bình theo ca so với B 0,71 điểm [−0,84; −0,58]. Đặc trưng ảnh đem lại mức tăng nhỏ so với D, +0,14 điểm [+0,07; +0,21]. Attention tăng F1 0,11 điểm [+0,02; +0,22] so với gộp lân cận, nhưng C và E đều nhận dạng đúng 0 bin thắt lưng. Các phép thử này dùng cùng 44 ca và seed đầu. [So sánh ghép cặp](coordinator/evidence/surface_ablations.json)
+
+Chấm riêng CNN trước khi thêm ngữ cảnh trên ba seed cho F 85,54% và G 86,10% F1 trung bình theo ca, chênh −0,56 điểm [−0,66; −0,47]. Khả năng truyền gradient từ hàm mất mát giải phẫu đã được kiểm tra bằng đạo hàm đến cả đặc trưng và logits của CNN. Số liệu trên xác nhận đường truyền hoạt động nhưng phiên bản gốc làm giảm chất lượng CNN. [Chi tiết F/G](figures/cnn_feedback.json)
 
 Mốc A dùng bộ diễn giải đã dựng lại của V42. A và F có cùng nguồn ảnh, tư thế và CNN khởi tạo. V34 dùng dòng dữ liệu và neo lịch sử đã lưu. Chênh lệch giữa A và V34 không xác định nguyên nhân một cách nhân quả. Nhãn ảnh thật chỉ chấm được bề mặt. Các tập 44 ca và chín người đều đã được dùng trong phát triển. Bộ 12 giải phẫu dự trữ vẫn niêm phong.
 
@@ -44,3 +46,23 @@ Mốc A dùng bộ diễn giải đã dựng lại của V42. A và F có cùng 
 Ở bảy ca đủ điều kiện về nguồn gốc, cùng checkpoint hỗn hợp F đạt 2.258/4.827 bin tại ngưỡng 0,45, so với 2.149 của Wide replay và 3.146 của V4 A. So với Wide, F khôi phục 738 bin và làm mất 629 bin đúng. Chênh lệch trung bình theo ca là −0,31 điểm [−32,49; +29,84], nên mức tăng 109 bin gộp có độ bất định lớn. So với V4 A, F mất 888 bin ròng. Có thêm 829 bin thiếu đối sánh, chiếm phần lớn mức giảm. Mốc V4 A lịch sử 4.956/7.548 được tái tính riêng trên 12 ca. [Bảng P2 và phạm vi](integration/RESULTS.md)
 
 Trên ảnh thật có tư thế đủ điều kiện, dùng ngữ cảnh với cùng checkpoint F làm F1 giảm 0,28 điểm ở robot và 1,32 điểm ở cầm tay. Ngữ cảnh tìm lại điểm trên đường chú giải đồng thời làm tăng số dự báo thiếu đối sánh. 1.049/2.353 khung robot vuông góc và 708/2.031 khung cầm tay dùng nhánh 2D dự phòng. Hai đối chứng Wide lịch sử đã được tính lại trên dự báo lưu. Cấu hình 0,0003 đạt 67,33% và 67,22%, cấu hình 0,001 đạt 70,25% và 66,22% trên hai giao thức tương ứng. [Kết quả thực](real/RESULTS.md)
+
+## Xác minh sau khi sửa
+
+Sửa riêng mục tiêu kề L5 vẫn cho 0 bin đúng ở 44 ca. Giữ bản sửa đó và cân bằng đóng góp theo lớp giúp F đúng phần ở 9.398 bin và đúng đồng thời ở 1.007/28.138 bin. F chỉ giữ 900/23.272 bin V34 từng đúng. F cân bằng lớp hơn G 102 bin, với KTC của chênh lệch trung bình theo ca từ −1,84 đến +2,86 điểm. Trên ảnh thật, F sửa đạt 61,67% ở robot và 60,25% ở cầm tay, đều thấp hơn Wide. P2 của bản sửa ở ngưỡng 0,45 cũng thấp hơn Wide. Các kết quả sửa được ghi riêng với cùng tiêu chí đánh giá. [Báo cáo sửa](repair/RESULTS.md)
+
+## Thực thi và lưu vết
+
+Đã hoàn tất 60 lượt fit mô phỏng B–G, 18 lượt fit ảnh thật ghép cặp, 15 lượt fit sửa mô phỏng và chín lượt fit sửa ảnh thật. A và V34 là phép tính lại dự báo lưu trữ. Sáu bộ dự báo gốc trên 44 ca và các seed đã khóa có đủ 528 lượt suy luận. Bản sửa mô phỏng có đủ 132 lượt suy luận ở ba nhánh kiểm tra. Tổng cộng 33 kiểm thử hồi quy đã đạt với môi trường của từng làn.
+
+| Phần việc | Slurm và thứ tự |
+| --- | --- |
+| Dữ liệu và ứng viên mô phỏng | 56252910 → 56255011 |
+| Pilot | 56255023 ở làn ảnh thật. 56256163 lỗi do biến đường dẫn bị ghi đè khi nạp môi trường. Bản sửa 56278208 kết thúc với mã 0:0. |
+| B–G mô phỏng gốc | 56278260 huấn luyện → 56279087 suy luận → 56279088 chấm CPU |
+| Hai mô hình ảnh thật và P2 gốc | 56278222 huấn luyện → 56278753 chấm CPU → 56279107 P2 |
+| Bản sửa | 56283524 mô phỏng. 56283525 ảnh thật → 56283578 P2. |
+
+Ngoài lần lỗi đường dẫn, toàn bộ job đã kết thúc với mã 0:0. Slurm đã cấp phát 1,834 giờ L4 và 4,037 giờ CPU. Đỉnh đồng thời là hai L4 và bốn CPU. Số giờ tính theo thời lượng cấp phát. [Nhật ký và giới hạn tài nguyên](coordinator/evidence/slurm.json), [hàm băm checkpoint gốc](coordinator/evidence/fit_receipts.json), [hàm băm checkpoint sửa](repair/evidence/balanced_fits.json)
+
+Giữ V34 cho giải phẫu và giữ Wide làm đối chứng ảnh thật. Bằng chứng đã đủ để dừng việc tăng số đỉnh như một cách tự động cải thiện kết quả. Quyết định kế tiếp cần dựa trên chất lượng chọn điểm, nhận dạng phần và nối nhóm với xương cùng trên tập hiệu chuẩn. Giữ nguyên 12 giải phẫu dự trữ cho phép xác nhận sau khi một phiên bản đạt tiêu chí phát triển.

@@ -1,0 +1,37 @@
+{
+  "arms": {
+    "F": {
+      "fits": 5,
+      "fitting_seconds": 156.49766992492368,
+      "frame_exposures": 51200,
+      "max_gpu_bytes": 693456384,
+      "optimizer_updates": 800,
+      "selected_epoch_range": [
+        14,
+        20
+      ]
+    }
+  },
+  "sha256": {
+    "simulator-F-43043-fold0": {
+      "checkpoint": "a06fe0b057ae70b7ef1af6a6702e6f606c098afbffaa5bbc15bb2bacf928c646",
+      "receipt": "8ce9d8f3247bff9f5f5cbc53a87c119555a300157084cfc2b8ed8dc15fb20f2c"
+    },
+    "simulator-F-43043-fold1": {
+      "checkpoint": "62287fa785525ca5edadfcc259d3ce435bf2ff0c311f28c440fd4914338594b8",
+      "receipt": "c2fe1a2ee1b8398b143ee707aa24c69a5e6365aa93911140b25680e4499f7a0f"
+    },
+    "simulator-F-43043-fold2": {
+      "checkpoint": "dcaf51968c265df3af01fb5c7e965d64e5e86adae5bf7e9671ce55509495cc3f",
+      "receipt": "2c028ecbf796500b5b61b5f77bdcf92e5c70cd550cd8d2171ccae86f1ddf8283"
+    },
+    "simulator-F-43043-fold3": {
+      "checkpoint": "1ed098c4f185533e6eda46d5ef74dc26986ba16488fc6ff7c8f167917638662e",
+      "receipt": "df831939b6bbd1f900bcfd87d7544af5a6b3b709a771633a972bffb7c8abbc5f"
+    },
+    "simulator-F-43043-fold4": {
+      "checkpoint": "26a9454bacf36c48e51e1c259b0faf2ffeea15ec5fc516018826cba7c9d9e83d",
+      "receipt": "7b50c32f4651af655197234f60dc4c1e46e9b3e5172d4163f2ae21b7d5f372f3"
+    }
+  }
+}
