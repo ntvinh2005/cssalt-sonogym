@@ -7,10 +7,16 @@ import csv,sys,subprocess,re
 DEST=Path(__file__).parent
 def scheduler(jobs):
     fields=['JobIDRaw','JobName','State','ExitCode','ElapsedRaw','AllocCPUS','AllocTRES','Start','End','TotalCPU']
-    raw=subprocess.check_output(['sacct','-X','--noheader','-P','-j',','.join(jobs),'--format='+','.join(fields)],text=True)
+    raw=subprocess.check_output(['sacct','--noheader','-P','-j',','.join(jobs),'--format='+','.join(fields)],text=True)
     records=[];events=[]
     for bits in csv.reader(raw.splitlines(),delimiter='|'):
-        r=dict(zip(fields,bits));hours=int(r['ElapsedRaw'])/3600
+        r=dict(zip(fields,bits))
+        if r['JobIDRaw'] not in jobs:continue
+        hours=int(r['ElapsedRaw'])/3600
+        days,sep,duration=r['TotalCPU'].rpartition('-')
+        seconds=0.
+        for clock_part in duration.split(':'):seconds=60*seconds+float(clock_part)
+        r['used_cpu_hours']=24*int(days or 0)+seconds/3600
         tres=dict(s.split('=') for s in r['AllocTRES'].split(',') if '=' in s)
         cpus=int(r['AllocCPUS']);gpus=int(tres.get('gres/gpu',0))
         r.update(cpu_hours=cpus*hours,gpu_hours=gpus*hours)
@@ -28,7 +34,7 @@ def scheduler(jobs):
     for _,_,dc,dg in sorted(events):
         c+=dc;g+=dg;pc=max(pc,c);pg=max(pg,g)
     assert pc<=4 and pg<=2
-    return dict(records=records,peak_cpu=pc,peak_l4=pg,cpu_hours=sum(r['cpu_hours'] for r in records),gpu_hours=sum(r['gpu_hours'] for r in records))
+    return dict(records=records,peak_cpu=pc,peak_l4=pg,used_cpu_hours=sum(r['used_cpu_hours'] for r in records),cpu_hours=sum(r['cpu_hours'] for r in records),gpu_hours=sum(r['gpu_hours'] for r in records))
 def main():
     bank,m=inventory()
     a=read(ROOT/'policy-parity.json');b=read(ROOT/'verified-reference.json')
