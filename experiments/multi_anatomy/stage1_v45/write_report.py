@@ -48,4 +48,29 @@ def main():
         lines.append(f"| {k} | {d['measured']:,} | {d['part_correct']:,} | {d['side_correct_after_part']:,} | {d['joint']:,} | {full['joint']:,}/82.788 | {d['measured_unnumbered']:,} |")
     lines+=['', '[Số đếm, nhãn phần và IoU](aggregate.json) · [Phân rã lỗi](stages.csv) · [Epoch, checkpoint và Slurm](execution.json) · [Chi phí suy luận](timing.json) · [Đường học](learning-curves.png) · [Thay đổi tốt nhất](best-change.png) · [Thay đổi kém nhất](worst-change.png) · [Lệnh và quy tắc](README.md)', '']
     (CODE/'REPORT.md').write_text('\n'.join(lines))
+    detail=['# V45 · Chỉ số trên cùng 44 ca và cùng hình học F7','',
+        '| Chỉ số | A | B | C |','|---|---:|---:|---:|']
+    def cells(name,fn):
+        detail.append('| '+name+' | '+' | '.join(str(fn(k,a['arms'][k])) for k in ['A','B','C'])+' |')
+    cells('F1 bề mặt ≤1 mm',lambda k,r:pct(r['surface_F1']))
+    cells('Tương ứng ≤2 mm',lambda k,r:pct(r['lumbar']['counts']['measured']/28138))
+    cells('Đúng phần khi đã đo',lambda k,r:pct(r['lumbar']['counts']['part_correct']/r['lumbar']['counts']['measured']))
+    cells('Đúng phần và bên, toàn mẫu số',lambda k,r:pct(r['lumbar']['counts']['side_correct_after_part']/28138))
+    cells('Đúng bên TP/SAP đã đo',lambda k,r:pct(r['side_correct']/max(1,r['lateral_support'])))
+    cells('IoU mask trung bình, gồm bỏ sót',lambda k,r:pct(r['instances']['mean_IoU']))
+    for threshold in [50,75]:
+        cells('Instance precision tại IoU '+str(threshold/100),lambda k,r:pct(r['instances']['at'+str(threshold)]/max(1,r['instances']['predicted'])))
+        cells('Instance recall tại IoU '+str(threshold/100),lambda k,r:pct(r['instances']['at'+str(threshold)]/max(1,r['instances']['reference'])))
+    cells('Đúng số trên ô đã đánh số',lambda k,r:pct(r['level_correct']/max(1,r['numbered'])))
+    cells('Liên kết đầu ra Sacrum/L5 đúng / có phát / có tham chiếu',lambda k,r:' / '.join(map(str,r['qualified_Sacrum_L5_output'])))
+    cells('Điểm đo thắt lưng chưa có số',lambda k,r:r['lumbar']['counts']['measured_unnumbered'])
+    cells('Thiếu tương ứng',lambda k,r:r['lumbar']['counts']['missing'])
+    cells('Đúng toàn miền',lambda k,r:pct(r['full']['counts']['joint']/82788))
+    cells('Anatomy macro thắt lưng',lambda k,r:pct(r['lumbar']['macro']))
+    cells('Ca dưới 20 / 50 / 80%',lambda k,r:' / '.join(map(str,r['lumbar']['below'])))
+    for i,name in enumerate(['TP','SAP','SP','Sacrum']):
+        cells(name+' P / R / F1',lambda k,r:' / '.join(pct(v) for v in r['classes'][i]))
+    detail+=['','IoU dùng mask trên các đỉnh đo đã có nhãn. Query chỉ chạm vùng chưa xác minh được báo riêng, không tự gán là sai. Bên và số được gán hình học sau mask. Liên kết đầu ra kết hợp nhóm phát L5 đúng đa số với phần Sacrum dự đoán đúng đa số trên đỉnh có nhãn. Đây là phép kiểm tra đầu ra, chưa có nhãn cạnh nối độc lập.','',
+        '[KTC từng giai đoạn và chênh lệch ghép cặp](stage_intervals.csv) · [Số đếm đầy đủ](aggregate.json) · [Giờ tính toán và fit](execution.json)']
+    (CODE/'METRICS.md').write_text('\n'.join(detail)+'\n')
 if __name__=='__main__':main()
