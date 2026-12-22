@@ -49,3 +49,17 @@ SLURM_JOB_ID=metadata bash "$j" receipts "$a" "$b" "$c" "$d" "$e" "$f" "$g" "$g2
 - Để so chất lượng gom đốt bằng cùng định nghĩa, mỗi cặp ô thuộc cùng đốt tham chiếu được tính là một cặp dương. Nhóm dự đoán dùng các ô đã được gán cùng số, bỏ qua tên số khi so cặp. Các ô chưa gán vẫn làm giảm recall. Các cụm phần giải phẫu trong V34 và các nhóm của SonoFormer khác nghĩa nên không so trực tiếp F1 cụm gốc.
 - Đánh giá liên kết đầu chuỗi bằng đốt đầu được xuất là L5. Thành công nếu trong các ô thắt lưng đã đo và mang số L5, đốt tham chiếu L5 chiếm nhiều ô hơn từng đốt khác. Báo cả mẫu số có phát số và mẫu số có quan sát L5 tham chiếu. Đây là thước đo liên kết đầu ra, không phải nhãn độc lập cho cạnh nối Sacrum. Bộ ô lịch sử không lưu nhãn cạnh đó.
 - Khoảng tin cậy là percentile 95% theo ca ghép cặp (seed 61). Chênh lệch pooled cho trọng số theo số ô, macro cho trọng số bằng nhau ở mỗi ca. Chỉ so hai mô hình trên cùng danh sách ca. Các kết quả lịch sử là trên mô phỏng đã dùng để phát triển.
+
+### Phạm vi từng thành phần
+
+| Thành phần lịch sử | Chạy V34 đóng băng | So sánh huấn luyện lại trên năm fold |
+|---|---|---|
+| F7 và phép dựng đám mây D0 | Dùng checkpoint và ngưỡng lưu trữ | Huấn luyện F7 từ đầu trong từng fold, dựng lại hình học trên ảnh kiểm tra. |
+| Bộ dò A2 và đám mây D1 | Chạy checkpoint A2 gốc | Không huấn luyện thêm A2. Khi thiếu nguồn Official cùng lưới D0, chỉ các nguồn D1 khác lưới không đủ điều kiện để V34 sửa số. |
+| J-Long và quan hệ E2 | Chạy bộ trọng số, đầu quan hệ và tiên nghiệm thích hợp với nhánh lịch sử | Học lại J-Long trên tập đầy đủ và bốn tập bỏ khối. Học E2 với dự đoán ngoài mẫu. So sánh hai cỡ tập giữ nguyên bộ dò Dual. |
+| J0, đầu đồ thị R2 và bộ chọn Official/G0 | Khôi phục J0, đầu hard, bộ chọn và các nguồn dẫn xuất | Đầu hard lịch sử dùng năm lượt quét nhắm đích hợp lệ. V44 không có loại lượt quét này trên 33 ca bổ sung. Nhánh đối chiếu không sao chép đầu hard, J0 hoặc bộ chọn G0 cũ. |
+| E3, Primary, JLong và B2 trên D1 | Khôi phục các biểu diễn, giải V27 và xếp hạng V28 cho hai nguồn cần chúng | Không học lại bộ nguồn D1 và bộ xếp hạng sáu nguồn. Không có phép thử đúng quy tắc cho khả năng chúng thay đổi đầu ra khi nhánh Official thiếu. |
+| Tiên nghiệm P2, điều kiện H3, offset hai bên V29/V30 và S1 | Dùng các hiện vật niêm phong | Các hiện vật và lựa chọn lịch sử có ca thuộc vai trò giữ lại của V44. Nhánh J-Long/E2 dùng tiên nghiệm fitting đơn thuần, bên hình học và phép gán số bảo thủ của bộ giải V42. |
+| Phép sửa cuối V34 | Tái chạy quy tắc bỏ phiếu đã niêm phong | Thiếu bộ nguồn hợp lệ sau khi phân fold. Không gán tên V34 đầy đủ cho kết quả này. |
+
+Trong nhánh ghép F7, F7, J-Long và E2 đều loại toàn bộ ca test và validation của fold. J-Long/E2 học trên đám mây của Dual, rồi được áp dụng lên đám mây F7 khi chấm. Do đó nhánh ghép không đo hiệu ứng huấn luyện chung tất cả thành phần trên cùng lưới F7.
