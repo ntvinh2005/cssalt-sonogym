@@ -35,6 +35,8 @@ def main():
         empty=int((masks.max(0)>.5).sum())==2
         p=out[2].argmax(1).detach().cpu().numpy()
         acc=float((p==part).mean())
+        print('Learned check',arm,'loss',float(loss),'parts',acc,'group counts',np.unique(g,return_counts=True),'slotmax',masks.max(0),'terms',{k:float(v.detach()) for k,v in terms.items()},flush=True)
+        np.savez_compressed(ROOT/('verification-'+arm+'.npz'),xyz=xyz,owner=owner,part=part,masks=masks,predicted_parts=p)
         assert same and separate and empty and acc>.95,(arm,same,separate,empty,acc)
         unknown=torch.full_like(t,-1);z,_=objective(model(x),unknown,o)
         assert torch.isfinite(z) and abs(float(z))<1e-7

@@ -11,7 +11,8 @@ class MaskNet(nn.Module):
         self.attention=attention
         self.encoder=nn.Sequential(nn.Linear(15,width),nn.LayerNorm(width),nn.GELU(),nn.Linear(width,width),nn.GELU())
         self.context=nn.Sequential(nn.Linear(width*2,width),nn.GELU(),nn.Linear(width,width))
-        self.queries=nn.Parameter(torch.randn(5,width)*.02)
+        self.queries=nn.Parameter(torch.empty(5,width))
+        nn.init.orthogonal_(self.queries)
         if attention:
             self.decoder=nn.TransformerDecoder(nn.TransformerDecoderLayer(width,4,width*2,dropout=0.,batch_first=True),layers)
         else:
@@ -25,7 +26,7 @@ class MaskNet(nn.Module):
     def encode(self,x):return self.encoder(x)
     def query(self,memory):
         scene=self.context(torch.cat([memory.mean(0),memory.amax(0)]))
-        q=self.queries+scene
+        q=self.queries+(.1 if self.attention else 1.)*scene
         if self.attention:return self.decoder(q[None],memory[None])[0]
         return self.decoder(torch.cat([q,scene.expand_as(q)],1))
     def heads(self,features,q):
