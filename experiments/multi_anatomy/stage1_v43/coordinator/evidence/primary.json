@@ -1,0 +1,121 @@
+{
+  "handheld": {
+    "holm_adjusted_p": 0.0625,
+    "matched": true,
+    "observed": {
+      "F1_CI95": [
+        -0.032745239277550464,
+        -0.007044742349794723
+      ],
+      "F1_difference": -0.017674252425630217,
+      "candidate": [
+        0.5712923431024121,
+        0.6674716087806146,
+        0.6120072742552446
+      ],
+      "comparator": [
+        0.6015543030310188,
+        0.6682765437945143,
+        0.6296815266808747
+      ],
+      "deteriorated": 6,
+      "improved": 0,
+      "leave_one_out_range": [
+        -0.02052793265453956,
+        -0.01062852121720046
+      ],
+      "minimum_person_difference": -0.05290290846777901,
+      "pairs": 6,
+      "pooled": {
+        "mixed_f": [
+          0.5632951711836334,
+          0.6669678613374609,
+          0.6107633338476748
+        ],
+        "wide_replay": [
+          0.5895872966572194,
+          0.6673929372061863,
+          0.6260820767978383
+        ]
+      },
+      "raw_sign_flip_p": 0.03125,
+      "unchanged": 0
+    },
+    "point_target_pass": false,
+    "raw_sign_flip_p": 0.03125,
+    "target": 0.73
+  },
+  "lumbar_joint": {
+    "fixed_count": 0.0,
+    "guards_pass": false,
+    "historical_correct_bins_lost": 23272.0,
+    "historical_retention": 0.0,
+    "holm_adjusted_p": 0.00029997000299970003,
+    "matched": true,
+    "observed": {
+      "count_delta": -12343.0,
+      "deteriorated": 42,
+      "improved": 0,
+      "loo_range": [
+        -0.42222221008473443,
+        -0.40252220599759664
+      ],
+      "macro_delta": -0.41262625076462683,
+      "n": 44,
+      "paired_ci": [
+        -0.5088211321828108,
+        -0.31644159775778474
+      ],
+      "sign_flip_p": 9.999000099990002e-05
+    },
+    "point_target_pass": false,
+    "raw_sign_flip_p": 9.999000099990002e-05,
+    "target": 23918
+  },
+  "robot_perpendicular": {
+    "holm_adjusted_p": 0.0625,
+    "matched": true,
+    "observed": {
+      "F1_CI95": [
+        -0.012417771545676439,
+        -0.0028719849112519924
+      ],
+      "F1_difference": -0.0077504534744647436,
+      "candidate": [
+        0.600052273243099,
+        0.6540059619448382,
+        0.6229548134042775
+      ],
+      "comparator": [
+        0.6106818864206032,
+        0.659275892270896,
+        0.6307052668787423
+      ],
+      "deteriorated": 6,
+      "improved": 1,
+      "leave_one_out_range": [
+        -0.009580697560454468,
+        -0.006240448331957342
+      ],
+      "minimum_person_difference": -0.016810484329509157,
+      "pairs": 7,
+      "pooled": {
+        "mixed_f": [
+          0.5924030209883584,
+          0.6494107849833234,
+          0.6195983794615905
+        ],
+        "wide_replay": [
+          0.6067822415006535,
+          0.6531741017451078,
+          0.6291240925476498
+        ]
+      },
+      "raw_sign_flip_p": 0.046875,
+      "unchanged": 0
+    },
+    "point_target_pass": false,
+    "raw_sign_flip_p": 0.046875,
+    "target": 0.75
+  }
+}

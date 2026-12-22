@@ -1,0 +1,17 @@
+{
+  "illustrated": {
+    "Lower-ranked return recovered": {
+      "context_depth_mm": 69.0,
+      "context_rank": 2,
+      "reference_depth_mm": 68.0,
+      "wide_depth_mm": null
+    },
+    "Previously correct return lost": {
+      "context_depth_mm": null,
+      "context_rank": null,
+      "reference_depth_mm": 75.0,
+      "wide_depth_mm": 75.0
+    }
+  },
+  "scope": "F first seed, first observed eligible illustration of each kind"
+}

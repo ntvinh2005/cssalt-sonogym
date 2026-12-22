@@ -1,0 +1,406 @@
+{
+  "arms": {
+    "B": {
+      "fits": 15,
+      "fitting_seconds": 277.8960206708289,
+      "frame_exposures": 153600,
+      "max_gpu_bytes": 233830400,
+      "optimizer_updates": 2400,
+      "selected_epoch_range": [
+        14,
+        20
+      ]
+    },
+    "C": {
+      "fits": 5,
+      "fitting_seconds": 111.1077069969615,
+      "frame_exposures": 51200,
+      "max_gpu_bytes": 287033344,
+      "optimizer_updates": 800,
+      "selected_epoch_range": [
+        12,
+        19
+      ]
+    },
+    "D": {
+      "fits": 5,
+      "fitting_seconds": 109.75467241898878,
+      "frame_exposures": 51200,
+      "max_gpu_bytes": 287033344,
+      "optimizer_updates": 800,
+      "selected_epoch_range": [
+        14,
+        18
+      ]
+    },
+    "E": {
+      "fits": 5,
+      "fitting_seconds": 104.68007929902524,
+      "frame_exposures": 51200,
+      "max_gpu_bytes": 233830400,
+      "optimizer_updates": 800,
+      "selected_epoch_range": [
+        8,
+        18
+      ]
+    },
+    "F": {
+      "fits": 15,
+      "fitting_seconds": 470.77828367595794,
+      "frame_exposures": 153600,
+      "max_gpu_bytes": 694373888,
+      "optimizer_updates": 2400,
+      "selected_epoch_range": [
+        8,
+        20
+      ]
+    },
+    "G": {
+      "fits": 15,
+      "fitting_seconds": 455.05758451728616,
+      "frame_exposures": 153600,
+      "max_gpu_bytes": 659350528,
+      "optimizer_updates": 2400,
+      "selected_epoch_range": [
+        7,
+        20
+      ]
+    },
+    "mixed_f": {
+      "fits": 9,
+      "fitting_seconds": 831.7100022519007,
+      "frame_exposures": 13824,
+      "max_gpu_bytes": 1816241152,
+      "optimizer_updates": 3456,
+      "selected_epoch_range": [
+        4,
+        8
+      ]
+    },
+    "wide_replay": {
+      "fits": 9,
+      "fitting_seconds": 337.88778582098894,
+      "frame_exposures": 13824,
+      "max_gpu_bytes": 1592861184,
+      "optimizer_updates": 3456,
+      "selected_epoch_range": [
+        4,
+        8
+      ]
+    }
+  },
+  "sha256": {
+    "real-mixed_f-43043-fold0": {
+      "checkpoint": "f525dc03368c4b0ffec1a9544ac2a08a3f14cb3ad010c935199653ad8676302a",
+      "receipt": "cfbdf166b72c22f6e6111c11ba0679656b1efeb41acbe31ee08b98a096a8dbcb"
+    },
+    "real-mixed_f-44052-fold1": {
+      "checkpoint": "adf2692d9e9a2b075e91a17f60c0a2a32a2b5d9925fd615ccc49b7e6f38a48c2",
+      "receipt": "ade47eac29159c7dad9cc33a3e92f65bb3143d7f47762eb7e5160f4bb261a60d"
+    },
+    "real-mixed_f-45061-fold2": {
+      "checkpoint": "92336678d67b193cb7312de3ab4596aeb5e2fe3667624d528661799a6e4be5c2",
+      "receipt": "19548d17fbe3de02c0ac1910c5953b02979a908b1038ef481a53ef5795a7bbfd"
+    },
+    "real-mixed_f-46070-fold3": {
+      "checkpoint": "56b3bed615c719713a406e14da1c48b4375d89894f4d29b6921a758d93429dc9",
+      "receipt": "0ce1ca94dfac386e4a8ba24279460124ff241b8b5d3266707831dac67d173b64"
+    },
+    "real-mixed_f-47079-fold4": {
+      "checkpoint": "aaa5bd73853ad50211a43ca8841793d3f4983564317f284e98211171faa1aa36",
+      "receipt": "9009c54290ad5223d886945fbcdc674fb2503b5caaec50b58a57ee1dd0ff01ee"
+    },
+    "real-mixed_f-48088-fold5": {
+      "checkpoint": "8c3d9faa8f806260d6394b1e374dd35ebc68dfc112e2c8e5e91bea19acb86964",
+      "receipt": "6ebe74e371cdc68fdc16339e5b3b887926994d0aca8106ad89ea75834999336b"
+    },
+    "real-mixed_f-49097-fold6": {
+      "checkpoint": "b2813bfbe2d9842358d5a959e15ebdfc74e1b2c6eb4ea6e05247b8bd8bb0dad9",
+      "receipt": "cc75ffb12f316fd255615268ef422fc4492e4d4ab147d16fe1029c4d044b8447"
+    },
+    "real-mixed_f-50106-fold7": {
+      "checkpoint": "75cf0af508a1275ef0c14f2823c5c8243f438173b226a9685348c6e9396ff815",
+      "receipt": "9326e31fad9f715d3ec88948e9909c61e85e2191f84d7a1eb98c5299e92835dd"
+    },
+    "real-mixed_f-51115-fold8": {
+      "checkpoint": "8e14060438b828a8072d3384cd303414dd28720db57f5bd302869c2fc961d0c2",
+      "receipt": "e26df49047a2ed46764cf7e5ff831cae6f542188557929f342dd5371d8963a73"
+    },
+    "real-wide_replay-43043-fold0": {
+      "checkpoint": "fa11f758e00fc0a6aedecf2343dcd81ed5259d76f48d994cb4093008a0d22616",
+      "receipt": "2acfef910ae633527f2c0d482cfe5f4b89c7bcb4857dca57ea9c69bc5fe0d436"
+    },
+    "real-wide_replay-44052-fold1": {
+      "checkpoint": "5f8f03336fa6ed528bfd62dda06b41dc4c75f2847e28f8c92e5f9de21fe7b477",
+      "receipt": "46817caffa2068bfb632927c2bd26a9cab2221f4347ff3d69608c8e115c94c6c"
+    },
+    "real-wide_replay-45061-fold2": {
+      "checkpoint": "51d0ff1a1a3717b00a1d9a5d98e51188ec4d913f43f617d7f47c0c32a1af1f4f",
+      "receipt": "21fdd60b757e120a82a89a07b5781a7965848e8656815ba921dd648b0ae7da42"
+    },
+    "real-wide_replay-46070-fold3": {
+      "checkpoint": "01464ce89be08f864573680d4a04334ca3ee726a33044c2fc2edf215e8752539",
+      "receipt": "62ce5018e5484ef9a986288cd2f8834eaf66c528ad3e3a9cd0c28c837f8f88eb"
+    },
+    "real-wide_replay-47079-fold4": {
+      "checkpoint": "1294495b99de00c9aba8f24afb0bb27981d4b791c18defb592bd73d3642cc40a",
+      "receipt": "518c04ea3de373f75a46f51d031995cff3042a10454b34338849e0e5e620638d"
+    },
+    "real-wide_replay-48088-fold5": {
+      "checkpoint": "a45241e0856400011ac0dddf50da93ebb008522d675174db84b3a616772cc0f1",
+      "receipt": "00dbbd2531ce9202c27644c45e523b7aeb909251ddae873bdb7b2b35a50b89e7"
+    },
+    "real-wide_replay-49097-fold6": {
+      "checkpoint": "44ad27f013a8289e5b3e6a8023f8d604672d775e20ecb7982cef56866e79c9fa",
+      "receipt": "98fca55eb502a43674e773a538d078e246563914c978e0be0d0a5fb712032886"
+    },
+    "real-wide_replay-50106-fold7": {
+      "checkpoint": "7defb9df683f168ea25adf47ecf8de1b03cea553419b3dac10d1fcd73b671a54",
+      "receipt": "60e940c69d584d37e24096b63e5c6fe72aa2671af808ad00bc968eee2ae822b2"
+    },
+    "real-wide_replay-51115-fold8": {
+      "checkpoint": "b07235d9b131047fd389abb9b9b62f61af99267b9588a578d68c45113e896716",
+      "receipt": "4a869d1d3bfd31b04aeb57c6ff243356c44a0fc2f4f6bb5d0944f152d65b3867"
+    },
+    "simulator-B-43043-fold0": {
+      "checkpoint": "ff271a966568f909dc20ce6c11f36bcfd9ec95042bcf9f119d53be78d5e8ecc1",
+      "receipt": "9018515ca880803e62a5eb5270ae22cad23289cb7f9ef394f43a2c9abebd0e41"
+    },
+    "simulator-B-43043-fold1": {
+      "checkpoint": "7f99f3c3d87d3c088e7b330f8211197fd9b501caffdc75e43f89eb8e233ebc69",
+      "receipt": "9f2affb41ca4a15f7bc651d79689c093d48016401594b7b975ae198ef9739acc"
+    },
+    "simulator-B-43043-fold2": {
+      "checkpoint": "74266d3bd1491153e21291f176bf2c72d050d0d6a768d1fe53acbc83387deda6",
+      "receipt": "6f4cf1f554c6825dd2f49c6651cbbeaa4c976e5571b09ad369c6ae0a639bf423"
+    },
+    "simulator-B-43043-fold3": {
+      "checkpoint": "b5c20eeed4ce9c451856c7b3f8a1e5c4cb465c34a787a4474422c9fc2cab53c5",
+      "receipt": "c272ae2c01b6b37ad2149b8e5cef2ba98d9c69ebf8ff513d6f18445f2bd6861e"
+    },
+    "simulator-B-43043-fold4": {
+      "checkpoint": "0d8a8492a8f357558a49a66e8818193ee391a12a4db564b19c2001f3941be10e",
+      "receipt": "486acfc3227d15dce3ae8d98e62c2726a4e9316ca1f378ca1cce65f4df06e3e8"
+    },
+    "simulator-B-43143-fold0": {
+      "checkpoint": "f74e029f0bba687357a49e08a33ad8d671e395295e914cd68ce4a001dbce777e",
+      "receipt": "408b2d9481bde61143f99deef03449cf5a90e5893d93228318a8f0548c51f29c"
+    },
+    "simulator-B-43143-fold1": {
+      "checkpoint": "bffce1128c3bb26656812f2e624f0e00b68fe96bf54a738ca668e9642f23a73d",
+      "receipt": "2817cea7592691cc773c5c00669c7e3e903e68064bced2e65cf854d20271789b"
+    },
+    "simulator-B-43143-fold2": {
+      "checkpoint": "e714c37e9ff51933aecd39c236f1a5e0f62ae4548120d6a72632f8ab93d5218f",
+      "receipt": "af0f691ca4deb6bc7894d7a1b37f59f6425db8a6a7c43f87d7b03f6062cb3107"
+    },
+    "simulator-B-43143-fold3": {
+      "checkpoint": "c501f9aec24861f86cfcc2568949578bf492cdd1a0754b87520bef63c9c37948",
+      "receipt": "cdb4963a2cda0dec2272ae7d7791a2f1f02f146171703b4d4dc0c9a5ba92deb7"
+    },
+    "simulator-B-43143-fold4": {
+      "checkpoint": "b747fe6e7a166e90ea47b9a14117514834882aa8ab670207f3295f43186181b7",
+      "receipt": "889b8a65f1d6aa3d57e7e99acce51704f13c3a71d232fb8fac2949692a04dac3"
+    },
+    "simulator-B-43243-fold0": {
+      "checkpoint": "bd658069b5222c9b5c0dec5d3c2eabebc0d101e17537cf0b52110648d7b94e0d",
+      "receipt": "4d1a6f6bb38775e4036ef77317b3c501ef9c3a8ac0bfd917b379e25788dfff66"
+    },
+    "simulator-B-43243-fold1": {
+      "checkpoint": "d7a59f0e44103096f20fcdf2797879b034bbdde957cdc285f51642fec0afc4c7",
+      "receipt": "0d15fee3f0d30bcc5dfa094a08e00ada80fbc3b1c9bbce76e9a243aef97b0fa2"
+    },
+    "simulator-B-43243-fold2": {
+      "checkpoint": "f8cb7546e5ceece71fb4e1105ec618238fe6d6c4b874b4b06a837bf81df62b02",
+      "receipt": "d22294cebf8240e3e2c7249b035bde0514a97fc80d1b428d589bfb5e5dbc0b39"
+    },
+    "simulator-B-43243-fold3": {
+      "checkpoint": "6f97d4ef546792d271e3b797a11a9d1e51ef4f1e9f1ba1ba329f1c4203da1b21",
+      "receipt": "f9ef1243bf9ceb5179bcb0892880ab8fa8a0dff641190be8d2b4d24c200f36db"
+    },
+    "simulator-B-43243-fold4": {
+      "checkpoint": "2591272269bdd4639aa009fea414b86a5e83e8b8993af1f0e6f03519e2042746",
+      "receipt": "016a3b356f36d57c435134234bb74e1ec77b3fe212cfbf97109955a250a08658"
+    },
+    "simulator-C-43043-fold0": {
+      "checkpoint": "ce6903d91b5630104e67a29544174d60fe37eb4334a3837c7a35bae0fc5e5fec",
+      "receipt": "5b590ddd92ff95481cda6cdafebdc6047a62295fb25e85f474a17c265b1d363e"
+    },
+    "simulator-C-43043-fold1": {
+      "checkpoint": "2ddb1861c4193b59377c34ef3c980b2c932bb39d2c1e8b227eaa17eb72b80344",
+      "receipt": "701ece57fd8bf39df12adc1719fc02b1f5d00a3721e6594674a5970dc755767b"
+    },
+    "simulator-C-43043-fold2": {
+      "checkpoint": "719de507715279891724230e041f16d6b495fedc6320287c2c1bdf8b1a216a82",
+      "receipt": "42a6c20f21e58ae4c6c7ddc4ffee7595f3c9ea2f98344eff14a0ba67aea8b632"
+    },
+    "simulator-C-43043-fold3": {
+      "checkpoint": "57c7855f0df48f2b806e3b0fe19919b589c84cde83055ffadc24ffd124982e38",
+      "receipt": "8f16e9da98afbbbbffe575d3187dbc1604eb5db3a95836624141e2a1633cc206"
+    },
+    "simulator-C-43043-fold4": {
+      "checkpoint": "31f4a261c4ca587164c3f86a82999c9c8968305c3e4a26db1546b2c0e8b91fc2",
+      "receipt": "21eab2dd5aae23acd5d83792099e54474002d136fe63bd9e1ab5e3e62f47cd3b"
+    },
+    "simulator-D-43043-fold0": {
+      "checkpoint": "dece533a654a34c8053c95e0dd260ffd19701c269c0ef8cb6dad684e98b5fd57",
+      "receipt": "dfbec3cafa0bf55d992415de1c53d15e7b213d807d63a9ec8cd93aef50d03c9e"
+    },
+    "simulator-D-43043-fold1": {
+      "checkpoint": "fab1128c49b8a47990dc1ab10ff37027d813af8de1480390f97d16dcb1902099",
+      "receipt": "72d5ef410c63a7995d1ecfe6e08ff0a95f834bd2d6f739d4a131192c53b13b82"
+    },
+    "simulator-D-43043-fold2": {
+      "checkpoint": "57adf6bd334d49f465c75e822b0ff7df67c8a9fb1c92a427bbd850751cb0a797",
+      "receipt": "49f07bd6f8a413b640510a19229b6f7aba7c23141fff4e22806b1459b947d858"
+    },
+    "simulator-D-43043-fold3": {
+      "checkpoint": "58aef79112935f127778cbf9b0e52b0ebb319b6eeb541977028937e730146ee4",
+      "receipt": "88f922a445c4fd9475b67a08c4d605436473bad94b83cb1a7550bddefe3daa0a"
+    },
+    "simulator-D-43043-fold4": {
+      "checkpoint": "932f1fc10bff6574b9494e6e0c045f492b14a809ec53a85e3022b48862325290",
+      "receipt": "f2898909288e89e7eac82cd4c5e36e8e711ec54e69c9d35cb1218db2522a76b9"
+    },
+    "simulator-E-43043-fold0": {
+      "checkpoint": "3067e89d11cd9b35cedbd7e19a24b85d6d80bd30a2fb2a6b512c92f243d5fbc1",
+      "receipt": "3e7930be1d21b3f3b8f38ed35c84f05b751f605807695a6ebb20911c03e0d4f9"
+    },
+    "simulator-E-43043-fold1": {
+      "checkpoint": "62891cfe8a2d6dee1b0d41eaee33e447d29da0cbe6c9969464071f3ad238a254",
+      "receipt": "46b3737522648f6fbbb309ef558abd9b077ddd61cacdd1aed33e9883b79657c7"
+    },
+    "simulator-E-43043-fold2": {
+      "checkpoint": "4a8ccb341e0e9cf1cc3d1212c8a413db14c122d0ba9043210d07d14d1babb148",
+      "receipt": "9409c4cf625c94dc4daa4ea1eb75f12e6bad5c46dedaf695a99af2591d778a21"
+    },
+    "simulator-E-43043-fold3": {
+      "checkpoint": "51592662ab3af2e0f7b6cb03a144a87a23bbdab2b67082382435df2f966dbe56",
+      "receipt": "a16cc1f787e7e364566135d53337bf20c1d91f21a800422ac24df2748ae16dac"
+    },
+    "simulator-E-43043-fold4": {
+      "checkpoint": "aa41c532efdc8bbe8762a09116ea02745b387ad5cddf1d7e6a76d671ad7a7341",
+      "receipt": "12509591f35ee223c2c2a2a6b756c6e9f8234a9bc9048727162db3a44f74ff9c"
+    },
+    "simulator-F-43043-fold0": {
+      "checkpoint": "263edddb58bb673f1033b84c4d848bc6b7926e674beb85e87136d4f1960e880b",
+      "receipt": "bdc5d54aeddc70b0502bc7aef01b55311a15f03ebe7eef6de7858a9a8e9435eb"
+    },
+    "simulator-F-43043-fold1": {
+      "checkpoint": "8a03ac9a7b721deaf03209c2f2ab02eaa29189546f115d699aa98ec3bf164eee",
+      "receipt": "debb4ca30fd3261599f4f428954aa5819a2e08a0a8c0e8499d6f499d2dbcb76b"
+    },
+    "simulator-F-43043-fold2": {
+      "checkpoint": "14a35d01a15afef747103da917f624aced3a4e501c18845d6ef5f43142d5a0b2",
+      "receipt": "6e359e259ae34a670b18b638fe75a12420d316117739b6d3ca2f8d62410dadee"
+    },
+    "simulator-F-43043-fold3": {
+      "checkpoint": "d9012e0fe6dce0a4edfc8aef7236f8e73b66ff1dab5c94bdfdeba25e897a1153",
+      "receipt": "c7d94c6f81beee8b5bd83ee01238fa761e0020ade7899a89b6d60ce7e2567463"
+    },
+    "simulator-F-43043-fold4": {
+      "checkpoint": "7dda126b22c56be91ff6101c368fb11eea9c400f194fbe376ac8f542bbef2af9",
+      "receipt": "309078f2e6db2894578b15a6765e1cfa8e8fba784ac662ac271a492cbed1e64d"
+    },
+    "simulator-F-43143-fold0": {
+      "checkpoint": "53879287424d26b8e004afd5a6a73136e7208f8d03ba88e4df747a98d7f341b5",
+      "receipt": "3f42fe931fadc4a3f6ba948244d31c67edd071177c6a13c20729ee3fe27e8434"
+    },
+    "simulator-F-43143-fold1": {
+      "checkpoint": "9c9684251e4b50d78114962a7ef83c3b02482fb4d71886227eb89847185a1b7d",
+      "receipt": "d3e9832999eba181a3c28891cf1b6adb45cc72c1663ddee3ecbe583710506d80"
+    },
+    "simulator-F-43143-fold2": {
+      "checkpoint": "8561246609cce468366a5e80e5feafb1215e6a1f78032a485f6a69659d8eb8f1",
+      "receipt": "df30f91006bd33de1b02571d55c77fcffeba0f7360c988032703215cf27ed936"
+    },
+    "simulator-F-43143-fold3": {
+      "checkpoint": "195b5abc03b92c77cd1624ca35176c27b38fce78c2713e395c6e75149315bd7c",
+      "receipt": "084435ad01f10f1b90712e5c5f8c08425230d52b0b535f658d7bc13cad593aa2"
+    },
+    "simulator-F-43143-fold4": {
+      "checkpoint": "1f6a3bd77ce4227fd28658c008590ed6ff8f588edcae560bd7af7fda79d5ec30",
+      "receipt": "fad4707cd5ea1f740b430010f54eba1538f3d7e7b2fb1d82cf8408489b6954f6"
+    },
+    "simulator-F-43243-fold0": {
+      "checkpoint": "0ebb8557a00a6647c9cbbc6e0a027dc8b510f6b208b7b4908d0a937b0a4059d6",
+      "receipt": "4961374dfe3a0cc0524914d6500c10e594c1561c70c396ddf49e0e8dfb475551"
+    },
+    "simulator-F-43243-fold1": {
+      "checkpoint": "f418377961556f9da6da315a14ceec1b483db35ee0d8fc08af6462c109cdf5ad",
+      "receipt": "e905830321b63bfd673d86c4b020e65a77e77443f3223eb21e5616ccf3a53c11"
+    },
+    "simulator-F-43243-fold2": {
+      "checkpoint": "fbed723e45a82cbdcebab530a0174ff18a8c9ea8e8d13531b6244b88efba4f7e",
+      "receipt": "3ec8329d7f3c68207df496a0f51b1de6ccde878cb56a07fe035c4b55559edc3d"
+    },
+    "simulator-F-43243-fold3": {
+      "checkpoint": "3a0009c9281c32f38e2b8bcaefc6741ddc30174abcf1c4c6247bef4993fd549d",
+      "receipt": "8b3a62d9a295a43212b05fc1997b484cdc184490fc7bc9dcb1875da8717d7cc8"
+    },
+    "simulator-F-43243-fold4": {
+      "checkpoint": "5bc08ba066c29cd317182875cedf1c0fdc5800549dc3490492b90fd31387981c",
+      "receipt": "863191125227feeab0ddd811d98adcf78696233a69400aa0ec42ecac6e2e3f49"
+    },
+    "simulator-G-43043-fold0": {
+      "checkpoint": "c8db43e193268e8a2a07dae97f0360022acf2b88b9a4154b7dae1a2e2800feb6",
+      "receipt": "3361cf26b7cf585d58599209c14a2b798531e2a1b6d61b9098694fe3769e48ff"
+    },
+    "simulator-G-43043-fold1": {
+      "checkpoint": "1d8863e9e986445d7bd5580643dd4f71fa91d1f25e5c68b5a93843d753b39f0a",
+      "receipt": "48f8571ed859449010be70714bc648a28ac5af9350440bafe1eba8392a5f8e37"
+    },
+    "simulator-G-43043-fold2": {
+      "checkpoint": "91fea059e572be905837ac171f714eb9e82f318e93d43abce34052ef4a8e6d0d",
+      "receipt": "178749755d3a3b84b0ec6c5b75158666264b50b4feaa963a1f5cc388df357102"
+    },
+    "simulator-G-43043-fold3": {
+      "checkpoint": "704aa77289e5dfbfb82f16615aa7416f8ad8650e0ae77a136d32cc6105baae28",
+      "receipt": "25b346f1a7c428a08993d94407e98b5b05480faca685c36a7b30a5a3b2f646a2"
+    },
+    "simulator-G-43043-fold4": {
+      "checkpoint": "5635d88ae9dd0aee58faee1706be9a14779317a5f4bd5be475018f2dc83b0392",
+      "receipt": "42b1fbe4a8cbf5d49fd32815e48766b8f2f4752aa44d41a139540d057aaebd89"
+    },
+    "simulator-G-43143-fold0": {
+      "checkpoint": "ac356c4e0a994957c83befd8e34be079ef42aa34638a5bca4c517c3c859a0a8a",
+      "receipt": "2b35288b999d2d910c452fab674fb37b9d282ba615b4d47734534bfded1ae931"
+    },
+    "simulator-G-43143-fold1": {
+      "checkpoint": "7c4003f0c54d164bbab3388adf96aec45ff2e1c86c5695f3cf2dcf09eeb7c38e",
+      "receipt": "b70a79b4d043926ffb63cb8b2482a77f7323d9f22e836016fcf8fbb8d0fa289f"
+    },
+    "simulator-G-43143-fold2": {
+      "checkpoint": "8839c4b12514747531cf8970138bb1a6d8e5580c067a9d0659d8d0eb5c8ad3ad",
+      "receipt": "7c1b9d58e16e5cc426dcccd389f74493bd6bc003e0f3431347589943718f93d1"
+    },
+    "simulator-G-43143-fold3": {
+      "checkpoint": "2d738cee9b997dfb9ee1d2c6cc0182926b19dde470f9ee844e2e52fe40c79440",
+      "receipt": "ca7b4c6dba268ec0b27b4fc81f4d7515a22c930f44bd729adfdb35669d4a8438"
+    },
+    "simulator-G-43143-fold4": {
+      "checkpoint": "fe83240d6a5510587cc154b0c8ccf87a6e845c16ad12eb0536a34a067aff9675",
+      "receipt": "b964bb1ca919de9cf845e1718ed5bddb49778fe4bbf6c99b482b7eee95d9db77"
+    },
+    "simulator-G-43243-fold0": {
+      "checkpoint": "cfd07bb6702b2f3b1cd793d7a9aa8c71880a6d705e99d4b7f71d0676e79c7e18",
+      "receipt": "1923fe9ae243de790781c9c4cc87f9068afa50fa81d64a9dab50b3363c86facc"
+    },
+    "simulator-G-43243-fold1": {
+      "checkpoint": "dd5819cc272677baef4d231255d10553b42d7a2f52d890f8ed0688157237520e",
+      "receipt": "ee13417e40be5c952cae60ec8c82a64715410e7702436f0680e9f810a67bdba9"
+    },
+    "simulator-G-43243-fold2": {
+      "checkpoint": "c036a06ad95e165b08354931f80c15bc0105c2beff6a5cbf944af73cf91f9a0a",
+      "receipt": "5184cff9390014c7fe6a3eb1222ffaa4115925e0895755b3571598329e9a965e"
+    },
+    "simulator-G-43243-fold3": {
+      "checkpoint": "fcf900917332d855ac80869335da200e04f9fb7f104ef6f4092e22eb9f120950",
+      "receipt": "981e747aa0d811bc636f3d865d06ddab57bf68abde2af2fb1942c219a7f60790"
+    },
+    "simulator-G-43243-fold4": {
+      "checkpoint": "4c6ac4eefa15e4690efbc3debd98c4f7980b427fd16fd85e5cfc0cb2a5224fe5",
+      "receipt": "01447e1d3b83b03304cc0d72ad673a67ef0a2666b935461f5526913fb1c96289"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source_checkpoint_sha256": "263edddb58bb673f1033b84c4d848bc6b7926e674beb85e87136d4f1960e880b",
+  "sweep_windows": 1,
+  "frames": 16,
+  "qualified_scope": "same fitting-side tracked window, checkpoint held fixed",
+  "affects_selection": false,
+  "comparison": [
+    {
+      "voxel_mm": 2.0,
+      "qualified_accepted": 1151,
+      "same_ray_match_within_1mm": 1098,
+      "qualified_positive": 1653,
+      "losses": {
+        "surface": 1.610003113746643,
+        "part": 0.49973058700561523,
+        "relation": 0.312538743019104,
+        "anchor": 0.6253775358200073,
+        "validity": 0.5176089406013489,
+        "depth": 0.37732958793640137
+      }
+    },
+    {
+      "voxel_mm": 1.5,
+      "qualified_accepted": 1155,
+      "same_ray_match_within_1mm": 1100,
+      "qualified_positive": 1653,
+      "losses": {
+        "surface": 1.6105467081069946,
+        "part": 0.49612557888031006,
+        "relation": 0.34204402565956116,
+        "anchor": 0.6304013729095459,
+        "validity": 0.5162973999977112,
+        "depth": 0.37600186467170715
+      }
+    }
+  ]
+}

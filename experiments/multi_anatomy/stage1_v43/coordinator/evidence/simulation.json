@@ -1,0 +1,1149 @@
+{
+  "arms": {
+    "A": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 1,
+        "common_support": 74617.0,
+        "complete": true,
+        "damage_off_support": 6089.0,
+        "damage_on_shared_support": 11212.0,
+        "damaged": 17301.0,
+        "den": 82788.0,
+        "gained": 1358.0,
+        "joint": 60032.0,
+        "lower_quartile": 0.596372242132801,
+        "macro": 0.7088609067156544,
+        "measured": 74791.0,
+        "measured_unnumbered": 1944.0,
+        "median": 0.7263909523977974,
+        "missing": 7997.0,
+        "numbering_correct_after_side": 60032.0,
+        "old": 75975.0,
+        "part_correct": 69843.0,
+        "part_error": 4948.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.7251292457844132,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 58674.0,
+        "side_correct_after_part": 65543.0,
+        "side_error": 4300.0,
+        "unnumbered_after_part_side": 548.0,
+        "v34_retention": 0.7722803553800592,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.20253665348931857,
+            -0.19406696218557132
+          ],
+          "macro_delta": -0.19932029657257366,
+          "n": 44,
+          "paired_ci": [
+            -0.23384516532646754,
+            -0.16702357746906296
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.5087807376436624,
+        "worst": 0.042735042735042736,
+        "wrong_level": 4963.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 16,
+        "common_support": 24134.0,
+        "complete": true,
+        "damage_off_support": 2756.0,
+        "damage_on_shared_support": 8860.0,
+        "damaged": 11616.0,
+        "den": 28138.0,
+        "gained": 687.0,
+        "joint": 12343.0,
+        "lower_quartile": 0.0635499875260658,
+        "macro": 0.41262625076462683,
+        "measured": 24222.0,
+        "measured_unnumbered": 1944.0,
+        "median": 0.42668942950633093,
+        "missing": 3916.0,
+        "numbering_correct_after_side": 12343.0,
+        "old": 23272.0,
+        "part_correct": 22154.0,
+        "part_error": 2068.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.438659464069941,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 11656.0,
+        "side_correct_after_part": 17854.0,
+        "side_error": 4300.0,
+        "unnumbered_after_part_side": 548.0,
+        "v34_retention": 0.5008594018563081,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.4111060469127905,
+            -0.3893506080530756
+          ],
+          "macro_delta": -0.40176272766477256,
+          "n": 44,
+          "paired_ci": [
+            -0.49490069249081176,
+            -0.3099465265734448
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.030081639241885075,
+        "worst": 0.0,
+        "wrong_level": 4963.0
+      }
+    },
+    "B": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 1,
+        "common_support": 74832.33333333333,
+        "complete": true,
+        "damage_off_support": 5874.333333333334,
+        "damage_on_shared_support": 29105.666666666664,
+        "damaged": 34979.99999999999,
+        "den": 82788.0,
+        "gained": 759.0,
+        "joint": 41754.000000000015,
+        "lower_quartile": 0.4768676630993689,
+        "macro": 0.49798611413320404,
+        "measured": 75017.66666666667,
+        "measured_unnumbered": 23982.666666666668,
+        "median": 0.506458731432843,
+        "missing": 7770.333333333334,
+        "numbering_correct_after_side": 41754.000000000015,
+        "old": 75975.0,
+        "part_correct": 41754.666666666686,
+        "part_error": 33262.99999999999,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          3
+        ],
+        "pooled": 0.5043484562980144,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 40994.99999999999,
+        "side_correct_after_part": 41754.666666666686,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.6666666666666666,
+        "v34_retention": 0.5395853899308982,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.416914452659286,
+            -0.4051164084372477
+          ],
+          "macro_delta": -0.41019508915502406,
+          "n": 44,
+          "paired_ci": [
+            -0.44037352586487155,
+            -0.3775651998343555
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.37446742375040426,
+        "worst": 0.002492877492877493,
+        "wrong_level": 0.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 44,
+        "common_support": 23897.000000000004,
+        "complete": true,
+        "damage_off_support": 2975.6666666666665,
+        "damage_on_shared_support": 20296.333333333332,
+        "damaged": 23272.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "lower_quartile": 0.0,
+        "macro": 0.0,
+        "measured": 23982.666666666668,
+        "measured_unnumbered": 23982.666666666668,
+        "median": 0.0,
+        "missing": 4155.333333333334,
+        "numbering_correct_after_side": 0.0,
+        "old": 23272.0,
+        "part_correct": 0.6666666666666666,
+        "part_error": 23982.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          3
+        ],
+        "pooled": 0.0,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 0.0,
+        "side_correct_after_part": 0.6666666666666666,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.6666666666666666,
+        "v34_retention": 0.0,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.833328256997525,
+            -0.8105725680752944
+          ],
+          "macro_delta": -0.8143889784293994,
+          "n": 44,
+          "paired_ci": [
+            -0.8793626032880576,
+            -0.7368767944534281
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      }
+    },
+    "C": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 38,
+        "common_support": 73801.0,
+        "complete": true,
+        "damage_off_support": 6802.0,
+        "damage_on_shared_support": 64722.0,
+        "damaged": 71524.0,
+        "den": 82788.0,
+        "gained": 86.0,
+        "joint": 4537.0,
+        "lower_quartile": 0.0,
+        "macro": 0.053844407958812596,
+        "measured": 73961.0,
+        "measured_unnumbered": 23667.0,
+        "median": 0.0,
+        "missing": 8827.0,
+        "numbering_correct_after_side": 4537.0,
+        "old": 75975.0,
+        "part_correct": 4537.0,
+        "part_error": 69424.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.05480262840025124,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 4451.0,
+        "side_correct_after_part": 4537.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.05858506087528793,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.8659885277129109,
+            -0.8514085499533763
+          ],
+          "macro_delta": -0.8543367953294155,
+          "n": 44,
+          "paired_ci": [
+            -0.9001081104152989,
+            -0.8014344908101785
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 44,
+        "common_support": 23586.0,
+        "complete": true,
+        "damage_off_support": 3223.0,
+        "damage_on_shared_support": 20049.0,
+        "damaged": 23272.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "lower_quartile": 0.0,
+        "macro": 0.0,
+        "measured": 23667.0,
+        "measured_unnumbered": 23667.0,
+        "median": 0.0,
+        "missing": 4471.0,
+        "numbering_correct_after_side": 0.0,
+        "old": 23272.0,
+        "part_correct": 0.0,
+        "part_error": 23667.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.0,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 0.0,
+        "side_correct_after_part": 0.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.0,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.833328256997525,
+            -0.8105725680752944
+          ],
+          "macro_delta": -0.8143889784293994,
+          "n": 44,
+          "paired_ci": [
+            -0.8793626032880576,
+            -0.7368767944534281
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      }
+    },
+    "D": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 18,
+        "common_support": 73337.0,
+        "complete": true,
+        "damage_off_support": 7204.0,
+        "damage_on_shared_support": 51283.0,
+        "damaged": 58487.0,
+        "den": 82788.0,
+        "gained": 272.0,
+        "joint": 17760.0,
+        "lower_quartile": 0.0812130128199233,
+        "macro": 0.2091465019702277,
+        "measured": 73492.0,
+        "measured_unnumbered": 23411.0,
+        "median": 0.2366418008239607,
+        "missing": 9296.0,
+        "numbering_correct_after_side": 17760.0,
+        "old": 75975.0,
+        "part_correct": 17760.0,
+        "part_error": 55732.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.21452384403536745,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 17488.0,
+        "side_correct_after_part": 17760.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.23018098058571898,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.707876754700559,
+            -0.6930679716814092
+          ],
+          "macro_delta": -0.6990347013180002,
+          "n": 44,
+          "paired_ci": [
+            -0.7451524039898008,
+            -0.6528759773174222
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.023083304423095766,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 44,
+        "common_support": 23336.0,
+        "complete": true,
+        "damage_off_support": 3427.0,
+        "damage_on_shared_support": 19845.0,
+        "damaged": 23272.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "lower_quartile": 0.0,
+        "macro": 0.0,
+        "measured": 23411.0,
+        "measured_unnumbered": 23411.0,
+        "median": 0.0,
+        "missing": 4727.0,
+        "numbering_correct_after_side": 0.0,
+        "old": 23272.0,
+        "part_correct": 0.0,
+        "part_error": 23411.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.0,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 0.0,
+        "side_correct_after_part": 0.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.0,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.833328256997525,
+            -0.8105725680752944
+          ],
+          "macro_delta": -0.8143889784293994,
+          "n": 44,
+          "paired_ci": [
+            -0.8793626032880576,
+            -0.7368767944534281
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      }
+    },
+    "E": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 38,
+        "common_support": 73655.0,
+        "complete": true,
+        "damage_off_support": 6929.0,
+        "damage_on_shared_support": 63728.0,
+        "damaged": 70657.0,
+        "den": 82788.0,
+        "gained": 113.0,
+        "joint": 5431.0,
+        "lower_quartile": 0.0,
+        "macro": 0.06476197915467172,
+        "measured": 73819.0,
+        "measured_unnumbered": 23614.0,
+        "median": 0.00045457936015475534,
+        "missing": 8969.0,
+        "numbering_correct_after_side": 5431.0,
+        "old": 75975.0,
+        "part_correct": 5431.0,
+        "part_error": 68388.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.06560129487365318,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 5318.0,
+        "side_correct_after_part": 5431.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.06999670944389602,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.856871200808073,
+            -0.8403508766438923
+          ],
+          "macro_delta": -0.8434192241335563,
+          "n": 44,
+          "paired_ci": [
+            -0.8937735709685194,
+            -0.7841730301990126
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 44,
+        "common_support": 23534.0,
+        "complete": true,
+        "damage_off_support": 3266.0,
+        "damage_on_shared_support": 20006.0,
+        "damaged": 23272.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "lower_quartile": 0.0,
+        "macro": 0.0,
+        "measured": 23614.0,
+        "measured_unnumbered": 23614.0,
+        "median": 0.0,
+        "missing": 4524.0,
+        "numbering_correct_after_side": 0.0,
+        "old": 23272.0,
+        "part_correct": 0.0,
+        "part_error": 23614.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.0,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 0.0,
+        "side_correct_after_part": 0.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.0,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.833328256997525,
+            -0.8105725680752944
+          ],
+          "macro_delta": -0.8143889784293994,
+          "n": 44,
+          "paired_ci": [
+            -0.8793626032880576,
+            -0.7368767944534281
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      }
+    },
+    "F": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 37,
+        "common_support": 74178.66666666666,
+        "complete": true,
+        "damage_off_support": 6459.333333333334,
+        "damage_on_shared_support": 59398.66666666665,
+        "damaged": 65858.00000000001,
+        "den": 82788.0,
+        "gained": 158.33333333333337,
+        "joint": 10275.333333333334,
+        "lower_quartile": 0.06250767513908637,
+        "macro": 0.12262819486607744,
+        "measured": 74351.33333333331,
+        "measured_unnumbered": 23775.33333333334,
+        "median": 0.0902377416724901,
+        "missing": 8436.666666666664,
+        "numbering_correct_after_side": 10275.333333333334,
+        "old": 75975.0,
+        "part_correct": 10275.333333333334,
+        "part_error": 64075.99999999999,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          3
+        ],
+        "pooled": 0.12411621652091286,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 10116.999999999996,
+        "side_correct_after_part": 10275.333333333334,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.13316222441592623,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.7929391547122304,
+            -0.7822076550754805
+          ],
+          "macro_delta": -0.7855530084221506,
+          "n": 44,
+          "paired_ci": [
+            -0.8216089545363355,
+            -0.7478803364053314
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.03706790392773029,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 44,
+        "common_support": 23693.000000000007,
+        "complete": true,
+        "damage_off_support": 3145.6666666666665,
+        "damage_on_shared_support": 20126.33333333333,
+        "damaged": 23272.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "lower_quartile": 0.0,
+        "macro": 0.0,
+        "measured": 23775.33333333334,
+        "measured_unnumbered": 23775.33333333334,
+        "median": 0.0,
+        "missing": 4362.666666666667,
+        "numbering_correct_after_side": 0.0,
+        "old": 23272.0,
+        "part_correct": 0.0,
+        "part_error": 23775.33333333334,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          3
+        ],
+        "pooled": 0.0,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 0.0,
+        "side_correct_after_part": 0.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.0,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.833328256997525,
+            -0.8105725680752944
+          ],
+          "macro_delta": -0.8143889784293994,
+          "n": 44,
+          "paired_ci": [
+            -0.8793626032880576,
+            -0.7368767944534281
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      }
+    },
+    "G": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 39,
+        "common_support": 74674.0,
+        "complete": true,
+        "damage_off_support": 5996.333333333332,
+        "damage_on_shared_support": 60489.33333333335,
+        "damaged": 66485.66666666667,
+        "den": 82788.0,
+        "gained": 131.33333333333334,
+        "joint": 9620.666666666662,
+        "lower_quartile": 0.07203526438841625,
+        "macro": 0.11401752391744104,
+        "measured": 74844.00000000001,
+        "measured_unnumbered": 24043.000000000004,
+        "median": 0.10520446191983374,
+        "missing": 7944.0,
+        "numbering_correct_after_side": 9620.666666666662,
+        "old": 75975.0,
+        "part_correct": 9620.666666666662,
+        "part_error": 65223.33333333332,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          3
+        ],
+        "pooled": 0.11620846821600549,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 9489.333333333332,
+        "side_correct_after_part": 9620.666666666662,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.1249007348908632,
+        "vs_v34": {
+          "deteriorated": 44,
+          "improved": 0,
+          "loo_range": [
+            -0.801750073822463,
+            -0.7906518522286589
+          ],
+          "macro_delta": -0.7941636793707869,
+          "n": 44,
+          "paired_ci": [
+            -0.8229147470747822,
+            -0.762016441954225
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.04788980234189808,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 44,
+        "common_support": 23962.333333333336,
+        "complete": true,
+        "damage_off_support": 2905.6666666666674,
+        "damage_on_shared_support": 20366.33333333334,
+        "damaged": 23272.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "lower_quartile": 0.0,
+        "macro": 0.0,
+        "measured": 24043.000000000004,
+        "measured_unnumbered": 24043.000000000004,
+        "median": 0.0,
+        "missing": 4094.9999999999995,
+        "numbering_correct_after_side": 0.0,
+        "old": 23272.0,
+        "part_correct": 0.0,
+        "part_error": 24043.000000000004,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          3
+        ],
+        "pooled": 0.0,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 0.0,
+        "side_correct_after_part": 0.0,
+        "side_error": 0.0,
+        "unnumbered_after_part_side": 0.0,
+        "v34_retention": 0.0,
+        "vs_v34": {
+          "deteriorated": 43,
+          "improved": 0,
+          "loo_range": [
+            -0.833328256997525,
+            -0.8105725680752944
+          ],
+          "macro_delta": -0.8143889784293994,
+          "n": 44,
+          "paired_ci": [
+            -0.8793626032880576,
+            -0.7368767944534281
+          ],
+          "sign_flip_p": 9.999000099990002e-05
+        },
+        "weakest_quartile": 0.0,
+        "worst": 0.0,
+        "wrong_level": 0.0
+      }
+    },
+    "V34": {
+      "full": {
+        "anatomies": 44,
+        "below_20": 0,
+        "common_support": 81724.0,
+        "complete": true,
+        "damage_off_support": 0.0,
+        "damage_on_shared_support": 0.0,
+        "damaged": 0.0,
+        "den": 82788.0,
+        "gained": 0.0,
+        "joint": 75975.0,
+        "lower_quartile": 0.919198365154779,
+        "macro": 0.908181203288228,
+        "measured": 81724.0,
+        "measured_unnumbered": 1309.0,
+        "median": 0.9487623271669965,
+        "missing": 1064.0,
+        "numbering_correct_after_side": 75975.0,
+        "old": 75975.0,
+        "part_correct": 79264.0,
+        "part_error": 2460.0,
+        "passes_v34_retention": false,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.9177054645600812,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 75975.0,
+        "side_correct_after_part": 78580.0,
+        "side_error": 684.0,
+        "unnumbered_after_part_side": 763.0,
+        "v34_retention": 1.0,
+        "vs_v34": {
+          "deteriorated": 0,
+          "improved": 0,
+          "loo_range": [
+            0.0,
+            0.0
+          ],
+          "macro_delta": 0.0,
+          "n": 44,
+          "paired_ci": [
+            0.0,
+            0.0
+          ],
+          "sign_flip_p": 1.0
+        },
+        "weakest_quartile": 0.7700361176679856,
+        "worst": 0.46794871794871795,
+        "wrong_level": 1842.0
+      },
+      "lumbar": {
+        "anatomies": 44,
+        "below_20": 2,
+        "common_support": 27610.0,
+        "complete": true,
+        "damage_off_support": 0.0,
+        "damage_on_shared_support": 0.0,
+        "damaged": 0.0,
+        "den": 28138.0,
+        "gained": 0.0,
+        "joint": 23272.0,
+        "lower_quartile": 0.799709345242489,
+        "macro": 0.8143889784293994,
+        "measured": 27610.0,
+        "measured_unnumbered": 1309.0,
+        "median": 0.9116595970307529,
+        "missing": 528.0,
+        "numbering_correct_after_side": 23272.0,
+        "old": 23272.0,
+        "part_correct": 26561.0,
+        "part_error": 1049.0,
+        "passes_v34_retention": true,
+        "per_case_fits": [
+          1
+        ],
+        "pooled": 0.82706660032696,
+        "reaches_85": false,
+        "reaches_90": false,
+        "retained": 23272.0,
+        "side_correct_after_part": 25877.0,
+        "side_error": 684.0,
+        "unnumbered_after_part_side": 763.0,
+        "v34_retention": 1.0,
+        "vs_v34": {
+          "deteriorated": 0,
+          "improved": 0,
+          "loo_range": [
+            0.0,
+            0.0
+          ],
+          "macro_delta": 0.0,
+          "n": 44,
+          "paired_ci": [
+            0.0,
+            0.0
+          ],
+          "sign_flip_p": 1.0
+        },
+        "weakest_quartile": 0.47468575934089796,
+        "worst": 0.0,
+        "wrong_level": 1842.0
+      }
+    }
+  },
+  "clean_retention": {
+    "B": {
+      "full": {
+        "common_support": 73961.0,
+        "damaged": 20287.66666666667,
+        "gained": 2009.6666666666672,
+        "joint": 41754.000000000015,
+        "old": 60032.0,
+        "retained": 39744.33333333334,
+        "retention": 0.6620524609097372
+      },
+      "lumbar": {
+        "common_support": 23619.0,
+        "damaged": 12343.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "old": 12343.0,
+        "retained": 0.0,
+        "retention": 0.0
+      }
+    },
+    "C": {
+      "full": {
+        "common_support": 73636.0,
+        "damaged": 55730.0,
+        "gained": 235.0,
+        "joint": 4537.0,
+        "old": 60032.0,
+        "retained": 4302.0,
+        "retention": 0.07166178038379531
+      },
+      "lumbar": {
+        "common_support": 23527.0,
+        "damaged": 12343.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "old": 12343.0,
+        "retained": 0.0,
+        "retention": 0.0
+      }
+    },
+    "D": {
+      "full": {
+        "common_support": 73236.0,
+        "damaged": 42764.0,
+        "gained": 492.0,
+        "joint": 17760.0,
+        "old": 60032.0,
+        "retained": 17268.0,
+        "retention": 0.2876465884861407
+      },
+      "lumbar": {
+        "common_support": 23304.0,
+        "damaged": 12343.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "old": 12343.0,
+        "retained": 0.0,
+        "retention": 0.0
+      }
+    },
+    "E": {
+      "full": {
+        "common_support": 73530.0,
+        "damaged": 54888.0,
+        "gained": 287.0,
+        "joint": 5431.0,
+        "old": 60032.0,
+        "retained": 5144.0,
+        "retention": 0.08568763326226013
+      },
+      "lumbar": {
+        "common_support": 23472.0,
+        "damaged": 12343.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "old": 12343.0,
+        "retained": 0.0,
+        "retention": 0.0
+      }
+    },
+    "F": {
+      "full": {
+        "common_support": 73538.0,
+        "damaged": 50096.00000000001,
+        "gained": 339.33333333333326,
+        "joint": 10275.333333333334,
+        "old": 60032.0,
+        "retained": 9935.999999999998,
+        "retention": 0.16551172707889122
+      },
+      "lumbar": {
+        "common_support": 23479.666666666668,
+        "damaged": 12343.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "old": 12343.0,
+        "retained": 0.0,
+        "retention": 0.0
+      }
+    },
+    "G": {
+      "full": {
+        "common_support": 73899.33333333334,
+        "damaged": 50704.666666666664,
+        "gained": 293.3333333333333,
+        "joint": 9620.666666666662,
+        "old": 60032.0,
+        "retained": 9327.333333333332,
+        "retention": 0.15537269012082444
+      },
+      "lumbar": {
+        "common_support": 23681.333333333332,
+        "damaged": 12343.0,
+        "gained": 0.0,
+        "joint": 0.0,
+        "old": 12343.0,
+        "retained": 0.0,
+        "retention": 0.0
+      }
+    }
+  },
+  "comparisons": {
+    "C_vs_B": {
+      "count_delta": 0.0,
+      "deteriorated": 0,
+      "improved": 0,
+      "loo_range": [
+        0.0,
+        0.0
+      ],
+      "macro_delta": 0.0,
+      "n": 44,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "sign_flip_p": 1.0
+    },
+    "C_vs_D": {
+      "count_delta": 0.0,
+      "deteriorated": 0,
+      "improved": 0,
+      "loo_range": [
+        0.0,
+        0.0
+      ],
+      "macro_delta": 0.0,
+      "n": 44,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "sign_flip_p": 1.0
+    },
+    "C_vs_E": {
+      "count_delta": 0.0,
+      "deteriorated": 0,
+      "improved": 0,
+      "loo_range": [
+        0.0,
+        0.0
+      ],
+      "macro_delta": 0.0,
+      "n": 44,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "sign_flip_p": 1.0
+    },
+    "F_vs_A": {
+      "count_delta": -12343.0,
+      "deteriorated": 42,
+      "improved": 0,
+      "loo_range": [
+        -0.42222221008473443,
+        -0.40252220599759664
+      ],
+      "macro_delta": -0.41262625076462683,
+      "n": 44,
+      "paired_ci": [
+        -0.5088211321828108,
+        -0.31644159775778474
+      ],
+      "sign_flip_p": 9.999000099990002e-05
+    },
+    "F_vs_B": {
+      "count_delta": 0.0,
+      "deteriorated": 0,
+      "improved": 0,
+      "loo_range": [
+        0.0,
+        0.0
+      ],
+      "macro_delta": 0.0,
+      "n": 44,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "sign_flip_p": 1.0
+    },
+    "F_vs_G": {
+      "count_delta": 0.0,
+      "deteriorated": 0,
+      "improved": 0,
+      "loo_range": [
+        0.0,
+        0.0
+      ],
+      "macro_delta": 0.0,
+      "n": 44,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "sign_flip_p": 1.0
+    }
+  },
+  "evaluator_sha256": "6bf4834bf612f56eb9a43b3e0cc3a80f6e565fcc8b9392a8ee9d852636711585",
+  "exact_matched_a_replay": true,
+  "input_match": "calibrated image and pose SHA-256 and frame count",
+  "legacy_guards": {
+    "A:0": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "B:43043": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "B:43143": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "B:43243": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "C:43043": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "D:43043": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "E:43043": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "F:43043": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "F:43143": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "F:43243": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "G:43043": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "G:43143": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "G:43243": {
+      "cases": 44,
+      "exact_anchor_cases": 0,
+      "passes": false
+    },
+    "V34:0": {
+      "cases": 44,
+      "exact_anchor_cases": 37,
+      "passes": false
+    }
+  },
+  "missing_actor_rows": 0,
+  "protocol_sha256": "16b57ea39b5790c2372283317d52463578497eb92f3d0792b0428b89e805134b"
+}

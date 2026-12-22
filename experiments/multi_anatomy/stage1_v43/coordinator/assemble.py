@@ -8,9 +8,12 @@ from experiments.multi_anatomy.stage1_v42.coordinator.statistics import holm
 
 def assemble(protocol, real, sim):
     rows, pvalues = {}, {}
+    real_ledger = real.get("ledger", {})
+    rescored = (real_ledger.get("fresh_physical_rescoring") and
+                real_ledger.get("paired_evaluated_folds") == protocol["real"]["human_roles"])
     for name, target in protocol["real"]["target_f1"].items():
         row = real.get("pairs", {}).get(name, {}).get("complete")
-        eligible = bool(row and row["pairs"] == protocol["real"]["protocol_people"][name])
+        eligible = bool(rescored and row and row["pairs"] == protocol["real"]["protocol_people"][name])
         pvalues[name] = row["raw_sign_flip_p"] if eligible else None
         rows[name] = dict(target=target, matched=eligible, observed=row,
                           point_target_pass=bool(eligible and row["candidate"][2] >= target))
@@ -18,12 +21,15 @@ def assemble(protocol, real, sim):
     f = sim.get("arms", {}).get("F", {}).get("lumbar", {})
     comparison = sim.get("comparisons", {}).get("F_vs_A")
     eligible = bool(comparison and comparison["n"] == cfg["anatomies"] and
-                    f.get("complete") and sim.get("exact_matched_a_replay"))
+                    f.get("complete") and f.get("per_case_fits") == [len(cfg["seeds"])] and
+                    sim.get("exact_matched_a_replay"))
     pvalues["lumbar_joint"] = comparison["sign_flip_p"] if eligible else None
     guards = [entry["passes"] for key, entry in sim.get("legacy_guards", {}).items() if key.startswith("F:")]
     joint = f.get("joint")
     rows["lumbar_joint"] = dict(target=cfg["target"], matched=eligible, observed=comparison,
                                fixed_count=joint, point_target_pass=bool(eligible and joint >= cfg["target"]),
+                               historical_retention=f.get("v34_retention"),
+                               historical_correct_bins_lost=f.get("damaged"),
                                guards_pass=len(guards) == len(cfg["seeds"]) and all(guards))
     if set(pvalues) != set(protocol["statistics"]["holm"]):
         raise ValueError("Primary family differs from frozen protocol")

@@ -1,0 +1,94 @@
+{
+  "real_scan_f1_delta": {
+    "handheld": {
+      "max": -0.003405851281083505,
+      "median": -0.011759960955785131,
+      "min": -0.05290290846777901,
+      "n": 6,
+      "p95": -0.004046492163941512
+    },
+    "robot_other": {
+      "max": -0.006803556489092477,
+      "median": -0.02514053965107671,
+      "min": -0.043468400435679455,
+      "n": 4,
+      "p95": -0.008034008276679851
+    },
+    "robot_perpendicular": {
+      "max": 0.003231011041473608,
+      "median": -0.00747227510650994,
+      "min": -0.016810484329509157,
+      "n": 7,
+      "p95": 0.0016393334665389466
+    }
+  },
+  "simulated_actor": {
+    "B": {
+      "frames": 112215,
+      "seal_to_seal_seconds": {
+        "max": 3.0,
+        "median": 2.0,
+        "min": 1.0,
+        "n": 117,
+        "p95": 3.0
+      },
+      "sweeps": 132
+    },
+    "C": {
+      "frames": 37405,
+      "seal_to_seal_seconds": {
+        "max": 3.0,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 39,
+        "p95": 3.0
+      },
+      "sweeps": 44
+    },
+    "D": {
+      "frames": 37405,
+      "seal_to_seal_seconds": {
+        "max": 4.0,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 39,
+        "p95": 3.0
+      },
+      "sweeps": 44
+    },
+    "E": {
+      "frames": 37405,
+      "seal_to_seal_seconds": {
+        "max": 3.0,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 39,
+        "p95": 3.0
+      },
+      "sweeps": 44
+    },
+    "F": {
+      "frames": 112215,
+      "seal_to_seal_seconds": {
+        "max": 4.0,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 117,
+        "p95": 3.0
+      },
+      "sweeps": 132
+    },
+    "G": {
+      "frames": 112215,
+      "seal_to_seal_seconds": {
+        "max": 4.0,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 117,
+        "p95": 3.0
+      },
+      "sweeps": 132
+    }
+  },
+  "timing_scope": "Time between consecutive checksum receipts in one arm/fold/job, includes IO"
+}
