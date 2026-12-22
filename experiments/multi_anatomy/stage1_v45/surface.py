@@ -1,5 +1,14 @@
 from .common import *
-from ..stage1_v44_1.surface_fit import material,lane_roles,SurfaceUNet,DataLoader,TensorDataset,Counter,F,IGNORE,decode,rec,pack
+from ..stage1_v44_1.surface_fit import material as original_material,lane_roles,SurfaceUNet,DataLoader,TensorDataset,Counter,F,IGNORE,decode,rec,pack
+_verified_materials={}
+
+def material(bank,m,case):
+    # Immutable acquisition hashes are checked once per case in this process.
+    # Cached image arrays stay memory-mapped; fitting still copies its own batches.
+    if case not in _verified_materials:
+        _verified_materials[case]=original_material(bank,m,case)
+    return _verified_materials[case]
+
 def fit_surface(bank,m,cfg,rad,fit,held,dst):
     assert set(fit).isdisjoint(held)
     f=str(dst.name)
