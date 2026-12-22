@@ -35,7 +35,7 @@ def main():
         '',
         '## Huấn luyện và thực thi',
         '',
-        f"Đã hoàn tất 5 fold A và 10 fit mask chính, mỗi fit mask 60 epoch. Có 25 fit J-Long, 5 fit E2 và 50 fit F7 mới để loại ca khỏi mọi tầng học. Tái sử dụng 5 F7 đầy đủ. Đã dùng {e['slurm']['gpu_hours']:.2f} giờ GPU phân bổ và {e['slurm']['used_cpu_hours']:.2f} giờ CPU thực dùng; đỉnh {e['slurm']['peak_l4']} L4/{e['slurm']['peak_cpu']} CPU.",
+        f"Đã hoàn tất 5 fold A và 10 fit mask chính, mỗi fit mask 60 epoch. Có 25 fit J-Long, {sum(int(f['E2']['trained']) for f in e['folds'])} fit E2 và 50 fit F7 mới để loại ca khỏi mọi tầng học. Tái sử dụng 5 F7 đầy đủ. Đã dùng {e['slurm']['gpu_hours']:.2f} giờ GPU phân bổ và {e['slurm']['used_cpu_hours']:.2f} giờ CPU thực dùng; đỉnh {e['slurm']['peak_l4']} L4/{e['slurm']['peak_cpu']} CPU.",
         'Kiểm tra nhỏ đã học đúng hai vùng rời của cùng đốt, tách đốt kề, không phát thêm mask, không đổi loss khi hoán vị query và cho đúng quy ước L5/Sacrum. Khởi tạo query ban đầu làm C co cụm trên kiểm tra nhỏ. Khởi tạo trực giao sửa được trên cùng dữ liệu fitting. Hai job chuẩn bị đầu thiếu dự đoán validation của F7 đã được khôi phục bằng suy luận checkpoint cố định.',
         'Bộ mask giữ toàn bộ đỉnh đo. Mỗi đỉnh nhận tối đa một mask. Đánh số dựa trên Sacrum dự đoán và khoảng cách từ fitting; vị trí mơ hồ bị từ chối. Các ô chưa có số vẫn tính sai ở endpoint chính. Chỉ số trước mọi fallback được báo cáo. Không tự động thay thế V34.',
         '',
