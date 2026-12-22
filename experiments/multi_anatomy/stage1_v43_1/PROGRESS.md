@@ -16,3 +16,8 @@ Job 56291129 passed after one decay repair. All four classes detected with both 
 Inner study: sbatch --gpus=l4:1 "$d/job.sh" simulation
 Compare archived selected V43 balanced 160-budget checkpoint to 160 and 640 on the new shared schedule.
 Continue the same trajectory with quarter-peak cosine decay only for at least one point joint increase AND rising macro F1 at each budget, up to 3200. Compare all inner sweeps. Select by joint then macro then earliest. Freeze the visited budgets for other arms before opening outer results.
+
+Stability 56291418. At 160 SP missing. All four validation classes at 640, 1069/6086 joint vs 705 archived selected. Role-zero extension allowed. Freeze staged rules in lock.json.
+Real lane afterok chain: 56290882 then retrospective 56291615 then repeats then analysis real.
+Anatomy lane: 56291418 then feedback 56291633 then outer 43043 F K1 pool G then outer 43143 F then outer 43243 F then analysis sim.
+Monitor with python3 "$d/monitor.py" JOBIDS. Resume a failed outer job with the original command after the logged cause is corrected. Verified checkpoints and finished arms are reused.

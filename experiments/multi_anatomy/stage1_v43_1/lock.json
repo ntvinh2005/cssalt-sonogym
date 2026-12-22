@@ -1,0 +1,13 @@
+{
+ "eligibility":"One-role stability check with all classes present and positive joint bins, then complete all matched roles including failures",
+ "steps":[160,640,1600,3200],
+ "extension":"Continue at 640 and 1600 only if measured joint increases by >=1 percentage point from previous checkpoint and four-part macro F1 increases and class and joint gate passes. Same opportunity per fit.",
+ "selection":"Maximum validation joint count, then maximum foreground macro part F1, then earliest step, no test-based change",
+ "optimizer":"AdamW 3e-5 Wide and 3e-4 others, wd .0001, norm clip 1, 4 x 16 frames/update, BF16, V43 mixed cosine over 640 then quarter peak cosine continuations",
+ "order":"same 3200-window-batch trace for K3 F, K1, pooling, and anatomy stop G, stratify half the batches",
+ "sim_seeds":[43043,43143,43243],
+ "repeat_reason":"First-seed role 0 at 640 is eligible and exceeds matched balanced reference in validation joint counts and four-part F1. Use two extra matched seeds versus rebuilt V43 balanced control.",
+ "real_rule":"See protocol.json. Use calibration-only trigger for repeats. V43 cal sweep and same calibrated cutoff on identical paired views.",
+ "abstention":"Report unguarded counts including unnumbered. No replacement without historical and clinical review.",
+ "gate_tests":"checks.py, tiny.py, stages.py, simulation.py, feedback.py, preserved V43 projection and scoring"
+}
