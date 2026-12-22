@@ -1,6 +1,7 @@
 """Nested F7 fits and qualified measured clouds; all reference use confined to preparation."""
 from .common import *
 from .surface import fit_surface,material
+from ..stage1_v44_1.surface_fit import SurfaceUNet,decode
 from itertools import combinations
 from functools import lru_cache
 from ..stage1_v42.lineage import semantic as sem,relations as rel
@@ -49,6 +50,20 @@ def main(f):
         record=read(dst/'result.json')
         assert set(record['fit'])==set(fit) and not set(record['fit'])&set(held)
         verified(dst/'checkpoint.pt',record['checkpoint'])
+        missing=[c for c in held if not (dst/(c+'.npz')).exists()]
+        if missing:
+            model=SurfaceUNet().cuda().eval()
+            model.load_state_dict(torch.load(dst/'checkpoint.pt',weights_only=True))
+            with torch.inference_mode():
+                for c in missing:
+                    images,_,_,_=material(bank,m,c)
+                    pose=arrays(V44/'bank'/c/'data.npz') if c in m['cases'] else bank.public(c)[1]
+                    chunks=[decode(model(torch.as_tensor(np.array(x),device='cuda').float()).softmax(1),3) for x in np.array_split(images,(len(images)+15)//16)]
+                    r,s,n=[np.concatenate([v[k].cpu().numpy() for v in chunks]) for k in range(3)]
+                    threshold=record['threshold']
+                    accepted=np.where((s>=threshold)&(s>n),r,255).astype(np.uint8)
+                    obs=pack(rec.raw_cloud(pose,(r,s,n),threshold,rec.configuration()))
+                    np.savez_compressed(dst/(c+'.npz'),surface=accepted,**obs)
         for c in held:qualify(dst,c)
         save(dst/'seal.json',dict(fit=fit,held=held,checkpoint=record['checkpoint'],observations={c:digest(dst/(c+'.npz')) for c in held},references={c:digest(dst/(c+'.labels.npz')) for c in held}))
         print('F7 complete',f,tag(omit),len(fit),len(held),flush=True)
