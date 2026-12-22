@@ -35,7 +35,7 @@ def main():
             assert np.array_equal(arrays(ROOT/'outputs'/str(f)/'B'/(c+'.npz'))['xyz'],arrays(ROOT/'outputs'/str(f)/'C'/(c+'.npz'))['xyz'])
             cases[c]=pred;correct[c]=(local,ref['part']<3)
     ids=sorted(cases);rng=np.random.default_rng(61);g=rng.integers(44,size=(10000,44))
-    stats={};deltas={}
+    stats={};deltas={};unit_deltas={}
     for arm in ['A','B','C']:
         result=summary([cases[c][arm] for c in ids])
         for domain in ['lumbar','full']:
@@ -47,19 +47,24 @@ def main():
         result['instances']=sums
         result['L5_attachment']=np.sum([cases[c][arm]['L5_attachment'] for c in ids],0).tolist()
         result['qualified_Sacrum_L5_output']=np.sum([cases[c][arm]['qualified_Sacrum_L5_output'] for c in ids],0).tolist()
+        rates=np.array([cases[c][arm]['scopes']['lumbar']['joint']/cases[c][arm]['scopes']['lumbar']['den'] for c in ids])
+        result['lumbar']['distribution']=dict(worst=float(rates.min()),median=float(np.median(rates)),lower_quartile=float(np.quantile(rates,.25)),weakest_quartile_mean=float(np.sort(rates)[:11].mean()))
         stats[arm]=result
     for candidate,control in [('A','V441'),('B','A'),('C','A'),('C','B'),('A','V34'),('B','V34'),('C','V34')]:
         row={}
         for scope in ['lumbar','full']:
-            values=[];den=[];gain=damage=old=0
+            values=[];den=[];gain=damage=old=0;units=[]
             for c in ids:
                 local,lum=correct[c];mask=lum if scope=='lumbar' else np.ones_like(lum)
                 a=local[candidate]&mask;b=local[control]&mask
-                gain+=int((a&~b).sum());damage+=int((b&~a).sum());old+=int(b.sum())
+                gi=int((a&~b).sum());di=int((b&~a).sum())
+                gain+=gi;damage+=di;old+=int(b.sum())
+                units.append(dict(anatomy=c,gained=gi,damaged=di,old_correct=int(b.sum()),new_correct=int(a.sum()),den=int(mask.sum())))
                 values.append(int(a.sum())-int(b.sum()));den.append(int(mask.sum()))
             values=np.array(values);den=np.array(den)
             ci=np.quantile(values[g].sum(1)/den[g].sum(1),[.025,.975])
             assert gain-damage==values.sum()
+            unit_deltas[candidate+' minus '+control+' '+scope]=units
             row[scope]=dict(gains=gain,damage=damage,net=int(values.sum()),retained=old-damage,retention=(old-damage)/max(1,old),
                 difference=float(values.sum()/den.sum()),CI=ci.tolist(),macro_difference=float((values/den).mean()),
                 macro_CI=np.quantile((values/den)[g].mean(1),[.025,.975]).tolist(),improved=int((values>0).sum()),worse=int((values<0).sum()),
@@ -68,6 +73,7 @@ def main():
     assert sum(int((x['V34']&lum).sum()) for x,lum in correct.values())==23272
     assert sum(int((x['V441']&lum).sum()) for x,lum in correct.values())==15553
     save(ROOT/'per_anatomy.json',cases)
+    save(ROOT/'paired_per_anatomy.json',unit_deltas)
     cost={arm:dict(parameters=cards[0,arm]['parameters'],fits=5,updates=sum(cards[f,arm]['updates'] for f in range(5)),seconds=sum(cards[f,arm]['seconds'] for f in range(5))) for arm in ['B','C']}
     save(CODE/'aggregate.json',dict(arms=stats,contrasts=deltas,training=cost,bootstrap_draws=10000,denominators=[28138,82788],anatomies=44))
     with (CODE/'stages.csv').open('w') as file:
