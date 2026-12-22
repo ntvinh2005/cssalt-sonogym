@@ -15,8 +15,15 @@ def main(f):
         torch.manual_seed(SEED+f);np.random.seed(SEED+f)
         model=MaskNet(arm=='C').cuda()
         opt=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'],weight_decay=cfg['weight_decay'])
-        best=(-1,-1);history=[];updates=0;begin=time.monotonic()
-        for epoch in range(1,cfg['epochs']+1):
+        best=(-1,-1);history=[];updates=0;begin=time.monotonic();first_epoch=1
+        if (dest/'resume.pt').exists():
+            state=torch.load(dest/'resume.pt',weights_only=False)
+            model.load_state_dict(state['model']);opt.load_state_dict(state['optimizer'])
+            history=state['history'];updates=state['updates'];best=state['best'];chosen=state['chosen']
+            first_epoch=state['epoch']+1
+            torch.set_rng_state(state['torch_rng'].cpu());np.random.set_state(state['numpy_rng'])
+            torch.cuda.set_rng_state_all(state['cuda_rng'])
+        for epoch in range(first_epoch,cfg['epochs']+1):
             model.train();loss_sum={};norm_sum=0;exposure=0;task_grads={};class_exposure=np.zeros(5,np.int64)
             for c in np.random.permutation(fold['fit']):
                 a,lab,x,card=scene(f,c)
@@ -52,6 +59,10 @@ def main(f):
             history.append(dict(epoch=epoch,updates=updates,exposure=exposure,gradient_norm=norm_sum/len(fold['fit']),
                 losses={k:v/len(fold['fit']) for k,v in loss_sum.items()},task_gradient_norms=task_grads,class_exposure=class_exposure.tolist(),validation_joint=joint,validation_part_F1=current[1],selected=chosen))
             save(dest/'history.json',history)
+            torch.save(dict(model=model.state_dict(),optimizer=opt.state_dict(),history=history,updates=updates,
+                epoch=epoch,best=best,chosen=chosen,torch_rng=torch.get_rng_state(),numpy_rng=np.random.get_state(),
+                cuda_rng=torch.cuda.get_rng_state_all()),dest/'resume.tmp')
+            (dest/'resume.tmp').replace(dest/'resume.pt')
             print('Mask fit',f,arm,epoch,joint,current[1],chosen,flush=True)
         model.load_state_dict(torch.load(dest/'checkpoint.pt',weights_only=True));model.eval()
         for c in fold['test']:
