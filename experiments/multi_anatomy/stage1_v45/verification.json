@@ -1,0 +1,29 @@
+{
+  "B": {
+    "disconnected_same_mask": true,
+    "adjacent_separated": true,
+    "nonempty_masks": 2,
+    "part_accuracy": 1.0,
+    "points": 160,
+    "loss": 0.0017380488570779562,
+    "updates": 400,
+    "permutation_delta": 0.0
+  },
+  "C": {
+    "disconnected_same_mask": true,
+    "adjacent_separated": true,
+    "nonempty_masks": 2,
+    "part_accuracy": 1.0,
+    "points": 160,
+    "loss": 0.0017102936981245875,
+    "updates": 400,
+    "permutation_delta": 0.0
+  },
+  "geometry": {
+    "L5": 5,
+    "adjacent": 4,
+    "sacrum_part": 3,
+    "side_sign": true,
+    "missing_sacrum_abstains": true
+  }
+}
