@@ -6,3 +6,8 @@ Inspect squeue -u "$USER" and sacct -j JOBID before resuming. Logs are $p/JOBID.
 CPU replay command: sbatch -J sf431cpu --time=00:10:00 "$d/job.sh" audit
 First GPU gate: sbatch --gpus=l4:1 -J sf431check "$d/job.sh" checks
 Use a single pilot lane. Never rerun a completed fit.
+
+Neutrality and gradients passed in 56290868. Real 56290882 started with the frozen 7dd1b93 policy.
+Tiny 56290978 missed SP despite no conflicting encoder inputs. Preserve fixed sample and continue with cosine decay, conditional auxiliary only on failure.
+Commands after GPU checks, one job per lane: sbatch --gpus=l4:1 "$d/job.sh" real 43043 tracked direct
+and sbatch --gpus=l4:1 "$d/job.sh" tiny then sbatch --gpus=l4:1 "$d/job.sh" stages.
