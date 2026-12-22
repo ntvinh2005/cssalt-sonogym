@@ -17,6 +17,8 @@ from .sweep import events
 
 
 ARMS = ("wide_replay", "mixed_f")
+COMPLETE_FRAMES = dict(zip(PROTOCOLS, (2353, 2031, 1323), strict=True))
+TRACKED_FRAMES = dict(zip(PROTOCOLS, (1304, 1323, 444), strict=True))
 
 
 def archive_controls(path):
@@ -39,10 +41,57 @@ def archive_controls(path):
                     for key, people in aggregate.items() if key[0] in names}
 
 
+def physical_reference_hits(trace, indices, decision, cutoff):
+    """Keep identities of reference pixels reached by any admitted 1-mm prediction."""
+    depth, mass, none = (x.numpy() for x in decision)
+    view = trace.valid.numpy()[np.clip(depth, 0, 199), np.arange(150)]
+    admitted = view & (depth >= 0) & (depth < 200) & (mass > none) & (mass >= np.float32(cutoff))
+    accepted = np.zeros((trace.ref_frames, 150), dtype=bool)
+    accepted[indices] = admitted
+    depths = np.full(accepted.shape, -1, np.int16)
+    depths[indices] = depth
+    links = trace.ray.numpy()
+    bins = depths.ravel()[links]
+    supported = (bins >= trace.lower.numpy()) & (bins <= trace.upper.numpy()) & accepted.ravel()[links]
+    return supported.any(axis=1)
+
+
+def summarize_fits(fits):
+    summary = {}
+    for arm in ARMS:
+        rows = [value for (key, _), value in fits.items() if key == arm]
+        if not rows:
+            continue
+        curves = defaultdict(list)
+        for fit in rows:
+            for epoch in fit["history"]:
+                curves[epoch["epoch"]].append(epoch)
+        by_epoch = []
+        for epoch, entries in sorted(curves.items()):
+            by_epoch.append(dict(epoch=epoch, fits=len(entries),
+                                 calibration_f1_median=float(np.median([x["exact"][1] for x in entries])),
+                                 losses_median={term: float(np.median([x["losses"][term] for x in entries]))
+                                                for term in sorted(entries[0]["losses"])}))
+        normals = [r["gradient_checks_first_window"] for r in rows if r["gradient_checks_first_window"]]
+        gradient_medians = ({key: np.median(np.stack([x[key] for x in normals]), axis=0).tolist()
+                             for key in sorted(normals[0])} if normals else {})
+        summary[arm] = dict(parameters=sorted({x["parameters"] for x in rows}),
+                            trainable_parameters=sorted({x["trainable_parameters"] for x in rows}),
+                            completed_updates=sum(r["updates"] for r in rows),
+                            selected_epochs=dict(sorted(Counter(r["selected_epoch"] for r in rows).items())),
+                            median_first_window_CNN_gradients=gradient_medians,
+                            maximum_allocated_bytes=max(r["peak_allocated_bytes"] for r in rows),
+                            initial_sha256=sorted({x["initial_sha256"] for x in rows}),
+                            checkpoint_sha256=sorted(x["checkpoint_sha256"] for x in rows),
+                            epoch_curves=by_epoch)
+    return summary
+
+
 def verified_entries(results, rescoring):
     scope = {}
     counts = {}
     fallbacks = Counter()
+    reference_hits = {}
     totals = defaultdict(lambda: np.zeros(4, dtype=np.int64))
     fits = {}
     for arm in ARMS:
@@ -79,6 +128,11 @@ def verified_entries(results, rescoring):
                         matched = events(scan["trace"], indices, *decision)
                         np.testing.assert_array_equal(matched.counts(row["cutoff"]), row["counts"])
                         np.testing.assert_array_equal(matched.counts(row["protocol_cutoff"]), row["protocol_counts"])
+                        if arm == "mixed_f" and row["mode"] in ("paired_tracked", "paired_tracked_2d"):
+                            point_hit = physical_reference_hits(scan["trace"], indices, decision, row["cutoff"])
+                            if int(point_hit.sum()) != row["counts"][2]:
+                                raise ValueError("Reference-level masks diverge from directional scorer")
+                            reference_hits[key] = point_hit
                     if (arm, key) in scope:
                         raise ValueError("Duplicate evaluated outer scan")
                     scope[arm, key] = tuple(frame.tolist())
@@ -108,9 +162,31 @@ def verified_entries(results, rescoring):
             totals[arm, subject, protocol, mode] += counts[arm, key]
     shared_frames = {p: {mode: sum(len(scope_a[key]) for key in common if key[2:] == (p, mode))
                          for mode in ("complete", "paired_tracked", "fallback")} for p in PROTOCOLS}
+    paired_folds = len({key[0] for key in common if key[3] == "complete"})
+    if paired_folds == 9:
+        for p, row in shared_frames.items():
+            if row != dict(complete=COMPLETE_FRAMES[p], paired_tracked=TRACKED_FRAMES[p],
+                           fallback=COMPLETE_FRAMES[p]-TRACKED_FRAMES[p]):
+                raise ValueError("Nine evaluated folds did not include the exact preselected coverage")
+    recovered = defaultdict(Counter)
+    for key, after in reference_hits.items():
+        subject, scan, protocol, mode = key
+        if mode != "paired_tracked":
+            continue
+        comparison = (subject, scan, protocol, "paired_tracked_2d")
+        if scope_b[key] != scope_b[comparison]:
+            raise ValueError("The context comparison saw different frame IDs")
+        before = reference_hits[comparison]
+        gain, damage = int((~before & after).sum()), int((before & ~after).sum())
+        new, old = counts["mixed_f", key], counts["mixed_f", comparison]
+        if int(after.sum() - before.sum()) != gain - damage:
+            raise ValueError("Reference gains minus losses must explain the matched difference")
+        recovered[protocol].update(reference_points=new[3], gained=gain, damaged=damage,
+                                   retained=int((before & after).sum()),
+                                   new_false_positives=new[0]-new[1], old_false_positives=old[0]-old[1])
     audit = dict(paired_fits=len(matched), fits={a: sum(x[0] == a for x in fits) for a in ARMS},
                  evaluated_folds={a: len({key[0] for x, key in scope if x == a}) for a in ARMS},
-                 paired_evaluated_folds=len({key[0] for key in common if key[3] == "complete"}),
+                 paired_evaluated_folds=paired_folds,
                  matched_frames=shared_frames,
                  unmatched_scan_views={ARMS[0]: len(set(scope_a) - common), ARMS[1]: len(set(scope_b) - common)},
                  missing_calibration_protocol_scans={a: {p: fallbacks[a, p] for p in PROTOCOLS} for a in ARMS},
@@ -119,7 +195,10 @@ def verified_entries(results, rescoring):
                  real_centers={a: sum(r["real_centers"] for (x, _), r in fits.items() if a == x) for a in ARMS},
                  cutoffs={a: sorted(r["exact"][0] for (x, _), r in fits.items() if a == x) for a in ARMS},
                  fits_with_cutoff_gt_0_90={a: sum(r["exact"][0] > .9 for (x, _), r in fits.items() if a == x) for a in ARMS})
-    return totals, audit
+    for stats in recovered.values():
+        stats["net_reference_recovery"] = stats["gained"] - stats["damaged"]
+        stats["false_positive_change"] = stats["new_false_positives"] - stats["old_false_positives"]
+    return totals, audit, dict(recovered), summarize_fits(fits)
 
 
 def inferential(a, b, rng):
@@ -143,7 +222,7 @@ def report(args):
         torch.set_num_threads(2)
         _, scans = read_scans(args, torch.device("cpu"))
         rescoring = {s["entry"]["scan"]: s for s in scans}
-    totals, ledger = verified_entries(args.results, rescoring)
+    totals, ledger, recovered, training = verified_entries(args.results, rescoring)
     ledger["fresh_physical_rescoring"] = bool(rescoring) and bool(totals)
     output = {}
     historical = {}
@@ -168,7 +247,15 @@ def report(args):
             if mode == "paired_tracked":
                 f2 = np.stack([ratios(totals["mixed_f", who, protocol, "paired_tracked_2d"]) for who in people])
                 output[protocol]["paired_context_vs_2d"] = inferential(f2, b, rng)
+    input_receipt = args.results / "input_receipt_private.json"
+    inputs = {}
+    if input_receipt.exists():
+        receipt = json.loads(input_receipt.read_text())
+        inputs = dict(protocol_sha256=receipt["protocol_sha256"],
+                      active_code_sha256={k: x["sha256"] for k, x in receipt["active_code"].items()})
     result = dict(pairs=output, archive=baselines, descriptive_archived_contrasts=historical, ledger=ledger,
+                  context_reference_recovery=recovered,
+                  training=training, inputs=inputs,
                   notes=["Numbers per protocol are subject-macro unless labeled pooled",
                          "Archived controls are saved-score replay, with no new fit or inference",
                          "Raw sign-flip p across real endpoints awaits campaign Holm adjustment"])

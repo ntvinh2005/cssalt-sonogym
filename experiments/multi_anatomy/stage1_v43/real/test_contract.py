@@ -9,6 +9,7 @@ from scipy.spatial.transform import Rotation
 
 from engine import THRESHOLDS, TraceGeometry, categorical_loss
 from .cohort import rebase
+from .report import physical_reference_hits
 from .sweep import Events, events, select
 from .train import real_trace
 
@@ -48,6 +49,9 @@ class RealContract(unittest.TestCase):
         none = torch.rand((len(indices), 150), generator=generator)
         e = events(trace, indices, depth, mass, none)
         np.testing.assert_array_equal(e.counts(THRESHOLDS), trace.evaluate(indices, depth, mass, none))
+        for cutoff in THRESHOLDS:
+            recovered = physical_reference_hits(trace, indices, (depth, mass, none), cutoff)
+            self.assertEqual(recovered.sum(), e.counts(cutoff)[2])
 
     def test_exact_search_can_select_above_legacy_grid(self):
         t = Events(np.array([.91, .95], dtype=np.float32), np.array([.95], dtype=np.float32),
