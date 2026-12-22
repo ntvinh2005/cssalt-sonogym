@@ -12,7 +12,7 @@ def save_actor(f,arm,c,a,level,receipt):
     save(d/(c+'.json'),dict(prediction=digest(d/(c+'.npz')),**receipt))
 
 def instance_counts(a,level,lab):
-    group=a.get('group',a.get('membership'))
+    group=np.where(level>0,level,-1) if 'incumbent_levels' in a else a['group']
     known=(lab['part']>=0)&(lab['part']<5)
     truth=lab['owner']
     ids=np.unique(truth[(lab['part']<3)&known&(truth>0)])
