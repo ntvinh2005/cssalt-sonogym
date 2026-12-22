@@ -71,10 +71,10 @@ def main():
     cost={arm:dict(parameters=cards[0,arm]['parameters'],fits=5,updates=sum(cards[f,arm]['updates'] for f in range(5)),seconds=sum(cards[f,arm]['seconds'] for f in range(5))) for arm in ['B','C']}
     save(CODE/'aggregate.json',dict(arms=stats,contrasts=deltas,training=cost,bootstrap_draws=10000,denominators=[28138,82788],anatomies=44))
     with (CODE/'stages.csv').open('w') as file:
-        w=csv.writer(file);w.writerow(['arm','domain','den','measured','part','part_side','joint','unnumbered','missing','part_error','side_error','wrong_level'])
+        w=csv.writer(file);w.writerow(['arm','domain','den','measured','part','part_side','joint','unnumbered','missing','part_error','side_error','wrong_level','unnumbered_after_part_side'])
         for arm,v in stats.items():
             for domain in ['lumbar','full']:
-                r=v[domain]['counts'];w.writerow([arm,domain,*[r[k] for k in ['den','measured','part_correct','side_correct_after_part','joint','measured_unnumbered','missing','part_error','side_error','wrong_level']]])
+                r=v[domain]['counts'];w.writerow([arm,domain,*[r[k] for k in ['den','measured','part_correct','side_correct_after_part','joint','measured_unnumbered','missing','part_error','side_error','wrong_level','unnumbered_after_part_side']]])
     stage_intervals(cases,ids,g)
     print('Completed five-fold scoring',[(a,s['lumbar']['counts']['joint']) for a,s in stats.items()],flush=True)
 def stage_intervals(cases,ids,g):
