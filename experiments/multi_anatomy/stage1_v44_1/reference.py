@@ -15,12 +15,15 @@ def main():
         vol=np.asarray(g.sim.dataobj,dtype=np.uint8);bound=np.array(vol.shape)-1
         poses=source.read_jsonl(ras/'privileged/annotations.jsonl')
         raw=np.load(ras/'privileged/raw_labels.npz')['raw_labels']
-        iface=[]
+        iface=[];first=None;max_shift=max_rotation=0.
         for (meta,image,snap),priv,plane in zip(public_frames(ras/'public'),poses,raw,strict=True):
             assert all(meta[k]==priv[k] for k in ('frame_sequence','frame_sha256','session_id'))
             rot=np.asarray(snap.rotation)@np.asarray(priv['human_to_ee_rotation_columns']).T
             off=np.asarray(snap.position_mm)-rot@(1000*np.asarray(priv['human_to_ee_position_m']))
-            if meta['frame_sequence']==0:first=(rot,off)
+            if first is None:first=(rot,off)
+            shift=np.linalg.norm(off-first[1]);rotation_error=np.linalg.norm(rot-first[0])
+            assert shift<=.02 and rotation_error<=1e-5, 'Patient-to-base transform drift'
+            max_shift=max(max_shift,float(shift));max_rotation=max(max_rotation,float(rotation_error))
             if 'lane_id' not in meta:continue
             basis=rot.T@np.asarray(snap.rotation)
             origin=(np.asarray(snap.image_origin_mm)-off)@rot
@@ -53,7 +56,7 @@ def main():
         native,_=g.native(raw,rec.fuse(raw,1.5),dict(raw_to_fused=obs['raw_to_fused']))
         labels=arrays(folder/'reference.npz')
         native_delta={k:int(np.count_nonzero(native[k]!=v)) for k,v in labels.items() if k!='vertex'}
-        checks[c]=dict(fixed_equal=all(np.array_equal(v,old[k]) for k,v in ref.items()),native_differences=native_delta,bins=len(k))
+        checks[c]=dict(fixed_equal=all(np.array_equal(v,old[k]) for k,v in ref.items()),native_differences=native_delta,bins=len(k),max_shift_mm=max_shift,max_rotation_error=max_rotation)
         np.savez_compressed(folder/'fixed-exact.npz',**ref)
         np.savez_compressed(folder/'native-exact.npz',vertex=obs['vertex'],**{k:native[k] for k in native_delta})
         a=arrays(folder/'frozen-policy.npz');obs=arrays(folder/'D0.npz')
