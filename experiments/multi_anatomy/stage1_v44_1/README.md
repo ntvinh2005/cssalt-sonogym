@@ -32,11 +32,13 @@ e=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$c" "$j" transfer)
 f=$(sbatch --parsable --dependency=afterok:"$e" "$j" reference)
 g=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$f" "$j" surface_fit)
 g2=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$d" "$j" surface_fit reverse)
-h=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$d":"$g":"$g2" "$j" composed)
+r1=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$f":"$g2" "$j" refit exact 0 1 2)
+r2=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$f":"$g" "$j" refit exact 3 4)
+h=$(sbatch --parsable --gpus=l4:1 --dependency=afterok:"$r1":"$r2" "$j" composed)
 last=$(sbatch --parsable --dependency=afterok:"$h" "$j" reporting)
 # Khi job cuối kết thúc thành công, tạo phụ lục và sổ tài nguyên.
 python3 experiments/multi_anatomy/stage1_v44_1/appendix.py
-SLURM_JOB_ID=metadata bash "$j" receipts "$a" "$b" "$c" "$d" "$e" "$f" "$g" "$g2" "$h" "$last"
+SLURM_JOB_ID=metadata bash "$j" receipts "$a" "$b" "$c" "$d" "$e" "$f" "$g" "$g2" "$r1" "$r2" "$h" "$last"
 ```
 
 ## Đọc các chỉ số
