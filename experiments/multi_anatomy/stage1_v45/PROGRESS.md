@@ -21,3 +21,24 @@ or absolute PointNet labels; V42 learned fragment relations; V43/V43.1/V44
 used parallel task heads followed by discrete group construction.
 V44.1 transferred Dual-trained semantics to F7. V45 A fixes this domain mismatch.
 B/C directly predict whole-vertebra masks with permutation-invariant fitting.
+
+Verification passed B and C at 400 updates on 160 training-only synthetic points.
+Both emitted two masks, united disconnected regions, separated the adjacent owner,
+and classified parts with 100% accuracy. Query permutation changed loss by zero.
+The initial attention query initialization failed mask separation. Orthogonal
+queries with smaller common context repaired this on the same set.
+Verification ran as step 56450688.1 inside an existing allocation, using its
+otherwise unused CPU and assigned L4. No third GPU allocation was made.
+The first step lacked SLURM_SUBMIT_DIR and exited before fitting; the second passed.
+A redundant pending verification job 56451114 was cancelled after the passing
+receipt, and dependent jobs were routed to the existing verified result.
+
+Two preparation jobs originally failed because the reused full F7 directory had
+test outputs but no validation outputs. Frozen inference now fills those outputs.
+The completed full checkpoints were preserved and were never re-fitted.
+
+Active lane chains
+- 56450391 -> 56451000 -> 56467178 -> 56467186
+- 56450688 -> 56451001 -> 56467179
+
+Resume with the failed stage only. Do not resubmit live jobs.
