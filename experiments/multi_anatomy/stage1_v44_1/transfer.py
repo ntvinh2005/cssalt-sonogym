@@ -4,11 +4,11 @@ from .prepare import pack
 from workflows.multi_anatomy import stage1_model_a_v2_actor as ma
 from workflows.multi_anatomy import stage1_landmark_v26 as v26
 from workflows.multi_anatomy import stage1_landmark_v31_actor as v31
-from workflows.multi_anatomy.stage1_landmark_v31_side import frame_controls
+
 from workflows.multi_anatomy.stage1_landmark_v34_repair import generate,read_map
 from workflows.multi_anatomy.stage1_landmark_v17_data import measured
 from functools import lru_cache
-from collections import Counter
+
 
 @lru_cache(None)
 def weights():
@@ -41,7 +41,12 @@ def donor(obs,name,stage):
         else:
             key={'JLong-S1':'JLong','Primary-S1':'Primary','E3-S1':'E3'}[name]
             model=models[key]
-            src=prediction(geom,split,model,next(model.parameters()).device)
+            old_precision=torch.get_float32_matmul_precision()
+            try:
+                if key=='Primary':torch.set_float32_matmul_precision('high')
+                src=prediction(geom,split,model,next(model.parameters()).device)
+            finally:
+                torch.set_float32_matmul_precision(old_precision)
             prob,embed=src['probability'],src['embedding']
         pred=v31.decode_scene(DATA,SHARED/'sonogym-v31','final',obs['xyz'],ix,prob,embed)
     prior=sealed(SHARED/('sonogym-v30/e0_offsets' if d0 else 'sonogym-v29/priors')/'final.json')
@@ -89,7 +94,7 @@ def main():
         original=read_map(SHARED/'sonogym-v34/repair/actors/final'/c/'Repair.npz')[0]['levels'][0]
         diff['final_mismatch']=int(np.count_nonzero(original!=a['levels']))
         parity[c]=diff
-        save(ROOT/'donor-parity.json',parity)
+        save(ROOT/'final-parity.json',parity)
         print('Archived donor parity',len(parity),diff['final_mismatch'],flush=True)
     result={}
     for c in sorted(m['cases']):
