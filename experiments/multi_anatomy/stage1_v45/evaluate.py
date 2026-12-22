@@ -16,7 +16,8 @@ def instance_counts(a,level,lab):
     known=(lab['part']>=0)&(lab['part']<5)
     truth=lab['owner']
     ids=np.unique(truth[(lab['part']<3)&known&(truth>0)])
-    groups=np.unique(group[group>=0])
+    all_groups=np.unique(group[group>=0])
+    groups=np.unique(group[known&(group>=0)])
     iou=np.zeros((len(groups),len(ids)))
     for i,k in enumerate(groups):
         p=(group==k)&known
@@ -25,7 +26,7 @@ def instance_counts(a,level,lab):
             iou[i,j]=(p&gt).sum()/max(1,(p|gt).sum())
     matched=linear_sum_assignment(-iou) if iou.size else ([],[])
     vals=iou[matched] if iou.size else np.array([])
-    return dict(iou_sum=float(vals.sum()),reference=len(ids),predicted=len(groups),
+    return dict(iou_sum=float(vals.sum()),reference=len(ids),predicted=len(groups),unsupported_queries=len(all_groups)-len(groups),
         at50=int((vals>=.5).sum()),at75=int((vals>=.75).sum()))
 
 def metrics(f,c,a,levels):
