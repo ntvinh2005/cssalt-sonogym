@@ -58,7 +58,7 @@ def paired_diff(x,y,n,g):
 def main():
     bank,m=inventory();cases=read(ROOT/'shared.json')
     card=sealed(SHARED/'sonogym-v34/repair/actor_seal.json')
-    grouped={};masks={};agg={};delta={}
+    grouped={};masks={};agg={};delta={};donor_effect={}
     for f in range(5):
         d=read(ROOT/'canonical/dual'/f'fold-{f}'/'score.json')
         composite=read(ROOT/'composed'/str(f)/'score.json')
@@ -73,7 +73,12 @@ def main():
                     cases[c][key]=measure(a,level,ref,rows(model_raw(obs),bank.public(c)[1]),bank._labels(c)['target'])
                 extras[key],local[key]=extra(a,level,ref)
                 assert local[key][ref['part']<3].sum()==cases[c][key]['scopes']['lumbar']['joint']
-            grouped[c]=extras;masks[c]=(local,ref['part']<3)
+            trunk=Path(card['maps'][c]).parents[1].name
+            before=read_map(SHARED/'sonogym-v32/inventory'/trunk/c/'E0-S1.npz')[0]
+            old=score.evidence(dict(before,xyz=before['xyz_mm']),before['levels'][0],ref)[2]
+            lum=ref['part']<3;new=local['V34']
+            donor_effect[c]=[int((old&lum).sum()),int((new&lum).sum()),int((new&~old&lum).sum()),int((old&~new&lum).sum()),int(lum.sum())]
+            grouped[c]=extras;masks[c]=(local,lum)
     keys=sorted(next(iter(cases.values())))
     ids=sorted(cases);sample=np.random.default_rng(61).integers(len(ids),size=(10000,len(ids)))
     for k in keys:agg[k]=describe([cases[c][k] for c in ids],[grouped[c][k] for c in ids])
@@ -106,5 +111,8 @@ def main():
                   additional33={'frozen-transfer':[quantities(tr[c],e) for c,e in zip(sorted(tr),ext,strict=True)]}),sample)
     result=dict(shared=agg,contrasts=delta,expansion=expansion,
         shared_anatomies=len(ids),added_anatomies=len(tr),bootstrap_seed=61,bootstrap_draws=10000)
+    old,new,gain,damage,den=np.array([donor_effect[c] for c in ids]).T
+    assert new.sum()-old.sum()==gain.sum()-damage.sum()
+    result['historical_final_donor_effect']=dict(before=int(old.sum()),after=int(new.sum()),gains=int(gain.sum()),losses=int(damage.sum()),**paired_diff(new,old,den,sample))
     save(OUT/'aggregate.json',result)
 if __name__=='__main__':main()
