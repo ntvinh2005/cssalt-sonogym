@@ -1,0 +1,12 @@
+{
+ "base":"1e64f80c727a460b05a8b816d06e75353e5176e8",
+ "seed":43043,"offset_per_fold":1009,
+ "pool":"All V4 fit-role cases with verified captures, >=32 frames, >=2 lanes, passing same-ray supervision and provenance. Exclude historical held and reserve. Freeze manifest sha256 before fitting.",
+ "source":"TotalSegmentator v2.0.1, local assets only. Distinct study and geometry, no patient crosswalk.",
+ "simulation":"5 V43.1 roles. Corresponding training-only Wide from V43.1 F at 43043, selected by inner validation only. Other weights initialized from seed. Two 32-frame windows per update from one anatomy. One rare-part rotation, one natural.",
+ "architecture":"K3, 2mm sparse cells, 16 local spatial regions, up to 512 masked full-sweep B-mode regions. Two global blocks and four task branches, 64 channels 4 heads, one gated task exchange. Single offline policy.",
+ "schedule":"AdamW 3e-5 Wide, 3e-4 new, decay .0001, norm clip 1, BF16, 5% warmup, cosine to 5% floor. 3200 updates. Validate all inner sweeps every 800 updates. Stop after two consecutive non-improvements. Continue once to 6400 only if 3200 beats 2400 by at least 1 point joint with nondecreasing four-part F1. Selection by joint then macro part F1 then earliest, requiring all classes and nonzero numbering.",
+ "real":"9 V43 LOSO folds. Fold modulo 5 picks V44 simulator model. Matched V43.1 real exposures (384 x 4 centers, 64 simulator frames per update), eight calibrations. Tracked centers half direct half corrected, untracked direct. Archived eligibility. Select exact shared cutoff on calibration only, mean across available protocols and ties nearest .45 then lower, earliest epoch. No protocol switching.",
+ "scoring":"V43 physical matching at 2 mm and fixed .45 simulator operating point. 28138 lumbar and 82788 full. Compare F 43043 vs V43.1 F 43043, A and V34. 1mm real vs matched Wide. Paired percentile intervals using 10000 resamples over anatomy or person. No independent claims.",
+ "targets":[23918,0.99,232,0.75,0.73],"policy":"Require historical guards. No automatic promotion."
+}
