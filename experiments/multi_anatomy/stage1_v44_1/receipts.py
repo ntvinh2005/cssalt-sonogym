@@ -2,7 +2,7 @@
 from .common import *
 from collections import Counter
 from datetime import datetime
-import csv,sys,subprocess
+import csv,sys,subprocess,re
 
 DEST=Path(__file__).parent
 def scheduler(jobs):
@@ -17,6 +17,11 @@ def scheduler(jobs):
         if hours:
             for edge,delta in [('Start',1),('End',-1)]:
                 events.append((datetime.fromisoformat(r[edge]),delta,delta*cpus,delta*gpus))
+        log=ROOT/(r['JobIDRaw']+'.log')
+        if log.exists():
+            first=log.open().readline().split()
+            if len(first)>=3 and re.fullmatch('[a-f0-9]{40}',first[0]) and first[1]==r['JobIDRaw']:
+                r.update(source_revision=first[0],stage=' '.join(first[2:]),log_sha256=digest(log))
         records.append(r)
     assert set(jobs)=={r['JobIDRaw'] for r in records}
     g=c=pc=pg=0
@@ -35,7 +40,10 @@ def main():
     native=Counter()
     for v in b.values():native.update(v['native_differences'])
     audit=dict(replay_cases=44,replayed_joint=23272,transfer_archive_cases=dict(cases),transfer_archive_mismatches=dict(mismatches),
-        physically_rebuilt_references=len(b),identical_initial_fixed=sum(v['fixed_equal'] for v in b.values()),native_label_differences=dict(native))
+        physically_rebuilt_references=len(b),identical_initial_fixed=sum(v['fixed_equal'] for v in b.values()),native_label_differences=dict(native),
+        max_transform_shift_mm=max(v['max_shift_mm'] for v in b.values()),
+        max_transform_rotation_error=max(v['max_rotation_error'] for v in b.values()),
+        canonical_training_reference_hash=digest(ROOT/'verified-reference.json'))
     checkpoints=[];folds=[]
     for i in range(5):
         root=ROOT/'canonical/dual'/f'fold-{i}'
