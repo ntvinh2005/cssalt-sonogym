@@ -1,5 +1,6 @@
 """Refit the original 23,570-weight surface model, with spatial lanes inside fitting roles."""
 from .common import *
+from .prepare import pack,rec
 from workflows.multi_anatomy.stage1_learned_surface import SurfaceUNet,decode,performance,IGNORE
 from workflows.multi_anatomy.stage1_learned_labels import lane_roles
 from torch.nn import functional as F
@@ -82,7 +83,8 @@ def main():
             x,pose=bank.public(c);gt=bank._labels(c)['target']
             r,s,n=outputs(torch.from_numpy(np.array(x)))
             accepted=np.where((s>=threshold)&(s>n),r,255).astype(np.uint8)
-            np.savez_compressed(dst/(c+'.npz'),surface=accepted)
+            obs=pack(rec.raw_cloud(pose,(r,s,n),threshold,rec.configuration()))
+            np.savez_compressed(dst/(c+'.npz'),surface=accepted,**obs)
             z=score.surface_outcomes(gt,np.stack([accepted,accepted,np.ones_like(accepted)],-1))
             res[c]=[z[k] for k in ('context_accepted_within_1mm','context_qualified_accepted','context_references_within_1mm','references')]
         assert set(actual)<=set(fit)

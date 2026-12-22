@@ -38,6 +38,8 @@ def common_actors(bank,folder,case,fold):
         yield key,a,a['levels']
     a=arrays(ROOT/'dual'/f'fold-{fold}'/f'{case}.npz')
     yield 'dual-expanded',a,a['incumbent_levels']
+    a=arrays(ROOT/'composed'/str(fold)/f'{case}.npz')
+    yield 'refit-composed',a,a['incumbent_levels']
 
 def describe(rows,extended):
     out=summary(rows)
@@ -58,8 +60,10 @@ def main():
     grouped={};masks={};agg={};delta={}
     for f in range(5):
         d=read(ROOT/'dual'/f'fold-{f}'/'score.json')
+        composite=read(ROOT/'composed'/str(f)/'score.json')
         for c,r in d.items():
             cases[c]['dual-expanded']=r
+            cases[c]['refit-composed']=composite[c]
             ref=score.verified_arrays(DATA/'stage1-model-b-v17-20261211/evaluation'/f'{c}.npz','reference_sha256')[0]
             local={};extras={}
             for key,a,level in common_actors(bank,card,c,f):
