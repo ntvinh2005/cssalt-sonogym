@@ -3,7 +3,7 @@
 #SBATCH --partition=hpg-turin
 #SBATCH --cpus-per-task=2
 #SBATCH --gpus=l4:1
-#SBATCH --mem=30G
+#SBATCH --mem=18G
 #SBATCH --time=06:00:00
 #SBATCH --output=artifacts/stage1-v44/%j.log
 set -euo pipefail
