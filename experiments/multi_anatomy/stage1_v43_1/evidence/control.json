@@ -1,0 +1,104 @@
+{
+  "classes": {
+    "confusion": [
+      [
+        1822,
+        0,
+        0,
+        459,
+        417
+      ],
+      [
+        516,
+        0,
+        0,
+        362,
+        140
+      ],
+      [
+        573,
+        0,
+        0,
+        1377,
+        420
+      ],
+      [
+        933,
+        0,
+        0,
+        8687,
+        882
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "f1": [
+      0.5570162029960257,
+      0.0,
+      0.0,
+      0.8123626502080703,
+      0.0
+    ],
+    "precision": [
+      0.47398543184183145,
+      0.0,
+      0.0,
+      0.7980707395498392,
+      0.0
+    ],
+    "pred": [
+      3844,
+      0,
+      0,
+      10885,
+      1859
+    ],
+    "recall": [
+      0.6753150481838399,
+      0.0,
+      0.0,
+      0.8271757760426586,
+      0.0
+    ],
+    "support": [
+      2698,
+      1018,
+      2370,
+      10502,
+      0
+    ]
+  },
+  "counts": {
+    "accepted": 691122,
+    "anchors": 9,
+    "common_support": 5188,
+    "damage_off_support": 0,
+    "damage_on_shared_support": 0,
+    "damaged": 0,
+    "den": 6086,
+    "gained": 0,
+    "joint": 705,
+    "measured": 5188,
+    "measured_unnumbered": 2884,
+    "missing": 898,
+    "numbered": 21673,
+    "numbering_correct_after_side": 705,
+    "part_correct": 1822,
+    "part_error": 3366,
+    "retained": 705,
+    "side_correct_after_part": 1760,
+    "side_error": 62,
+    "sweeps": 9,
+    "unnumbered_after_part_side": 349,
+    "wrong_level": 706
+  },
+  "eligible": false,
+  "epoch": 18,
+  "hash": "90d2a5dbe53e4ae342105d144a5816a70f4eff45dc05563ec243e61765c11448",
+  "macro": 0.342344713301024
+}
