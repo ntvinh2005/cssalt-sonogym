@@ -8,6 +8,8 @@ from workflows.multi_anatomy import stage1_landmark_v31_actor as v31
 from workflows.multi_anatomy.stage1_landmark_v34_repair import generate,read_map
 from workflows.multi_anatomy.stage1_landmark_v17_data import measured
 from functools import lru_cache
+from workflows.multi_anatomy import stage1_landmark_v27 as expanded
+from workflows.multi_anatomy.stage1_landmark_v34_repair import proposes
 
 
 @lru_cache(None)
@@ -23,6 +25,25 @@ def weights():
     jh=load_joint(Path(j0['checkpoint']),device)
     models['Primary']=v26.network(Path(state['models']['E3']['path']),state['models']['E3']['sha256'],torch.device('cuda'))
     return split,models,jh,ma.load_head(directory,'hard')
+
+def expanded_decision(pred,obs,graph,decision,stage):
+    setup,_,_,solver,_,penalty=context(DATA,stage)
+    n=ma.Numbering(ma.measurement(pred,model_raw(obs),obs['raw_to_fused'])[2],setup['prior'],*ma.config())
+    cfg=read(expanded.PROTOCOL)
+    attempts=sealed(SHARED/'sonogym-v27/method_lock.json')['attempts']['final']['attempts']
+    assert attempts==cfg['initial_attempts']
+    # Both V27 and V28 explicitly disable landmark evidence on their final route.
+    edges=[tuple(pair) for pair in graph['edges']]
+    card=dict(anchors=graph['anchors'],edges=edges,probabilities=graph['probabilities'],
+              baseline_numbering=graph['arms'][ma.H0]['numbering'])
+    order=expanded.precedence(n.by_id,n.prior['spacing'],cfg)
+    trials=expanded.generate(n.by_id,edges,graph['probabilities']['learned'],card['anchors'],[],
+                             n.prior,n.priors,solver,penalty,cfg,attempts)
+    candidates=expanded.add_candidates(n,card,pred,decision['candidates'],trials,order)
+    start=expanded.original_start(n,setup,card['anchors'],card['baseline_numbering'])
+    result=expanded.rerank(n,card,pred,setup,solver,candidates,start)['arms'][P2]['numbering']
+    n.clear()
+    return result
 
 def donor(obs,name,stage):
     split,models,jh,head=weights()
@@ -57,7 +78,8 @@ def donor(obs,name,stage):
         graph=dict(nodes=ma.descriptors(x,pred['semantic'],prob,pred['membership'],visits,anchor,ma.config()[1]),anchors=[anchor])
     else:
         graph,decision=numbering(pred,raw,ix,*context(DATA,stage),record_rejections=name!='E0-S1')
-        result=decision['arms'][P2]['numbering']
+        result=(expanded_decision(pred,obs,graph,decision,stage) if name in ('Primary-S1','JLong-S1')
+                else decision['arms'][P2]['numbering'])
     level,_,side,_=maps(pred,result)
     pred.update(level=level,side=side)
     _,_,_,new=frames(pred,graph,prior,read(V29))['B2']
@@ -68,7 +90,15 @@ def run(c,clouds,stage,checkdir=None):
     ds={}
     modes=['E0-S1','Official-S1','JLong-S1','E3-S1','B2-S1','Primary-S1']
     diff={}
+    cfg=sealed(SHARED/'sonogym-v34/repair/actor_seal.json')['candidate_generation']
     for name in modes:
+        if name=='JLong-S1' and not np.array_equal(clouds[0]['xyz'],clouds[1]['xyz']):
+            base,_=ds['E0-S1'];official,meta=ds['Official-S1']
+            _,votes,exact=proposes(base,official,meta,cfg)
+            assert exact
+            # A cross-grid vote alone can never change the historical incumbent.
+            if not any(v[2]==0 for values in votes.values() for v in values):
+                break
         value,card=donor(clouds[int(name not in modes[:2])],name,stage)
         ds[name]=(value,card)
     if checkdir is not None:
@@ -94,7 +124,7 @@ def main():
         original=read_map(SHARED/'sonogym-v34/repair/actors/final'/c/'Repair.npz')[0]['levels'][0]
         diff['final_mismatch']=int(np.count_nonzero(original!=a['levels']))
         parity[c]=diff
-        save(ROOT/'final-parity.json',parity)
+        save(ROOT/'policy-parity.json',parity)
         print('Archived donor parity',len(parity),diff['final_mismatch'],flush=True)
     result={}
     for c in sorted(m['cases']):
@@ -103,10 +133,10 @@ def main():
         for k,hash in seals.items():verified(folder/(k+'.npz'),hash)
         obs=[arrays(folder/(k+'.npz')) for k in ('D0','D1')]
         a,_=run(c,obs,'retrospective')
-        np.savez_compressed(folder/'transfer.npz',**a)
+        np.savez_compressed(folder/'frozen-policy.npz',**a)
         pose=arrays(V44/'bank'/c/'data.npz')
         verified(folder/'fixed.npz',read(folder/'complete.json')['fixed.npz'])
         result[c]=measure(a,a['levels'],arrays(folder/'fixed.npz'),rows(model_raw(obs[0]),pose),pose['target'])
-        save(ROOT/'frozen-transfer.json',result)
+        save(ROOT/'frozen-policy.json',result)
         print('Scored frozen transfer',len(result),flush=True)
 if __name__=='__main__':main()

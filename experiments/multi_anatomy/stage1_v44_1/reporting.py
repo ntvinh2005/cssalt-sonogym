@@ -92,7 +92,7 @@ def main():
     tr=read(ROOT/'exact-score.json');assert set(tr)==set(m['cases'])
     ext=[]
     for c in sorted(tr):
-        f=ROOT/'extra'/c;ref=arrays(f/'fixed-exact.npz');a=arrays(f/'transfer.npz')
+        f=ROOT/'extra'/c;ref=arrays(f/'fixed-exact.npz');a=arrays(f/'frozen-policy.npz')
         ext.append(extra(a,a['levels'],ref)[0])
     expansion=describe(list(tr.values()),ext)
     result=dict(shared=agg,contrasts=delta,expansion=expansion,

@@ -56,7 +56,7 @@ def main():
         checks[c]=dict(fixed_equal=all(np.array_equal(v,old[k]) for k,v in ref.items()),native_differences=native_delta,bins=len(k))
         np.savez_compressed(folder/'fixed-exact.npz',**ref)
         np.savez_compressed(folder/'native-exact.npz',vertex=obs['vertex'],**{k:native[k] for k in native_delta})
-        a=arrays(folder/'transfer.npz');obs=arrays(folder/'D0.npz')
+        a=arrays(folder/'frozen-policy.npz');obs=arrays(folder/'D0.npz')
         results[c]=measure(a,a['levels'],ref,rows(model_raw(obs),pose),pose['target'])
         print('Checked physical reference',len(results),checks[c],flush=True)
     save(ROOT/'verified-reference.json',checks);save(ROOT/'exact-score.json',results)
