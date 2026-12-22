@@ -41,6 +41,12 @@ def metrics(f,c,a,levels):
     l5=seen&lum&(levels[ix.clip(0)]==5)
     votes=np.bincount(ref['owner'][l5].astype(int),minlength=6)
     out['L5_attachment']=[int(l5.any() and votes[5]>max(votes[:5])),int(l5.any()),int((lum&(ref['owner']==5)).any())]
+    verified=(lab['part']>=0)
+    sac=(a['part']==3)&verified
+    sac_ok=bool(sac.any() and (lab['part'][sac]==3).mean()>.5)
+    available=bool((lab['part']==3).any() and ((lab['owner']==5)&(lab['part']<3)&verified).any())
+    out['qualified_Sacrum_L5_output']=[int(available and sac_ok and bool(out['L5_attachment'][0])),
+        int(available and sac.any() and l5.any()),int(available)]
     return out
 
 @torch.inference_mode()

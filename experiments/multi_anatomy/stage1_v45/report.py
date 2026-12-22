@@ -42,6 +42,7 @@ def main():
         sums.update(precision50=sums['at50']/max(1,sums['predicted']),recall50=sums['at50']/max(1,sums['reference']),mean_IoU=sums['iou_sum']/max(1,sums['reference']))
         result['instances']=sums
         result['L5_attachment']=np.sum([cases[c][arm]['L5_attachment'] for c in ids],0).tolist()
+        result['qualified_Sacrum_L5_output']=np.sum([cases[c][arm]['qualified_Sacrum_L5_output'] for c in ids],0).tolist()
         stats[arm]=result
     for candidate,control in [('A','V441'),('B','A'),('C','A'),('C','B'),('A','V34'),('B','V34'),('C','V34')]:
         row={}
