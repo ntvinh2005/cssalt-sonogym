@@ -1,6 +1,7 @@
 """Refit the original 23,570-weight surface model, with spatial lanes inside fitting roles."""
 from .common import *
-from .prepare import pack,rec
+from .prepare import pack,rec,source
+from collections import Counter
 from workflows.multi_anatomy.stage1_learned_surface import SurfaceUNet,decode,performance,IGNORE
 from workflows.multi_anatomy.stage1_learned_labels import lane_roles
 from torch.nn import functional as F
@@ -30,9 +31,18 @@ def main():
         fit=sorted(list(bank.roster(f))+list(m['cases']))
         assert len(set(fit))==m['after'][f] and not set(fit)&set(bank.roster(f,'validation')+bank.roster(f,'test'))
         images={};targets={};indices={r:[] for r in ('fit','selection','calibration')}
+        hashes={}
+        for c in fit:
+            if c in m['cases']:
+                path=source.V/'cases'/c/'acquisitions'/(c+'_raster')/'public/frames.jsonl'
+                hashes[c]=[row['frame_sha256'] for row in source.read_jsonl(path) if 'lane_id' in row]
+            else:
+                with np.load(bank._folder(c)/'rays.npz') as rays:hashes[c]=list(rays['image_sha256'].astype(str))
+        occurrences=Counter(h for values in hashes.values() for h in values)
         for c in fit:
             images[c],targets[c],lane,origin=material(bank,m,c)
             roles,_=lane_roles([dict(lane_id=l,calibrated_image_origin_robot_base_mm=o) for l,o in zip(lane,origin)],cfg['pose_gap_mm'],allow_buffer=True)
+            roles[np.asarray([occurrences[h]>1 for h in hashes[c]])]='buffer'
             for role in indices:indices[role].extend((c,i) for i in np.flatnonzero(roles==role))
         def dataset(role):
             rows=indices[role]

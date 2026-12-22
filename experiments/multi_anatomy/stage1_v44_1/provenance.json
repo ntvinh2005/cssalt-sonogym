@@ -1,0 +1,118 @@
+{
+  "components": {
+    "F7 fit, selection and calibration": {
+      "documented_ids": 6,
+      "overlap": 0,
+      "receipt_sha256": "fba9104bd6e051bae8383674068bbea1b69f814f707cd1ca9a2f3da810310ed8"
+    },
+    "V3 A2 surface detector": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "fba9104bd6e051bae8383674068bbea1b69f814f707cd1ca9a2f3da810310ed8"
+    },
+    "E3 direct and inherited": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "fba9104bd6e051bae8383674068bbea1b69f814f707cd1ca9a2f3da810310ed8"
+    },
+    "JLong direct and inherited": {
+      "documented_ids": 17,
+      "overlap": 0,
+      "receipt_sha256": "fba9104bd6e051bae8383674068bbea1b69f814f707cd1ca9a2f3da810310ed8"
+    },
+    "J0 and its fitting split": {
+      "documented_ids": 16,
+      "overlap": 0,
+      "receipt_sha256": "a98fd4a73246158fee2a02e32a19e745f6f62329058c8c82495911b60e9b45c0"
+    },
+    "Official R2 hard graph, including target views": {
+      "documented_ids": 20,
+      "overlap": 0,
+      "receipt_sha256": "cee6e0859d70a9ecdcda4decb4e84c201de0282fa976b79f6a4e20ddb869b591"
+    },
+    "Official geometric and ranking priors": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "a9b2f66142126c5ea0af265e358c1c7072039a2f4df33405982ee93e15d894f8"
+    },
+    "E2 relation fit": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "fafe0db802b06b16112a8bef9d1a35d86f5392603c290f3c6151898e7a61a3b1"
+    },
+    "Pool ranker, measured anchor bias and numbering priors": {
+      "documented_ids": 40,
+      "overlap": 0,
+      "receipt_sha256": "20e354b4d80434d12c9370ac76783df13ee5ed1f856d57e5f1cc44e64be69e38"
+    },
+    "H3 gate selection, historical development upper bound": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "fe77e35f7f0b7dd2e36b7eb1870a6779ab511188b1d45ad5468df40ad51c4e01"
+    },
+    "V29 D1 bilateral offsets": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "7d6964c962057e707a394b9bea8e821588ff49eefe182bd83da596937baffcea"
+    },
+    "V30 D0 bilateral offsets": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "b075a8738d3e7b80f8767c21072e82db65b0797d6a3da6346192b4f3558c9e1a"
+    },
+    "B2 direct fit": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "c9d0dec9ca53e04579c504e54723030460fe08f0231953dfbf692987e02936f4"
+    },
+    "S1 confidence selection": {
+      "documented_ids": 14,
+      "overlap": 0,
+      "receipt_sha256": "45641ece95d7c2ba3537aa9c6a31f280c81a69a98084adbc892bae79eb0213e7"
+    },
+    "V27 solver budget selection; development pool": {
+      "documented_ids": 28,
+      "overlap": 0,
+      "receipt_sha256": "91396af49ae34a1aeba9d3ba908d58736cec0a994092edffba5d20c6435db7ea"
+    },
+    "V34 development universe (exposure, not all used in fitting)": {
+      "documented_ids": 44,
+      "overlap": 0,
+      "receipt_sha256": "ce6dedebd4a4ff5e1df8b8eaf9e22375d0a281147c325bf109a6d1c45b46bfaa"
+    }
+  },
+  "source_hash_checks": {
+    "ct_sha256": {
+      "unique_expansion": 33,
+      "unique_benchmark": 44,
+      "expansion_vs_benchmark": 0,
+      "expansion_vs_earlier_inventory": 0
+    },
+    "l5_fingerprint": {
+      "unique_expansion": 33,
+      "unique_benchmark": 44,
+      "expansion_vs_benchmark": 0,
+      "expansion_vs_earlier_inventory": 0
+    }
+  },
+  "verified_nonoverlap_at_study_and_fingerprint_level": 33,
+  "known_exposed": 0,
+  "strict_patient_unseen_verified": 0,
+  "unresolved_patient_aliases": 33,
+  "earlier_inventory_limitations": "Documented or configured project IDs and exact hashes exclude known overlap. VerSe linkage and cross-dataset patient aliases are unavailable.",
+  "captures": {
+    "('preflight', 'raster')": 33
+  },
+  "extra_frames": 27668,
+  "fold_counts": [
+    59,
+    59,
+    59,
+    60,
+    60
+  ],
+  "manifest_sha256": "777b3872519acde1da87fb150e0c37aaf4866a002a14cf5b4d1b662c650ad935",
+  "folds_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+  "expansion_source_inventory_sha256": "45088424ce453f0c1b54d5adc62b3757cddf9bcf018d80ed94d7ebfdc428f532",
+  "target_graph_receipt_sha256": "6aebc5d4fbff6dc09a4f7d0e190c6ffb17b881128fcaa3e4e8803a25573b3613"
+}

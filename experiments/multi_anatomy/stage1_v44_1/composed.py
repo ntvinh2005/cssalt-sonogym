@@ -1,7 +1,8 @@
 """Apply fold-refitted historical surface CNN, nested semantic net and relation head on identical scans."""
 from .metrics import *
 from ..stage1_v42.lineage import semantic as sem,relations as rel
-from workflows.multi_anatomy.stage1_landmark_v12_train import load_joint,prediction
+from workflows.multi_anatomy.stage1_landmark_v12_train import prediction
+from workflows.multi_anatomy.stage1_landmark_v11_model import JointAnatomicalModel
 import torch
 
 def main():
@@ -19,7 +20,8 @@ def main():
         exclude=set(bank.roster(f,'test')+bank.roster(f,'validation'))
         for c,ancestor in e2['source_ancestry'].items():
             assert not set(ancestor['upstream_fit'])&(exclude|{c})
-        device=torch.device('cuda');net=load_joint(weights,device)
+        device=torch.device('cuda');net=JointAnatomicalModel().to(device).eval()
+        net.load_state_dict(torch.load(weights,map_location=device,weights_only=True))
         assert not fit['det_influence']
         decoder=dict(decoder=read(sem.V91),decoder_factor=1.)
         result={};dst=ROOT/'composed'/str(f);dst.mkdir(parents=True,exist_ok=True)
