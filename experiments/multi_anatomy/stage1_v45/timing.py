@@ -39,6 +39,8 @@ def main():
             for c in fold['test']:
                 a,_,x,_=scene(f,c);torch.cuda.synchronize();start=time.monotonic()
                 actor,level=infer(model,a,x,prior);torch.cuda.synchronize()
+                extra=ROOT/'fresh-masks'/str(f)/arm;extra.mkdir(parents=True,exist_ok=True)
+                np.savez_compressed(extra/(c+'.npz'),mask_probability=actor['mask_probability'],object_presence=actor['object_presence'])
                 old=arrays(ROOT/'outputs'/str(f)/arm/(c+'.npz'))
                 mismatch=int(np.count_nonzero(level!=old['levels']))
                 results[arm].append(dict(seconds=time.monotonic()-start,numbering_mismatches=mismatch))

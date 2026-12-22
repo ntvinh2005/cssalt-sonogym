@@ -60,7 +60,7 @@ def infer(model,a,x,prior):
     group[(m.max(1)<.5)|~np.isin(part,[0,1,2])]=-1
     # Single argmax gives every measured point at most one SAP membership.
     side,levels=number(a,part,group,prior,prob)
-    actor=dict(xyz=a['xyz'],vertex=a['vertex'],part=part,side=side,group=group,probability=prob,confidence=m.max(1))
+    actor=dict(xyz=a['xyz'],vertex=a['vertex'],part=part,side=side,group=group,probability=prob,confidence=m.max(1),object_presence=presence.cpu().numpy(),mask_probability=m)
     return actor,levels
 
 def validation_score(a,levels,c):
