@@ -35,3 +35,21 @@ Only submit following the coordinator dependencies, after verification passes.
 Runtime source, schedules, masks and outcomes are tracked under the private
 artifact directory. Release only aggregate scores and synthetic/simulation
 figures. The twelve reserved anatomies remain sealed.
+
+Targets use TP=0, SAP=1, SP=2, Sacrum=3, qualified Other=4 and UNKNOWN=-1.
+Lumbar owner targets are canonical L1=1 through L5=5; Sacrum has owner zero.
+Owner numbers define anonymous training sets for Hungarian matching and
+fitting-side physical spacing. They are never model inputs or output classes.
+Mask slots have no fixed L1-L5 identity. Geometric side uses measured SP/Sacrum
+support. One point receives at most one mask assignment, including SAP points.
+
+The instance evaluator compares known measured vertices only. An anonymous mask
+supported exclusively on unknown vertices is reported as unsupported, rather
+than a confirmed false detection. Baseline A's whole-vertebra partition is its
+emitted common-level membership, with unresolved points unassigned. B/C report
+their direct anonymous masks before absolute numbering.
+
+Outer fold 0/1 validation uses the original full stage scorer. Later folds skip
+only invariant surface/instance rescoring during selection, using the identical
+fixed-bin joint count and confusion matrix. Selection metrics and opportunities
+remain identical. All final stage metrics are recomputed from saved predictions.
