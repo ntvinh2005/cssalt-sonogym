@@ -1,0 +1,24 @@
+{
+ "base":"c92589e32f24a93807d324d862e544480ad13be4",
+ "contracts":"../stage1_v43/coordinator/protocol.json",
+ "roles":"unchanged V43 five anatomy crossfits and nine human roles modulo five",
+ "seeds":[43043,43143,43243],
+ "real":{
+  "control":"verified archived Wide replay paired by full training trace",
+  "direct":"balanced L5 residual, direct real supervision only",
+  "tracked":"same, eligible centers 0.5 direct plus 0.5 corrected likelihood, otherwise direct",
+  "schedule":"V43 unchanged, 384 steps per fit, four centers + four 16-frame simulated windows",
+  "calibration":"inner only shared exact event sweep all available protocols. Nearest .45 then lower. Earliest epoch tied",
+  "repeat_trigger":"mean exact calibration F1 tracked greater than Wide over nine roles at 43043. Repeat both if positive. No test-driven changes",
+  "retrospective":"first seed only, V43 eligible P2 roles 0/4/8"
+ },
+ "simulation":{
+  "tiny":"fold 0 first eligible fitting case, fixed cached Wide candidates, require all four part F1 >=0.95",
+  "stability":"160 original vs 160 and 640 shared trajectory. Joint then macro part F1, earlier ties. Zero class prediction or zero joint blocks rollout",
+  "primary":"F K3 residual vs V43 balanced F at 43043",
+  "ablations":["K1","pool","anatomy stop gradient"],
+  "additional_seeds":"paired F and balanced V43 control if positive matched inner deltas",
+  "gates":[23918,232,"R2/G0"],"measured_mm":2,"cutoff":0.45
+ },
+ "statistics":{"bootstrap":10000,"seed":43801,"unit":"average seeds within subject or anatomy","tests":["robot_perpendicular tracked policy vs Wide","handheld tracked policy vs Wide","lumbar joint vs repaired F"],"holm":"two-sided sign flips, unresolved tests retained as p=1"}
+}
