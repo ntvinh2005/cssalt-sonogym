@@ -61,3 +61,11 @@ def infer(model,a,x,prior):
     side,levels=number(a,part,group,prior,prob)
     actor=dict(xyz=a['xyz'],vertex=a['vertex'],part=part,side=side,group=group,probability=prob,confidence=m.max(1))
     return actor,levels
+
+def validation_score(a,levels,c):
+    """Exact checkpoint-selection fields, excluding invariant surface rescoring."""
+    ref=score.verified_arrays(DATA/'stage1-model-b-v17-20261211/evaluation'/f'{c}.npz','reference_sha256')[0]
+    seen,_,correct,index=score.evidence(a,levels,ref)
+    predicted=np.where(seen,a['part'][index.clip(0)],4)
+    cm=np.bincount(5*ref['part'].astype(int)+predicted,minlength=25).reshape(5,5)
+    return int((correct&(ref['part']<3)).sum()),cm

@@ -2,7 +2,7 @@
 from .common import *
 from .model import MaskNet,objective
 from .data import scene,spatial_indices,spacing_prior
-from .evaluate import infer,metrics,save_actor
+from .evaluate import infer,metrics,save_actor,validation_score
 import copy
 
 def main(f):
@@ -49,9 +49,9 @@ def main(f):
             for c in fold['validation']:
                 a,lab,x,_=scene(f,c)
                 pred,levels=infer(model,a,x,prior)
-                row=metrics(f,c,pred,levels)
-                joint+=row['scopes']['lumbar']['joint']
-                cf=np.array(row['confusion']);tp=cf.diagonal()[:4]
+                value,cf=validation_score(pred,levels,c)
+                joint+=value
+                tp=cf.diagonal()[:4]
                 macro.append(np.mean(2*tp/np.maximum(1,cf[:4].sum(1)+cf[:,:4].sum(0))))
             current=(joint,float(np.mean(macro)))
             if current>best:
