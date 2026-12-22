@@ -29,7 +29,7 @@ def expansion():
                 four_parts=sum(all(c['parts']) for c in cases),
                 parts=[sum(a) for a in zip(*(c['parts'] for c in cases))],
                 levels=[sum(a) for a in zip(*(c['levels'] for c in cases))],
-                resampled=sum(read(p)['orthogonal_resample'] for p in (root/'segments').glob('*/receipt.json')))
+                resampled=sum(read(p).get('orthogonal_resample',False) for p in (root/'segments').glob('*/receipt.json')))
 
 
 def main():
