@@ -1,0 +1,17 @@
+# Paired real ultrasound experiment
+
+The primary contrast is mixed SonoFormer F versus matched Wide replay. Both models start at the verified V42 simulator Wide checkpoint. Every paired fit uses the same real center image schedule, simulator windows, held roles, and calibration opportunities. Real fits use only the center image labels. SonoFormer learns spatial and anatomical context from tracked simulated windows. Real unmarked rays remain unknown.
+
+The human manifest is the V40 manifest with SHA-256 7a213f3ee6f16c05a551a7c98068168c8d25a3cfc61dbcb3392afb0deeafda8d. The V41 temporal archive manifest with SHA-256 2080b465ca3f706d3e968021be5670c31b2cd8fed6a2b1e5e89876f1a2951b98 certifies the same center images, complete native frame identities, V41 verification of raw archive hashes, image calibration and ordered pose correspondence. Every context center is matched by scan identity, protocol and native frame integer. The parent preparation code compares each normalized center with its archived image and checks the native frame chain and pose time increments.
+
+| Protocol | Verified bundles | Eligible center frames | Frames with tracked context | 2D fallback |
+|---|---:|---:|---:|---:|
+| Perpendicular robot | 7 | 2,353 | 1,304 | 1,049 |
+| Handheld | 6 | 2,031 | 1,323 | 708 |
+| Other robot | 4 | 1,323 | 444 | 879 |
+
+The current context uses up to four native neighbors on each side. It is a symmetric research policy that can read future frames. Near-repeated poses within 0.5 mm and 1° share a view index. The measured center pose defines each local coordinate system. Physical lateral direction is the calibrated image x-axis and physical depth is its y-axis. The derived lateral origin is column 75. Synchronized ordinal pairing follows the author's ordered archive contract. The raw PNGs lack independent instrument timestamps. Calibration uses actual directional 1 mm surface matches, a threshold shared across present protocols and the no-return admission rule. Fallback and context-on outputs use the same threshold. Primary results include both. Context effects use matched observation subsets and paired comparison to context disabled. Robot other is reported separately.
+
+Archived V42 directional receipts reproduce 67.3275% and 67.2234% at the 0.0003 scratch setting, and 70.2469% and 66.2222% at the 0.001 setting for perpendicular robot and handheld respectively. The matched archived frozen V4 A baseline is 30.5308% and 31.7339%. These are saved-score replays. The primary baseline requires a paired new fit from the same initialization as F.
+
+Run targeted CPU tests using `bash experiments/multi_anatomy/stage1_v43/real/runtime.sh test` from the isolated worktree. Start the real lane using `real/train.sbatch` only through the coordinator's serial ledger and frozen protocol. The `--pilot --folds 0` options run four optimization updates per arm and score calibration only in a separate output directory. Full fits resume from the last complete epoch. Runtime paths can be overridden with the repository environment settings. Fitted checkpoints, native frame identities, participant fits, predictions and full input manifests are saved to ignored internal storage named `artifacts/stage1-v43/real`. Aggregate reporting uses `real/runtime.sh report --verify-predictions`. Its raw paired sign-flip probabilities are adjusted with the simulation endpoint in the coordinator report.

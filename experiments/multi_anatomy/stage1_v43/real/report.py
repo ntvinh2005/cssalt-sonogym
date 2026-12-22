@@ -1,0 +1,188 @@
+"""Verify prediction identity and publish aggregate real protocol comparisons."""
+
+import argparse
+from collections import Counter, defaultdict
+import itertools
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from engine import ratios, read_scans, write_json
+from lane import PROTOCOLS
+from experiments.multi_anatomy.stage1_v42.real.report import table
+from .cohort import digest
+from .sweep import events
+
+
+ARMS = ("wide_replay", "mixed_f")
+
+
+def archive_controls(path):
+    records = json.loads(path.read_text())
+    aggregate = table(records)
+    names = ("v41_scratch_0003", "v41_scratch_001", "frozen_v4_a", "v41_replay")
+    result = {}
+    for name in names:
+        result[name] = {}
+        for protocol in PROTOCOLS:
+            people = aggregate[name, protocol]
+            all_scores = np.stack([np.stack(list(s.values())).mean(axis=0) for s in people.values()])
+            result[name][protocol] = dict(people=len(all_scores), scores=all_scores.mean(axis=0).tolist())
+    expected = ((67.33, 67.22), (70.25, 66.22))
+    for name, values in zip(names[:2], expected, strict=True):
+        actual = tuple(round(100 * result[name][p]["scores"][2], 2) for p in PROTOCOLS[:2])
+        if actual != values:
+            raise ValueError("Archived directional Wide scratch replay differs from V42")
+    return result, {key: {p: np.stack(list(s.values())).mean(axis=0) for p, s in people.items()}
+                    for key, people in aggregate.items() if key[0] in names}
+
+
+def verified_entries(results, rescoring):
+    scope = {}
+    counts = {}
+    fallbacks = Counter()
+    totals = defaultdict(lambda: np.zeros(4, dtype=np.int64))
+    fits = {}
+    for arm in ARMS:
+        for fit in sorted((results / "fits" / arm).glob("fold_*/fit.json")):
+            trained = json.loads(fit.read_text())
+            fits[arm, trained["roles"]["fold"]] = trained
+            evaluation = fit.with_name("evaluation.json")
+            if not evaluation.exists():
+                continue
+            receipt = json.loads(evaluation.read_text())
+            path = fit.with_name("predictions.npz")
+            if (digest(path) != receipt["predictions_sha256"] or
+                    trained["checkpoint_sha256"] != receipt["checkpoint_sha256"] or
+                    digest(fit.with_name("best.pt")) != receipt["checkpoint_sha256"]):
+                raise ValueError("Checkpoint or evaluated predictions differ from their receipts")
+            with np.load(path) as predictions:
+                for row in receipt["rows"]:
+                    if row["subject"] != trained["roles"]["test"] or row["arm"] != arm:
+                        raise ValueError("Result was routed through a different fitted role")
+                    key = tuple(row[k] for k in ("subject", "scan", "protocol", "mode"))
+                    prefix = row["scan"] + "__" + row["mode"] + "__"
+                    frame = predictions[prefix + "frame"]
+                    if row["frames"] != len(frame) or len(np.unique(frame)) != len(frame):
+                        raise ValueError("Frame identity or denominator mismatch")
+                    if rescoring:
+                        scan = rescoring[row["scan"]]
+                        if scan["entry"]["protocol"] != row["protocol"] or scan["entry"]["subject"] != row["subject"]:
+                            raise ValueError("Prediction/evaluator identity or protocol mismatch")
+                        lookup = dict(zip(scan["native_frames"], range(len(scan["native_frames"])), strict=True))
+                        indices = np.asarray([lookup[k] for k in frame])
+                        if not np.isin(indices, scan["indices"]).all():
+                            raise ValueError("Unqualified frame entered physical rescoring")
+                        decision = [torch.from_numpy(predictions[prefix + key]) for key in ("depth", "mass", "none")]
+                        matched = events(scan["trace"], indices, *decision)
+                        np.testing.assert_array_equal(matched.counts(row["cutoff"]), row["counts"])
+                        np.testing.assert_array_equal(matched.counts(row["protocol_cutoff"]), row["protocol_counts"])
+                    if (arm, key) in scope:
+                        raise ValueError("Duplicate evaluated outer scan")
+                    scope[arm, key] = tuple(frame.tolist())
+                    counts[arm, key] = row["counts"]
+                    if row["mode"] == "complete":
+                        alternative = (*key[:3], "protocol_calibrated")
+                        scope[arm, alternative] = scope[arm, key]
+                        counts[arm, alternative] = row["protocol_counts"]
+                        fallbacks[arm, row["protocol"]] += int(row["protocol_fallback"])
+    # The comparator has both the same selected fitting stream and same observed test frames.
+    folds = set(fits)
+    matched = sorted(set(i for a, i in folds if a == ARMS[0]) & set(i for a, i in folds if a == ARMS[1]))
+    for fold in matched:
+        a, b = (fits[arm, fold] for arm in ARMS)
+        for key in ("roles", "seed", "initial_sha256", "trace_sha256", "policy", "updates", "real_centers",
+                    "simulator_frames", "fitting_counts", "simulator_windows"):
+            if a[key] != b[key]:
+                raise ValueError("Matched training budgets or identities differ")
+    scope_a = {key: frame for (arm, key), frame in scope.items() if arm == ARMS[0]}
+    scope_b = {key: frame for (arm, key), frame in scope.items() if arm == ARMS[1]}
+    common = set(scope_a) & set(scope_b)
+    if any(scope_a[key] != scope_b[key] for key in common):
+        raise ValueError("Real control and candidate saw different observations")
+    for arm in ARMS:
+        for key in common:
+            subject, _, protocol, mode = key
+            totals[arm, subject, protocol, mode] += counts[arm, key]
+    shared_frames = {p: {mode: sum(len(scope_a[key]) for key in common if key[2:] == (p, mode))
+                         for mode in ("complete", "paired_tracked", "fallback")} for p in PROTOCOLS}
+    audit = dict(paired_fits=len(matched), fits={a: sum(x[0] == a for x in fits) for a in ARMS},
+                 evaluated_folds={a: len({key[0] for x, key in scope if x == a}) for a in ARMS},
+                 paired_evaluated_folds=len({key[0] for key in common if key[3] == "complete"}),
+                 matched_frames=shared_frames,
+                 unmatched_scan_views={ARMS[0]: len(set(scope_a) - common), ARMS[1]: len(set(scope_b) - common)},
+                 missing_calibration_protocol_scans={a: {p: fallbacks[a, p] for p in PROTOCOLS} for a in ARMS},
+                 simulation_frames={a: sum(r["simulator_frames"] for (x, _), r in fits.items() if a == x) for a in ARMS},
+                 fitting_seconds={a: sum(r["seconds"] for (x, _), r in fits.items() if a == x) for a in ARMS},
+                 real_centers={a: sum(r["real_centers"] for (x, _), r in fits.items() if a == x) for a in ARMS},
+                 cutoffs={a: sorted(r["exact"][0] for (x, _), r in fits.items() if a == x) for a in ARMS},
+                 fits_with_cutoff_gt_0_90={a: sum(r["exact"][0] > .9 for (x, _), r in fits.items() if a == x) for a in ARMS})
+    return totals, audit
+
+
+def inferential(a, b, rng):
+    delta = b[:, 2] - a[:, 2]
+    indices = rng.integers(len(delta), size=(10000, len(delta)))
+    intervals = np.quantile(delta[indices].mean(axis=1), [.025, .975]).tolist()
+    leave_one_out = ((delta.sum() - delta) / (len(delta) - 1)).tolist() if len(delta) > 1 else []
+    signs = np.asarray(list(itertools.product((1, -1), repeat=len(delta))))
+    p_value = float(np.mean(np.abs(signs @ delta) >= abs(delta.sum()) - 1e-12))
+    return dict(comparator=a.mean(axis=0).tolist(), candidate=b.mean(axis=0).tolist(),
+                F1_difference=float(delta.mean()), F1_CI95=intervals, pairs=len(delta),
+                minimum_person_difference=float(delta.min()), leave_one_out_range=sorted(leave_one_out)[::max(1, len(leave_one_out)-1)],
+                improved=int((delta > 0).sum()), deteriorated=int((delta < 0).sum()),
+                unchanged=int((delta == 0).sum()), raw_sign_flip_p=p_value)
+
+
+def report(args):
+    baselines, archived_people = archive_controls(args.archive)
+    rescoring = {}
+    if args.verify_predictions:
+        torch.set_num_threads(2)
+        _, scans = read_scans(args, torch.device("cpu"))
+        rescoring = {s["entry"]["scan"]: s for s in scans}
+    totals, ledger = verified_entries(args.results, rescoring)
+    ledger["fresh_physical_rescoring"] = bool(rescoring) and bool(totals)
+    output = {}
+    historical = {}
+    rng = np.random.default_rng(43801)
+    for protocol in PROTOCOLS:
+        output[protocol] = {}
+        for mode in ("complete", "paired_tracked", "paired_tracked_2d", "fallback", "protocol_calibrated"):
+            people = sorted({subject for arm, subject, p, m in totals if p == protocol and m == mode})
+            if not people:
+                continue
+            a, b = (np.stack([ratios(totals[arm, who, protocol, mode]) for who in people]) for arm in ARMS)
+            row = inferential(a, b, rng)
+            row["pooled"] = {arm: ratios(sum(totals[arm, who, protocol, mode] for who in people)).tolist() for arm in ARMS}
+            output[protocol][mode] = row
+            if mode == "complete":
+                historical[protocol] = {}
+                for comparator in baselines:
+                    values = archived_people[comparator, protocol]
+                    if not set(people) <= set(values):
+                        raise ValueError("Historical comparison is missing matched participant identities")
+                    historical[protocol][comparator] = inferential(np.stack([values[p] for p in people]), b, rng)
+            if mode == "paired_tracked":
+                f2 = np.stack([ratios(totals["mixed_f", who, protocol, "paired_tracked_2d"]) for who in people])
+                output[protocol]["paired_context_vs_2d"] = inferential(f2, b, rng)
+    result = dict(pairs=output, archive=baselines, descriptive_archived_contrasts=historical, ledger=ledger,
+                  notes=["Numbers per protocol are subject-macro unless labeled pooled",
+                         "Archived controls are saved-score replay, with no new fit or inference",
+                         "Raw sign-flip p across real endpoints awaits campaign Holm adjustment"])
+    if args.out:
+        write_json(args.out, result)
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--verify-predictions", action="store_true")
+    for key in ("v4", "v40", "external", "data"):
+        parser.add_argument("--" + key, type=Path)
+    report(parser.parse_args())
