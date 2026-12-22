@@ -42,13 +42,13 @@ def run(bank,fold):
         inputs={k:bank.cases[case]['files'][k] for k in ('images.npy','rays.npz')}
         hard=score.archived_a(PREV/'scratch',case,fold,blocked,inputs,bank.frame_count(case))
         path=Path(official[case]).with_suffix('.npz')
-        old,meta=score.verified_arrays(path)
+        old,legacy_meta=score.verified_arrays(path)
         hist=score.evidence(dict(old,xyz=old['xyz_mm']),old['levels'][0],ref)
         np.testing.assert_array_equal(hist[-1],ref['E0_fixed_index'])
         contrasts={}
         for key,before in [('V431',prior),('A',score.evidence(*hard,ref)),('V34',hist)]:
             contrasts[key],seen,correct=score.tally(a,a['levels'],ref,before)
-        anchor=meta['records'][0].get('anchor') or {}
+        anchor=legacy_meta['records'][0].get('anchor') or {}
         xyz=np.asarray(anchor.get('anchor_xyz') or [np.nan]*3)*[-1.,1.,1.]
         exact=bool(a['anchor_valid'] and anchor.get('valid') and np.array_equal(a['anchor_xyz_world'],xyz)
                    and np.array_equal(a['xyz'],old['xyz_mm']))
