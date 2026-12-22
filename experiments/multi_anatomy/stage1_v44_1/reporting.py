@@ -1,5 +1,6 @@
 """Score matched bins, separating within-stage denominators and pooled versus macro uncertainty."""
 from .metrics import *
+from .tables import quantities,emit
 from ..stage1_v42.lineage.relations import model_raw
 from workflows.multi_anatomy.stage1_landmark_v34_repair import read_map
 from itertools import combinations
@@ -95,6 +96,8 @@ def main():
         f=ROOT/'extra'/c;ref=arrays(f/'fixed-exact.npz');a=arrays(f/'frozen-policy.npz')
         ext.append(extra(a,a['levels'],ref)[0])
     expansion=describe(list(tr.values()),ext)
+    emit(OUT,dict(shared44={k:[quantities(cases[c][k],grouped[c][k]) for c in ids] for k in keys},
+                  additional33={'frozen-transfer':[quantities(tr[c],e) for c,e in zip(sorted(tr),ext,strict=True)]}),sample)
     result=dict(shared=agg,contrasts=delta,expansion=expansion,
         shared_anatomies=len(ids),added_anatomies=len(tr),bootstrap_seed=61,bootstrap_draws=10000)
     save(OUT/'aggregate.json',result)
