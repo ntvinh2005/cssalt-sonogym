@@ -37,7 +37,7 @@ def common_actors(bank,folder,case,fold):
         h=next(c['hash'] for c in read(d/'outer.json') if c['case']==case)
         verified(path,h);a=arrays(path)
         yield key,a,a['levels']
-    a=arrays(ROOT/'dual'/f'fold-{fold}'/f'{case}.npz')
+    a=arrays(ROOT/'canonical/dual'/f'fold-{fold}'/f'{case}.npz')
     yield 'dual-expanded',a,a['incumbent_levels']
     a=arrays(ROOT/'composed'/str(fold)/f'{case}.npz')
     yield 'refit-composed',a,a['incumbent_levels']
@@ -60,7 +60,7 @@ def main():
     card=sealed(SHARED/'sonogym-v34/repair/actor_seal.json')
     grouped={};masks={};agg={};delta={}
     for f in range(5):
-        d=read(ROOT/'dual'/f'fold-{f}'/'score.json')
+        d=read(ROOT/'canonical/dual'/f'fold-{f}'/'score.json')
         composite=read(ROOT/'composed'/str(f)/'score.json')
         for c,r in d.items():
             cases[c]['dual-expanded']=r

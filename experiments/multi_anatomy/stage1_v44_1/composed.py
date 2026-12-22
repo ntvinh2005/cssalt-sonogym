@@ -11,7 +11,7 @@ def main():
     for f in range(5):
         src=ROOT/'surface-fit'/str(f);surface=read(src/'result.json')
         verified(src/'checkpoint.pt',surface['checkpoint'])
-        folder=ROOT/'dual'/f'fold-{f}';base=folder/'semantic/all'
+        folder=ROOT/'canonical/dual'/f'fold-{f}';base=folder/'semantic/all'
         weights=base/'E3/checkpoint.pt';fit=read(base/'fit.json')
         verified(weights,fit['checkpoint_sha256'])
         e2=read(folder/'e2.json')

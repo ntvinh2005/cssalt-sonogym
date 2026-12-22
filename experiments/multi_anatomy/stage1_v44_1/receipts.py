@@ -38,7 +38,7 @@ def main():
         physically_rebuilt_references=len(b),identical_initial_fixed=sum(v['fixed_equal'] for v in b.values()),native_label_differences=dict(native))
     checkpoints=[];folds=[]
     for i in range(5):
-        root=ROOT/'dual'/f'fold-{i}'
+        root=ROOT/'canonical/dual'/f'fold-{i}'
         cards=[]
         for p in sorted((root/'semantic').glob('*/fit.json')):
             r=read(p);verified(p.parent/'E3/checkpoint.pt',r['checkpoint_sha256'])
