@@ -9,6 +9,10 @@ export PYTHONPATH="$PYTHONPATH:$base/stage1_v41/model_a_architectures:$base/stag
 if [[ "$1" == test ]]; then
     exec "$python" -m experiments.multi_anatomy.stage1_v43.integration.test_retrospective
 fi
+if [[ "$1" == breakdown ]]; then
+    exec "$python" -m experiments.multi_anatomy.stage1_v43.integration.breakdown \
+        --result "$study/integration" --archive "$historical_integration" --historical "$blue/artifacts"
+fi
 rt_args=(--root "$blue/artifacts" --v4 "$v4/artifacts/model-a-v4"
     --adapt-fit "$v40/artifacts/stage1-v40/model_a_adaptation/fits/finetune/fold_00"
     --archive "$historical_integration" --v41 "$shared/cssalt-sonogym-v41/artifacts/stage1-v41"
