@@ -1,5 +1,14 @@
 # Setup status
 
+## 2026-12-22. V45 direct vertebral masks evaluated
+
+Completed five-fold expanded-data fitting and held scoring on the unchanged
+44-anatomy domain. F7-domain J-Long/E2 reaches 16,161/28,138 joint lumbar bins,
+versus 15,553 for the archived cross-domain transfer. Direct mask MLP reaches
+12,517 and object-query masks 12,458. No arm exceeds V34 or passes 99% retention.
+The measured result retains V34. [V45 report](experiments/multi_anatomy/stage1_v45/REPORT.md).
+
+
 
 ## 2026-12-18. Phase 1 Model B V38 anatomical evidence evaluated
 

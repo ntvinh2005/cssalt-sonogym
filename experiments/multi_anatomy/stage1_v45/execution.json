@@ -1,0 +1,1786 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "fit": 59,
+      "validation": 9,
+      "test": 9,
+      "F7": [
+        {
+          "name": "all",
+          "fit": 59,
+          "held": 18,
+          "checkpoint": "2db5234ef95f3563f0f80220d9f633a4d8eb94584ece7f133ca95046409120fd",
+          "selected": 18,
+          "updates": 33156
+        },
+        {
+          "name": "omit-0",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "e8fa522f1d14652aa51639804594a937868e5158235c2828bad963d6834ce860",
+          "selected": 17,
+          "updates": 24426
+        },
+        {
+          "name": "omit-0-1",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "485c29798dff6613d53316501586331d53148a0b6ef6c000f9c211d073273622",
+          "selected": 18,
+          "updates": 16038
+        },
+        {
+          "name": "omit-0-2",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "eaa82bf12d9c6c3b03fed612cc1efae45c1ebda0bf08608a33b8aa428e64d56f",
+          "selected": 15,
+          "updates": 16398
+        },
+        {
+          "name": "omit-0-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "c9936e17ebfa29e8e05ea1835d19e1ab2466b64af0863eebc8db3bbb6a2cdeb2",
+          "selected": 18,
+          "updates": 16434
+        },
+        {
+          "name": "omit-1",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "16a6728987777d1ebf7e8297fe4688f294f8c2d9a693baf347d167a2a802802d",
+          "selected": 18,
+          "updates": 24750
+        },
+        {
+          "name": "omit-1-2",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "d27ba661262e87e1020adf703e62cd90841cb2b2d3fbc5fddd48edcae7bbeb01",
+          "selected": 18,
+          "updates": 16722
+        },
+        {
+          "name": "omit-1-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "e2bb2609ef5161d68d53add9064089745288ad1fb7e87361948fada8be2bb7da",
+          "selected": 18,
+          "updates": 16758
+        },
+        {
+          "name": "omit-2",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "e5035ac8b3195bdf87bf2cf552442e5feea7e469ac93824a0f39ab9cbc6bfeed",
+          "selected": 15,
+          "updates": 25110
+        },
+        {
+          "name": "omit-2-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "891df9b4d60edd0bc96b71f6359b9f481e70ce9965d15220b535f268e714bda0",
+          "selected": 15,
+          "updates": 17118
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "held": 14,
+          "checkpoint": "a96fa778b4f6f51c6cffeec21e0423ab3c0e93b391a4c5a29da0bfae1365c24f",
+          "selected": 15,
+          "updates": 25146
+        }
+      ],
+      "JLong": [
+        {
+          "name": "all",
+          "fit": 59,
+          "updates": 2124,
+          "checkpoint": "37c50005b90941c97e98a699d47135b40dde41b8132f0389ce1b12cc0008f220"
+        },
+        {
+          "name": "omit-0",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "4f44fbeb221686c423a51af64bf6dcf2afa8f059ccd0eb484d0d781499abc2b0"
+        },
+        {
+          "name": "omit-1",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "8119a030774b4b5f98c6d5e5aca3402302f235ff8c40545b03ca71d1cea8298c"
+        },
+        {
+          "name": "omit-2",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "d8190890da734c2e4e26a24fb096b7a2ba4827f4ed7507ed6ba1ba9dfd32080a"
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "00d48e85a66f07dd51da5e8b494edb8106166240a1cfe8750813d0a7ba336c9a"
+        }
+      ],
+      "E2": {
+        "trained": true,
+        "fit": 59,
+        "hash": "4edfd6bde244420d8a1cebc1184c2be9b53116c01be49e35120653d18d4e68a1",
+        "reason": null
+      },
+      "mask": {
+        "B": {
+          "selected": 38,
+          "updates": 3540,
+          "parameters": 218118,
+          "seconds": 172.3327144680079,
+          "checkpoint": "f5b1a92b1e30ca2767bf08e699186a8d192264065d9183b4c27d1df9ff371c82",
+          "seed": 43043
+        },
+        "C": {
+          "selected": 47,
+          "updates": 3540,
+          "parameters": 699014,
+          "seconds": 207.02960808802163,
+          "checkpoint": "c90cdf16865691d6edcaa70397cf24be68081ab443c878c44bcca91d621d1069",
+          "seed": 43043
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "fit": 59,
+      "validation": 9,
+      "test": 9,
+      "F7": [
+        {
+          "name": "all",
+          "fit": 59,
+          "held": 18,
+          "checkpoint": "6194d4237ecb124845c5d5af7fb0d3bffa2f4a57d75d9ae80aa868f57497ef31",
+          "selected": 17,
+          "updates": 33210
+        },
+        {
+          "name": "omit-0",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "0aa2526a29b1384cd1c190014bfd097a7479bd1e5a9242dd3b1d3a600398d1f8",
+          "selected": 18,
+          "updates": 25182
+        },
+        {
+          "name": "omit-0-1",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "d9a90b0a0eb1a9eb1225a9c0ed329d0301d13a3d061b702c3c3e4f82e4d3eea2",
+          "selected": 15,
+          "updates": 16560
+        },
+        {
+          "name": "omit-0-2",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "c2e01e15d81e2c072dfbb05a4021d12cd4be1ca19a8210c7837e6fb250727969",
+          "selected": 17,
+          "updates": 16992
+        },
+        {
+          "name": "omit-0-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "5643ebf49e243c541477559bb5d36e96818c55416d426ffd302c647c8838cb02",
+          "selected": 17,
+          "updates": 16812
+        },
+        {
+          "name": "omit-1",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "d77ccd125976cf1051b575badfdefac218cdd15233c118e66e07c3258b621151",
+          "selected": 18,
+          "updates": 24588
+        },
+        {
+          "name": "omit-1-2",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "78bd049497742bc7066a2d9b0802556746a8489a9895c01311afbfb25f2da7e7",
+          "selected": 18,
+          "updates": 16416
+        },
+        {
+          "name": "omit-1-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "b1161eb8d974d611837a99f0d41070ff95d4c0aef9ee37c0c5f490b89ec05e1d",
+          "selected": 17,
+          "updates": 16218
+        },
+        {
+          "name": "omit-2",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "7d8d75260e0e2901d1bc3d1bde33cef99aaee5afa0da7d73c92dd43b96ede713",
+          "selected": 17,
+          "updates": 25038
+        },
+        {
+          "name": "omit-2-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "4eb9b54a4aea0a64b658348624f98c43d6dc37d91f69e6d727b5dcf2696ecbf9",
+          "selected": 16,
+          "updates": 16668
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "held": 14,
+          "checkpoint": "15c0e405fb814b4179578583e54a4f5c57ec013cd15c38dafcb880c74563ed22",
+          "selected": 18,
+          "updates": 24858
+        }
+      ],
+      "JLong": [
+        {
+          "name": "all",
+          "fit": 59,
+          "updates": 2124,
+          "checkpoint": "8372aafd6c38af0831f2e1bf8a7d4174a2e25c44510902b4841af444b608e0c5"
+        },
+        {
+          "name": "omit-0",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "bfb52313ea3d5afbc685dc4e26eb2d9e0a687e5a353dbf4b6c3f2903917896ec"
+        },
+        {
+          "name": "omit-1",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "8dac9663f7d8a922e365ff43721cecb35e16e315cbc2bea21de86055edad3f70"
+        },
+        {
+          "name": "omit-2",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "5136598f7c7e8e93ddfdfd17194b2eae7fb83b976e0fe2c2593aacf9eaa5d4fc"
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "b354d969146f9cddcfabc8ad03ac2ab829d737617a4e067016bf047af04932bf"
+        }
+      ],
+      "E2": {
+        "trained": true,
+        "fit": 59,
+        "hash": "5469c20d0b317da16699d4300de5409d176edcdba5f4709f7b79d16ae0cd3c4c",
+        "reason": null
+      },
+      "mask": {
+        "B": {
+          "selected": 56,
+          "updates": 3540,
+          "parameters": 218118,
+          "seconds": 152.99598000897095,
+          "checkpoint": "71b9da795bf73a94082751c3bef002fd2c8cdff76f4fc877f80e9102bfa33c73",
+          "seed": 43044
+        },
+        "C": {
+          "selected": 14,
+          "updates": 3540,
+          "parameters": 699014,
+          "seconds": 187.5664478240069,
+          "checkpoint": "ec59514e99e9b316a37f8c2f6d4ea8bf861a024773cf91592b1c04c0abe8c49d",
+          "seed": 43044
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "fit": 59,
+      "validation": 9,
+      "test": 9,
+      "F7": [
+        {
+          "name": "all",
+          "fit": 59,
+          "held": 18,
+          "checkpoint": "16aa51fce96d8afeade9678c128f4de1e89b3aae5a2a1ae50bebe9b10db9686c",
+          "selected": 18,
+          "updates": 32706
+        },
+        {
+          "name": "omit-0",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "0f28bc94f7ad960cdc8cc7d81ee019b719978b140057cbb3c656faeec9d3bd40",
+          "selected": 18,
+          "updates": 25020
+        },
+        {
+          "name": "omit-0-1",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "560c85f6637b7e273204b86f04f2b6af165a6068d305a6b730c7fe8d3f02aba6",
+          "selected": 18,
+          "updates": 16056
+        },
+        {
+          "name": "omit-0-2",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "7ca62561b2ac46199ab3be76c8d6cc55aada6caa9fe878448c35a50b5862894e",
+          "selected": 17,
+          "updates": 16920
+        },
+        {
+          "name": "omit-0-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "bb955a70111af61b56070261c9ee6e3112507736092c136d7c760b80ab9e303a",
+          "selected": 18,
+          "updates": 17064
+        },
+        {
+          "name": "omit-1",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "faa6f463e1ec392137665b7a57874b6be580c49e1bb1b2bff08fad055ae0056d",
+          "selected": 17,
+          "updates": 23742
+        },
+        {
+          "name": "omit-1-2",
+          "fit": 29,
+          "held": 30,
+          "checkpoint": "51e76e94b8bb08ef3c92597013b4e05b767f2c89ad0b490694ea5b35bedaba1d",
+          "selected": 17,
+          "updates": 15642
+        },
+        {
+          "name": "omit-1-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "5409b1c1e7c1dd059f295b26cfef02c1dec363fc9058bf0c25d7b2aa4c7653f0",
+          "selected": 18,
+          "updates": 15786
+        },
+        {
+          "name": "omit-2",
+          "fit": 44,
+          "held": 15,
+          "checkpoint": "92511a0896b611481771ae2a5d259dd09d3c2d62c1954d1fc922221c7b009645",
+          "selected": 16,
+          "updates": 24606
+        },
+        {
+          "name": "omit-2-3",
+          "fit": 30,
+          "held": 29,
+          "checkpoint": "99e30124fd3ff5702b0023fcc73d095be56c422310f6c7b86ac841cf9802992c",
+          "selected": 18,
+          "updates": 16668
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "held": 14,
+          "checkpoint": "5ee2f24e26508835ff4bedc3af195bfc6b28644dbdd44d0e839d5d77d59f77d9",
+          "selected": 15,
+          "updates": 24750
+        }
+      ],
+      "JLong": [
+        {
+          "name": "all",
+          "fit": 59,
+          "updates": 2124,
+          "checkpoint": "4cfc9feea235336aff351d3406246013b49821d4716c7fd2a50f4c54a62b6d57"
+        },
+        {
+          "name": "omit-0",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "aa2c4cb474991b416d2c1d3238287b018165d575bc019a9676b3270bd6d6c120"
+        },
+        {
+          "name": "omit-1",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "3d4b25496c37e6ba0a5397609d43a7dc424bcb4221dde7f16ae363fed5301d5a"
+        },
+        {
+          "name": "omit-2",
+          "fit": 44,
+          "updates": 1584,
+          "checkpoint": "d5bf1fe52db0d02f580d07fc220bf3fb37715e4fde37b31d4b994c10506a04cb"
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "f19e150af0b0700ec6a2c6d1e03ef8b7864310bd08b17440fb0ee85b805ec94a"
+        }
+      ],
+      "E2": {
+        "trained": true,
+        "fit": 59,
+        "hash": "08b9bba7461e231d7fbee5a5469d163c6deca3d4fcd164a894dfa14df7571e22",
+        "reason": null
+      },
+      "mask": {
+        "B": {
+          "selected": 5,
+          "updates": 3540,
+          "parameters": 218118,
+          "seconds": 37.73180903197499,
+          "checkpoint": "a17cd46f7589e723444a8eea53eecd33f327abd1b35bb277bf129c1cdf5230bd",
+          "seed": 43045
+        },
+        "C": {
+          "selected": 5,
+          "updates": 3540,
+          "parameters": 699014,
+          "seconds": 72.0775409739581,
+          "checkpoint": "bdbd823531c3e0ce5c9e96e987c69ad6e548dbf2f2a256d7c150bd12dd9bc596",
+          "seed": 43045
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "fit": 60,
+      "validation": 8,
+      "test": 9,
+      "F7": [
+        {
+          "name": "all",
+          "fit": 60,
+          "held": 17,
+          "checkpoint": "9dfeea17f2018de51e35083bc6cddb28d727e09242c98b12e0b6d267212320ba",
+          "selected": 17,
+          "updates": 33156
+        },
+        {
+          "name": "omit-0",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "8ff602d12cd5d9c4ca089d017f1cda31408708020a875953c1d979d75e358782",
+          "selected": 14,
+          "updates": 24786
+        },
+        {
+          "name": "omit-0-1",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "7e18c00f75b749049ee1d04cb2b683e0376ad9d3c47a0d097d1033987a5631cb",
+          "selected": 16,
+          "updates": 16200
+        },
+        {
+          "name": "omit-0-2",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "c0993326e8ee4bf44bbba97263f12587be64737221fe53287ee9522ba36de1be",
+          "selected": 17,
+          "updates": 16812
+        },
+        {
+          "name": "omit-0-3",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "14b9e408a20f66cd475050a3cad93c27fe05da4cb943f6dd9a13bad5a632b01a",
+          "selected": 17,
+          "updates": 16578
+        },
+        {
+          "name": "omit-1",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "057594d6ec5c4234940f7277be506baf9d4c5becd879cd7a76dc982381c2e1cc",
+          "selected": 14,
+          "updates": 24570
+        },
+        {
+          "name": "omit-1-2",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "a677db1daef08fc49251eb55ecf8c21bfa5d7a6e25d674a21129a6a7be9e6d58",
+          "selected": 17,
+          "updates": 16596
+        },
+        {
+          "name": "omit-1-3",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "6247fce8dbb0604e1e29350c02d20493a204a76131ba4c1c6baa08f41da7274d",
+          "selected": 18,
+          "updates": 16362
+        },
+        {
+          "name": "omit-2",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "048a40c5b8cef6be0aaae01b5b9fc224b6ee9a09efedf3bcb207cf4601f2dc44",
+          "selected": 18,
+          "updates": 25182
+        },
+        {
+          "name": "omit-2-3",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "3d952c96b5eeec0e79caef7dcc72d0fb7ac23f51abf3c1b10f8c9dfc69feb569",
+          "selected": 16,
+          "updates": 16974
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "d91c6a8a19b3258dbd736ce1e546b6e5c5776ff1e581f873ccf60bf26b0e5ef8",
+          "selected": 16,
+          "updates": 24948
+        }
+      ],
+      "JLong": [
+        {
+          "name": "all",
+          "fit": 60,
+          "updates": 2160,
+          "checkpoint": "68db73ac13b05ed84310ace04fb6df76c48d97788332e38faf9f8a5a60d4609e"
+        },
+        {
+          "name": "omit-0",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "17fd950fb5ab4e458c91016ab872a73e77d6a652f7f54d3b1eaf1efd100b2ecb"
+        },
+        {
+          "name": "omit-1",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "c89599f2f4fc6eaabcf28e3de0c2824e330f89b6af4a530488b9c81694282168"
+        },
+        {
+          "name": "omit-2",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "0d4080314bd8db5e1adaf3c8f47ab10044c7a03dc6ec9b4462b340c50e7d0092"
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "fbe0741027cd0dea01b851cc1de678b1a50319ec0318f9dfc05aec675679d5ee"
+        }
+      ],
+      "E2": {
+        "trained": true,
+        "fit": 60,
+        "hash": "35487468bbf299bf03847658950d86d3f534ea394478a058966751c8298ef33c",
+        "reason": null
+      },
+      "mask": {
+        "B": {
+          "selected": 15,
+          "updates": 3600,
+          "parameters": 218118,
+          "seconds": 34.86966853798367,
+          "checkpoint": "b2b0682e6020752ba61c029c10f14f79a4550a65cc394356da6feb9f77241f66",
+          "seed": 43046
+        },
+        "C": {
+          "selected": 54,
+          "updates": 3600,
+          "parameters": 699014,
+          "seconds": 73.27551503595896,
+          "checkpoint": "33386a301767e80de1993fe138b541b192bc5dfc0fc37d7946d09bcef552de87",
+          "seed": 43046
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "fit": 60,
+      "validation": 9,
+      "test": 8,
+      "F7": [
+        {
+          "name": "all",
+          "fit": 60,
+          "held": 17,
+          "checkpoint": "c5543968708d0892bea151852467df4d0ee1a46fcb8a505d84779f62bc734e73",
+          "selected": 17,
+          "updates": 33570
+        },
+        {
+          "name": "omit-0",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "0456597d0b818b5b048305e3573b9aa2953561ffad425c3e87ea2051dd13802f",
+          "selected": 15,
+          "updates": 24642
+        },
+        {
+          "name": "omit-0-1",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "b4324d799819bbde6ee2a1f5f4bf636d7c0e52dcc238a19c82689035ea639abf",
+          "selected": 13,
+          "updates": 15984
+        },
+        {
+          "name": "omit-0-2",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "cb9c4832ff2e2b7c3aaadbb1342257fc36fbc3dbe0e3553b0574587ec8e2b821",
+          "selected": 16,
+          "updates": 15912
+        },
+        {
+          "name": "omit-0-3",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "53155c9668e2f0578c9781ae52eb50495b084e97af28144225fba2b33e299e10",
+          "selected": 15,
+          "updates": 17406
+        },
+        {
+          "name": "omit-1",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "41783d844620af01cd1bb8ab381aaf45f6c9c85b4a0e34024cc49ed1e894288c",
+          "selected": 18,
+          "updates": 24894
+        },
+        {
+          "name": "omit-1-2",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "df9f0879f07979c74c0466a9c456ea5ca43dc2ea0f76c5e06511604b2a3cb47e",
+          "selected": 17,
+          "updates": 16164
+        },
+        {
+          "name": "omit-1-3",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "992b823ad94818b27952f73a1b4a41ad8aff9e325c2b785c10fc788c4a1d3734",
+          "selected": 18,
+          "updates": 17658
+        },
+        {
+          "name": "omit-2",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "c21c088737c644ca0ed0f7b129abe380c4dab38cc431824588881beab031c0a3",
+          "selected": 18,
+          "updates": 24822
+        },
+        {
+          "name": "omit-2-3",
+          "fit": 30,
+          "held": 30,
+          "checkpoint": "efbec345fd6feeb71220df2fa37cd81f4a95feacbe31a48b4e7d6e40d4cc0ff4",
+          "selected": 17,
+          "updates": 17586
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "held": 15,
+          "checkpoint": "ea287f1c17803940511cd73e938de0dcff239335f100843bf9bdf0fe5d6ca0b5",
+          "selected": 16,
+          "updates": 26334
+        }
+      ],
+      "JLong": [
+        {
+          "name": "all",
+          "fit": 60,
+          "updates": 2160,
+          "checkpoint": "172ec7fa772e8bc051f6c88cbcdc33524bdafec5ccff588a0fa1b775748a37b1"
+        },
+        {
+          "name": "omit-0",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "ec8d392514993c48fade95ce6ba84a05c5d658b775e5bd59b797420d95048220"
+        },
+        {
+          "name": "omit-1",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "860821d80593ea5d0655e7a2a8537e4925ee0faad7c706e22e59888741d7f1c3"
+        },
+        {
+          "name": "omit-2",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "5e18230da286241a0a6a2f7aec4fefd13be1536597cd43ed70789a55f45b3733"
+        },
+        {
+          "name": "omit-3",
+          "fit": 45,
+          "updates": 1620,
+          "checkpoint": "a33dc315618183f2485e00d80c180f17fa7c02991d850306227126a282c2bc63"
+        }
+      ],
+      "E2": {
+        "trained": true,
+        "fit": 60,
+        "hash": "b518ac6dd4a738e0e90b469c39b8314493a4e9c059bf63ad638151815d59068b",
+        "reason": null
+      },
+      "mask": {
+        "B": {
+          "selected": 55,
+          "updates": 3600,
+          "parameters": 218118,
+          "seconds": 35.99518872203771,
+          "checkpoint": "e81aec5f88b9cd1a809fbb50abfb591fba870be5ab2eeaf17d971f5da62f449b",
+          "seed": 43047
+        },
+        "C": {
+          "selected": 54,
+          "updates": 3600,
+          "parameters": 699014,
+          "seconds": 74.31615713000065,
+          "checkpoint": "feb9bb2c26115b4c0c6d49445bfb5a832e2cc05a6f25c95efc5bde2f35a40081",
+          "seed": 43047
+        }
+      }
+    }
+  ],
+  "slurm": {
+    "records": [
+      {
+        "JobIDRaw": "56449826",
+        "JobName": "v45-prep0",
+        "State": "FAILED",
+        "ExitCode": "1:0",
+        "ElapsedRaw": "47",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=28G,node=1",
+        "Start": "2026-12-22T13:50:44",
+        "End": "2026-12-22T13:51:31",
+        "TotalCPU": "00:35.785",
+        "used_cpu_hours": 0.009940277777777777,
+        "cpu_hours": 0.026111111111111113,
+        "gpu_hours": 0.013055555555555556,
+        "source_revision": "b3e5911f9b298eecb0f6ec979946907145a83cc9",
+        "stage": "prepare 0",
+        "log_sha256": "5a97b11769b48ebd18fd21934c31a072e69dbb772c18641a71f1cee226d1422f"
+      },
+      {
+        "JobIDRaw": "56449827",
+        "JobName": "v45-prep1",
+        "State": "FAILED",
+        "ExitCode": "1:0",
+        "ElapsedRaw": "45",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=28G,node=1",
+        "Start": "2026-12-22T13:52:37",
+        "End": "2026-12-22T13:53:22",
+        "TotalCPU": "00:36.247",
+        "used_cpu_hours": 0.010068611111111112,
+        "cpu_hours": 0.025,
+        "gpu_hours": 0.0125,
+        "source_revision": "b3e5911f9b298eecb0f6ec979946907145a83cc9",
+        "stage": "prepare 1",
+        "log_sha256": "f0b9d786fc9013c60c99b39e24c41fc50267600ecdef44f49e2990d98b1de232"
+      },
+      {
+        "JobIDRaw": "56450391",
+        "JobName": "v45-prep0-retry",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "3305",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=28G,node=1",
+        "Start": "2026-12-22T13:55:37",
+        "End": "2026-12-22T14:50:42",
+        "TotalCPU": "53:49.198",
+        "used_cpu_hours": 0.8969994444444445,
+        "cpu_hours": 1.836111111111111,
+        "gpu_hours": 0.9180555555555555,
+        "source_revision": "ff49e5bce69149f356775425dab61022c11328a2",
+        "stage": "prepare 0",
+        "log_sha256": "1cc92fe2fec1fcb38afa71e493cf522d8d5944e52ecfe74c77ab16009045860b"
+      },
+      {
+        "JobIDRaw": "56450392",
+        "JobName": "v45-verify",
+        "State": "FAILED",
+        "ExitCode": "1:0",
+        "ElapsedRaw": "19",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=4G,node=1",
+        "Start": "2026-12-22T13:58:38",
+        "End": "2026-12-22T13:58:57",
+        "TotalCPU": "00:09.737",
+        "used_cpu_hours": 0.002704722222222222,
+        "cpu_hours": 0.010555555555555556,
+        "gpu_hours": 0.005277777777777778,
+        "source_revision": "15817d3e99cf71e4edfbff4563c3f5d0fc756c8b",
+        "stage": "test_model",
+        "log_sha256": "4e0503c363450d101e61483d26a72465237ad1c832a4e7ff26ba4cc607cd48d8"
+      },
+      {
+        "JobIDRaw": "56450688",
+        "JobName": "v45-prep1-retry",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "3159",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T13:59:42",
+        "End": "2026-12-22T14:52:21",
+        "TotalCPU": "53:28.628",
+        "used_cpu_hours": 0.8912855555555556,
+        "cpu_hours": 1.755,
+        "gpu_hours": 0.8775,
+        "source_revision": "103c443d178e9e0d6083af9b0a2fe9430e6f35d5",
+        "stage": "prepare 1",
+        "log_sha256": "26ea944e73e1a9f4bb19b6f05f4ab74be0d81c4e3dad7df03149cf31279812b0"
+      },
+      {
+        "JobIDRaw": "56451000",
+        "JobName": "v45-fold0",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "1295",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T14:51:04",
+        "End": "2026-12-22T15:12:39",
+        "TotalCPU": "20:27.851",
+        "used_cpu_hours": 0.34106972222222226,
+        "cpu_hours": 0.7194444444444444,
+        "gpu_hours": 0.3597222222222222,
+        "source_revision": "fbad9aabbf68bb278a87b5148a03460d8cfb32dd",
+        "stage": "pipeline 0",
+        "log_sha256": "c611b88b25846dcbd834e06abcebfc7530864fe7b6698bdcf3a494fb11230f50"
+      },
+      {
+        "JobIDRaw": "56451001",
+        "JobName": "v45-fold1",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "1193",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T14:52:35",
+        "End": "2026-12-22T15:12:28",
+        "TotalCPU": "18:43.428",
+        "used_cpu_hours": 0.3120633333333333,
+        "cpu_hours": 0.6627777777777778,
+        "gpu_hours": 0.3313888888888889,
+        "source_revision": "fbad9aabbf68bb278a87b5148a03460d8cfb32dd",
+        "stage": "pipeline 1",
+        "log_sha256": "d3c683569cf76c774b4e565b54a5acffa2c21bbd38ef58669397e3af87e2ce6e"
+      },
+      {
+        "JobIDRaw": "56451114",
+        "JobName": "v45-verify-repair",
+        "State": "CANCELLED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "0",
+        "AllocCPUS": "0",
+        "AllocTRES": "",
+        "Start": "None",
+        "End": "2026-12-22T14:42:43",
+        "TotalCPU": "00:00:00",
+        "used_cpu_hours": 0.0,
+        "cpu_hours": 0.0,
+        "gpu_hours": 0.0
+      },
+      {
+        "JobIDRaw": "56467178",
+        "JobName": "v45-fold2",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "3978",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T15:13:36",
+        "End": "2026-12-22T16:19:54",
+        "TotalCPU": "01:04:49",
+        "used_cpu_hours": 1.0802777777777777,
+        "cpu_hours": 2.21,
+        "gpu_hours": 1.105,
+        "source_revision": "ee81439475b5407f2cc80e99e689ccda252da31c",
+        "stage": "pipeline 2",
+        "log_sha256": "dc6269f56f480e6b50c24bf9822155b3eae5c171a4532d14a4c1417bedaa26c3"
+      },
+      {
+        "JobIDRaw": "56467179",
+        "JobName": "v45-fold3",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "4027",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T15:13:36",
+        "End": "2026-12-22T16:20:43",
+        "TotalCPU": "01:05:43",
+        "used_cpu_hours": 1.0952777777777778,
+        "cpu_hours": 2.237222222222222,
+        "gpu_hours": 1.118611111111111,
+        "source_revision": "ee81439475b5407f2cc80e99e689ccda252da31c",
+        "stage": "pipeline 3",
+        "log_sha256": "b41272cf311759a4a0f1a82349a3d64f56dc393b310186fe530634d4a17d7817"
+      },
+      {
+        "JobIDRaw": "56467186",
+        "JobName": "v45-fold4",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "2510",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T16:21:08",
+        "End": "2026-12-22T17:02:58",
+        "TotalCPU": "38:01.311",
+        "used_cpu_hours": 0.6336975,
+        "cpu_hours": 1.3944444444444444,
+        "gpu_hours": 0.6972222222222222,
+        "source_revision": "9f999da6634187fd36c3e8a52ece66643a50fc03",
+        "stage": "pipeline 4",
+        "log_sha256": "518997903c87066d0e3f1e16e4a2be3d25bfe1bf0f0aece1151e7309f44fa3b6"
+      },
+      {
+        "JobIDRaw": "56470488",
+        "JobName": "v45-score",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "83",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,mem=18G,node=1",
+        "Start": "2026-12-22T17:03:10",
+        "End": "2026-12-22T17:04:33",
+        "TotalCPU": "00:37.061",
+        "used_cpu_hours": 0.010294722222222222,
+        "cpu_hours": 0.04611111111111111,
+        "gpu_hours": 0.0,
+        "source_revision": "04ab9c769e9ba45253afc371e7ed1173d91c462c",
+        "stage": "report",
+        "log_sha256": "8577293c625f24cdb117a22b9489d7cd01e84ea48a2226055bbd13a268f7ce34"
+      },
+      {
+        "JobIDRaw": "56477654",
+        "JobName": "v45-timing",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "88",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T17:03:10",
+        "End": "2026-12-22T17:04:38",
+        "TotalCPU": "01:12.632",
+        "used_cpu_hours": 0.020175555555555558,
+        "cpu_hours": 0.04888888888888889,
+        "gpu_hours": 0.024444444444444446,
+        "source_revision": "04ab9c769e9ba45253afc371e7ed1173d91c462c",
+        "stage": "timing",
+        "log_sha256": "176e6e4fa544207f6dd33155f48c7c99aeb6d3435ae5c0289e7908063d7c9ab8"
+      },
+      {
+        "JobIDRaw": "56484608",
+        "JobName": "v45-prep4-reverse",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "1656",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T16:21:08",
+        "End": "2026-12-22T16:48:44",
+        "TotalCPU": "26:59.929",
+        "used_cpu_hours": 0.4499802777777778,
+        "cpu_hours": 0.92,
+        "gpu_hours": 0.46,
+        "source_revision": "9f999da6634187fd36c3e8a52ece66643a50fc03",
+        "stage": "prepare 4 reverse",
+        "log_sha256": "1c5d27f350f2f171a8036c394a97f706fe534aca98681e4b98083e6a6d5b2364"
+      },
+      {
+        "JobIDRaw": "56486274",
+        "JobName": "v45-masks4",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "129",
+        "AllocCPUS": "2",
+        "AllocTRES": "billing=2,cpu=2,gres/gpu:l4=1,gres/gpu=1,mem=18G,node=1",
+        "Start": "2026-12-22T16:49:40",
+        "End": "2026-12-22T16:51:49",
+        "TotalCPU": "01:49.069",
+        "used_cpu_hours": 0.030296944444444446,
+        "cpu_hours": 0.07166666666666667,
+        "gpu_hours": 0.035833333333333335,
+        "source_revision": "04ab9c769e9ba45253afc371e7ed1173d91c462c",
+        "stage": "train 4",
+        "log_sha256": "e6e4e9767483bac3e7d8c5ffc052ebf1487575dd7d51452c7aac8d2683cd0407"
+      }
+    ],
+    "peak_cpu": 4,
+    "peak_l4": 2,
+    "used_cpu_hours": 5.784132222222222,
+    "cpu_hours": 11.963333333333333,
+    "gpu_hours": 5.958611111111111
+  },
+  "protocol": "001990174224864a66b4c871ad74bf1a320137d97c717b760c2015d4aa53b908",
+  "base_revision": "28deb98ba226c5e03b0db82d350657a774641f16",
+  "folds_sha256": "4d34fa9a49ae616127bdcbf94e71068c2a38fe6bf0a28809fa42e90ecb6f8b1f",
+  "manifest_sha256": "777b3872519acde1da87fb150e0c37aaf4866a002a14cf5b4d1b662c650ad935",
+  "resolved_runtime_module_hashes": {
+    "workflows.multi_anatomy.stage1_landmark_ct": [
+      "d70e9c42a6188766d9b038ae184535f2ec7dabe141ee4ab47f6c77b2261f1309"
+    ],
+    "workflows.multi_anatomy.stage1_multilane_clouds": [
+      "566f3f5754bf4bb220eeed7f4b8f52002691606cd0dafc46b1f421287f401f0b"
+    ],
+    "workflows.multi_anatomy.stage1_synchronization": [
+      "703088d0819ee49a830311372aac4429e290ff8d236ec4d761c1e467aed48fce"
+    ],
+    "workflows.multi_anatomy.stage1_multilane_actor": [
+      "990d021f48d2397b22cd9e8cf63f4839241927c35cd4bb692ebc137c0e64c33e"
+    ],
+    "workflows.multi_anatomy.stage1_multilane_evaluate": [
+      "5e9aba2bc3d65313699f074e6157276f97d4a3d011db89204688c2e15c55b896"
+    ],
+    "workflows.multi_anatomy.stage1_learned_labels": [
+      "9ce86b13efc2c5dc8543360eb73464cf7eb61168a0d51f05834d0e68386844b7"
+    ],
+    "workflows.multi_anatomy.stage1_learned_surface": [
+      "e16f8f6080ee1b7dcf600145d695fff754bc0c2d38822d62612b97e2ee54d98b"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_model_a": [
+      "bbbb4205650e9e71578e29ad125e0224686ba7901a29cc0568b69adf0a146849"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_observability": [
+      "e295124d8006ece21d9e93812f503a6c96722ac3df2a41518411cd3867e39c38"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_model_b": [
+      "684a2399d814be7b5d6b588c292add7cb407109eb06c306f7f4180c2f615816d"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v2_data": [
+      "1dbb953d272161b2db426170ed9f34bc9d36d23f1b8c641e4ff27b24d79f50e3"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v3_inputs": [
+      "e2404531e6d292f4b0ed0f111dd5fb6b06a7c63a0cbb618d35a6bbce5358640d"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v4_audit": [
+      "9f861ee76f5f310fd82c8fd4bc20c50a11c65bb554403f02847090a02bdc9530"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v5_data": [
+      "606e04695e3b49a8466b3790df92eadbe5570594fd02200d7cd5f0e90715df4f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v2_model": [
+      "7705d09abbab084ecee671332238cafc6a08dc6d5fc082fc0aa2fd211b0d9ed9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v5_model": [
+      "b5a7ca0f0df0cdf6b5c0dedb9ca4ef47d995c1b5dd9d387d181c9ad8782452ea"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v5_evaluate": [
+      "f2b878f9b2cd270bc09ff72a4f5a0f276969d249300d414e2ed81936c5dd26b8"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v51_data": [
+      "20780bca057cc71251437c0e53f011af8166de4b90abe8a48dc65a3848f57f67"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v6_data": [
+      "29a31f96eecc3bfcbfc14bbe4db98ea0ff628393fcdb3a389fe666bf2714c627"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v51_model": [
+      "c79e83e3c2c3ccaf712da2e43d19df055dab3bf8dbe61920cfc1cde0d915a340"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v51_train": [
+      "48af603612976deade3f2c2faa25f358852209fbf73f40676801f4e9c416d55e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v51_experiment": [
+      "d2a7cc9b06b271178acc3e6e9e9415101ff4472320c215b902a1a2808489b057"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v6_grouping": [
+      "e4846af13a40315d8452e919a1562c4772e5f990769dc66454ba12e61096f2f8"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v6_model": [
+      "62d083b297b9f25b293a765268fc83fd8b04508bf02f84acfd881970e8d424b6"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v6_train": [
+      "fc76d39956a94a36fab128bda1cfe5ed8f1b9e9a6cfec319d35fc8b2bce30500"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v6_evaluate": [
+      "37c75ae6cd1e5abb13b2846fb650daf15f79877c8c40b4316ea7ca3378ec500e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v6_infer": [
+      "15ee012ff4036d11341e578d2a3aab02356ca61f74aeff7038035ec8b86cd444"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v61_audit": [
+      "3ec61dac5e5be84db8a07bb7530de7ed3db11432d6a88f313155f8ff646bc5ca"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v61_geometry": [
+      "035c916683f9626f91b670ee8ff6790261736c428f19f7797bf76093768b732c"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v61_study": [
+      "f4eba47917074bdf588d993a55734204542d224ab2791ec1c892c7aa48807887"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v7": [
+      "bd590d494456e8bc10c79b0f55f5222ce891d2216be47ca183230dbefcd84d9f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v7_study": [
+      "d659aec0dc63dcdb2a8ecf2742326d9edc961726f0b49f64ce830c819f4352e7"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v71": [
+      "5bafdbbe103a1683c007f597113e18e98d4bba1ca9afe6f0a736901c428ccdbc"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v71_study": [
+      "82f6a227b26227d78c4d9f5da48bb90e1f07778b36a26b1e51b00a11c839a7a2"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v72_controls": [
+      "e6d773ae5abc779047c522fc9c9634fbfc487042ea4619052e69ad82842a2b2e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v8_geometry": [
+      "39999411a4547e0e75b46b2e1b6a0a3fb2ccf2e84911857e881bc59907187d77"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v8": [
+      "6d5bac84de65fd151346c761c5e3ccfbc6b21c61eb2ef34c45d918aa4c612b72"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v72": [
+      "fd050fa0babfbd047130cb3b8ff630b001902dfe6876f1d427ce3faf3654f7fd"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v72_study": [
+      "fce28a98914ab74dbc3733817bf2a56c1f6cbbabe0b17d18d5851f5fd33bd4ee"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v8_evaluation": [
+      "1eabb39e0f2798085574c10b9055e2d48b359623b72870311a35a57df58e3364"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v8_audit": [
+      "47a699f00a9b32c7e0fe034d44ee0e42f483aec3cb90344b715ab59ae475a7e6"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v8_study": [
+      "fc34e35a68d1d9f4fc7ed09afc4e528883f5be73f4dbbbc3e2f3a215dcac62de"
+    ],
+    "workflows.multi_anatomy.source": [
+      "20f894c9d1c7a5fca5c63d50fa4ebc995e8d87e4ba8c21b82a9ea175ae56a934"
+    ],
+    "workflows.multi_anatomy.catalog": [
+      "76123ebe8c8e9a7fca1f5e9ce538aa9083339faa43ce28ff9cbfee1e0bc710b4"
+    ],
+    "workflows.multi_anatomy.convert": [
+      "ad2e8e5209f243dd09797070985d7155d32ab379010c7f530d859e3f0eff6b8d"
+    ],
+    "workflows.multi_anatomy.stage1_multilane_plan": [
+      "80e19679d2d72597eb936eccb1af7e83132ef9f4ed362709a0b5dfe81c2a14f1"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v81_prepare": [
+      "503a332e41160909c3f6b4c815b174dafdbf0c5d575db216a4f9aa2dc84eee88"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v81_data": [
+      "0dcfabdebf4afebedfe2b55de1dd5a9380f3ad98251e47ceb4c806016583f19a"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v9_data": [
+      "1d81a1e979dd240e19bb823e386b3d6923787cad8054658dd1ab946e942b9f4d"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v9_features": [
+      "3c8d40edcbf8da025a22d3f06035fcb8a4cd7a39b9438bf1d0813687ef8ea73d"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v9_evaluate": [
+      "aae7edf0171f872097b13ae5421c10ef3f14fa7ef1efcec249bfb03a39fd77b9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v9_model": [
+      "e051183a60ed72e36ebc1775a76e2f61ff311a4fa2e3bb0ae313870ef72011c3"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v91_decoder": [
+      "eae2f72b057806203912c9541bbf2d8ceeb0ab2a18bf101461ff805b103081ed"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v91_run": [
+      "3e3a365a87bc549026938e95055fc2d567dbdd0aa4425b8db2c741bd1fc97113"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v92_evaluate": [
+      "7f00b105fabdcae70e7bde7e96472210bbbac3bbc1a26ad1ea4da08f54e5efec"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v93": [
+      "3c08ce14a2b1a9dd442a1a70ed9c7e5516ac898ffa10ce070e91ad6d113bd702"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v93_run": [
+      "8445086041d8736b876e74e87f808ea17ed949887483e6b8ad70372cd9b98bfe"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v93_binary": [
+      "e2035ae16a0c969839c24e0fea9477010261319dc669932b0424b6138bb55f80"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v10_graph": [
+      "a5c73ca1c5b1beb7684f81ab62eb999a27d420362858c620cb3e2b23b5c11b37"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v10_affinity": [
+      "9d7f9d5d3a8b943e339f7e8599bd453b0234dcd18a9a87a476d7df90712ba932"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v10_evaluate": [
+      "b112845e730a66638480383e43e94cf3452c3ddb6f69a98ea57fda40e1f10023"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v10_partition": [
+      "2f18831cf9e8ed2d0836ede87378c1cd846d0fd4e756c4ff3267d338b641554a"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v10_run": [
+      "354e8b7861cf824d494630c67efa07dff5547f5de4d81ff22065904a23b6acaf"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v10_supervise": [
+      "bf8604f7e3ac25106587f2cb4cff4dee0aa36d5bc8cf349a092280c9941dad30"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v101_metrics": [
+      "e9a6be0d94b9310d00732a876c5c26a4ba94b85d45a8cd25f38a6a8d4e362b1f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v101_benchmark": [
+      "1c3e9f8413b2f7d7951db51e27f8c7a66fc648524412ffc53607028b68da609b"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v11_data": [
+      "86fc2206076da464d005f30442a00a6b53234999bb8aef7c96f40bb7ed692834"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v91_audit": [
+      "458b52325da68c5f40b24cde94a58ba6a191b13f109a76055229336e2216e46e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v11_evaluate": [
+      "81691225861f4b0a7465033517674eca3f35006ac75a94f266dd91975feef6f5"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v11_model": [
+      "3b2e55dc60f92e57d4ec1e07a69b25cf3a6deca51782df48c05ef4a9ab7eaebc"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v11_run": [
+      "41f5bdba7c0088fe609c1c9e4bab794aae09d88421207061616a1b6b27302473"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v81_dataset": [
+      "c78310935baf305715275179576a98981e1bb73fd5e8a6b2ea806b30080f7273"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v82": [
+      "cdbd787d21606a8fed89d0e5f31767fc282aafb708395dfa354f16413edebf36"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v92_data": [
+      "85aa787ce2538c62195ca858e0f215629c3625e046d862bb0c6bb1fa9c725ba9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v101_reference": [
+      "8cf2710e8efb5bc3858f7eb93b191a428dd1ac476c7e7424af4f7e7495e6636b"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v111_source": [
+      "3c1f1512144cd8bc02d9a976ce85053512993e41d3abbf09666d51568d980b02"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v111_train": [
+      "97bb25adefaf169c073fc62d6c4643ba8be39d0f45e2f5a7da87ce2f44b0cc68"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v111_run": [
+      "e1be56522db6f1520ab471293570627dae2db855f6d97e9f8f94f3bbca47b82e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v112_graph": [
+      "e1e04f7a48c3d69147a9e8df810497f66ded061a4755e86ffbbff23e434596ba"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v112_partition": [
+      "8b610a95b299c8cef67d3ab7839107abfa9e0369ec697acf8d8b8599b45d4933"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v112_run": [
+      "de96fcf26d68427d7149c811be923c3f5cde4847456d681d4ee70126e7b5e063"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v12_train": [
+      "715a225f5e68ccc1383ac8e62c8872d6d472414e537f63eb63a17a6b54a58b9c"
+    ],
+    "workflows.multi_anatomy.stage1_multilane_review": [
+      "d1da0c0a3bce2cfa9f7028a7d61322396ad5d3f8391eca8c3142dd5819e3066a"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v7_review": [
+      "6c2a360096e0753992c975f54e17cece12373f575f01502c4edaa7b179258480"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v8_review": [
+      "36dde0eb21ef0b9d5327e40e370270474bd87726a52c24db82876c8988fa8746"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v9_review": [
+      "8e4b522cbded38a6af5cae702afafa0b49f010475fc03a2d4f298797f4bbf7af"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v13_rules": [
+      "bd57d58a56564baac68b9c9a60fbc35da7ba080c0226724dfc4b56f7eec2c93b"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v13_data": [
+      "c5878cae02c54c607c813072e0440a99b4d56b0c2ec3702e3eaf551f1dc049f6"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v13_evaluate": [
+      "3a693bcfde63f936238c3225cd590bf98bdb06a553d43fa19b3ec1dda1c0e6c9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v131_anchor": [
+      "a4563d965596e47f8e1a1ec4409f58df1d3c228685db646b30cd8e3d8acce256"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v131_data": [
+      "0c4efe89baba707eb844b06a17139065bcb672fab4ea23cda01bd002f1dfa58c"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v131_evaluate": [
+      "40baa8b38f696f8731e985ac251ba119e558ec6a3142b3d40adb27ff6e45720c"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v131_rules": [
+      "44cd14059a38574fa5a6888b8bf3f48ecc8ebf7c526d14db6db56eda6a197e92"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v131_run": [
+      "3177fe1041140fa3ed122a1b74ef8e0faeed23677a9e6d9b0a902d79c1606c05"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v132_evaluate": [
+      "99dc98cad51458d0e40c2a0d4c0a973c37729d19b78a5de01f21f38bc12fe5f1"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v132_rules": [
+      "083a52354e638e35eb4c748e120927dcb2c6a21b2cef83abc2144d4b02bc3014"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v133_evaluate": [
+      "8961439ea21112f1a6647814879ccbd80e86a9c08ff4b6be5d2304f7dc2b0fe3"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134a_evaluate": [
+      "c9d676716fcdef453914a8138603b7f44ef55d31fd6772f855dceb3bf2984d75"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134b_data": [
+      "0f8b0145f3bf5a3920bf4842b850d097a236e72443b6fedda839419a68f90704"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v132_data": [
+      "24c45c01f45ea84fc07d9e07cc60089ec4cf0e478444177f1bd47f052ebedf7e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v132_run": [
+      "2b7c31e35d0063ef3dbd89fca97857fba58a7b972217b06702d7d4f05bad8d0c"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v133_priors": [
+      "13594949fc2b7fb439dbb6ce9b4aa726aef68f34c2a4eaa5fc847aee0655e4fb"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134b_priors": [
+      "729db026e5491d9810cee9d20ff25d67e21ec46632604fc6595707eca5e04e4f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134a_ordinal": [
+      "61b02e010c9126f0abb8274911c0d699ac24c954620f5695fd3119d5e56fe070"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134a_rules": [
+      "75f90682dd271293a6a46ea9992ea4112d1599163f4811f9c78c33d58320f9a2"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134b_rules": [
+      "1a89e9a542bb359c9454be56e5fdfcee21ecc81853eb8c2f8e73f248949a232f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v134b_run": [
+      "f7c66b6554828748cca316bb152e9bcb29d3544b952467ed300e0839f974a2ae"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v138_graph": [
+      "1a8dca447815729713c22b473749414ed3903d966a3800aa16e7c8b8fcceeeef"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v135a_rank": [
+      "b7c81ba09f4f0c702405b03ec26cf1f5af745ddc7bffc671c69cf36abb4ffa5a"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v135a_priors": [
+      "28813038b653d65a196eee604a8c5ced9a72cca53090d8f6bcb0e46a0ac9541a"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v135a_synthetic": [
+      "120965ef0180f0f703b58a22348b2ee86a09a5ab7e2e492aa82809e20178a0c9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v135a_run": [
+      "d8631301f14305ee299fddbc3fa7fb7679e564c68235bf7fb91f811f4f94dd5b"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v138_run": [
+      "055274809533ffa04aa082ee9fde38627308ed71753a3913cc814c3605d68661"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v141_relation": [
+      "b86f21e07c60216298247ad800677338cc5d6805f5d1a1103cd578ffbcf6bf35"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v141": [
+      "c5b8eba735541470b23e63194228b362895e9baf8dd4c5dd448cae0c745313c8"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v142": [
+      "93ab4461540b620411ba23fed2c3269196d098d6bf4a1d79c36e40af3460a4b1"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v143": [
+      "a2dd461302c79b5d2b52732605dfdce09bb3842d24b7c6b9791da653af64f671"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v144": [
+      "71d1e5c9c61e8cd5a7f8555a83e093c45990aa67b0a89a46f97b3629e25248eb"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v145": [
+      "c7ff77b0cc2a623841fd02bb1b1e05f9f3aa06f1bf871372efd4c58d5d3eb115"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v150": [
+      "bb1dc313e66a212d52eea0478f05aeb3e90d0ecae584fb9e964773fe423c3b22"
+    ],
+    "workflows.multi_anatomy.stage1_model_a_v2_data": [
+      "83d3179b6490e95bd99cd9e79725aec26c6fcb086f0d919aa30fa19cb458345b"
+    ],
+    "workflows.multi_anatomy.stage1_model_a_v2": [
+      "4b47f87f723aefa1d585e3bd18ea6641342b35bed5e73704262c28e3a9600341"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v161_surface": [
+      "939d75fe4d4d8e8c19377997ef81b74878ee7e9e2636992ac620c70ab20d7223"
+    ],
+    "workflows.multi_anatomy.stage1_model_a_v2_evaluate": [
+      "821518fd0c3503b41f0519bc7529041d400bb65dc37ea0d7c787744cc19b94f7"
+    ],
+    "workflows.multi_anatomy.stage1_model_a_v3": [
+      "9d282bd416bae707cff0851a36fd8e4c5ac70c8715d39e4a0dea28dec04a21dc"
+    ],
+    "experiments.multi_anatomy.stage1_v43.hybrid.pool": [
+      "495380938895ed1e397d8fda43b256ef42a720781f2103f413fec1d0965eeda3"
+    ],
+    "experiments.multi_anatomy.stage1_v43.hybrid.model": [
+      "1ffe569fc9bc253d7aba1c5bc6dc6e858e2bc6b3365d733fa8eff5e3b69e02a0"
+    ],
+    "experiments.multi_anatomy.stage1_v43.hybrid.losses": [
+      "3af324aad10a5df6d1fb9e244350b1a55dbae1fa8b9220e4aff6ce376e737e64"
+    ],
+    "experiments.multi_anatomy.stage1_v43.real.cohort": [
+      "f4a96333fbdc0fe584fe6e390788bb3fde1cd080510909cef6c83cf1795b8482"
+    ],
+    "experiments.multi_anatomy.stage1_v43.real.sweep": [
+      "69457314dad25fb31d86d7e9823c80e5a3bf895fe2725b652ddf40812c799b2e"
+    ],
+    "experiments.multi_anatomy.stage1_v43.real.train": [
+      "e2424c58db75a58a89f7024deaa1e771bb9178a6f41159b278d14eb9da0cc3a8"
+    ],
+    "experiments.multi_anatomy.stage1_v43.simulation_data": [
+      "ab7c67ae040681ad7d4d795024d84071e7cb75f561b70b35f27ce535044f2e13"
+    ],
+    "experiments.multi_anatomy.stage1_v39.structure.archives": [
+      "11bb634d1e42ff063555a0d6ec75b7c3ba20c08b7bb9432efd8f0dac30c1e4dc"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v17_data": [
+      "f53ab0b0b27519cc7d14ceacaa463cd0c474444fcf10b7e1ea552430f6b3af68"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v17": [
+      "8d118b40275efcadcf14576db0bb3eeb5449359b7bbb0c39a4cadb369670ef93"
+    ],
+    "experiments.multi_anatomy.stage1_v42.lineage.reconstruct": [
+      "5f7b5dbf956b3e481011deefcc876e2e66cbab152fc820c60eff41228ec9151d"
+    ],
+    "experiments.multi_anatomy.stage1_v42.lineage.semantic": [
+      "10fa285756c469d094410a4d5565d0597238e9bf3b41540b1ec17a4878d94178"
+    ],
+    "experiments.multi_anatomy.stage1_v43.simulation_data.bank": [
+      "2157b78f0d69bbb2a99716565de7d55ea3fea12e4bba8df13735b7490159ab46"
+    ],
+    "experiments.multi_anatomy.stage1_v43.simulation.score": [
+      "6bf4834bf612f56eb9a43b3e0cc3a80f6e565fcc8b9392a8ee9d852636711585"
+    ],
+    "experiments.multi_anatomy.stage1_v43.repair.losses_anchor": [
+      "8e3777324c22dff5b5d4bb7a5a259428be31023635194e6d47c41b86d586b940"
+    ],
+    "experiments.multi_anatomy.stage1_v43.repair.losses_balanced": [
+      "462a208ecb031b0f0a189c966d37bfb0d60a2601172ef5e1ae2184f2153fa221"
+    ],
+    "experiments.multi_anatomy.stage1_v43_1.model": [
+      "30b2ca861ff7cf6344be1d5dcbc4e72966818053786630d2df815d907ca9a083"
+    ],
+    "experiments.multi_anatomy.stage1_v43_1.common": [
+      "6e19b17be9b2f2fd02a593970c8403abcbb9cc4e41823e0b3ae0505d9425ce93"
+    ],
+    "experiments.multi_anatomy.stage1_v44_1.common": [
+      "5b8c1888c24a9a1da663113d0819b1c0a94e501d7d4258533536e921b1a45163"
+    ],
+    "experiments.multi_anatomy.stage1_v43.simulation_data.prepare": [
+      "0af31c7c43c96c6d13d7537d10c02a099d1b38f30947f0d890ed006abe013e53"
+    ],
+    "experiments.multi_anatomy.stage1_v44.inventory": [
+      "691be62905db56e39a1c2cdb01374fc788828d450476a7400f972a4ee602e082"
+    ],
+    "experiments.multi_anatomy.stage1_v44.cache": [
+      "02ef43df4a0faa103af039ba2917b82a3409155e9874aa04f0d4f3f864dab9be"
+    ],
+    "experiments.multi_anatomy.stage1_v42.lineage.dual": [
+      "1459e460fe5ad18d95f98d778ef286afa098118b079b3c74d1670b8a3b945b54"
+    ],
+    "experiments.multi_anatomy.stage1_v44_1.prepare": [
+      "fff1b214b13acb567914bf6af8b669598cc1b61af4f65e707e97db0d47a2b2a7"
+    ],
+    "experiments.multi_anatomy.stage1_v45.common": [
+      "97eac7596daf2a40930cd1ae71aacce9f6980a22b274253182141fb2e992c359"
+    ],
+    "experiments.multi_anatomy.stage1_v42.real.report": [
+      "ed99a3c5e6692c918d52ab2bc717ea73fa3d1b9a68bc40a9132ed2f26b5f6a04"
+    ],
+    "experiments.multi_anatomy.stage1_v43.real.report": [
+      "6b695f1b8e4c4d619f69d7195bf4ea54d4c7df938b8d77597568ca729b306ca8"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29_geometry": [
+      "6a09d6d1f577137daebffb6cbb113b86eb7c5d8dc4c3d75378e090b7d851b323"
+    ],
+    "experiments.multi_anatomy.stage1_v40.sacrum_transition.data": [
+      "96e518f30befbce4dcf81d7f6546c408d8fc93c0cc3b5f3651a960189f795613"
+    ],
+    "experiments.multi_anatomy.stage1_v40.sacrum_transition.model": [
+      "2ad8f3aeb73827ebb06dc2089dc6005f7b126da6fdb963586785646422e161ef"
+    ],
+    "experiments.multi_anatomy.stage1_v40.sacrum_transition.train": [
+      "0b4555dabe2f5de770bb9ee9a08df4aa27a34508baad2787082e09aa44751f60"
+    ],
+    "experiments.multi_anatomy.stage1_v42.anatomy.decode": [
+      "b557f65937cfb9aa93053860a2ddc6708c59586bc55e8e174f865e9eab6ab136"
+    ],
+    "experiments.multi_anatomy.stage1_v42.anatomy.relations": [
+      "e02b8f3cda2151ac7b0e7b102a11337d2157071d77a1994424b097a14427a2d7"
+    ],
+    "experiments.multi_anatomy.stage1_v42.anatomy.train": [
+      "5ed0492d178a16abd41f1f23ba2e1eceae3e2b9dcdc50578d3e11edbd3a11791"
+    ],
+    "experiments.multi_anatomy.stage1_v43_1.analysis": [
+      "2b4c6cbfe2130c03602b766cd0c2cd1d8d0ce90bd64d774707a314e2c608f035"
+    ],
+    "experiments.multi_anatomy.stage1_v44_1.metrics": [
+      "41f2059facedadc60663611e5f0dc80e4675bf7c715b85107e0e127431d50947"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v150_oracle": [
+      "5bf8236851bd81840ce1fc07fbab253d3c4dbbfb317bd264f2d12b8ddfdbe38a"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v160_graph": [
+      "74ecbecfddd4944a39bbdd755705e3a4e86a6811ae371299452eced02db8bd77"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v151": [
+      "c75bfc334a22dea0ab86bfe3bc3aef8b1ef11e7f0b10cbbb6dda6e861206d87e"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v152_data": [
+      "19c4f6a4d3230dfc9d2f15051760ab837d41e0718269314c731bfb34c97d89b9"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v152_model": [
+      "a2a11a4d0dd8aecea6390d635cb9d44ebe755908a0ca75bdf58cb1ab02579328"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v152_evaluate": [
+      "a14427ad5050e6830968e40ee6df2bbb7ba689c34335e09d29289232aa3a4d80"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v153": [
+      "b2b6368c472e1b562e138258a9dd65f951df831620a6dd90d64fff3263b461fa"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v153_evaluate": [
+      "b643581e0a39e8b7510369a9e389ec33451dd17b40a85ebac896f2bfdbbd8f04"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v161_graph": [
+      "09eba58c7d81dc88ab336b24e68d9e35932340ed32070ed9d42022558fdda4a4"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v162_decode": [
+      "876c26b93540ac4ba0d5edb8b5e608c3a765f5655ea1eccd5759edc0ee0b7b79"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v162_relation": [
+      "af03425caaf978ad48b183c17ca9290eb708ca7886dccbef78d4bf2f5cf64219"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v12_data": [
+      "4626ba658f583e28aa4ce4b72432fcf777e43ab992126ed64e57f670bdc168c0"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v12_refine": [
+      "f25074ba0d62e4ea876990261177eeb40407ab06f83f27fc411d0490be7812d2"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v12_run": [
+      "6858dd2a13bd6ec4c3d6f893505d9c2d22f819f30d343d3bd18d9732731a4dde"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v136_solver": [
+      "6be330426157bd48c3b1f22a3aad299c79b5dd44dc6c76a002bd1e92b86bfcb8"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v136_run": [
+      "4df8b1b26e798cf2602d1031720759542d29d37270fbfd77d21cd603f45da19e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v139_train": [
+      "1224be4ab560e06ed6636c65a604a1798ca5ed355f40b488088fa6c8584d27ff"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v139_run": [
+      "58df45024e7d02e3c9742095eabd6a1516a9bf097e79a631e92ce84d96657ef0"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v154_data": [
+      "c6475c48e52fb3612b77ac2c02fb8aff89b14b2174464383dbc2ae85953ca71a"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v154_oracle": [
+      "302f4163697aa98999b2b64caf3c578c2cc47ca55ab6acbdb55fcb0157bf77b2"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v154_evaluate": [
+      "c31aba53cc0d88b7a9dd85447498ce5d9098561306eadb6d681d0e779a135e97"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v155_association": [
+      "2a4a9c96fb15f4db0bd2efa71e1698513a3c50e0b000d875e0f66dc186387269"
+    ],
+    "workflows.multi_anatomy.stage1_transition_v155": [
+      "5ec160b607dc0ccbea0497fba7c92c2a540394e28884b398116af76ecc447b76"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v160": [
+      "2c4fba34535932413a85eefbeca8cb777ca21128996909f203e531038bfb0728"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v161": [
+      "40161965229832d4d3b105f4d94ed686758f984d10a0899b17999e97d11118fe"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v162_reproduce": [
+      "ac77ee63ede09766016e511836c6761bd27cb564b88c1fa24f32da81c9fc9bfd"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v163_reproduce": [
+      "6d0be56b65ed0c0d5aed77eb6d392b8556834f204fc67629e3720ab42ef030f0"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v163_solver": [
+      "39fa7b5007dfd47db0c9d72bcaf68833705a287d2fd90d0ca843351fd97feb78"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v162": [
+      "346f9a5e40b6bbdceba7448fc1baef1e6b4bf5135ba40ade3cff42f74b97b838"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v163_study": [
+      "4199a336aa006fe6dc59d04956378824739c3e730a9e71fba3ec3022d922b665"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v164_actor": [
+      "0088e5bc61e3c1b4eb8170905a7e6284a0d3c4001c68665d4bc39d3dc6854c69"
+    ],
+    "workflows.multi_anatomy.stage1_model_a_v2_actor": [
+      "00e83a6af45db6617c2166b3db827d36def49446317902725f11d9e3839e9996"
+    ],
+    "experiments.multi_anatomy.stage1_v42.lineage.relations": [
+      "9c390e938ce013079006a128a477087406d505b6980600c957ba65cf68de2651"
+    ],
+    "experiments.multi_anatomy.stage1_v45.data": [
+      "ad10afca2eda8db4de81402cf2ca3b278533de1fcc7670ef36e4841c8d22141c"
+    ],
+    "experiments.multi_anatomy.stage1_v45.evaluate": [
+      "a257729b063440a9c9e5bdcb2774539fe54512bc9755129c93a94dcde79900cd"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v17_actor": [
+      "304b77919add9464442ca5a38c74a6c0192d33afc5820023a565305fa52f709c"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v18": [
+      "7a11b45a7a761024afa9122bb9d82f8145609f54671f58a48456d0ae797c3721"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v164_oracle": [
+      "cab7f62d308a4b533bf8a5d21d814c551dbc8293a97ca7864518413165bf68f4"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v18_evaluate": [
+      "8f88810046ea8bc03a886b40d646d4e79dae0350906f5ca414cabe0fed9f702c"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v19_factors": [
+      "83d571c0a30c0f62218b38596f2fa1d40bcd3fe1bc184fb127db9205774ea0aa"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v19": [
+      "0fbae0a147fc9b92b9268a77e800f06815e63e9919550350d446a6b5101a9386"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v19_evaluate": [
+      "9ee49a42eb4fb70a2b92d0e3e4ca64d1aa14e9af5aec804e4deb831b10ab1942"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v24_decoder": [
+      "799b1b7baf4a6d1494fb54eb4de37a0b3400fe386d59b15904abc125b5e41234"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v24_metrics": [
+      "153a9929ad3ae98fd17a11e367739cf4728474a62db5da4083f3d9d96fbcfe86"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v24": [
+      "3b5bdcf3261f1670ba2faa401b703b72071b740c285308f04edab67779c6e6f1"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v25_routing": [
+      "b7cf79b53d27feed25eb81c88e3dacb515b10f80d5e9d947b719eddde64f9d94"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v25_evaluate": [
+      "75680b99582d70a7f54e1f9d5aa2bfae469fb6598d623bc883c2ad92a9af69e0"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v25": [
+      "6f7af49fc262870e1a07364daad27b52c451be73ab753d65b22a9828fe32c8d9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v24_summary": [
+      "09d52b80b6b9a93b2ebc473f0b43e27fd4509f91baa2f7cfac9b84553b8f1f4e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v25_1_audit": [
+      "e7bb491216846158688a8d39ac9fc8598e694c8329531dda5936798f77307ede"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v25_1": [
+      "4f706726d0c1e30d85af8dfedb1ef4c0d347ef397382a2d7a23c48fcc16d64a4"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v25_1_evaluate": [
+      "3110719266bd7c80c535419a5a08328ebc75f63405548f79f213bebb95e5e640"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v26": [
+      "385e36a776cafebebde0ba1fb5a82283432a47575a5bee713ef24c6b5384c532"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v20_factors": [
+      "e2ad028160fcb46b867156e0fe86b366f4975e5af09b34884158b43dacdd6f19"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v21_factors": [
+      "bdd8a9d893bfc24d220f2cf3046ea5de5716ee91d452474b7e12266c23f0a572"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v21": [
+      "c4aa07f810426cada862f451310855ee8e83b469a699bdd7ac25fe6a27c8b8a0"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v22_detector": [
+      "a7e41e063790b30b87db1fc931cadc8f3831de9ccf82d9a69510ee711a78c7ad"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v22_graph": [
+      "fb83b25d9dcd34aaa51d3ec3ffc6686b6e695599db0ef8ccda55e30bcc8a9dbc"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v22": [
+      "02d92e548fef66201b9318495dc7b81eddd6d6d897f29938b9eb3f15bbdbb21e"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v23_association": [
+      "0d4776b19703cb7e9e9a301f0f84058fee467ce1201cdd370b706929e7b41f1d"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v23": [
+      "a7b79e0885be41bf06d7e10c4cbeb18b3f3ce5c210cc3227fbdb0adfbe6109f2"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v27_solver": [
+      "eb8c4076468f32cc033ab05f4424c7427224b1dadb71793f97edfb0a90319e27"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v27": [
+      "ce9aff721f31157fb15a09d107cdee2f8d6d9a8ffe73961a45963ed48464f394"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29_data": [
+      "cfe3908eaa8a4cf1952e18abd98ac60b9808975dc83fdac46d317c0494e14a4b"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29_metrics": [
+      "55589e72afc49937cd6d7dc89d73dc78eb3c4ba4be7fd9848ecf322190e799c5"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29_evaluate": [
+      "1bbe378587316d2b3f041b01778137afa4f1cb750340341fc2a33e03fa7b5b43"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29_prior": [
+      "de64599437177f0385f45ff6d2fc56b8d68446d0cb9593affdd71ba42512a7f3"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29_template": [
+      "f3d4f0067c078b1a1194e3837db13a4b1fe2f0579be3945a98d95452f817f8f5"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v29": [
+      "a5000f01b48274c496c437e49d56e2c7ffd9b17aa4b4b58dbaefc10f1dd36d84"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v30": [
+      "8d8ea163d552974588d97894831d0a70189a174336517ff50e59d0dc459ca0cd"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v30_graph": [
+      "6e92b39f74643dd8af41cbe30901ddebf82cfe075ad049448b6ffcb82115930d"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v30_oracles": [
+      "2e2578d170430d98c027bad0a6e35a53983c9810a4a245ee0da7916e408ac7e9"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v30_evaluate": [
+      "a316594de50ed535d729724876938f892288d807032402a4a382a82e7beedf18"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v31_data": [
+      "2c772764f47497cc3ea59ae79d4d8b339ff0bf6839d84d131495eab960e50c8f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v31_evaluate": [
+      "6143ea49f3c86d1dbbfc5c22ad40d56aa3099884dff5b28a36c11d74bc7bb8dc"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v31_side": [
+      "97fc32d553ba762822b4e62de2583a2ae7fe757ebd1b34ae5b24765d923fa61f"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v32_inventory": [
+      "0482b7384ebadab5caf642518f87e69eb4a43180000f973edf686b50f1150382"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v32_oracle": [
+      "f21e3fd6d75e9f3eb4b67711d5c2eea998ec9e1334cb70d00360d552e2ef6748"
+    ],
+    "workflows.multi_anatomy.stage1_landmark_v34_repair": [
+      "e119d2cad52561246ae60630aa48561bc42bed6ee217b9d40581aa52f7a5ff1d"
+    ],
+    "experiments.multi_anatomy.stage1_v44_1.surface_fit": [
+      "152d694a4907174063104e05cc198c5017eee2c5d1330704cacc0bb6e8dbb7a6"
+    ],
+    "experiments.multi_anatomy.stage1_v45.surface": [
+      "3e95a227daa7956d43ec562d2d1e43b03888b2f8572e250cbca679e89b6078ad"
+    ],
+    "experiments.multi_anatomy.stage1_v45.prepare": [
+      "99f37a763fb3092df49cb230c4dda6bd5f45fa23d47646bb331865768a4d1e03"
+    ],
+    "experiments.multi_anatomy.stage1_v45.baseline": [
+      "581dd33cb335cf9afc7a2f1583384747e980d3a6560368b7c3cc5412ab8a4e22"
+    ],
+    "experiments.multi_anatomy.stage1_v45.model": [
+      "d32bad07f843046b74772dc64399d41148cc2fa06f14ab4d54b1875c46be9f30"
+    ],
+    "experiments.multi_anatomy.stage1_v45.train": [
+      "01215bfbfc02a994741674dc058f3262d6fb21837a660c01368a39137bf872f7"
+    ]
+  },
+  "early_import_capture": "Early jobs have source revisions and launch file hashes; resolved import paths were added in the last-fold and final scoring/timing stages.",
+  "formatting": "Release Python preserves the identical AST of the executed source; formatting check retained privately."
+}

@@ -67,3 +67,16 @@ Watch logs under artifacts/stage1-v45. After both final jobs terminate:
 A metadata inspection found window-relative real tracking caches. No real
 input has been qualified against the V45 anatomical coordinate frame here.
 Real qualitative inference remains unexecuted; it does not block simulation.
+
+## Completed
+
+All five-fold A/B/C fits, held predictions, fixed-domain scoring, paired
+10,000-anatomy bootstrap and fresh timing are complete. No mandatory arm remains
+queued or untrained. Actual lumbar counts are A=16161, B=12517, C=12458.
+Historical V34 remains 23272. No promotion gate passes.
+
+Final inference replay has zero numbering differences on all 44 cases for each
+arm. CPU/GPU resource accounting includes the failed/recovered setup and
+verification jobs. Private per-anatomy records, masks and weights stay under
+artifacts/stage1-v45. Release files contain aggregate data and simulation figures.
+The release formatting preserves the executed Python AST.

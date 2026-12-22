@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "A": {
+      "anatomies": 44,
+      "median_seconds": 1.5835364094818942,
+      "quartiles": [
+        1.4584063839865848,
+        1.7699461809825152
+      ],
+      "min_seconds": 0.7484457300161012,
+      "max_seconds": 2.2416839599609375,
+      "numbering_mismatches": 0
+    },
+    "B": {
+      "anatomies": 44,
+      "median_seconds": 0.034553766483440995,
+      "quartiles": [
+        0.02930120895325672,
+        0.0526510297349887
+      ],
+      "min_seconds": 0.021006268972996622,
+      "max_seconds": 0.10601826797937974,
+      "numbering_mismatches": 0
+    },
+    "C": {
+      "anatomies": 44,
+      "median_seconds": 0.038815802487079054,
+      "quartiles": [
+        0.03278898102871608,
+        0.04804607346886769
+      ],
+      "min_seconds": 0.02364450501045212,
+      "max_seconds": 0.1004485659650527,
+      "numbering_mismatches": 0
+    }
+  },
+  "parameters": {
+    "A_JLong": 74648,
+    "B": 218118,
+    "C": 699014
+  },
+  "scope": "F7 surface detection excluded; A includes geometric preprocessing, B/C use cached observation-only point features"
+}
