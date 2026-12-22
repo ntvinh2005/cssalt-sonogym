@@ -96,6 +96,12 @@ def main():
         f=ROOT/'extra'/c;ref=arrays(f/'fixed-exact.npz');a=arrays(f/'frozen-policy.npz')
         ext.append(extra(a,a['levels'],ref)[0])
     expansion=describe(list(tr.values()),ext)
+    g=np.random.default_rng(61).integers(len(tr),size=(10000,len(tr)))
+    for domain in ('lumbar','full'):
+        n=np.array([tr[c]['scopes'][domain]['den'] for c in sorted(tr)])
+        v=np.array([tr[c]['scopes'][domain]['joint'] for c in sorted(tr)])
+        expansion[domain]['pooled_ci']=np.quantile(v[g].sum(1)/n[g].sum(1),[.025,.975]).tolist()
+        expansion[domain]['macro_ci']=np.quantile((v/n)[g].mean(1),[.025,.975]).tolist()
     emit(OUT,dict(shared44={k:[quantities(cases[c][k],grouped[c][k]) for c in ids] for k in keys},
                   additional33={'frozen-transfer':[quantities(tr[c],e) for c,e in zip(sorted(tr),ext,strict=True)]}),sample)
     result=dict(shared=agg,contrasts=delta,expansion=expansion,
