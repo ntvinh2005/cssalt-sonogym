@@ -30,6 +30,9 @@ def scene(f,c):
     verified(Path(card['label']),card['label_sha256'])
     a=arrays(Path(card['observation']));lab=arrays(Path(card['label']))
     np.testing.assert_array_equal(a['vertex'],lab['vertex'])
+    lumbar=np.isin(lab['part'],[0,1,2])
+    assert np.isin(lab['owner'][lumbar],[1,2,3,4,5]).all()
+    assert (lab['owner'][lab['part']==3]==0).all()
     assert c not in card['detector_fit']
     dst=ROOT/'features'/str(f);dst.mkdir(parents=True,exist_ok=True)
     path=dst/(c+'.npy')
