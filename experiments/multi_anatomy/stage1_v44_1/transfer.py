@@ -18,7 +18,10 @@ def weights():
     models={k: v26.network(Path(v['path']),v['sha256'],device) for k,v in state['models'].items() if k in ('E3','JLong')}
     assert state['selected']=='E3'
     directory=ma.source(DATA)[2]
-    jh=load_joint(directory/'joint/JH/checkpoints/J1/checkpoint.pt',device)
+    j0=sealed(DATA/'stage1-model-b-v11-1-20261207/models.json')['models']['J1-D16']
+    verified(Path(j0['checkpoint']),j0['sha256'])
+    jh=load_joint(Path(j0['checkpoint']),device)
+    models['Primary']=v26.network(Path(state['models']['E3']['path']),state['models']['E3']['sha256'],torch.device('cuda'))
     return split,models,jh,ma.load_head(directory,'hard')
 
 def donor(obs,name,stage):
@@ -36,15 +39,17 @@ def donor(obs,name,stage):
         if name=='B2-S1':
             prob,embed,_=v31.predict_model(SHARED/'sonogym-v31','final','B2',12,geom)
         else:
-            model=models['JLong' if name=='JLong-S1' else 'E3']
-            src=prediction(geom,split,model,torch.device('cpu'))
+            key={'JLong-S1':'JLong','Primary-S1':'Primary','E3-S1':'E3'}[name]
+            model=models[key]
+            src=prediction(geom,split,model,next(model.parameters()).device)
             prob,embed=src['probability'],src['embedding']
         pred=v31.decode_scene(DATA,SHARED/'sonogym-v31','final',obs['xyz'],ix,prob,embed)
     prior=sealed(SHARED/('sonogym-v30/e0_offsets' if d0 else 'sonogym-v29/priors')/'final.json')
     if name=='Official-S1':
         result=ma.official(pred,raw,ix,DATA,stage)
-        _,_,measured_input=ma.measurement(pred,raw,ix)
-        graph=dict(nodes=measured_input['rows'],anchors=[measured_input['anchor']])
+        x=ma.positions(obs['xyz'],ma.config()[1]); visits=dict(map=ix,lane=raw['lane'],frame=raw['frame'])
+        prob=pred['probability'];anchor=ma.sacral_support(x,prob,ma.config()[1])
+        graph=dict(nodes=ma.descriptors(x,pred['semantic'],prob,pred['membership'],visits,anchor,ma.config()[1]),anchors=[anchor])
     else:
         graph,decision=numbering(pred,raw,ix,*context(DATA,stage),record_rejections=name!='E0-S1')
         result=decision['arms'][P2]['numbering']
@@ -56,13 +61,11 @@ def donor(obs,name,stage):
 
 def run(c,clouds,stage,checkdir=None):
     ds={}
-    modes=['E0-S1','Official-S1','JLong-S1','E3-S1','B2-S1']
+    modes=['E0-S1','Official-S1','JLong-S1','E3-S1','B2-S1','Primary-S1']
     diff={}
     for name in modes:
         value,card=donor(clouds[int(name not in modes[:2])],name,stage)
         ds[name]=(value,card)
-    # Selected is E3 for final; assert against original emitted arrays on known cases.
-    ds['Primary-S1']=(ds['E3-S1'][0],dict(ds['E3-S1'][1],mode='Primary-S1'))
     if checkdir is not None:
         for name,(a,m) in ds.items():
             b,_=read_map(checkdir/(name+'.npz'))
@@ -86,7 +89,7 @@ def main():
         original=read_map(SHARED/'sonogym-v34/repair/actors/final'/c/'Repair.npz')[0]['levels'][0]
         diff['final_mismatch']=int(np.count_nonzero(original!=a['levels']))
         parity[c]=diff
-        save(ROOT/'parity.json',parity)
+        save(ROOT/'donor-parity.json',parity)
         print('Archived donor parity',len(parity),diff['final_mismatch'],flush=True)
     result={}
     for c in sorted(m['cases']):
@@ -99,6 +102,6 @@ def main():
         pose=arrays(V44/'bank'/c/'data.npz')
         verified(folder/'fixed.npz',read(folder/'complete.json')['fixed.npz'])
         result[c]=measure(a,a['levels'],arrays(folder/'fixed.npz'),rows(model_raw(obs[0]),pose),pose['target'])
-        save(ROOT/'transfer.json',result)
+        save(ROOT/'frozen-transfer.json',result)
         print('Scored frozen transfer',len(result),flush=True)
 if __name__=='__main__':main()
