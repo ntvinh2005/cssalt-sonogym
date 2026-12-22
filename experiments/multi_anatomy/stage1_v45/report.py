@@ -1,6 +1,6 @@
 """Score saved measured predictions once all fold selections have been frozen."""
 from .common import *
-from .evaluate import metrics
+from .evaluate import metrics,validation_score
 from .data import scene
 from ..stage1_v44_1.metrics import summary
 from workflows.multi_anatomy.stage1_landmark_v34_repair import read_map
@@ -23,6 +23,10 @@ def main():
                 card=read(folder/(c+'.json'));verified(folder/(c+'.npz'),card['prediction'])
                 a=arrays(folder/(c+'.npz'));levels=a['levels']
                 pred[arm]=metrics(f,c,a,levels)
+                if arm in ['B','C']:
+                    joint,confusion=validation_score(a,levels,c)
+                    assert joint==pred[arm]['scopes']['lumbar']['joint']
+                    np.testing.assert_array_equal(confusion,pred[arm]['confusion'])
                 local[arm]=score.evidence(a,levels,ref)[2]
             prior=arrays(BASE/'composed'/str(f)/(c+'.npz'))
             local['V441']=score.evidence(prior,prior['incumbent_levels'],ref)[2]
