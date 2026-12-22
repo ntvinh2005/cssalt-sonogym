@@ -29,8 +29,8 @@ def metric(a):
 
 def emit(out,models,samples):
     with (out/'stage_metrics.csv').open('w') as f,(out/'paired_stages.csv').open('w') as ci:
-        writer=csv.writer(f);writer.writerow(['cohort','model','anatomies','metric','pooled','additive_counts'])
-        boot=csv.writer(ci);boot.writerow(['cohort','candidate','control','metric','pooled_difference','percentile_2.5','percentile_97.5'])
+        writer=csv.writer(f,lineterminator='\n');writer.writerow(['cohort','model','anatomies','metric','pooled','additive_counts'])
+        boot=csv.writer(ci,lineterminator='\n');boot.writerow(['cohort','candidate','control','metric','pooled_difference','percentile_2.5','percentile_97.5'])
         for cohort,rows in models.items():
             stats={}
             for model,values in rows.items():
