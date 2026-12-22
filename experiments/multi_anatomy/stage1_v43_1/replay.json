@@ -1,0 +1,77 @@
+{
+  "revision": "329d1a3fad9d290c4244fe76d0c26300de2f302d",
+  "hashes": {
+    "original": "83e217aa5f6e06ef69a0cbe851e357831d595d6c0f351ef86e8db4f00d72b0b1",
+    "repair": "eca54569cafbfa61155066266f1ef9eba8e9f7c6eaa88d9b7dee8144171868c5",
+    "pairs": "6db931b6c48848642ab45b05445b5f4aa55d895696062b11e2d09c181c26a591"
+  },
+  "original-F-43043": [
+    28138,
+    23593,
+    0,
+    0,
+    0
+  ],
+  "original-F-43143": [
+    28138,
+    23906,
+    0,
+    0,
+    0
+  ],
+  "original-F-43243": [
+    28138,
+    23827,
+    0,
+    0,
+    0
+  ],
+  "original-A-0": [
+    28138,
+    24222,
+    22154,
+    17854,
+    12343
+  ],
+  "original-V34-0": [
+    28138,
+    27610,
+    26561,
+    25877,
+    23272
+  ],
+  "repair-F-43043": [
+    28138,
+    23824,
+    9398,
+    9099,
+    1007
+  ],
+  "repair-A-0": [
+    28138,
+    24222,
+    22154,
+    17854,
+    12343
+  ],
+  "repair-V34-0": [
+    28138,
+    27610,
+    26561,
+    25877,
+    23272
+  ],
+  "attribution": {
+    "reference": 3498625,
+    "gain": 21927,
+    "loss": 48212,
+    "gain_accept": 5143,
+    "gain_shift": 2200,
+    "gain_cross": 14584,
+    "loss_reject": 13447,
+    "loss_shift": 1579,
+    "loss_cross": 33186,
+    "lower_touch": 2734,
+    "only_lower_emitted": 2315
+  }
+}

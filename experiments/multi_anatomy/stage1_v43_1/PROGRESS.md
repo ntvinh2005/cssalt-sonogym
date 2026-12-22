@@ -1,0 +1,8 @@
+# V43.1 execution ledger
+
+Base c92589e. CPU replay 56290637 completed on 44 archived cases.
+Run from the worktree root. Set d=experiments/multi_anatomy/stage1_v43_1 and p=artifacts/stage1-v43-1.
+Inspect squeue -u "$USER" and sacct -j JOBID before resuming. Logs are $p/JOBID.log.
+CPU replay command: sbatch -J sf431cpu --time=00:10:00 "$d/job.sh" audit
+First GPU gate: sbatch --gpus=l4:1 -J sf431check "$d/job.sh" checks
+Use a single pilot lane. Never rerun a completed fit.
