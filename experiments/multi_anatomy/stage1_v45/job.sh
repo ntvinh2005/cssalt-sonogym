@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --nodes=1
 #SBATCH --gpus=l4:1
-#SBATCH --mem=28G
+#SBATCH --mem=18G
 #SBATCH --time=24:00:00
 #SBATCH --output=artifacts/stage1-v45/%j.log
 set -euo pipefail
