@@ -27,7 +27,19 @@ def main():
               lambda k,v:[*[pct(r[cohort,k,n]) for n in ['part_given_measured','side_TP_SAP','unnamed_partition_F1','numbering_given_numbered']],' / '.join(map(str,v['l5']))])
         table(['TP P/R/F1 (%)','SAP P/R/F1 (%)','SP P/R/F1 (%)','Sacrum P/R/F1 (%)'],
               lambda k,v:[' / '.join(map(pct,c)) for c in v['classes']])
-        if cohort=='additional33':text+=['Các nhóm theo nguồn gốc được xác định trước khi diễn giải điểm. Không có ca đã xác nhận trùng nguồn V34. Cả 33 khác mã nghiên cứu và dấu vân tay đã kiểm tra. Vì thiếu bảng liên kết người giữa các nguồn, 33/33 vẫn chưa xác định ở mức danh tính người. Nhóm xác nhận độc lập nghiêm ngặt có mẫu số 0.','']
+        if cohort=='additional33':
+            prov=json.loads((base/'provenance.json').read_text())
+            all_cases=a['added_anatomies']
+            assert prov['verified_nonoverlap_at_study_and_fingerprint_level']==prov['unresolved_patient_aliases']==all_cases
+            assert prov['strict_patient_unseen_verified']==prov['known_exposed']==0
+            joint=pct(r[cohort,'frozen-transfer','joint'])+'%'
+            text+=['| Tình trạng nguồn | Số ca | Đúng thắt lưng |','|---|---:|---:|',
+                   f'| Tất cả, mô tả | {all_cases} | {joint} |',
+                   '| Xác nhận từng được dùng để fit V34 | 0 | Không có mẫu số |',
+                   f'| Khác mã nghiên cứu, CT và dấu vân tay L5 | {all_cases} | {joint} |',
+                   '| Xác nhận độc lập nghiêm ngặt theo người | 0 | Không có mẫu số |',
+                   f'| Chưa có liên kết người giữa các nguồn | {all_cases} | {joint} |','',
+                   'Các hàng mô tả mã nghiên cứu và liên kết người cùng nói về 33 ca. Không cộng các hàng để tính cỡ mẫu.','']
     text+=['Các mẫu số điều kiện, chỉ số tích lũy và khoảng tin cậy ghép cặp có trong [stage_metrics.csv](stage_metrics.csv) và [paired_stages.csv](paired_stages.csv). Quy tắc chấm gom nhóm và liên kết đầu chuỗi được mô tả trong [README](README.md).','']
     (base/'STAGES.md').write_text('\n'.join(text))
 if __name__=='__main__':main()
