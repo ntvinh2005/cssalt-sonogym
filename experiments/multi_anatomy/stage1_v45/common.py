@@ -57,3 +57,15 @@ def label_geometry(case,bank):
     _,g.mid=anatomy_geometry(vol,g.sim.affine)
     g.tree=source.cKDTree(source.exterior_faces(vol,np.isin(vol,source.BONE_CODES))[0]@rot.T+off)
     return g
+
+def runtime(stage):
+    import sys,os
+    import hashlib
+    records={}
+    for name,module in list(sys.modules.items()):
+        if name.startswith(('experiments.multi_anatomy','workflows.multi_anatomy')):
+            file=getattr(module,'__file__',None)
+            if file and Path(file).is_file():
+                records[name]=dict(path=str(Path(file).resolve()),sha256=digest(Path(file)))
+    save(ROOT/'runtime-imports'/(stage+'-'+str(os.getpid())+'.json'),
+        dict(modules=records,torch=torch.__version__,precision=torch.get_float32_matmul_precision()))

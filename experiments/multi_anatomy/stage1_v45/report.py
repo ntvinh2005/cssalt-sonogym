@@ -8,6 +8,7 @@ from itertools import combinations
 import csv
 
 def main():
+    runtime("report")
     bank,_=inventory();cases={};correct={};cards={}
     seal=sealed(SHARED/'sonogym-v34/repair/actor_seal.json')
     for f in range(5):

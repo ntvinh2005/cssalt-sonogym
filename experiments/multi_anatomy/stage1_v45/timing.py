@@ -7,6 +7,7 @@ from .model import MaskNet
 from .data import scene
 
 def main():
+    runtime("timing")
     torch.set_num_threads(1);results={k:[] for k in ['A','B','C']};parameters={}
     for f in range(5):
         bank,m,fold,_=plan(f)
