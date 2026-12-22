@@ -59,6 +59,7 @@ def main(f):
         pred,_,deps,_=rel.sealed_prediction(args,outer,(),c,set(fold['test']+fold['validation']))
         a=arrays(Path(read(ROOT/'data'/str(f)/(c+'.json'))['observation']))
         result,details=rel.decode_baseline(pred,a,record,settings)
+        result['group']=np.where(result['incumbent_levels']>0,result['incumbent_levels'],-1).astype(np.int32)
         save_actor(f,'A',c,result,result['incumbent_levels'],dict(ancestry=sorted(deps),detail=details))
     save(root/'complete.json',dict(fit=fold['fit'],model='F7-domain J-Long/E2'))
 if __name__=='__main__':
