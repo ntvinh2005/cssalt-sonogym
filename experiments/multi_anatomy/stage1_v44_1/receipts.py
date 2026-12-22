@@ -12,6 +12,7 @@ def scheduler(jobs):
     for bits in csv.reader(raw.splitlines(),delimiter='|'):
         r=dict(zip(fields,bits))
         if r['JobIDRaw'] not in jobs:continue
+        r['State']=r['State'].split(' by ')[0]
         hours=int(r['ElapsedRaw'])/3600
         days,sep,duration=r['TotalCPU'].rpartition('-')
         seconds=0.
