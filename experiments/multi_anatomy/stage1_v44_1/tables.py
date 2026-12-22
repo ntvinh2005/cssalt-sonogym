@@ -12,9 +12,13 @@ def quantities(r,e):
         side_after_part=(a['side_correct_after_part'],a['part_correct']),side_cumulative=(a['side_correct_after_part'],a['den']),
         side_TP_SAP=(r['side_correct'],r['lateral_support']),numbering_given_part_side=(a['joint'],a['side_correct_after_part']),
         numbering_given_numbered=(r['level_correct'],r['numbered']),numbering_cumulative=(r['level_correct'],a['den']),
-        unnamed_partition_F1=(same,p,same,q),first_L5_called=(hit,called),first_L5_all=(hit,available),
+        unnamed_partition_F1=(same,p,same,q),unnamed_partition_precision=(same,p),unnamed_partition_recall=(same,q),first_L5_called=(hit,called),first_L5_all=(hit,available),
         unnumbered_measured_rate=(a['measured_unnumbered'],a['measured']),joint=(a['joint'],a['den']),
         part_all_given_measured=(full['part_correct'],full['measured']),part_all_cumulative=(full['part_correct'],full['den']),
+        full_correspondence=(full['measured'],full['den']),
+        full_side_given_part=(full['side_correct_after_part'],full['part_correct']),
+        full_side_cumulative=(full['side_correct_after_part'],full['den']),
+        full_joint_given_part_side=(full['joint'],full['side_correct_after_part']),
         full_joint=(full['joint'],full['den']))
     for i,part in enumerate(('TP','SAP','SP','Sacrum')):
         tp=cf[i,i];neg=cf[:,i].sum();ref=cf[i].sum()
