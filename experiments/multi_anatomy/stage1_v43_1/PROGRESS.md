@@ -25,3 +25,6 @@ Monitor with python3 "$d/monitor.py" JOBIDS. Resume a failed outer job with the 
 Job 56291784 exited at the first pooling gradient probe. Legacy E froze Wide.
 Enable the same CNN learning as F for pooling, no change to other arms. Retain completed F and K1 fold 0.
 Resubmit outer 43043 F K1 pool G and redirect only the campaign's blocked dependencies. Preserve the original log.
+
+56290882 completed 9 tracked + 9 direct fits. Retrospective 56291615 and physical rescoring 56291799 completed.
+56291783 recorded the signed calibration trigger, no further real fits. 56292900 resumed anatomical comparisons. 56291800 redirected afterok to 56292900. Additional pair 56291829 uses the second lane. Statistics 56291833 depend on both extra pairs. CPU gradient exactness 56292894 follows 56291829.
