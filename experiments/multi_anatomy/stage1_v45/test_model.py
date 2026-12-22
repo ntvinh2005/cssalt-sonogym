@@ -11,7 +11,7 @@ def main():
     torch.set_num_threads(1);torch.manual_seed(SEED)
     rng=np.random.default_rng(SEED)
     xyz=np.concatenate([rng.normal([x,y,0],[2,2,1],size=(32,3)) for x,y in [(0,-15),(0,15),(30,-15),(30,15),(-30,0)]])
-    part=np.tile([0,1,2,0],40);part[-32:]=3
+    part=np.digitize(xyz[:,2],[-.4,.4]);part[-32:]=3
     owner=np.repeat([5,5,4,4,0],32)
     a=dict(xyz=xyz,vertex=np.arange(len(xyz)),vertex_confidence=np.ones(len(xyz)),vertex_lanes=np.ones(len(xyz))*2,vertex_observations=np.ones(len(xyz))*3)
     x=torch.as_tensor(features(a),device='cuda')
@@ -47,6 +47,21 @@ def main():
         results[arm]=dict(disconnected_same_mask=same,adjacent_separated=separate,nonempty_masks=2,part_accuracy=acc,points=len(xyz),loss=float(loss),updates=400,permutation_delta=float(abs(loss-other)))
     # Canonical labels are owners 1..5; Sacrum has owner zero and part 3.
     assert owner[0]==5 and owner[-1]==0 and part[-1]==3
+    # Calibrated sign change is geometric, never a learned side target.
+    from .data import number
+    local=np.column_stack([np.r_[np.repeat(20.,64),np.repeat(50.,64),np.linspace(-30,-10,32)],
+        xyz[:,1],xyz[:,2]])
+    physical={**a,'xyz':local*np.array([-1,1,1])}
+    p=np.r_[np.repeat(0,128),np.repeat(3,32)].astype(np.int8)
+    group=np.r_[np.repeat(0,64),np.repeat(1,64),np.repeat(-1,32)]
+    prob=np.eye(5)[p]
+    sd,lev=number(physical,p,group,dict(first=32.,spacing=30.),prob)
+    assert np.all(lev[:64]==5) and np.all(lev[64:128]==4)
+    assert set(sd[:128])=={0,1}
+    no_sac=p.copy();no_sac[-32:]=4
+    _,abstain=number(physical,no_sac,group,dict(first=32.,spacing=30.),prob)
+    assert not abstain.any()
+    results['geometry']=dict(L5=5,adjacent=4,sacrum_part=3,side_sign=True,missing_sacrum_abstains=True)
     save(CODE/'verification.json',results)
     print('Passed learned mask checks',results,flush=True)
 if __name__=='__main__':main()
