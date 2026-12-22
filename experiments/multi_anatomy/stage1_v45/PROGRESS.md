@@ -42,3 +42,28 @@ Active lane chains
 - 56450688 -> 56451001 -> 56467179
 
 Resume with the failed stage only. Do not resubmit live jobs.
+
+## Current continuation
+
+Four outer folds finished A, B and C, with 8 completed mask fits. Outer test
+scores remain unopened until all five selections are complete.
+
+Fold 4 uses 56467186 and 56484608 to share independent F7 families through
+exclusive filesystem locks. After 56484608, job 56486274 fits B/C while
+56467186 fits A. Per-arm locks prevent duplicate fits if both coordinators
+reach the same mask stage. This changes scheduling only.
+
+Scoring job 56470488 and fresh-timing job 56477654 depend on termination of
+both lanes and the mask helper. Maximum allocation remains two L4/four CPUs.
+A failed shared F7 family may be recovered by its peer after the lock releases.
+
+Watch logs under artifacts/stage1-v45. After both final jobs terminate:
+- Run job.sh receipts with every V45 job ID, including failures/cancellations.
+- Run job.sh figures and job.sh write_report.
+- Check all denominators, input identity, gain minus damage, and private-data
+  exclusions before commit/push.
+- Verify the remote SHA. No production merge is authorized.
+
+A metadata inspection found window-relative real tracking caches. No real
+input has been qualified against the V45 anatomical coordinate frame here.
+Real qualitative inference remains unexecuted; it does not block simulation.
