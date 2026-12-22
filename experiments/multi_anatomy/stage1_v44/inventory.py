@@ -71,9 +71,34 @@ def segment(cases):
         if not (tmp/source.name).exists():
             (tmp/source.name).symlink_to(source)
         start=time.time()
+        # SimpleITK rejects even small non-orthogonal sforms. Preserve the
+        # physical field with an independent resampling, never relabel the affine.
+        import nibabel as nib
+        import numpy as np
+        from nibabel.processing import resample_from_to
+        ct=nib.load(source)
+        axes=ct.affine[:3,:3]/nib.affines.voxel_sizes(ct.affine)
+        error=float(np.max(abs(axes.T@axes-np.eye(3))))
+        corrected=error>1e-6 or any('orthonormal' in f.read_text() for f in folder.glob('*.log'))
+        output=folder
+        if corrected:
+            u,_,v=np.linalg.svd(axes)
+            affine=ct.affine.copy()
+            affine[:3,:3]=(u@v)*nib.affines.voxel_sizes(ct.affine)
+            center=(np.array(ct.shape)-1)/2
+            affine[:3,3]+= (ct.affine[:3,:3]-affine[:3,:3])@center
+            tmp=folder/'orthogonal'
+            tmp.mkdir(exist_ok=True)
+            output=folder/'inference'
+            nib.save(resample_from_to(ct,(ct.shape,affine),order=1,cval=-1024),tmp/source.name)
         with (folder/(os.environ['SLURM_JOB_ID']+'.log')).open('w') as f:
-            subprocess.run([RT/'envs/nnunet-v1-spine-subregions/bin/nnUNet_predict','-i',tmp,'-o',folder,'-t','005','-m','3d_fullres','-tr','nnUNetTrainerV2','-p','nnUNetPlansv2.1','-f','0','--num_threads_preprocessing','1','--num_threads_nifti_save','1','-chk','model_final_checkpoint'],check=True,env=env,stdout=f,stderr=subprocess.STDOUT)
-        save(folder/'receipt.json',dict(hash=digest(folder/f'{c}.nii.gz'),source=digest(source)))
+            subprocess.run([RT/'envs/nnunet-v1-spine-subregions/bin/nnUNet_predict','-i',tmp,'-o',output,'-t','005','-m','3d_fullres','-tr','nnUNetTrainerV2','-p','nnUNetPlansv2.1','-f','0','--num_threads_preprocessing','1','--num_threads_nifti_save','1','-chk','model_final_checkpoint'],check=True,env=env,stdout=f,stderr=subprocess.STDOUT)
+        if corrected:
+            predicted=nib.load(output/f'{c}.nii.gz')
+            nib.save(resample_from_to(predicted,ct,order=0),folder/f'{c}.nii.gz')
+        seg=nib.load(folder/f'{c}.nii.gz')
+        assert seg.shape==ct.shape and np.allclose(seg.affine,ct.affine,atol=.005)
+        save(folder/'receipt.json',dict(orthogonal_resample=corrected,error=error,hash=digest(folder/f'{c}.nii.gz'),source=digest(source)))
         print('SEGMENT',i+1,len(cases),round(time.time()-start,1))
 
 if __name__=='__main__':
