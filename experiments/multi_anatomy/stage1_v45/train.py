@@ -17,7 +17,7 @@ def main(f):
         opt=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'],weight_decay=cfg['weight_decay'])
         best=(-1,-1);history=[];updates=0;begin=time.monotonic()
         for epoch in range(1,cfg['epochs']+1):
-            model.train();loss_sum={};norm_sum=0;exposure=0
+            model.train();loss_sum={};norm_sum=0;exposure=0;task_grads={};class_exposure=np.zeros(5,np.int64)
             for c in np.random.permutation(fold['fit']):
                 a,lab,x,card=scene(f,c)
                 assert set(card['detector_fit']).isdisjoint(fold['test']+fold['validation'])
@@ -28,6 +28,11 @@ def main(f):
                 opt.zero_grad(set_to_none=True)
                 loss,terms=objective(model(tx),part,owner)
                 assert torch.isfinite(loss)
+                if not task_grads:
+                    for name,v in terms.items():
+                        grads=torch.autograd.grad(v,tuple(model.parameters()),retain_graph=True,allow_unused=True)
+                        task_grads[name]=float(torch.sqrt(sum((g.detach().square().sum() for g in grads if g is not None),torch.zeros((),device='cuda'))))
+                class_exposure+=np.bincount(lab['part'][i][lab['part'][i]>=0].astype(int),minlength=5)[:5]
                 loss.backward()
                 norm=torch.nn.utils.clip_grad_norm_(model.parameters(),cfg['clip'])
                 assert torch.isfinite(norm)
@@ -45,7 +50,7 @@ def main(f):
             if current>best:
                 best=current;chosen=epoch;torch.save(model.state_dict(),dest/'checkpoint.pt')
             history.append(dict(epoch=epoch,updates=updates,exposure=exposure,gradient_norm=norm_sum/len(fold['fit']),
-                losses={k:v/len(fold['fit']) for k,v in loss_sum.items()},validation_joint=joint,validation_part_F1=current[1],selected=chosen))
+                losses={k:v/len(fold['fit']) for k,v in loss_sum.items()},task_gradient_norms=task_grads,class_exposure=class_exposure.tolist(),validation_joint=joint,validation_part_F1=current[1],selected=chosen))
             save(dest/'history.json',history)
             print('Mask fit',f,arm,epoch,joint,current[1],chosen,flush=True)
         model.load_state_dict(torch.load(dest/'checkpoint.pt',weights_only=True));model.eval()

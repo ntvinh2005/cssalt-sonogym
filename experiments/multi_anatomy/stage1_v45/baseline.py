@@ -36,6 +36,14 @@ def main(f):
         args=SimpleNamespace(out=work,detector='f7',folds=fp,historical=DATA,fold=[f])
         sem.semantic(args)
         trained=work/'f7'/f'fold-{f}'/'semantic/all'
+        fitcard=read(trained/'fit.json');ancestors=set()
+        for c in fitted:
+            use=tuple(sorted(set(omitted)|{next(k for k,b in enumerate(blocks) if c in b)}))
+            ancestors.update(read(ROOT/'surface'/str(f)/tag(use)/'seal.json')['fit'])
+        assert not ancestors&protected
+        fitcard['det_influence']=sorted(ancestors);save(trained/'fit.json',fitcard)
+        dispatch=read(trained/'actor.json')
+        dispatch['fit_sha256']=digest(trained/'fit.json');save(trained/'actor.json',dispatch)
         link(trained,outer/'semantic'/sem.mark(omitted))
         if not omitted:
             for role in ('measured','supervision'):
