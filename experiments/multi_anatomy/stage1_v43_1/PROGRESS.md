@@ -21,3 +21,7 @@ Stability 56291418. At 160 SP missing. All four validation classes at 640, 1069/
 Real lane afterok chain: 56290882 then retrospective 56291615 then repeats then analysis real.
 Anatomy lane: 56291418 then feedback 56291633 then outer 43043 F K1 pool G then outer 43143 F then outer 43243 F then analysis sim.
 Monitor with python3 "$d/monitor.py" JOBIDS. Resume a failed outer job with the original command after the logged cause is corrected. Verified checkpoints and finished arms are reused.
+
+Job 56291784 exited at the first pooling gradient probe. Legacy E froze Wide.
+Enable the same CNN learning as F for pooling, no change to other arms. Retain completed F and K1 fold 0.
+Resubmit outer 43043 F K1 pool G and redirect only the campaign's blocked dependencies. Preserve the original log.

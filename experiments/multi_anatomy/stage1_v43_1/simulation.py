@@ -32,6 +32,10 @@ def train(bank,state,fold,seed,arm,limits,root):
     torch.manual_seed(seed+1009*fold)
     net=model.Refiner('E' if arm=='pool' else 'F',k=1 if arm=='K1' else 3).to(DEV)
     net.wide.load_state_dict(state)
+    # V43 E froze Wide. In this joint comparison only the spatial mixer changes.
+    if arm == "pool":
+        net.wide.requires_grad_(True)
+    assert all(p.requires_grad for p in net.wide.parameters())
     opt=rt.optimizer(net,'mixed_f')
     other=[p for name,p in net.named_parameters() if not name.startswith('wide.')]
     wide=list(net.wide.parameters())
